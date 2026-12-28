@@ -1,5 +1,6 @@
 /* The story page: text, sizes, facts, levels and Back. */
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import sharp from 'sharp';
 import { relatedStories, todaysDiscovery } from '../src/content/explore';
 import { factsWithoutSizeRepeats } from '../src/content/articleText';
 import { loadStory, peekStory, preloadStory } from '../src/content/storyLoader';
@@ -11,6 +12,7 @@ import {
   computedToken,
   contrastRatio,
   copy,
+  normalizeCssColor,
   injectStories,
   reloadSettled,
   seedKidMode,
@@ -21,6 +23,39 @@ import {
   parentsButton,
   searchBox,
 } from './helpers';
+
+/** Real-pixel contrast for one text element: hides text, samples its box. */
+async function pixelTextContrast(page: Page, target: Locator): Promise<number> {
+  await target.scrollIntoViewIfNeeded();
+  const color = await target.evaluate(
+    (node) => getComputedStyle(node).color,
+  );
+  await page.evaluate(() => {
+    const style = document.createElement('style');
+    style.id = 't-new14a-hide-text';
+    style.textContent = `
+      *, *::before, *::after {
+        color: transparent !important;
+        -webkit-text-fill-color: transparent !important;
+        text-shadow: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+  });
+  try {
+    const shot = await target.screenshot({ type: 'png' });
+    const stats = await sharp(shot).stats();
+    const background = `rgb(${stats.channels
+      .slice(0, 3)
+      .map((channel) => Math.round(channel.mean))
+      .join(', ')})`;
+    return contrastRatio(color, background);
+  } finally {
+    await page.evaluate(() => {
+      document.getElementById('t-new14a-hide-text')?.remove();
+    });
+  }
+}
 
 /** Checks a reader body against story text, with or without chunk headings. */
 async function expectReaderBody(reader: Locator, text: string): Promise<void> {
@@ -892,10 +927,9 @@ test.describe('WonderBook explore feature: story', () => {
       expect(copy.explore.mysteryLabel).not.toContain('—');
       expect(mysteryText).not.toContain('—');
 
-      // Jewel medallion with a question mark icon, then 16px or larger text.
-      const mark = card.locator('.wb-medallion');
-      await expect(mark).toBeVisible();
-      await expect(mark.locator('svg')).toBeVisible();
+      // T-NEW14a: flat blue box with no round icon beside the label.
+      await expect(card.locator('.wb-medallion')).toHaveCount(0);
+      await expect(card.locator('svg')).toHaveCount(0);
       const textSize = await card
         .locator('[data-reader-mystery-text]')
         .evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
@@ -1461,6 +1495,338 @@ test.describe('WonderBook explore feature: story', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
     await expect(shelf).toBeVisible();
+  });
+
+  for (const look of ['day', 'space'] as const) {
+    test(`${look === 'day' ? 'Day' : 'Space'} story color boxes use the flat look and keep real-pixel contrast`, async ({
+      page,
+    }) => {
+      await page.goto('/');
+      if (look === 'space') {
+        await page.evaluate(() =>
+          document.documentElement.setAttribute('data-theme', 'space'),
+        );
+        await expect(page.locator('html')).toHaveAttribute(
+          'data-theme',
+          'space',
+        );
+      }
+
+      const wondersBg = await computedToken(page, '--jewel-wonders-dark');
+      const notebookBg = await computedToken(page, '--jewel-notebook-dark');
+      const wordBg = await computedToken(page, '--tint-word');
+      const white = await computedToken(page, '--ink-on-jewel');
+      const wordInk = await computedToken(page, '--ink-on-gold');
+      expect(normalizeCssColor(wordBg)).toBe('rgb(255, 241, 199)');
+      const mdSize = await page.evaluate(() => {
+        const probe = document.createElement('span');
+        probe.style.fontSize = 'var(--text-md)';
+        document.body.append(probe);
+        const size = parseFloat(getComputedStyle(probe).fontSize);
+        probe.remove();
+        return size;
+      });
+
+      await openAllStories(page);
+      const whale = FULL_STORIES.find(
+        (article) => article.id === 'blue-whale',
+      )!;
+      await page
+        .locator('[data-article-card="blue-whale"] [data-article-open]')
+        .click();
+      const reader = page.getByRole('dialog', { name: whale.title });
+      await expect(reader).toBeVisible();
+
+      const specs = [
+        {
+          box: '[data-reader-weird]',
+          label: '[data-reader-weird-label]',
+          text: '[data-reader-weird-text]',
+          background: wondersBg,
+          color: white,
+          titleFont: true,
+        },
+        {
+          box: '[data-reader-glossary]',
+          label: '[data-reader-glossary-label]',
+          text: '.reader__glossary-meaning',
+          background: wordBg,
+          color: wordInk,
+          titleFont: false,
+        },
+        {
+          box: '[data-reader-mystery]',
+          label: '[data-reader-mystery-label]',
+          text: '[data-reader-mystery-text]',
+          background: notebookBg,
+          color: white,
+          titleFont: false,
+        },
+      ];
+
+      for (const spec of specs) {
+        const box = reader.locator(spec.box);
+        await box.scrollIntoViewIfNeeded();
+        await expect(box).toBeVisible();
+        const styleInfo = await box.evaluate(
+          (node, selectors) => {
+            const s = getComputedStyle(node);
+            const label = node.querySelector(selectors.label)!;
+            const text = node.querySelector(selectors.text)!;
+            const ls = getComputedStyle(label);
+            const ts = getComputedStyle(text);
+            return {
+              background: s.backgroundColor,
+              radius: s.borderRadius,
+              padding: [
+                s.paddingTop,
+                s.paddingRight,
+                s.paddingBottom,
+                s.paddingLeft,
+              ],
+              border: [
+                s.borderTopWidth,
+                s.borderRightWidth,
+                s.borderBottomWidth,
+                s.borderLeftWidth,
+              ],
+              shadow: s.boxShadow,
+              medallions: node.querySelectorAll('.wb-medallion').length,
+              labelSize: parseFloat(ls.fontSize),
+              labelFamily: ls.fontFamily,
+              labelTransform: ls.textTransform,
+              labelSpacing: ls.letterSpacing,
+              labelColor: ls.color,
+              labelOverflow: ls.overflow,
+              textSize: parseFloat(ts.fontSize),
+              textFamily: ts.fontFamily,
+              textColor: ts.color,
+              textOverflow: ts.overflow,
+            };
+          },
+          { label: spec.label, text: spec.text },
+        );
+        expect(normalizeCssColor(styleInfo.background)).toBe(
+          normalizeCssColor(spec.background),
+        );
+        expect(styleInfo.radius).toBe('28px');
+        expect(styleInfo.padding).toEqual(['22px', '22px', '22px', '22px']);
+        expect(styleInfo.border).toEqual(['0px', '0px', '0px', '0px']);
+        expect(styleInfo.shadow).toBe('none');
+        expect(styleInfo.medallions).toBe(0);
+        expect(styleInfo.labelSize).toBeCloseTo(mdSize, 1);
+        expect(styleInfo.textSize).toBeCloseTo(mdSize, 1);
+        expect(styleInfo.labelFamily).toContain('Lexend');
+        expect(styleInfo.labelTransform).toBe('none');
+        expect(styleInfo.labelSpacing).toBe('normal');
+        expect(styleInfo.labelOverflow).toBe('visible');
+        expect(styleInfo.textOverflow).toBe('visible');
+        expect(normalizeCssColor(styleInfo.labelColor)).toBe(
+          normalizeCssColor(spec.color),
+        );
+        expect(normalizeCssColor(styleInfo.textColor)).toBe(
+          normalizeCssColor(spec.color),
+        );
+        expect(styleInfo.textFamily.includes('Lexend')).toBe(spec.titleFont);
+
+        for (const selector of [spec.label, spec.text]) {
+          const ratio = await pixelTextContrast(page, box.locator(selector));
+          expect(
+            ratio,
+            `${spec.box} ${selector} contrast in ${look}`,
+          ).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+
+      const gaps = await reader.evaluate((node) => {
+        const box = (selector: string) =>
+          node.querySelector(selector)!.getBoundingClientRect();
+        const weirdEl = node.querySelector('[data-reader-weird]')!;
+        const weird = weirdEl.getBoundingClientRect();
+        const before = weirdEl.previousElementSibling!.getBoundingClientRect();
+        const facts = box('[data-reader-facts]');
+        const text = box('[data-reader-text]');
+        const glossary = box('[data-reader-glossary]');
+        const mystery = box('[data-reader-mystery]');
+        return {
+          aboveWeird: weird.top - before.bottom,
+          belowWeird: facts.top - weird.bottom,
+          aboveGlossary: glossary.top - text.bottom,
+          aboveMystery: mystery.top - glossary.bottom,
+        };
+      });
+      const gapValues = Object.values(gaps);
+      expect(Math.min(...gapValues)).toBeGreaterThanOrEqual(12);
+      expect(Math.max(...gapValues) - Math.min(...gapValues)).toBeLessThanOrEqual(
+        2,
+      );
+    });
+  }
+
+  test('longest story color boxes never cut a word at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'Phone size only');
+    const longestWeird = [...FULL_STORIES].sort(
+      (a, b) =>
+        (b.weird_but_true?.length ?? 0) - (a.weird_but_true?.length ?? 0),
+    )[0].weird_but_true!;
+    const longestMystery = [...FULL_STORIES].sort(
+      (a, b) => (b.mystery?.length ?? 0) - (a.mystery?.length ?? 0),
+    )[0].mystery!;
+    const glossaryLength = (story: (typeof FULL_STORIES)[number]) =>
+      (story.glossary ?? []).reduce(
+        (total, entry) => total + entry.word.length + entry.meaning.length,
+        0,
+      );
+    const longestGlossary = [...FULL_STORIES].sort(
+      (a, b) => glossaryLength(b) - glossaryLength(a),
+    )[0].glossary!;
+
+    const longStory = {
+      id: 'test-long-boxes',
+      category: 'space',
+      title: 'Test Long Boxes Story',
+      hook: 'Why does the test sky glow at night?',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The test sky glows at night. Kids can read this short test story.',
+      scholarBody:
+        'The test sky glows at night, and scientists keep asking why. This is the longer test story for older readers.',
+      facts: ['The test sky glows at night.'],
+      glossary: longestGlossary,
+      mystery: longestMystery,
+      weird_but_true: longestWeird,
+    };
+
+    await injectStories(page, [longStory]);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await openAllStories(page);
+    const card = page.locator(
+      '[data-article-card="test-long-boxes"] [data-article-open]',
+    );
+    await expect(card).toBeVisible();
+    await card.click();
+    const reader = page.getByRole('dialog', { name: longStory.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-weird]')).toBeVisible();
+
+    const report = await reader.evaluate((node) => {
+      const specs = [
+        {
+          box: '[data-reader-weird]',
+          texts: [
+            '[data-reader-weird-label]',
+            '[data-reader-weird-text]',
+          ],
+        },
+        {
+          box: '[data-reader-glossary]',
+          texts: [
+            '[data-reader-glossary-label]',
+            '.reader__glossary-word',
+            '.reader__glossary-meaning',
+          ],
+        },
+        {
+          box: '[data-reader-mystery]',
+          texts: [
+            '[data-reader-mystery-label]',
+            '[data-reader-mystery-text]',
+          ],
+        },
+      ];
+      const overlap = (
+        a: DOMRect,
+        b: DOMRect,
+      ) =>
+        a.left < b.right &&
+        b.left < a.right &&
+        a.top < b.bottom &&
+        b.top < a.bottom;
+      return specs.map((spec) => {
+        const box = node.querySelector(spec.box)!;
+        const boxRect = box.getBoundingClientRect();
+        const rex = box.querySelector('[data-rex-pose="peeking"]');
+        const rexRect = rex ? rex.getBoundingClientRect() : null;
+        const texts = spec.texts.flatMap((selector) =>
+          [...box.querySelectorAll(selector)].map((el) => {
+            const rect = el.getBoundingClientRect();
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const lines = [...range.getClientRects()].filter(
+              (r) => r.width > 0 && r.height > 0,
+            );
+            return {
+              selector,
+              textOverflow: el.scrollWidth - el.clientWidth,
+              heightOverflow: el.scrollHeight - el.clientHeight,
+              overflowStyle: getComputedStyle(el).overflow,
+              linesInsideBox: lines.every(
+                (line) =>
+                  line.left >= boxRect.left - 1 &&
+                  line.right <= boxRect.right + 1 &&
+                  line.top >= boxRect.top - 1 &&
+                  line.bottom <= boxRect.bottom + 1,
+              ),
+              linesInViewport: lines.every(
+                (line) =>
+                  line.left >= -1 &&
+                  line.right <= window.innerWidth + 1,
+              ),
+              linesClearOfRex:
+                rexRect === null ||
+                lines.every((line) => !overlap(line, rexRect)),
+              insideBox:
+                rect.left >= boxRect.left - 1 &&
+                rect.right <= boxRect.right + 1 &&
+                rect.top >= boxRect.top - 1 &&
+                rect.bottom <= boxRect.bottom + 1,
+            };
+          }),
+        );
+        return {
+          box: spec.box,
+          boxOverflow: box.scrollWidth - box.clientWidth,
+          heightOverflow: box.scrollHeight - box.clientHeight,
+          inViewport:
+            boxRect.left >= -1 &&
+            boxRect.right <= window.innerWidth + 1,
+          texts,
+        };
+      });
+    });
+
+    for (const box of report) {
+      expect(box.boxOverflow, box.box).toBeLessThanOrEqual(1);
+      expect(box.heightOverflow, box.box).toBeLessThanOrEqual(1);
+      expect(box.inViewport, box.box).toBe(true);
+      expect(box.texts.length).toBeGreaterThan(0);
+      for (const text of box.texts) {
+        expect(text.textOverflow, `${box.box} ${text.selector}`).toBeLessThanOrEqual(1);
+        expect(text.heightOverflow, `${box.box} ${text.selector}`).toBeLessThanOrEqual(1);
+        expect(text.overflowStyle, `${box.box} ${text.selector}`).toBe('visible');
+        expect(text.linesInsideBox, `${box.box} ${text.selector}`).toBe(true);
+        expect(text.linesInViewport, `${box.box} ${text.selector}`).toBe(true);
+        expect(text.linesClearOfRex, `${box.box} ${text.selector}`).toBe(true);
+        expect(text.insideBox, `${box.box} ${text.selector}`).toBe(true);
+      }
+    }
   });
 
   test('story page keeps the header controls and tabs live while Back returns to the story', async ({

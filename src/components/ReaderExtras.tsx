@@ -2,7 +2,6 @@
  * T-ARCH8: the story extras (photos, weird fact, glossary and mystery), moved out of
  * ArticleReader without changing copy, markup or behavior.
  */
-import { QuestionMark, Sparkle } from '@phosphor-icons/react';
 import {
   storyPhotoSrc,
   type MorePhoto,
@@ -86,9 +85,6 @@ export function ReaderWeird({ fact }: { fact: string | undefined }) {
       data-reader-weird
       aria-label={copy.explore.weirdLabel}
     >
-      <span className="wb-medallion reader__weird-mark" aria-hidden="true">
-        <Sparkle weight="duotone" focusable="false" />
-      </span>
       <div className="reader__weird-body">
         <p className="reader__weird-label" data-reader-weird-label>
           {copy.explore.weirdLabel}
@@ -141,9 +137,6 @@ export function ReaderExtras({ story }: ReaderExtrasProps) {
           data-reader-mystery
           aria-label={copy.explore.mysteryLabel}
         >
-          <span className="wb-medallion reader__mystery-mark" aria-hidden="true">
-            <QuestionMark weight="bold" focusable="false" />
-          </span>
           <div className="reader__mystery-body">
             <p className="reader__mystery-label" data-reader-mystery-label>
               {copy.explore.mysteryLabel}

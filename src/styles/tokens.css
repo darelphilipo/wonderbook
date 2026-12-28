@@ -21,6 +21,8 @@
   --ink-faint: #5a6785;
   --accent-gold: #ffc72e;
   --accent-gold-ink: #7a5200;
+  /* T-NEW14a: soft box behind Word to know in both looks. */
+  --tint-word: #fff1c7;
   --accent-brass: #ffc72e;
   --accent-brass-deep: #9a6400;
   /* Dark ink for delete and error text (5.7:1 on sunk parchment). */

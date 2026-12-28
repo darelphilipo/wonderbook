@@ -512,21 +512,21 @@
   }
 }
 
-/* ---------- Reader: Word to know mini-glossary (T-LEARN1a) ---------- */
+/* ---------- Reader: Word to know mini-glossary (T-NEW14a) ---------- */
 
-/* A flat read-only card: no press bevel, just a quiet brass edge. Like the
-   story prose, it caps at 640px so lines stay comfortable on wide tablets. */
+/* A flat soft yellow card with 22px inside, matching Weird but true! and
+   Still a mystery!. Like the prose, it caps at 640px on wide tablets. */
 .reader__glossary {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   max-width: 640px;
   margin: 18px auto 0;
-  padding: 12px 14px 14px;
+  padding: 22px;
   border: 0;
-  border-left: 3px solid var(--accent-brass);
-  border-radius: var(--radius-sm);
-  background: var(--surface-sunk);
+  border-radius: var(--radius-lg);
+  background: var(--tint-word);
+  color: var(--ink-on-gold);
   box-shadow: none;
 }
 
@@ -537,11 +537,13 @@
 
 .reader__glossary-label {
   margin: 0;
-  color: var(--accent-gold-ink);
-  font-size: var(--text-sm);
+  color: var(--ink-on-gold);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 /* Rex peeks over the corner of the card in his own column, never over text. */
@@ -564,7 +566,7 @@
 }
 
 .reader__glossary-word {
-  color: var(--ink-primary);
+  color: var(--ink-on-gold);
   font-size: var(--text-lg);
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -572,7 +574,7 @@
 
 .reader__glossary-meaning {
   margin: 0;
-  color: var(--ink-primary);
+  color: var(--ink-on-gold);
   font-size: var(--text-md);
   font-weight: 500;
   line-height: 1.45;
@@ -823,106 +825,80 @@
   margin: 0 auto 16px;
 }
 
-/* ---------- Reader: Weird but true! card (T-READER3b) ---------- */
+/* ---------- Reader: Weird but true! card (T-NEW14a) ---------- */
 
-/* Always open, between the story and Quick facts, in the same 640px column. */
+/* Always open, between the story and Quick facts, in the same 640px column.
+   Flat red box with 22px inside and white words in the title font. */
 .reader__weird {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
   max-width: 640px;
   margin: 18px auto 0;
-  padding: 12px 14px 14px 12px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-sm);
-  background: var(--surface-card);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
-}
-
-.reader__weird-mark {
-  width: 36px;
-  height: 36px;
-  flex: none;
-  --medallion-light: var(--jewel-top10-light);
-  --medallion-dark: var(--jewel-top10-dark);
-  --medallion-lip: var(--jewel-top10-lip);
-}
-
-.reader__weird-mark svg {
-  width: 20px;
-  height: 20px;
+  padding: 22px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--jewel-wonders-dark);
+  color: var(--ink-on-jewel);
+  box-shadow: none;
 }
 
 .reader__weird-body {
-  flex: 1;
   min-width: 0;
 }
 
 .reader__weird-label {
-  margin: 0 0 4px;
-  color: var(--accent-gold-ink);
-  font-size: var(--text-sm);
+  margin: 0 0 10px;
+  color: var(--ink-on-jewel);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .reader__weird-text {
   margin: 0;
-  color: var(--ink-primary);
+  color: var(--ink-on-jewel);
+  font-family: var(--font-head);
   font-size: var(--text-md);
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.35;
 }
 
-/* ---------- Reader: Still a mystery! card (T-READER2) ---------- */
+/* ---------- Reader: Still a mystery! card (T-NEW14a) ---------- */
 
-/* Sits in the same 640px column as prose, Word to know and Quick quiz. */
+/* Sits in the same 640px column as prose, Word to know and Quick quiz.
+   Flat blue box with 22px inside and white words in the body font. */
 .reader__mystery {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
   max-width: 640px;
   margin: 18px auto 0;
-  padding: 12px 14px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-sm);
-  background: var(--surface-card);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
-}
-
-.reader__mystery-mark {
-  width: 48px;
-  height: 48px;
-  --medallion-light: var(--jewel-wonders-light);
-  --medallion-dark: var(--jewel-wonders-dark);
-  --medallion-lip: var(--jewel-wonders-lip);
-}
-
-.reader__mystery-mark svg {
-  width: 24px;
-  height: 24px;
+  padding: 22px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--jewel-notebook-dark);
+  color: var(--ink-on-jewel);
+  box-shadow: none;
 }
 
 .reader__mystery-body {
-  flex: 1;
   min-width: 0;
 }
 
 .reader__mystery-label {
-  margin: 0;
-  color: var(--accent-gold-ink);
-  font-size: var(--text-sm);
+  margin: 0 0 10px;
+  color: var(--ink-on-jewel);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .reader__mystery-text {
-  margin: 4px 0 0;
-  color: var(--ink-primary);
+  margin: 0;
+  color: var(--ink-on-jewel);
   font-size: var(--text-md);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.45;
 }
 
