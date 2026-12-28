@@ -1009,6 +1009,49 @@ test.describe('WonderBook explore feature: shelf page', () => {
     ).toHaveCount(1);
   });
 
+  for (const [width, textSize] of [
+    [390, 'regular'],
+    [360, 'large'],
+    [360, 'xlarge'],
+  ] as const) {
+    test(`tile counts stay on one line at ${width}px with ${textSize} text`, async ({
+      page,
+    }) => {
+      test.skip(
+        test.info().project.name !== 'phone',
+        'sets its own size, so once is enough',
+      );
+      await page.addInitScript((size) => {
+        window.localStorage.setItem(
+          'wonderbook.preferences.v1',
+          JSON.stringify({
+            readingLevel: 'explorer',
+            textSize: size,
+            setupComplete: true,
+          }),
+        );
+      }, textSize);
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/');
+      const counts = page.locator('.shelf-tile .shelf-cat__count');
+      await expect(counts.first()).toBeVisible();
+      await page.evaluate(() => document.fonts?.ready);
+      const bad = await counts.evaluateAll((nodes) =>
+        nodes
+          .filter((node) => {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            const tile = node.closest('.shelf-tile')!.getBoundingClientRect();
+            const words = range.getBoundingClientRect();
+            const line = parseFloat(getComputedStyle(node).lineHeight);
+            return words.height > line * 1.5 || words.right > tile.right - 8;
+          })
+          .map((node) => node.textContent),
+      );
+      expect(bad).toEqual([]);
+    });
+  }
+
   test('subject tiles keep white words, ring photos and open their shelf page', async ({
     page,
   }) => {

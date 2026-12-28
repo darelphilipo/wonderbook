@@ -87,6 +87,12 @@
 /* One-time badge celebration card (T-PROG3c / T-FIX26): fixed above the bottom
    bar on phones so scrolling never hides it, never a dialog, with celebrating
    Rex and one Got it tap. */
+/* Room to scroll the last row clear of the card. The size is set in
+   BadgeCelebration and goes away with the card. */
+body {
+  padding-bottom: var(--badge-card-space, 0px);
+}
+
 .badge-card {
   position: fixed;
   right: 12px;

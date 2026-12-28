@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
-import { copy, openAllStories, seedKidMode } from './helpers';
+import { copy, openAllStories, pickShelf, seedKidMode } from './helpers';
 
 /** 1280x800 landscape Android tablet, run only by the `tablet-wide` project. */
 const WIDE = { width: 1280, height: 800 };
@@ -124,6 +124,39 @@ test.describe('WonderBook wide tablet layout', () => {
         return value.split(' ').filter(Boolean).length;
       });
     expect(columns).toBeGreaterThanOrEqual(3);
+  });
+
+  test('Explore and a shelf page keep words, buttons and cards clear of the side cutouts', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.locator('.shelf-tile').first()).toBeVisible();
+    await applyInsetSimulation(page);
+    const outside = (selector: string) =>
+      page.evaluate(
+        ({ root, right }) => {
+          const rail = document
+            .querySelector('.tabbar')!
+            .getBoundingClientRect().right;
+          const items = [
+            ...document.querySelector(root)!.querySelectorAll(
+              'h1, h2, h3, p, button',
+            ),
+          ]
+            // A row that scrolls sideways may wait past the edge.
+            .filter((node) => !node.closest('.shelf-scroll-wrap'))
+            .map((node) => ({ node, box: node.getBoundingClientRect() }))
+            .filter(({ box }) => box.width > 1 && box.height > 1);
+          if (items.length < 6) return ['too few items found'];
+          return items
+            .filter(({ box }) => box.left < rail || box.right > right)
+            .map(({ node, box }) => `${node.className} ${box.left} ${box.right}`);
+        },
+        { root: selector, right: WIDE.width - 16 },
+      );
+    expect(await outside('[data-explore-shelf]')).toEqual([]);
+    await pickShelf(page, 'space');
+    expect(await outside('[data-shelf-page]')).toEqual([]);
   });
 
   test('opens a wide full-page story with uncropped heads and Back closes it', async ({

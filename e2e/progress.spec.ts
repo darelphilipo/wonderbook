@@ -2387,4 +2387,70 @@ test.describe('WonderBook progress model', () => {
       await expect(pick).toHaveCSS('filter', 'none');
     }
   });
+
+  for (const [width, height, textSize] of [
+    [390, 844, 'regular'],
+    [360, 740, 'xlarge'],
+    [1024, 768, 'regular'],
+    [1200, 640, 'xlarge'],
+  ] as const) {
+    test(`the end of each page scrolls clear of a badge card at ${width}x${height} with ${textSize} text`, async ({
+      page,
+    }) => {
+      test.skip(
+        test.info().project.name !== (width < 900 ? 'phone' : 'tablet'),
+        'sets its own size, so once is enough',
+      );
+      await page.addInitScript((size) => {
+        window.localStorage.setItem(
+          'wonderbook.preferences.v1',
+          JSON.stringify({
+            readingLevel: 'explorer',
+            textSize: size,
+            setupComplete: true,
+          }),
+        );
+        window.localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(['blue-whale']),
+        );
+      }, textSize);
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      const card = page.locator('[data-badge-celebration]');
+      await expect(card).toBeVisible();
+      await page.evaluate(() => document.fonts?.ready);
+
+      for (const tab of ['sounds', 'top10', 'explore']) {
+        await page.locator(`[data-tab="${tab}"]`).last().click();
+        // The lowest button of the page, once it is scrolled to the end, ends
+        // above the card.
+        await expect
+          .poll(() =>
+            page.evaluate(() => {
+              window.scrollTo(0, document.documentElement.scrollHeight);
+              const top = document
+                .querySelector('.badge-card')!
+                .getBoundingClientRect().top;
+              const ends = [...document.querySelectorAll('.content button')]
+                .map((node) => node.getBoundingClientRect())
+                .filter((box) => box.width > 0 && box.height > 0)
+                .map((box) => box.bottom);
+              return ends.length > 0 && Math.max(...ends) <= top;
+            }),
+          )
+          .toBe(true);
+      }
+
+      // The extra room goes away with the last card.
+      const gotIt = page.locator('[data-badge-dismiss]');
+      await expect
+        .poll(async () => {
+          if (await gotIt.isVisible()) await gotIt.click();
+          return card.count();
+        })
+        .toBe(0);
+      await expect(page.locator('body')).toHaveCSS('padding-bottom', '0px');
+    });
+  }
 });

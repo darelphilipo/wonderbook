@@ -170,6 +170,23 @@ export function BadgeCelebration({
     else card.removeAttribute('aria-hidden');
   }, [celebration, blocked]);
 
+  // The card floats over the end of the page, so the page gets that much more
+  // room below it. Every row can then be scrolled clear of the card.
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || typeof ResizeObserver !== 'function') return;
+    const root = document.documentElement;
+    const measure = () =>
+      root.style.setProperty('--badge-card-space', `${card.offsetHeight + 12}px`);
+    measure();
+    const watcher = new ResizeObserver(measure);
+    watcher.observe(card);
+    return () => {
+      watcher.disconnect();
+      root.style.removeProperty('--badge-card-space');
+    };
+  }, []);
+
   return createPortal(
     <aside
       ref={cardRef}

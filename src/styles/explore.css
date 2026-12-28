@@ -346,8 +346,9 @@
   word-break: normal;
 }
 
+/* The count has its own row above the photo, so it always fits on one line. */
 .shelf-tile .shelf-cat__count {
-  grid-column: 1;
+  grid-column: 1 / -1;
   justify-self: start;
   align-self: end;
   max-width: 100%;
@@ -359,7 +360,7 @@
   font-variant-numeric: tabular-nums;
   font-weight: 500;
   line-height: 1.2;
-  white-space: normal;
+  white-space: nowrap;
 }
 
 .shelf-tile__ring {
