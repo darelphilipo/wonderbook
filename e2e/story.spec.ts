@@ -1,0 +1,2703 @@
+/* The story page: text, sizes, facts, levels and Back. */
+import { expect, test, type Locator } from '@playwright/test';
+import { relatedStories, todaysDiscovery } from '../src/content/explore';
+import { factsWithoutSizeRepeats } from '../src/content/articleText';
+import { loadStory, peekStory, preloadStory } from '../src/content/storyLoader';
+import blueWhaleStoryFile from '../public/packs/starter/stories/blue-whale.json' with { type: 'json' };
+import {
+  FULL_STORIES,
+  PHONE,
+  TABLET,
+  computedToken,
+  contrastRatio,
+  copy,
+  injectStories,
+  reloadSettled,
+  seedKidMode,
+  showAllCards,
+  goToTrophies,
+  soundButton,
+  parentsButton,
+} from './helpers';
+
+/** Checks a reader body against story text, with or without chunk headings. */
+async function expectReaderBody(reader: Locator, text: string): Promise<void> {
+  const body = reader.locator('[data-reader-body]');
+  const chunkTexts = body.locator('.reader__chunk-text');
+  if ((await chunkTexts.count()) > 0) {
+    const paragraphs = text
+      .split(/\n\s*\n/)
+      .map((paragraph) => paragraph.trim())
+      .filter(Boolean);
+    await expect(chunkTexts).toHaveCount(paragraphs.length);
+    for (let index = 0; index < paragraphs.length; index += 1) {
+      await expect(chunkTexts.nth(index)).toHaveText(paragraphs[index]);
+    }
+    return;
+  }
+  await expect(body).toHaveText(text);
+}
+
+test.describe('WonderBook explore feature: story', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  /**
+   * New stories may match a search too, so a test never counts results. It
+   * checks that every story found really has a word that starts this way.
+   */
+  const expectOnlyRealMatches = async (
+    cards: Locator,
+    word: string,
+    level: 'explorer' | 'scholar' = 'explorer',
+  ) => {
+    await expect(cards.first()).toBeVisible();
+    const start = new RegExp(`\\b${word}`, 'i');
+    await expect(async () => {
+      const ids = await cards.evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-article-card')),
+      );
+      expect(ids.length).toBeGreaterThan(0);
+      const wrong = ids.filter((id) => {
+        const story = FULL_STORIES.find((article) => article.id === id)!;
+        const { body, scholarBody, ...rest } = story;
+        const text = level === 'scholar' ? scholarBody : body;
+        return !start.test(`${text} ${JSON.stringify(rest)}`);
+      });
+      expect(wrong, `stories without "${word}"`).toEqual([]);
+    }).toPass({ timeout: 5_000 });
+  };
+
+  test('reader uses the grown-up level, grows type, then Back closes', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+
+    let dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+
+    // T-READER1a: the reader is a real full page, not a dimmed pop-up. It
+    // sits below the slim header with no backdrop or sheet rounding and no
+    // top-right X: a pinned solid bar above a separate scrolling body.
+    await expect(dialog).toHaveAttribute('data-modal-variant', 'page');
+    const overlayChrome = await dialog.evaluate((panel) => {
+      const style = getComputedStyle(panel.parentElement!);
+      return {
+        background: style.backgroundColor,
+        backdropFilter: style.backdropFilter,
+      };
+    });
+    expect(overlayChrome.background).toBe('rgba(0, 0, 0, 0)');
+    expect(overlayChrome.backdropFilter).toBe('none');
+
+    const topbarBox = (await page.locator('.topbar').boundingBox())!;
+    const viewport = page.viewportSize()!;
+    const sheetBox = await dialog.boundingBox();
+    expect(sheetBox).not.toBeNull();
+    expect(
+      await dialog.evaluate((node) => getComputedStyle(node).borderRadius),
+    ).toBe('0px');
+    expect(sheetBox!.y).toBeGreaterThanOrEqual(
+      topbarBox.y + topbarBox.height - 1,
+    );
+    expect(sheetBox!.y).toBeLessThanOrEqual(
+      topbarBox.y + topbarBox.height + 1,
+    );
+    expect(sheetBox!.y + sheetBox!.height).toBeGreaterThanOrEqual(
+      viewport.height - 1,
+    );
+    if (testInfo.project.name === 'phone') {
+      expect(sheetBox!.x).toBeLessThanOrEqual(1);
+      expect(sheetBox!.width).toBeGreaterThanOrEqual(PHONE.width - 1);
+    } else {
+      // Tablet: fills the content area beside the left navigation rail.
+      const railBox = (await page.locator('.tabbar').boundingBox())!;
+      expect(sheetBox!.x).toBeGreaterThanOrEqual(
+        railBox.x + railBox.width - 1,
+      );
+      expect(sheetBox!.x).toBeLessThanOrEqual(
+        railBox.x + railBox.width + 1,
+      );
+      expect(sheetBox!.width).toBeGreaterThanOrEqual(
+        TABLET.width - 148 - 1,
+      );
+    }
+    const modalBar = dialog.locator('[data-modal-bar]');
+    const modalBody = dialog.locator('[data-modal-body]');
+    const barChrome = await modalBar.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        background: style.backgroundColor,
+        borderBottomWidth: style.borderBottomWidth,
+        borderBottomStyle: style.borderBottomStyle,
+      };
+    });
+    // Polls, because a bar redraw tints it for a moment.
+    await expect(modalBar).toHaveCSS(
+      'background-color',
+      await computedToken(page, '--surface-card'),
+    );
+    expect(barChrome.borderBottomWidth).toBe('1px');
+    expect(barChrome.borderBottomStyle).toBe('solid');
+    const modalBarBox = await modalBar.boundingBox();
+    const modalBodyBox = await modalBody.boundingBox();
+    expect(modalBarBox).not.toBeNull();
+    expect(modalBodyBox).not.toBeNull();
+    expect(modalBarBox!.y + modalBarBox!.height).toBeLessThanOrEqual(
+      modalBodyBox!.y + 1,
+    );
+
+    // T-POLISH12: the reader opens on the story's whole photo in its own 3:2
+    // shape (no crop), capped at 45% of the screen height and centered.
+    const hero = dialog.locator('[data-reader-photo="blue-whale"]');
+    await expect(hero).toBeVisible();
+    const heroInfo = await hero.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const box = img.getBoundingClientRect();
+      const frame = img.closest('.reader__hero')!.getBoundingClientRect();
+      return {
+        loaded: img.complete && img.naturalWidth > 0,
+        src: img.currentSrc,
+        width: box.width,
+        height: box.height,
+        center: box.x + box.width / 2,
+        frameCenter: frame.x + frame.width / 2,
+        frameWidth: frame.width,
+        naturalRatio: img.naturalWidth / img.naturalHeight,
+        shownRatio: box.width / box.height,
+        fitted: getComputedStyle(img).objectFit,
+        viewportHeight: window.innerHeight,
+      };
+    });
+    expect(heroInfo.loaded).toBe(true);
+    expect(heroInfo.src).toContain('media/articles/blue-whale.webp');
+    expect(heroInfo.fitted).toBe('contain');
+    expect(
+      Math.abs(heroInfo.shownRatio - heroInfo.naturalRatio) /
+        heroInfo.naturalRatio,
+    ).toBeLessThanOrEqual(0.02);
+    expect(heroInfo.height).toBeLessThanOrEqual(
+      heroInfo.viewportHeight * 0.45 + 1,
+    );
+    expect(heroInfo.width).toBeLessThanOrEqual(sheetBox!.width - 2);
+    expect(heroInfo.width).toBeLessThanOrEqual(
+      heroInfo.viewportHeight * 0.45 * 1.5 + 2,
+    );
+    expect(Math.abs(heroInfo.center - heroInfo.frameCenter)).toBeLessThanOrEqual(
+      1,
+    );
+    expect(heroInfo.frameWidth).toBeLessThanOrEqual(heroInfo.width + 4);
+
+    // The reader hero describes what the photo shows for screen readers, and
+    // every Starter story ships a real description instead of an empty alt.
+    await expect(hero).toHaveAttribute('alt', whale.photoAlt!);
+    for (const article of FULL_STORIES) {
+      expect(article.photoAlt?.trim().length ?? 0).toBeGreaterThan(12);
+      expect(article.photoAlt).not.toContain('—');
+    }
+
+    const heroBox = await hero.boundingBox();
+    const titleBox = await dialog
+      .locator('#article-reader-title')
+      .boundingBox();
+    expect(heroBox).not.toBeNull();
+    expect(titleBox).not.toBeNull();
+    expect(heroBox!.y).toBeLessThan(titleBox!.y);
+
+    // The reader bar leads with one Back button on the left and keeps a
+    // favorite heart plus a compact Aa size toggle on the right, above the photo.
+    const bar = dialog.locator('.reader__bar');
+    await expect(bar).toBeVisible();
+    const back = bar.locator('[data-reader-back]');
+    const heart = bar.locator('[data-reader-favorite]');
+    const sizeToggle = bar.locator('[data-reader-size-toggle]');
+    await expect(back).toBeVisible();
+    await expect(back).toHaveText(copy.explore.readerBack);
+    await expect(heart).toBeVisible();
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await expect(sizeToggle).toBeVisible();
+    await expect(sizeToggle).toHaveAttribute('aria-expanded', 'false');
+    // The old 3-button A-/Size/A+ bar is gone until the Aa toggle is tapped.
+    await expect(dialog.locator('[data-reader-size-pop]')).toHaveCount(0);
+    await expect(dialog.locator('[data-reader-font]')).toHaveCount(0);
+
+    // One way out: Back on the left; the top-right X and bottom close are gone.
+    await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
+    await expect(
+      dialog.getByRole('button', { name: copy.explore.readerClose }),
+    ).toHaveCount(0);
+
+    const barBox = await bar.boundingBox();
+    expect(barBox).not.toBeNull();
+    expect(barBox!.y).toBeLessThan(heroBox!.y);
+
+    // Back on the left, then heart and Aa: all 56px kid targets on one row.
+    const backBox = await back.boundingBox();
+    const heartBox = await heart.boundingBox();
+    const sizeToggleBox = await sizeToggle.boundingBox();
+    expect(backBox).not.toBeNull();
+    expect(heartBox).not.toBeNull();
+    expect(sizeToggleBox).not.toBeNull();
+    expect(backBox!.x).toBeLessThan(heartBox!.x);
+    expect(heartBox!.x).toBeLessThan(sizeToggleBox!.x);
+    for (const box of [backBox!, heartBox!, sizeToggleBox!]) {
+      expect(box.width).toBeGreaterThanOrEqual(56);
+      expect(box.height).toBeGreaterThanOrEqual(56);
+      expect(box.y + box.height).toBeLessThanOrEqual(barBox!.y + barBox!.height + 1);
+    }
+    expect(backBox!.x + backBox!.width).toBeLessThanOrEqual(heartBox!.x + 1);
+    expect(heartBox!.x + heartBox!.width).toBeLessThanOrEqual(
+      sizeToggleBox!.x + 1,
+    );
+
+    // No tool row between the hook and the story: the text starts right after.
+    const hookBox = await dialog.locator('.reader__hook').boundingBox();
+    const bodyBox = await dialog.locator('[data-reader-body]').boundingBox();
+    expect(hookBox).not.toBeNull();
+    expect(bodyBox).not.toBeNull();
+    expect(bodyBox!.y - (hookBox!.y + hookBox!.height)).toBeLessThan(24);
+    expect(dialog.locator('.reader__tools')).toHaveCount(0);
+
+    // On a 390x844 phone the whole 3:2 photo is taller than the old strip, so
+    // the story title stays in the first half and the body in the first
+    // two-thirds of the page.
+    if (testInfo.project.name === 'phone') {
+      const panelBox = await dialog.boundingBox();
+      expect(panelBox).not.toBeNull();
+      expect(bodyBox!.y - panelBox!.y).toBeLessThan(panelBox!.height * 0.65);
+      const titleBox = await dialog
+        .locator('#article-reader-title')
+        .boundingBox();
+      expect(titleBox).not.toBeNull();
+      expect(titleBox!.y - panelBox!.y).toBeLessThan(panelBox!.height * 0.55);
+    }
+
+    // No per-story Explorer / Scholar row: the grown-up's level decides, so
+    // the title and hook sit higher on a phone screen.
+    await expect(dialog.locator('[data-reader-level]')).toHaveCount(0);
+    await expect(dialog.locator('.reader__levels')).toHaveCount(0);
+
+    // Explorer text is the default because that is the grown-up's level.
+    const body = dialog.locator('[data-reader-body]');
+    await expectReaderBody(dialog, whale.body);
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+
+    // Compact Aa popover: one tap opens the size group with both 56px targets.
+    await sizeToggle.click();
+    await expect(sizeToggle).toHaveAttribute('aria-expanded', 'true');
+    const pop = dialog.locator('[data-reader-size-pop]');
+    await expect(pop).toBeVisible();
+    await expect(
+      dialog.getByRole('group', { name: copy.explore.readerTextLabel }),
+    ).toBeVisible();
+    const popBox = await pop.boundingBox();
+    expect(popBox).not.toBeNull();
+    expect(popBox!.width).toBeLessThanOrEqual(sheetBox!.width);
+    await expect(dialog.locator('[data-reader-font-value]')).toHaveText(
+      'Size 2 of 4',
+    );
+    for (const size of ['smaller', 'larger'] as const) {
+      const box = await dialog
+        .locator(`[data-reader-font="${size}"]`)
+        .boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    // Escape closes only the popover, not the story.
+    await dialog.locator('[data-modal-bar]').click({ position: { x: 1, y: 1 } });
+    await expect(pop).toHaveCount(0);
+    await sizeToggle.click();
+    await expect(pop).toBeVisible();
+    await sizeToggle.focus();
+    await page.keyboard.press('Escape');
+    await expect(pop).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await expect(sizeToggle).toBeFocused();
+
+    // A+ scales the story text; A− steps it back down below the baseline.
+    const fontSize = () =>
+      body.evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+    const baseSize = await fontSize();
+
+    await sizeToggle.click();
+    await dialog.locator('[data-reader-font="larger"]').click();
+    await expect(dialog.locator('[data-reader-font-value]')).toHaveText(
+      'Size 3 of 4',
+    );
+    expect(await fontSize()).toBeGreaterThan(baseSize);
+
+    await dialog.locator('[data-reader-font="smaller"]').click();
+    await dialog.locator('[data-reader-font="smaller"]').click();
+    await expect(dialog.locator('[data-reader-font-value]')).toHaveText(
+      'Size 1 of 4',
+    );
+    expect(await fontSize()).toBeLessThan(baseSize);
+
+    // Heart saves the story to favorites and the card heart follows along; a
+    // tap outside the popover closes it without touching the story.
+    await expect(pop).toBeVisible();
+    await heart.click();
+    await expect(pop).toHaveCount(0);
+    await expect(sizeToggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(heart).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      shelf.locator('[data-favorite-toggle="blue-whale"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await expect(
+      shelf.locator('[data-favorite-toggle="blue-whale"]'),
+    ).toHaveAttribute('aria-pressed', 'false');
+
+    // Android / browser Back closes the reader instead of leaving the app.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    // The kid's text size is local-only and survives reopening, while the
+    // story text still follows the grown-up's level.
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expectReaderBody(dialog, whale.body);
+    expect(
+      await dialog
+        .locator('[data-reader-body]')
+        .evaluate((node) => parseFloat(getComputedStyle(node).fontSize)),
+    ).toBeLessThan(baseSize);
+
+    // The left Back button closes the reader the same way Android Back does.
+    await dialog.locator('[data-reader-back]').click();
+    await expect(dialog).toBeHidden();
+    await expect(
+      shelf.locator('[data-article-card="blue-whale"] [data-article-open]'),
+    ).toBeFocused();
+
+    // T-READER1a: Android/browser Back returns to the shelf at the same scroll
+    // position instead of jumping to the top.
+    const scrolledTo = await page.evaluate(() => {
+      const first = document.querySelector<HTMLElement>('[data-article-open]');
+      const firstTop = first
+        ? first.getBoundingClientRect().top + window.scrollY
+        : 0;
+      window.scrollTo(0, Math.max(0, firstTop - 110));
+      return window.scrollY;
+    });
+    expect(scrolledTo).toBeGreaterThan(0);
+    const visibleStory = await page.evaluate(() => {
+      const bottomLimit =
+        window.innerHeight -
+        (window.matchMedia('(min-width: 900px)').matches ? 8 : 88);
+      const cards = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-article-open]'),
+      );
+      const card = cards.find((node) => {
+        const box = node.getBoundingClientRect();
+        return box.top >= 70 && box.bottom <= bottomLimit;
+      });
+      return card?.getAttribute('data-article-open') ?? null;
+    });
+    expect(visibleStory).not.toBeNull();
+    await page.locator(`[data-article-open="${visibleStory}"]`).click();
+    const reopened = page.getByRole('dialog');
+    await expect(reopened).toBeVisible();
+    await page.goBack();
+    await expect(reopened).toBeHidden();
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrolledTo);
+  });
+
+  test('Back closes only the text size panel and closing it by tap leaves no extra history step (T-FIX25)', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const openStory = async () => {
+      await shelf
+        .locator('[data-article-card="blue-whale"] [data-article-open]')
+        .click();
+      const dialog = page.getByRole('dialog', { name: whale.title });
+      await expect(dialog).toBeVisible();
+      return dialog;
+    };
+
+    // Back closes only the panel, the story stays open and focus returns to Aa.
+    let dialog = await openStory();
+    let sizeToggle = dialog.locator('[data-reader-size-toggle]');
+    let pop = dialog.locator('[data-reader-size-pop]');
+    await sizeToggle.click();
+    await expect(pop).toBeVisible();
+    await page.goBack();
+    await expect(pop).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await expect(sizeToggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(sizeToggle).toBeFocused();
+
+    // A second Back closes the story and lands back on Explore.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // Closing the panel by tapping Aa trims its history step.
+    dialog = await openStory();
+    sizeToggle = dialog.locator('[data-reader-size-toggle]');
+    pop = dialog.locator('[data-reader-size-pop]');
+    await sizeToggle.click();
+    await expect(pop).toBeVisible();
+    await sizeToggle.click();
+    await expect(pop).toHaveCount(0);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // Tapping outside the panel also leaves no extra history step behind.
+    dialog = await openStory();
+    sizeToggle = dialog.locator('[data-reader-size-toggle]');
+    pop = dialog.locator('[data-reader-size-pop]');
+    await sizeToggle.click();
+    await expect(pop).toBeVisible();
+    await dialog.locator('[data-reader-favorite]').click();
+    await expect(pop).toHaveCount(0);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // Escape closes the panel the same way, with one Back still closing the story.
+    dialog = await openStory();
+    sizeToggle = dialog.locator('[data-reader-size-toggle]');
+    pop = dialog.locator('[data-reader-size-pop]');
+    await sizeToggle.click();
+    await expect(pop).toBeVisible();
+    await sizeToggle.focus();
+    await page.keyboard.press('Escape');
+    await expect(pop).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
+  test('Explorer kids can try the Scholar version after finishing a story without changing their level', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const cheetah = FULL_STORIES.find(
+      (article) => article.id === 'cheetah',
+    )!;
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const openStory = async (id: string, title: string) => {
+      await shelf
+        .locator(`[data-article-card="${id}"] [data-article-open]`)
+        .click();
+      const dialog = page.getByRole('dialog', { name: title });
+      await expect(dialog).toBeVisible();
+      return dialog;
+    };
+
+    let dialog = await openStory(whale.id, whale.title);
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expectReaderBody(dialog, whale.body);
+    await expect(dialog.locator('[data-try-scholar]')).toHaveCount(0);
+
+    // Finishing the story shows First Story over the open reader.
+    await dialog.locator('[data-read-it]').click();
+    const firstStory = page.locator(
+      '[data-badge-celebration="first-story"]',
+    );
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
+
+    // Finishing the story reveals the Scholar offer under I read it!.
+    const offer = dialog.locator('[data-try-scholar]');
+    await expect(offer).toBeVisible();
+    await expect(offer).toHaveText(copy.explore.tryScholar);
+    expect(copy.explore.tryScholar).not.toContain('—');
+
+    const readBox = await dialog
+      .locator('[data-reader-read-it]')
+      .boundingBox();
+    const offerBox = await offer.boundingBox();
+    const nextBox = await dialog.locator('[data-reader-next]').boundingBox();
+    expect(readBox).not.toBeNull();
+    expect(offerBox).not.toBeNull();
+    expect(nextBox).not.toBeNull();
+    expect(offerBox!.width).toBeGreaterThanOrEqual(56);
+    expect(offerBox!.height).toBeGreaterThanOrEqual(56);
+    expect(offerBox!.y).toBeGreaterThanOrEqual(
+      readBox!.y + readBox!.height - 1,
+    );
+    expect(nextBox!.y).toBeGreaterThanOrEqual(
+      offerBox!.y + offerBox!.height - 1,
+    );
+
+    // Tapping it swaps the same reader to Scholar text, jumps to the top and
+    // hides the offer, while the saved Explorer level stays untouched.
+    const bodyScroll = dialog.locator('[data-modal-body]');
+    await bodyScroll.evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+    expect(await bodyScroll.evaluate((node) => node.scrollTop)).toBeGreaterThan(
+      0,
+    );
+    await offer.click();
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expectReaderBody(dialog, whale.scholarBody);
+    await expect(dialog.locator('[data-reader-scholar]')).toHaveAttribute(
+      'data-reader-scholar',
+      'true',
+    );
+    await expect(dialog.locator('[data-try-scholar]')).toHaveCount(0);
+    await expect
+      .poll(() => bodyScroll.evaluate((node) => node.scrollTop))
+      .toBe(0);
+
+    // T-FIX51: the shorter-story button sits at the top of the text and again
+    // after the facts, so the kid is never stuck in the longer story.
+    const shorterTop = dialog.locator('[data-read-shorter="top"]');
+    const shorterBottom = dialog.locator('[data-read-shorter="bottom"]');
+    await expect(shorterTop).toBeVisible();
+    await expect(shorterBottom).toBeVisible();
+    await expect(shorterTop).toHaveText(copy.explore.readShorter);
+    await expect(shorterBottom).toHaveText(copy.explore.readShorter);
+    expect(copy.explore.readShorter).not.toContain('—');
+    for (const button of [shorterTop, shorterBottom]) {
+      const box = await button.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+    const topBox = await shorterTop.boundingBox();
+    const bottomBox = await shorterBottom.boundingBox();
+    const longerBodyBox = await dialog
+      .locator('[data-reader-body]')
+      .boundingBox();
+    const factsBox = await dialog.locator('[data-reader-facts]').boundingBox();
+    expect(topBox).not.toBeNull();
+    expect(bottomBox).not.toBeNull();
+    expect(longerBodyBox).not.toBeNull();
+    expect(factsBox).not.toBeNull();
+    expect(topBox!.y + topBox!.height).toBeLessThanOrEqual(
+      longerBodyBox!.y + 1,
+    );
+    expect(bottomBox!.y).toBeGreaterThanOrEqual(
+      factsBox!.y + factsBox!.height - 1,
+    );
+
+    // The bottom button swaps back to the shorter text and jumps to the top.
+    await bodyScroll.evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+    await shorterBottom.click();
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expectReaderBody(dialog, whale.body);
+    await expect(dialog.locator('[data-read-shorter]')).toHaveCount(0);
+    await expect(dialog.locator('[data-try-scholar]')).toBeVisible();
+    await expect
+      .poll(() => bodyScroll.evaluate((node) => node.scrollTop))
+      .toBe(0);
+
+    // Going longer again and tapping the top button brings the shorter story
+    // back too.
+    await dialog.locator('[data-try-scholar]').click();
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await shorterTop.click();
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expectReaderBody(dialog, whale.body);
+    await expect(dialog.locator('[data-try-scholar]')).toBeVisible();
+    await expect
+      .poll(() => bodyScroll.evaluate((node) => node.scrollTop))
+      .toBe(0);
+
+    const saved = await page.evaluate(() =>
+      JSON.parse(
+        window.localStorage.getItem('wonderbook.preferences.v1') ?? '{}',
+      ),
+    );
+    expect(saved.readingLevel).toBe('explorer');
+
+    // Back steps out one level; the next story still opens in Explorer text.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    dialog = await openStory(cheetah.id, cheetah.title);
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expectReaderBody(dialog, cheetah.body);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+
+    // Scholar-level kids follow the grown-up's level and get no extra button.
+    await page.evaluate(() =>
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
+      ),
+    );
+    await reloadSettled(page);
+    await expect(shelf).toBeVisible();
+    await showAllCards(shelf);
+    dialog = await openStory(whale.id, whale.title);
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expectReaderBody(dialog, whale.scholarBody);
+    await expect(dialog.locator('[data-try-scholar]')).toHaveCount(0);
+    await expect(dialog.locator('[data-read-shorter]')).toHaveCount(0);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('Longer story needs its own I read it! tap and Back still closes in one step', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const scholarKey = 'wonderbook.scholar.v1';
+    const storedScholar = () =>
+      page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key) ?? '[]'),
+        scholarKey,
+      );
+
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const dialog = page.getByRole('dialog', { name: whale.title });
+    const bodyScroll = dialog.locator('[data-modal-body]');
+
+    // Finish the shorter story, close First Story, then open the longer one.
+    await dialog.locator('[data-read-it]').click();
+    const firstStory = page.locator(
+      '[data-badge-celebration="first-story"]',
+    );
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
+    await dialog.locator('[data-try-scholar]').click();
+    await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expectReaderBody(dialog, whale.scholarBody);
+
+    // Opening the longer story alone does not count it, and it gets its own
+    // I read it! button at the end of the longer text.
+    expect(await storedScholar()).toEqual([]);
+    const readIt = dialog.locator('[data-reader-read-it]');
+    await expect(readIt).toHaveAttribute('data-scholar-read', 'false');
+    await expect(readIt.locator('[data-read-it]')).toBeVisible();
+    await expect(readIt.locator('[data-read-it]')).toHaveText(
+      copy.explore.readItButton,
+    );
+
+    // Back closes the story in one step while the longer text is showing.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    // Reopen and tap I read it! in the longer story: now it counts once.
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const again = page.getByRole('dialog', { name: whale.title });
+    await again.locator('[data-try-scholar]').click();
+    await expect(again.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    expect(await storedScholar()).toEqual([]);
+    await bodyScroll.evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+    await again.locator('[data-read-it]').click();
+    await expect.poll(storedScholar).toEqual(['blue-whale']);
+    await expect(
+      again.locator('[data-reader-read-it]'),
+    ).toHaveAttribute('data-scholar-read', 'true');
+    await expect(again.locator('[data-read-it-done]')).toContainText(
+      copy.explore.readItDone,
+    );
+    const levelCard = page.locator('[data-level-celebration="2"]');
+    await expect(levelCard).toBeVisible();
+    await levelCard.locator('[data-badge-dismiss]').click();
+    await expect(levelCard).toHaveCount(0);
+    await page.goBack();
+    await expect(again).toBeHidden();
+
+    // Already-counted longer stories stay counted after a reload, and the
+    // kid sees the done line instead of another counting button.
+    await reloadSettled(page);
+    expect(await storedScholar()).toEqual(['blue-whale']);
+    await showAllCards(page.locator('[data-explore-shelf]'));
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const third = page.getByRole('dialog', { name: whale.title });
+    await third.locator('[data-try-scholar]').click();
+    const thirdReadIt = third.locator('[data-reader-read-it]');
+    await expect(thirdReadIt).toHaveAttribute('data-scholar-read', 'true');
+    await expect(thirdReadIt.locator('[data-read-it]')).toHaveCount(0);
+    await expect(thirdReadIt.locator('[data-read-it-done]')).toBeVisible();
+    await page.goBack();
+    await expect(third).toBeHidden();
+
+    // A Scholar-level kid still finishes straight from the shorter flow with
+    // no shorter-story buttons anywhere.
+    await page.evaluate(() =>
+      localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
+      ),
+    );
+    await reloadSettled(page);
+    await page.locator('[data-article-open="cheetah"]').click();
+    const cheetah = FULL_STORIES.find(
+      (article) => article.id === 'cheetah',
+    )!;
+    const scholarReader = page.getByRole('dialog', { name: cheetah.title });
+    await expect(scholarReader.locator('[data-read-shorter]')).toHaveCount(0);
+    await expect(
+      scholarReader.locator('[data-try-scholar]'),
+    ).toHaveCount(0);
+    await scholarReader.locator('[data-read-it]').click();
+    await expect.poll(storedScholar).toEqual(['blue-whale', 'cheetah']);
+    await page.goBack();
+    await expect(scholarReader).toBeHidden();
+  });
+
+  test('Still a mystery! card shows between Word to know and Quick quiz only when a story has mystery', async ({
+    page,
+  }) => {
+    const mysteryText =
+      'Scientists still do not know why the test sky glows at night.';
+    const testStory = {
+      id: 'test-mystery',
+      category: 'space',
+      title: 'Test Mystery Story',
+      hook: 'Why does the test sky glow at night?',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The test sky glows at night. Kids can read this short test story.',
+      scholarBody:
+        'The test sky glows at night, and scientists keep asking why. This is the longer test story for older readers.',
+      facts: ['The test sky glows at night.'],
+      glossary: [{ word: 'Glow', meaning: 'A soft light in the dark.' }],
+      mystery: mysteryText,
+    };
+    const testQuiz = [
+      {
+        prompt: 'What glows at night?',
+        choices: ['The test sky', 'The test rock', 'The test tree'],
+        answer: 0,
+        because: 'The test sky glows at night.',
+      },
+    ];
+    const plainStory = {
+      ...testStory,
+      id: 'test-no-mystery',
+      title: 'Test No Mystery Story',
+      mystery: undefined,
+    };
+
+    // Inject one story with mystery and one without into the dev module only.
+    await injectStories(page, [
+      { ...testStory, quiz: testQuiz },
+      plainStory,
+    ]);
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(
+      shelf.locator('[data-article-card="test-mystery"]'),
+    ).toBeVisible();
+
+    // A story without mystery shows no card at all.
+    await shelf
+      .locator('[data-article-card="test-no-mystery"] [data-article-open]')
+      .click();
+    let reader = page.getByRole('dialog', { name: 'Test No Mystery Story' });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-mystery]')).toHaveCount(0);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    const openTestStory = async (): Promise<Locator> => {
+      await shelf
+        .locator('[data-article-card="test-mystery"] [data-article-open]')
+        .click();
+      const dialog = page.getByRole('dialog', { name: 'Test Mystery Story' });
+      await expect(dialog).toBeVisible();
+      return dialog;
+    };
+    const expectMysteryCard = async (dialog: Locator) => {
+      const card = dialog.locator('[data-reader-mystery]');
+      await card.scrollIntoViewIfNeeded();
+      await expect(card).toBeVisible();
+      await expect(card.locator('[data-reader-mystery-label]')).toHaveText(
+        copy.explore.mysteryLabel,
+      );
+      await expect(card.locator('[data-reader-mystery-text]')).toHaveText(
+        mysteryText,
+      );
+      expect(copy.explore.mysteryLabel).not.toContain('—');
+      expect(mysteryText).not.toContain('—');
+
+      // Jewel medallion with a question mark icon, then 16px or larger text.
+      const mark = card.locator('.wb-medallion');
+      await expect(mark).toBeVisible();
+      await expect(mark.locator('svg')).toBeVisible();
+      const textSize = await card
+        .locator('[data-reader-mystery-text]')
+        .evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+      expect(textSize).toBeGreaterThanOrEqual(16);
+
+      // Reading order: Word to know, then Still a mystery!, then Quick quiz.
+      const order = await dialog.evaluate((node) => {
+        const glossary = node.querySelector('[data-reader-glossary]');
+        const mystery = node.querySelector('[data-reader-mystery]');
+        const quiz = node.querySelector('[data-reader-quiz]');
+        if (!glossary || !mystery || !quiz) return false;
+        const follows = (a: Element, b: Element) =>
+          Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        return follows(glossary, mystery) && follows(mystery, quiz);
+      });
+      expect(order).toBe(true);
+
+      // Nothing runs past the viewport edge or the card box.
+      const fit = await card.evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        return {
+          left: box.left,
+          right: box.right,
+          width: box.width,
+          viewport: window.innerWidth,
+          contentOverflow: node.scrollWidth - node.clientWidth,
+          pageOverflow:
+            document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+      expect(fit.left).toBeGreaterThanOrEqual(0);
+      expect(fit.right).toBeLessThanOrEqual(fit.viewport + 1);
+      expect(fit.width).toBeLessThanOrEqual(640);
+      expect(fit.contentOverflow).toBeLessThanOrEqual(1);
+      expect(fit.pageOverflow).toBeLessThanOrEqual(1);
+
+      // On tablet the card shares the centered 640px column with Word to know.
+      if ((page.viewportSize()?.width ?? 0) >= 900) {
+        const glossaryBox = await dialog
+          .locator('[data-reader-glossary]')
+          .boundingBox();
+        const cardBox = await card.boundingBox();
+        expect(glossaryBox).not.toBeNull();
+        expect(cardBox).not.toBeNull();
+        expect(Math.abs(cardBox!.x - glossaryBox!.x)).toBeLessThanOrEqual(1);
+        expect(cardBox!.width).toBeCloseTo(glossaryBox!.width, 0);
+      }
+    };
+
+    // Short Explorer story.
+    reader = await openTestStory();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expectMysteryCard(reader);
+
+    // Small phone check: nothing cut off at 360x740.
+    if ((page.viewportSize()?.width ?? 0) < 900) {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await expectMysteryCard(reader);
+    }
+
+    // Back still closes the story.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Longer Scholar story keeps the same card.
+    await page.evaluate(() =>
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
+      ),
+    );
+    await reloadSettled(page);
+    await expect(shelf).toBeVisible();
+    reader = await openTestStory();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expect(reader.locator('[data-reader-body]')).toHaveText(
+      testStory.scholarBody,
+    );
+    await expectMysteryCard(reader);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
+  test('story chunks show headings above paragraphs and size_it_up leads Quick facts only when present', async ({
+    page,
+  }) => {
+    const chunkStory = {
+      id: 'test-chunks',
+      category: 'space',
+      title: 'Test Chunk Story',
+      hook: 'What makes a test sky glow?',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The test sky glows at night.\n\nTiny bits of ice bounce the light.\n\nThe glow can be seen from far away.',
+      scholarBody:
+        'The test sky glows at night because tiny ice crystals scatter moonlight.\n\nThe ice crystals bounce light in every direction like a mirror.\n\nScientists can see the glow from a small telescope.',
+      chunk_headings: ['What is it?', 'How does it work?', 'Wow!'],
+      size_it_up: 'It is about as wide as a school bus.',
+      facts: ['The test sky glows at night.'],
+      glossary: [{ word: 'Glow', meaning: 'A soft light in the dark.' }],
+    };
+    const plainStory = {
+      id: 'test-plain',
+      category: 'space',
+      title: 'Test Plain Story',
+      hook: 'A story with no extra parts.',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The plain test story has one short paragraph.',
+      scholarBody: 'The plain test story has one longer Scholar paragraph.',
+      facts: ['A plain fact for the test.'],
+    };
+
+    // Inject one story with both parts and one with neither into the dev module.
+    await injectStories(page, [chunkStory, plainStory]);
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(
+      shelf.locator('[data-article-card="test-chunks"]'),
+    ).toBeVisible();
+
+    const openStory = async (id: string, title: string): Promise<Locator> => {
+      await shelf
+        .locator(`[data-article-card="${id}"] [data-article-open]`)
+        .click();
+      const dialog = page.getByRole('dialog', { name: title });
+      await expect(dialog).toBeVisible();
+      return dialog;
+    };
+
+    const expectChunks = async (dialog: Locator, paragraphs: string[]) => {
+      const headings = dialog.locator('[data-reader-chunk-heading]');
+      await expect(headings).toHaveCount(chunkStory.chunk_headings.length);
+      for (let i = 0; i < chunkStory.chunk_headings.length; i += 1) {
+        await expect(headings.nth(i)).toHaveText(chunkStory.chunk_headings[i]);
+      }
+
+      const chunks = await dialog.evaluate((node) =>
+        Array.from(node.querySelectorAll('[data-reader-chunk]')).map((chunk) => {
+          const heading = chunk.querySelector('[data-reader-chunk-heading]')!;
+          const text = chunk.querySelector('.reader__chunk-text')!;
+          const headingStyle = getComputedStyle(heading);
+          const headingBox = heading.getBoundingClientRect();
+          const textBox = text.getBoundingClientRect();
+          const bodyBox = node
+            .querySelector('[data-reader-body]')!
+            .getBoundingClientRect();
+          return {
+            heading: heading.textContent?.trim(),
+            text: text.textContent?.trim(),
+            headingFontSize: parseFloat(headingStyle.fontSize),
+            headingWeight: Number(headingStyle.fontWeight),
+            headingColor: headingStyle.color,
+            headingBelow: headingBox.bottom <= textBox.top + 1,
+            headingLeft: headingBox.left,
+            textLeft: textBox.left,
+            textWidth: textBox.width,
+            bodyLeft: bodyBox.left,
+            bodyWidth: bodyBox.width,
+            viewport: window.innerWidth,
+            pageOverflow:
+              document.documentElement.scrollWidth - window.innerWidth,
+          };
+        }),
+      );
+      expect(chunks).toHaveLength(paragraphs.length);
+      const ink = await dialog.evaluate((node) =>
+        getComputedStyle(node.querySelector('[data-reader-body]')!).color,
+      );
+      chunks.forEach((chunk, index) => {
+        expect(chunk.heading).toBe(chunkStory.chunk_headings[index]);
+        expect(chunk.text).toBe(paragraphs[index]);
+        // Heading sits right above its own paragraph, 19px bold ink.
+        expect(chunk.headingBelow).toBe(true);
+        expect(chunk.headingFontSize).toBeCloseTo(19, 0);
+        expect(chunk.headingWeight).toBeGreaterThanOrEqual(700);
+        expect(chunk.headingColor).toBe(ink);
+        // Same 640px reading column, nothing past the viewport edge.
+        expect(chunk.textWidth).toBeLessThanOrEqual(640.5);
+        expect(chunk.headingLeft).toBeCloseTo(chunk.textLeft, 0);
+        expect(chunk.headingLeft).toBeGreaterThanOrEqual(0);
+        expect(chunk.headingLeft + chunk.textWidth).toBeLessThanOrEqual(
+          chunk.viewport + 1,
+        );
+        expect(chunk.pageOverflow).toBeLessThanOrEqual(1);
+      });
+      if ((page.viewportSize()?.width ?? 0) >= 900) {
+        expect(chunks[0].bodyWidth).toBeGreaterThanOrEqual(639);
+        expect(chunks[0].bodyLeft).toBeCloseTo(chunks[0].textLeft, 0);
+      }
+    };
+
+    const expectSizeItUp = async (dialog: Locator) => {
+      const facts = dialog.locator('[data-reader-facts] .story__fact');
+      const first = facts.first();
+      await expect(first).toHaveAttribute('data-reader-size-it-up', 'true');
+      await expect(first).toContainText(chunkStory.size_it_up);
+      await expect(facts).toHaveCount(1 + chunkStory.facts.length);
+      await expect(
+        dialog.locator('[data-reader-facts] .story__fact svg'),
+      ).toHaveCount(0);
+      const metrics = await dialog
+        .locator('[data-reader-facts]')
+        .evaluate((node) => {
+          const items = Array.from(
+            node.querySelectorAll<HTMLElement>('.story__fact'),
+          );
+          const firstStyle = getComputedStyle(items[0]);
+          const boxes = items.map((item) => item.getBoundingClientRect());
+          return {
+            fontSize: parseFloat(firstStyle.fontSize),
+            lefts: boxes.map((box) => box.left),
+            rights: boxes.map((box) => box.right),
+            icons: node.querySelectorAll('.story__fact svg').length,
+            viewport: window.innerWidth,
+            pageOverflow:
+              document.documentElement.scrollWidth - window.innerWidth,
+          };
+        });
+      expect(metrics.fontSize).toBeGreaterThanOrEqual(16);
+      expect(metrics.icons).toBe(0);
+      for (const left of metrics.lefts) {
+        expect(Math.abs(left - metrics.lefts[0])).toBeLessThanOrEqual(1);
+      }
+      for (const right of metrics.rights) {
+        expect(right).toBeLessThanOrEqual(metrics.viewport + 1);
+      }
+      expect(metrics.pageOverflow).toBeLessThanOrEqual(1);
+    };
+
+    // Story with both parts, Explorer text.
+    let reader = await openStory('test-chunks', chunkStory.title);
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expectChunks(
+      reader,
+      chunkStory.body.split('\n\n'),
+    );
+    await expectSizeItUp(reader);
+    if ((page.viewportSize()?.width ?? 0) < 900) {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await expectChunks(reader, chunkStory.body.split('\n\n'));
+      await expectSizeItUp(reader);
+    }
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Story with neither part keeps today's single paragraph and plain facts.
+    reader = await openStory('test-plain', plainStory.title);
+    await expect(reader.locator('[data-reader-chunk-heading]')).toHaveCount(0);
+    await expect(reader.locator('[data-reader-size-it-up]')).toHaveCount(0);
+    await expect(reader.locator('[data-reader-body]')).toHaveText(
+      plainStory.body,
+    );
+    await expect(
+      reader.locator('[data-reader-facts] .story__fact'),
+    ).toHaveText(plainStory.facts);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Back in phone/tablet size, Scholar text chunks with the same headings.
+    await page.setViewportSize(
+      (page.viewportSize()?.width ?? 0) < 900 ? { width: 390, height: 844 } : { width: 1024, height: 768 },
+    );
+    await page.evaluate(() =>
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
+      ),
+    );
+    await reloadSettled(page);
+    await expect(shelf).toBeVisible();
+    reader = await openStory('test-chunks', chunkStory.title);
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expectChunks(reader, chunkStory.scholarBody.split('\n\n'));
+    await expectSizeItUp(reader);
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+
+  test('Quick facts skips bullets that repeat a size_it_up number', async ({
+    page,
+  }) => {
+    const dedupeStory = {
+      id: 'test-fact-dedupe',
+      category: 'space',
+      title: 'Test Fact Dedupe Story',
+      hook: 'A test story for quick facts.',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The test story checks which facts show.',
+      scholarBody: 'The test story checks which facts show for older readers.',
+      size_it_up:
+        'The test tower is about 2,430 m tall, about as tall as two school buses.',
+      facts: [
+        'The test tower is 2430 m high.',
+        'About as tall as two school buses.',
+        'No two test towers look the same.',
+        'Builders used 250,000 stones.',
+        'It took 9 years to build.',
+      ],
+    };
+
+    await injectStories(page, [dedupeStory]);
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="test-fact-dedupe"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: dedupeStory.title });
+    await expect(reader).toBeVisible();
+
+    // T-POLISH16a: the ruler row keeps its numbers, and only bullets with a
+    // new number or meaning survive (commas compare as the same value).
+    const facts = reader.locator('[data-reader-facts] .story__fact');
+    await expect(facts).toHaveCount(4);
+    await expect(facts.nth(0)).toHaveAttribute('data-reader-size-it-up', 'true');
+    await expect(facts.nth(0)).toContainText(dedupeStory.size_it_up);
+    await expect(facts.nth(1)).toHaveText('No two test towers look the same.');
+    await expect(facts.nth(2)).toHaveText('Builders used 250,000 stones.');
+    await expect(facts.nth(3)).toHaveText('It took 9 years to build.');
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
+  test('Weird but true! shows open above Quick facts and Keep exploring shows question hooks', async ({
+    page,
+  }, testInfo) => {
+    const weirdFact =
+      'A test star hums a quiet song that radio dishes can hear.';
+    const questionHook =
+      'Why does the test sky glow and wrap around the whole test planet on a very dark night while tiny test stars hum a quiet song that never stops?';
+    const weirdStory = {
+      id: 'test-weird',
+      category: 'space',
+      title: 'Test Weird Story',
+      hook: 'A plain test hook with no question mark.',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The test sky glows at night. Kids can read this short test story.',
+      scholarBody:
+        'The test sky glows at night, and scientists keep asking why. This is the longer test story for older readers.',
+      facts: ['The test sky glows at night.'],
+      weird_but_true: weirdFact,
+      glossary: [{ word: 'Glow', meaning: 'A soft light in the dark.' }],
+    };
+    const questionStory = {
+      id: 'test-question',
+      category: 'space',
+      title: 'Test Question Story',
+      hook: questionHook,
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The test question story has a plain short body.',
+      scholarBody: 'The test question story has a longer Scholar body.',
+      facts: ['A question test fact.'],
+    };
+    const hostStory = {
+      id: 'test-host',
+      category: 'space',
+      title: 'Test Host Story',
+      hook: 'A host story with no weird fact.',
+      photo: 'saturn-rings.webp',
+      photoAlt: 'A test planet with bright rings',
+      body: 'The host story points at its next reads.',
+      scholarBody: 'The host story points at its next reads for older readers.',
+      facts: ['A host test fact.'],
+      related: [questionStory.id, weirdStory.id],
+    };
+
+    // Inject stories into the dev module only.
+    // T-MOTION1: the suite defaults to reduced motion; opt in to check flips.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await injectStories(page, [weirdStory, questionStory, hostStory]);
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await expect(
+      shelf.locator('[data-article-card="test-weird"]'),
+    ).toBeVisible();
+
+    const openStory = async (id: string, title: string): Promise<Locator> => {
+      await shelf
+        .locator(`[data-article-card="${id}"] [data-article-open]`)
+        .click();
+      const dialog = page.getByRole('dialog', { name: title });
+      await expect(dialog).toBeVisible();
+      return dialog;
+    };
+
+    const expectWeirdCard = async (dialog: Locator) => {
+      const card = dialog.locator('[data-reader-weird]');
+      await card.scrollIntoViewIfNeeded();
+      await expect(card.locator('[data-reader-weird-label]')).toHaveText(
+        copy.explore.weirdLabel,
+      );
+      expect(copy.explore.weirdLabel).not.toContain('—');
+      expect(weirdFact).not.toContain('—');
+      // Always open: the fact shows with no tap.
+      await expect(card.getByRole('button')).toHaveCount(0);
+      const fact = card.locator('[data-reader-weird-text]');
+      await expect(fact).toBeVisible();
+      await expect(fact).toHaveText(weirdFact);
+      const textSize = await fact.evaluate((node) =>
+        parseFloat(getComputedStyle(node).fontSize),
+      );
+      expect(textSize).toBeGreaterThanOrEqual(16);
+
+      // Sits after the story and before Quick facts, with even gaps.
+      const gaps = await dialog.evaluate((node) => {
+        const box = (selector: string) =>
+          node.querySelector(selector)!.getBoundingClientRect();
+        const weird = box('[data-reader-weird]');
+        const before = node
+          .querySelector('[data-reader-weird]')!
+          .previousElementSibling!.getBoundingClientRect();
+        return {
+          above: weird.top - before.bottom,
+          below: box('[data-reader-facts]').top - weird.bottom,
+        };
+      });
+      expect(gaps.above).toBeGreaterThanOrEqual(12);
+      expect(gaps.below).toBeGreaterThanOrEqual(12);
+      expect(Math.abs(gaps.above - gaps.below)).toBeLessThanOrEqual(4);
+
+      const fit = await card.evaluate((node) => {
+        const rect = node.getBoundingClientRect();
+        return {
+          left: rect.left,
+          right: rect.right,
+          width: rect.width,
+          viewport: window.innerWidth,
+          contentOverflow: node.scrollWidth - node.clientWidth,
+          pageOverflow:
+            document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+      expect(fit.left).toBeGreaterThanOrEqual(0);
+      expect(fit.right).toBeLessThanOrEqual(fit.viewport + 1);
+      expect(fit.width).toBeLessThanOrEqual(640);
+      expect(fit.contentOverflow).toBeLessThanOrEqual(1);
+      expect(fit.pageOverflow).toBeLessThanOrEqual(1);
+    };
+
+    // Story with weird_but_true shows the card before Quick facts.
+    let reader = await openStory('test-weird', weirdStory.title);
+    await expectWeirdCard(reader);
+
+    // Small phone check: nothing cut off at 360x740.
+    if (testInfo.project.name === 'phone') {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await expectWeirdCard(reader);
+      await page.setViewportSize({ width: 390, height: 844 });
+    }
+
+    // Back still closes the story in one step.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // A story without weird_but_true shows no Weird card.
+    reader = await openStory('test-host', hostStory.title);
+    await expect(reader.locator('[data-reader-weird]')).toHaveCount(0);
+
+    // Keep exploring shows a question hook, capped at 2 lines, and hides a
+    // plain hook that is not a question.
+    const nextSection = reader.locator('[data-reader-next]');
+    const questionCard = nextSection.locator(
+      `[data-reader-next-story="${questionStory.id}"]`,
+    );
+    await expect(questionCard).toBeVisible();
+    const question = questionCard.locator('[data-reader-next-hook]');
+    await expect(question).toHaveText(questionHook);
+    const hookStyle = await question.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        lineClamp: style.webkitLineClamp,
+        overflow: style.overflow,
+        clientHeight: node.clientHeight,
+        scrollHeight: node.scrollHeight,
+        lineHeight: parseFloat(style.lineHeight),
+      };
+    });
+    expect(hookStyle.lineClamp).toBe('2');
+    expect(hookStyle.overflow).toBe('hidden');
+    expect(hookStyle.clientHeight).toBeLessThanOrEqual(
+      hookStyle.lineHeight * 2 + 2,
+    );
+    expect(hookStyle.scrollHeight).toBeGreaterThan(hookStyle.clientHeight);
+
+    const plainCard = nextSection.locator(
+      `[data-reader-next-story="${weirdStory.id}"]`,
+    );
+    await expect(plainCard).toBeVisible();
+    await expect(plainCard.locator('[data-reader-next-hook]')).toHaveCount(0);
+
+    // T-POLISH16a: `Read story` pins to the bottom of each card, and the two
+    // tablet cards stretch to the same height even with one question hook.
+    const questionMore = questionCard.locator('[data-reader-next-more]');
+    const plainMore = plainCard.locator('[data-reader-next-more]');
+    await expect(questionMore).toHaveText(copy.explore.openStory);
+    await expect(plainMore).toHaveText(copy.explore.openStory);
+    const questionBox = await questionCard.boundingBox();
+    const plainBox = await plainCard.boundingBox();
+    const questionMoreBox = await questionMore.boundingBox();
+    const plainMoreBox = await plainMore.boundingBox();
+    expect(questionBox).not.toBeNull();
+    expect(plainBox).not.toBeNull();
+    expect(questionMoreBox).not.toBeNull();
+    expect(plainMoreBox).not.toBeNull();
+    for (const [cardBox, moreBox] of [
+      [questionBox!, questionMoreBox!],
+      [plainBox!, plainMoreBox!],
+    ]) {
+      const gapAtBottom = cardBox.y + cardBox.height - (moreBox.y + moreBox.height);
+      expect(gapAtBottom).toBeGreaterThanOrEqual(8);
+      expect(gapAtBottom).toBeLessThanOrEqual(22);
+    }
+    if (testInfo.project.name === 'phone') {
+      expect(plainBox!.y).toBeGreaterThanOrEqual(
+        questionBox!.y + questionBox!.height - 1,
+      );
+    } else {
+      expect(Math.abs(questionBox!.height - plainBox!.height)).toBeLessThanOrEqual(
+        2,
+      );
+      expect(
+        Math.abs(questionMoreBox!.y - plainMoreBox!.y),
+      ).toBeLessThanOrEqual(2);
+      expect(plainBox!.x).toBeGreaterThanOrEqual(
+        questionBox!.x + questionBox!.width - 1,
+      );
+    }
+
+    const nextFit = await nextSection.evaluate((node) => ({
+      overflow: node.scrollWidth - node.clientWidth,
+      pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+    }));
+    expect(nextFit.overflow).toBeLessThanOrEqual(1);
+    expect(nextFit.pageOverflow).toBeLessThanOrEqual(1);
+
+    // Back closes the host story too.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
+  test('story page keeps the header controls and tabs live while Back returns to the story', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    // T-FIX20: only the page content is inert, so the shell controls stay
+    // live and the page panel never announces aria-modal.
+    await expect(reader).not.toHaveAttribute('aria-modal');
+    expect(
+      await page
+        .locator('main.content')
+        .evaluate((node) => node.hasAttribute('inert')),
+    ).toBe(true);
+    expect(
+      await page
+        .locator('.app-shell')
+        .evaluate((node) => node.hasAttribute('inert')),
+    ).toBe(false);
+
+    // Sound toggles on a story page and the story stays open.
+    const sound = soundButton(page);
+    const soundBefore = await sound.getAttribute('data-sound-state');
+    await sound.click();
+    await expect(sound).not.toHaveAttribute('data-sound-state', soundBefore!);
+    await expect(reader).toBeVisible();
+
+    // The star opens My Trophies on top of the story; Back returns to it.
+    await goToTrophies(page);
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    await page.goBack();
+    await expect(page.locator('[data-trophies-panel]')).toBeHidden();
+    await expect(reader).toBeVisible();
+
+    // The lock opens the parent gate on top; Back returns to the story.
+    await parentsButton(page).click();
+    const gate = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(gate).toBeVisible();
+    await page.goBack();
+    await expect(gate).toBeHidden();
+    await expect(reader).toBeVisible();
+
+    // Tapping Notebook closes the story page through the overlay history and
+    // shows the notebook, so Back never reopens the hidden story.
+    await page.locator('.tabbar [data-tab="notebook"]').click();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(() => window.history.state?.wonderbookOverlay ?? null),
+      )
+      .toBeNull();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+
+    // Tapping the active Explore tab closes an open story too.
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(shelf).toBeVisible();
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reopened = page.getByRole('dialog', { name: whale.title });
+    await expect(reopened).toBeVisible();
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(reopened).toBeHidden();
+    await expect(shelf).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(() => window.history.state?.wonderbookOverlay ?? null),
+      )
+      .toBeNull();
+    await page.goBack();
+    await expect(reopened).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
+  test('modals portal out of the inert shell, restore focus, and keep primary ink at Extra large text', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const opener = page.locator(
+      '[data-article-card="blue-whale"] [data-article-open]',
+    );
+    await opener.click();
+    const dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+
+    // T-FIX20: the portal sits outside the shell, so a page story keeps the
+    // header and tabs live while only the page content is made inert.
+    const placement = await dialog.evaluate((panel) => ({
+      insideShell: panel.closest('.app-shell') !== null,
+      portalParentIsBody: panel.parentElement?.parentElement === document.body,
+      shellInert:
+        document.querySelector('.app-shell')?.hasAttribute('inert') ?? false,
+      contentInert:
+        document
+          .querySelector('main.content')
+          ?.hasAttribute('inert') ?? false,
+      dialogInert: panel.closest('[inert]') !== null,
+    }));
+    expect(placement.insideShell).toBe(false);
+    expect(placement.portalParentIsBody).toBe(true);
+    expect(placement.shellInert).toBe(false);
+    expect(placement.contentInert).toBe(true);
+    expect(placement.dialogInert).toBe(false);
+
+    // Story text reads in primary ink instead of faded secondary ink.
+    const inkPrimary = await computedToken(page, '--ink-primary');
+    await expect
+      .poll(() =>
+        dialog
+          .locator('[data-reader-text]')
+          .evaluate((node) => getComputedStyle(node).color),
+      )
+      .toBe(inkPrimary);
+    expect(
+      await dialog
+        .locator('[data-reader-body]')
+        .evaluate((node) => getComputedStyle(node).color),
+    ).toBe(inkPrimary);
+
+    // At Extra large text the single 56px Back button stays aligned in the top bar.
+    await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
+    const back = dialog.locator('[data-reader-back]');
+    const backBox = await back.boundingBox();
+    const barBox = await dialog.locator('[data-modal-bar]').boundingBox();
+    const panelBox = await dialog.boundingBox();
+    expect(backBox).not.toBeNull();
+    expect(barBox).not.toBeNull();
+    expect(panelBox).not.toBeNull();
+    expect(backBox!.width).toBeGreaterThanOrEqual(56);
+    expect(backBox!.height).toBeGreaterThanOrEqual(56);
+    expect(backBox!.x).toBeGreaterThanOrEqual(panelBox!.x - 1);
+    expect(backBox!.x + backBox!.width).toBeLessThanOrEqual(
+      panelBox!.x + panelBox!.width + 1,
+    );
+    expect(backBox!.y).toBeGreaterThanOrEqual(barBox!.y - 1);
+    expect(backBox!.y + backBox!.height).toBeLessThanOrEqual(
+      barBox!.y + barBox!.height + 1,
+    );
+    expect(
+      Math.abs(
+        backBox!.y +
+          backBox!.height / 2 -
+          (barBox!.y + barBox!.height / 2),
+      ),
+    ).toBeLessThanOrEqual(2);
+
+    // Escape closes the portal, lifts inert, and returns focus to the opener.
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
+    expect(
+      await page
+        .locator('.app-shell')
+        .evaluate((shell) => shell.hasAttribute('inert')),
+    ).toBe(false);
+    expect(
+      await page
+        .locator('main.content')
+        .evaluate((content) => content.hasAttribute('inert')),
+    ).toBe(false);
+
+    // Android/browser Back still closes the portal and restores focus.
+    await opener.click();
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
+  });
+
+  test('reader title and hook step with the text size under a flat eyebrow', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+
+    const dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+
+    // The category label left the photo: it is a flat uppercase eyebrow
+    // between the hero plate and the title.
+    const eyebrow = dialog.locator('[data-reader-eyebrow]');
+    await expect(eyebrow).toHaveText(copy.explore.categories.animals);
+    const eyebrowStyle = await eyebrow.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        transform: style.textTransform,
+        background: style.backgroundColor,
+        radius: style.borderTopLeftRadius,
+        borderWidth: style.borderTopWidth,
+        color: style.color,
+        surface: getComputedStyle(
+          node.closest('[data-modal-body]') ?? document.body,
+        ).backgroundColor,
+      };
+    });
+    expect(eyebrowStyle.transform).toBe('uppercase');
+    expect(eyebrowStyle.background).toBe('rgba(0, 0, 0, 0)');
+    expect(parseFloat(eyebrowStyle.radius)).toBe(0);
+    expect(parseFloat(eyebrowStyle.borderWidth)).toBe(0);
+    expect(
+      contrastRatio(eyebrowStyle.color, eyebrowStyle.surface),
+    ).toBeGreaterThanOrEqual(4.5);
+
+    const heroBox = await dialog
+      .locator('[data-reader-photo="blue-whale"]')
+      .boundingBox();
+    const eyebrowBox = await eyebrow.boundingBox();
+    const titleBox = await dialog
+      .locator('#article-reader-title')
+      .boundingBox();
+    expect(heroBox).not.toBeNull();
+    expect(eyebrowBox).not.toBeNull();
+    expect(titleBox).not.toBeNull();
+    expect(heroBox!.y + heroBox!.height).toBeLessThanOrEqual(
+      eyebrowBox!.y + 1,
+    );
+    expect(eyebrowBox!.y + eyebrowBox!.height).toBeLessThanOrEqual(
+      titleBox!.y + 1,
+    );
+
+    // Title, hook and body use the shared type scale: a 32px title, a 24px
+    // line box (1.15 ratio) and a bold 19px hook over the 19px Explorer body.
+    const metrics = () =>
+      dialog.evaluate((node) => {
+        const size = (selector: string) =>
+          parseFloat(
+            getComputedStyle(node.querySelector(selector)!).fontSize,
+          );
+        const title = node.querySelector('#article-reader-title')!;
+        const titleSize = parseFloat(getComputedStyle(title).fontSize);
+        return {
+          body: size('[data-reader-body]'),
+          title: titleSize,
+          titleLine: parseFloat(getComputedStyle(title).lineHeight),
+          hook: size('.reader__hook'),
+        };
+      });
+
+    const base = await metrics();
+    expect(base.body).toBeCloseTo(19, 0);
+    expect(base.title).toBeCloseTo(32, 0);
+    expect(base.title / base.body).toBeCloseTo(32 / 19, 2);
+    expect(base.titleLine / base.title).toBeCloseTo(1.15, 1);
+    expect(base.hook).toBeCloseTo(19, 0);
+
+    // A+ grows the whole hierarchy, so the page keeps the same rhythm.
+    await dialog.locator('[data-reader-size-toggle]').click();
+    await dialog.locator('[data-reader-font="larger"]').click();
+    const bigger = await metrics();
+    expect(bigger.body).toBeGreaterThan(base.body);
+    expect(bigger.title).toBeGreaterThan(base.title);
+    expect(bigger.title / bigger.body).toBeCloseTo(32 / 19, 2);
+    expect(bigger.hook).toBeGreaterThan(base.hook);
+
+    // T-FIX25: the open Aa panel owns the first Back press, so it closes
+    // only the panel and the story stays open.
+    await page.goBack();
+    await expect(dialog.locator('[data-reader-size-pop]')).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+
+    // Android / browser Back still closes the reader one level.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('reader caps line length, matches facts weight, focuses Blue Whale and keeps meanings readable', async ({
+    page,
+  }, testInfo) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    expect(whale.photoFocus).toBe('65% 60%');
+
+    await page.goto('/');
+    // The shelf card and the reader hero both honor the story focus point.
+    const cardPhoto = page.locator('[data-article-photo="blue-whale"]');
+    expect(
+      await cardPhoto.evaluate((node) => getComputedStyle(node).objectPosition),
+    ).toBe('65% 60%');
+
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const dialog = page.getByRole('dialog', { name: whale.title });
+    await expect(dialog).toBeVisible();
+    expect(
+      await dialog
+        .locator('[data-reader-photo]')
+        .evaluate((node) => getComputedStyle(node).objectPosition),
+    ).toBe('65% 60%');
+
+    // A story without photoFocus keeps the default calm focus point.
+    const otherCard = page.locator('[data-article-photo="petra"]');
+    expect(
+      await otherCard.evaluate((node) => getComputedStyle(node).objectPosition),
+    ).not.toBe('65% 60%');
+
+    // Story prose and Word to know cap at 640px, centered in the sheet.
+    const textBox = await dialog
+      .locator('[data-reader-text]')
+      .boundingBox();
+    const glossaryBox = await dialog
+      .locator('[data-reader-glossary]')
+      .boundingBox();
+    const sheetBox = await dialog.locator('.modal__body').boundingBox();
+    expect(textBox).not.toBeNull();
+    expect(glossaryBox).not.toBeNull();
+    expect(sheetBox).not.toBeNull();
+    expect(textBox!.width).toBeLessThanOrEqual(640.5);
+    expect(glossaryBox!.width).toBeLessThanOrEqual(640.5);
+    if (testInfo.project.name === 'tablet') {
+      expect(textBox!.width).toBeGreaterThanOrEqual(639);
+      expect(glossaryBox!.width).toBeGreaterThanOrEqual(639);
+    }
+    const sheetCenter = sheetBox!.x + sheetBox!.width / 2;
+    expect(
+      Math.abs(textBox!.x + textBox!.width / 2 - sheetCenter),
+    ).toBeLessThanOrEqual(2);
+    expect(
+      Math.abs(glossaryBox!.x + glossaryBox!.width / 2 - sheetCenter),
+    ).toBeLessThanOrEqual(2);
+
+    // Quick facts read with the same weight and size as the story body, and
+    // Word to know meanings never drop under 16px.
+    const type = await dialog.evaluate((node) => {
+      const body = node.querySelector('[data-reader-body]')!;
+      const fact = node.querySelector('[data-reader-facts] .story__fact')!;
+      const meaning = node.querySelector('.reader__glossary-meaning')!;
+      const bodyStyle = getComputedStyle(body);
+      const factStyle = getComputedStyle(fact);
+      return {
+        bodyWeight: bodyStyle.fontWeight,
+        factWeight: factStyle.fontWeight,
+        bodySize: parseFloat(bodyStyle.fontSize),
+        factSize: parseFloat(factStyle.fontSize),
+        meaningSize: parseFloat(getComputedStyle(meaning).fontSize),
+      };
+    });
+    expect(type.factWeight).toBe(type.bodyWeight);
+    expect(type.factSize).toBe(type.bodySize);
+    expect(type.meaningSize).toBeGreaterThanOrEqual(16);
+
+    // The dialog body scrolls with a thin scrollbar on every viewport.
+    expect(
+      await dialog
+        .locator('.modal__body')
+        .evaluate((node) => getComputedStyle(node).scrollbarWidth),
+    ).toBe('thin');
+
+    // Android / browser Back still closes the reader one level.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('Brachiosaurus keeps its head in the phone crop and updated photo alts are set', async ({
+    page,
+  }) => {
+    const brachiosaurus = FULL_STORIES.find(
+      (article) => article.id === 'brachiosaurus',
+    )!;
+    const ankylosaurus = FULL_STORIES.find(
+      (article) => article.id === 'ankylosaurus',
+    )!;
+    const stegosaurus = FULL_STORIES.find(
+      (article) => article.id === 'stegosaurus',
+    )!;
+    const therizinosaurus = FULL_STORIES.find(
+      (article) => article.id === 'therizinosaurus',
+    )!;
+    expect(brachiosaurus.photoFocus).toBe('40% 0%');
+    expect(ankylosaurus.photoAlt).toBe(
+      'A life-size Ankylosaurus model with armor plates and a tail club in a museum',
+    );
+    expect(ankylosaurus.photoFocus).toBe('50% 50%');
+    expect(stegosaurus.photoFocus).toBe('50% 100%');
+    expect(therizinosaurus.photoAlt).toBe(
+      'Therizinosaurus arm bones in a museum',
+    );
+
+    await page.goto('/');
+    await showAllCards(page.locator('[data-explore-shelf]'));
+    const cardPhoto = page.locator('[data-article-photo="brachiosaurus"]');
+    await expect(cardPhoto).toBeVisible();
+    expect(
+      await cardPhoto.evaluate((node) => getComputedStyle(node).objectPosition),
+    ).toBe('40% 0%');
+  });
+
+  test('tablet story blocks share one centered 640px left edge', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'tablet', 'tablet layout only');
+    await page.goto('/');
+
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    const blocks = await reader.evaluate((node) => {
+      const selectors = {
+        eyebrow: '[data-reader-eyebrow]',
+        title: '#article-reader-title',
+        hook: '.reader__hook',
+        prose: '[data-reader-body]',
+        facts: '[data-reader-facts]',
+        quiz: '[data-reader-quiz]',
+        next: '[data-reader-next]',
+      };
+      return Object.fromEntries(
+        Object.entries(selectors).map(([name, selector]) => {
+          const box = node.querySelector(selector)!.getBoundingClientRect();
+          return [name, { x: box.x, width: box.width }];
+        }),
+      ) as Record<string, { x: number; width: number }>;
+    });
+    for (const [name, box] of Object.entries(blocks)) {
+      expect(Math.abs(box.x - blocks.title.x), name).toBeLessThanOrEqual(2);
+      expect(box.width, name).toBeLessThanOrEqual(640.5);
+    }
+    expect(Math.abs(blocks.prose.width - 640)).toBeLessThanOrEqual(2);
+    expect(Math.abs(blocks.quiz.width - 640)).toBeLessThanOrEqual(2);
+    expect(Math.abs(blocks.next.width - 640)).toBeLessThanOrEqual(2);
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+
+    // Today's Discovery reuses the same reader and single left edge too.
+    await page.getByRole('button', { name: copy.discovery.cta }).click();
+    const discovery = page.getByRole('dialog');
+    await expect(discovery).toBeVisible();
+    const discoveryBlocks = await discovery.evaluate((node) => {
+      const selectors = {
+        eyebrow: '[data-reader-eyebrow]',
+        title: '#article-reader-title',
+        prose: '[data-reader-body]',
+        facts: '[data-reader-facts]',
+      };
+      return Object.fromEntries(
+        Object.entries(selectors).map(([name, selector]) => {
+          const box = node.querySelector(selector)!.getBoundingClientRect();
+          return [name, { x: box.x, width: box.width }];
+        }),
+      ) as Record<string, { x: number; width: number }>;
+    });
+    for (const [name, box] of Object.entries(discoveryBlocks)) {
+      expect(
+        Math.abs(box.x - discoveryBlocks.title.x),
+        name,
+      ).toBeLessThanOrEqual(2);
+    }
+    expect(Math.abs(discoveryBlocks.prose.width - 640)).toBeLessThanOrEqual(2);
+    await page.goBack();
+    await expect(discovery).toBeHidden();
+  });
+
+  test('Rex pops in once on Word to know and guide an empty search', async ({
+    page,
+  }, testInfo) => {
+    // T-MOTION1: this test checks the one-shot pop-in before turning it off.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+
+    // Empty search: the magnifying Rex turns a typo into a next step.
+    await search.fill('zzzz');
+    const empty = shelf.locator('[data-shelf-empty]');
+    await expect(empty).toBeVisible();
+    const emptyRex = empty.locator('[data-rex-pose="magnifying"]');
+    await expect(emptyRex).toBeVisible();
+    await expect(emptyRex).toHaveAttribute('alt', '');
+    await expect(emptyRex).toHaveAttribute('aria-hidden', 'true');
+
+    const emptyInfo = await emptyRex.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const style = getComputedStyle(img);
+      return {
+        loaded: img.complete && img.naturalWidth > 0,
+        src: img.getAttribute('src') ?? '',
+        sameOrigin: new URL(img.currentSrc).origin === window.location.origin,
+        animation: style.animationName,
+        duration: style.animationDuration,
+        iterations: style.animationIterationCount,
+        // Layout width, not the shrinking pop-in transform.
+        width: parseFloat(style.width),
+      };
+    });
+    expect(emptyInfo.loaded).toBe(true);
+    expect(emptyInfo.src).toContain('media/mascot/rex-magnifying.webp');
+    expect(emptyInfo.src).not.toMatch(/^https?:/);
+    // The pose is bundled with the app, never fetched from a CDN.
+    expect(emptyInfo.sameOrigin).toBe(true);
+    // One crisp 350ms pop-in, never a looping cartoon.
+    expect(emptyInfo.animation).toBe('rex-pop-in');
+    expect(emptyInfo.duration).toBe('0.35s');
+    expect(emptyInfo.iterations).toBe('1');
+    expect(emptyInfo.width).toBeGreaterThanOrEqual(100);
+    if (testInfo.project.name === 'tablet') {
+      expect(emptyInfo.width).toBeGreaterThanOrEqual(120);
+    }
+
+    // Clearing the search removes the fallback and its mascot.
+    await search.fill('');
+    await expect(empty).toHaveCount(0);
+
+    // Reader: one Rex per story. The peeking mascot on Word to know stays;
+    // Quick facts carry no mascot at all.
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await shelf.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    const facts = reader.locator('[data-reader-facts]');
+    await expect(facts).toBeVisible();
+    await expect(reader.locator('[data-rex-pose]')).toHaveCount(1);
+    await expect(facts.locator('[data-rex-pose]')).toHaveCount(0);
+    const peek = reader.locator(
+      '[data-reader-glossary] [data-rex-pose="peeking"]',
+    );
+    await expect(peek).toBeVisible();
+    await expect(peek).toHaveAttribute('alt', '');
+
+    // Reduced motion turns the pop-in off completely.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect(
+      await peek.evaluate((node) => getComputedStyle(node).animationName),
+    ).toBe('none');
+
+    // Android / browser Back still closes the reader one level.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
+  test('full-screen views close from one Back exit and compact dialogs from a 56px X', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+
+    const heading = page.getByRole('heading', {
+      level: 1,
+      name: copy.tabs.explore.title,
+    });
+
+    // Today's Discovery: one tap on Back leaves the story; no X or bottom close.
+    const discovery = todaysDiscovery();
+    const trigger = page.getByRole('button', { name: copy.discovery.cta });
+    const story = page.getByRole('dialog', {
+      name: discovery.title,
+    });
+
+    await trigger.click();
+    await expect(story).toBeVisible();
+    await expect(story).toHaveAttribute('data-modal-variant', 'page');
+    const discoveryOverlay = await story.evaluate((panel) => {
+      const style = getComputedStyle(panel.parentElement!);
+      return {
+        background: style.backgroundColor,
+        backdropFilter: style.backdropFilter,
+      };
+    });
+    expect(discoveryOverlay.background).toBe('rgba(0, 0, 0, 0)');
+    expect(discoveryOverlay.backdropFilter).toBe('none');
+    const storyBox = await story.boundingBox();
+    const discoveryTopbar = (await page.locator('.topbar').boundingBox())!;
+    expect(storyBox).not.toBeNull();
+    expect(storyBox!.y).toBeGreaterThanOrEqual(
+      discoveryTopbar.y + discoveryTopbar.height - 1,
+    );
+    expect(storyBox!.y + storyBox!.height).toBeGreaterThanOrEqual(
+      page.viewportSize()!.height - 1,
+    );
+    if (testInfo.project.name === 'phone') {
+      expect(storyBox!.x).toBeLessThanOrEqual(1);
+      expect(storyBox!.width).toBeGreaterThanOrEqual(PHONE.width - 1);
+    } else {
+      const discoveryRail = (await page.locator('.tabbar').boundingBox())!;
+      expect(storyBox!.x).toBeGreaterThanOrEqual(
+        discoveryRail.x + discoveryRail.width - 1,
+      );
+      expect(storyBox!.width).toBeGreaterThanOrEqual(TABLET.width - 148 - 1);
+    }
+
+    await expect(story.locator('[data-overlay-close]')).toHaveCount(0);
+    expect(copy.explore.readerBack).toBe('Back');
+    const back = story.locator('[data-reader-back]');
+    await expect(back).toHaveText(copy.explore.readerBack);
+
+    const backBox = await back.boundingBox();
+    const panelBox = await story.boundingBox();
+    expect(backBox).not.toBeNull();
+    expect(panelBox).not.toBeNull();
+    expect(backBox!.width).toBeGreaterThanOrEqual(56);
+    expect(backBox!.height).toBeGreaterThanOrEqual(56);
+    // The one exit sits on the left side of the pinned top bar.
+    expect(backBox!.x).toBeLessThan(panelBox!.x + panelBox!.width / 2);
+    expect(backBox!.y).toBeLessThan(panelBox!.y + 64);
+
+    await back.click();
+    await expect(story).toBeHidden();
+    await expect(heading).toBeVisible();
+    await expect(trigger).toBeFocused();
+
+    // T-READER1b: the discovery page has no dimmed backdrop, so a corner tap
+    // stays on the page and Android/browser Back closes it in one step.
+    await trigger.click();
+    await expect(story).toBeVisible();
+    await page.locator('.overlay').click({ position: { x: 4, y: 4 } });
+    await expect(story).toBeVisible();
+    await page.goBack();
+    await expect(story).toBeHidden();
+    await expect(heading).toBeVisible();
+
+    // The Explore reader carries the same single Back exit, and the pinned top
+    // bar keeps its place while a long story scrolls in the body wrapper.
+    // A short story fits a phone screen, so cap the body to force scrolling.
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-overlay-close]')).toHaveCount(0);
+
+    const readerBody = reader.locator('[data-modal-body]');
+    const scrolled = await readerBody.evaluate((body) => {
+      (body as HTMLElement).style.maxHeight = '300px';
+      body.scrollTop = body.scrollHeight;
+      return body.scrollTop;
+    });
+    expect(scrolled).toBeGreaterThan(0);
+
+    const readerPanel = await reader.boundingBox();
+    const readerBar = await reader.locator('[data-modal-bar]').boundingBox();
+    const readerBodyBox = await readerBody.boundingBox();
+    const readerBack = await reader
+      .locator('[data-reader-back]')
+      .boundingBox();
+    expect(readerPanel).not.toBeNull();
+    expect(readerBar).not.toBeNull();
+    expect(readerBodyBox).not.toBeNull();
+    expect(readerBack).not.toBeNull();
+    expect(readerBack!.y).toBeLessThan(readerPanel!.y + 64);
+    // The pinned bar ends before the scrollable body begins, so scrolled body
+    // text can never slide under the top controls.
+    expect(readerBar!.y + readerBar!.height).toBeLessThanOrEqual(
+      readerBodyBox!.y + 1,
+    );
+    expect(readerBack!.y + readerBack!.height).toBeLessThanOrEqual(
+      readerBodyBox!.y + 1,
+    );
+
+    await reader.locator('[data-reader-back]').click();
+    await expect(reader).toBeHidden();
+    await expect(heading).toBeVisible();
+  });
+
+  test('reader shows a Word to know glossary that search can reach', async ({
+    page,
+  }, testInfo) => {
+    // T-MOTION1: this test checks the peeking Rex pop-in animation.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    // Every Starter story ships at least one word, so no reader ends empty.
+    for (const article of FULL_STORIES) {
+      expect(article.glossary?.length, article.id).toBeGreaterThan(0);
+      for (const entry of article.glossary ?? []) {
+        expect(entry.word.trim(), article.id).not.toBe('');
+        expect(entry.meaning.trim(), article.id).not.toBe('');
+        expect(entry.meaning, article.id).not.toContain('—');
+      }
+    }
+
+    const petra = FULL_STORIES.find((article) => article.id === 'petra')!;
+    const glossary = petra.glossary ?? [];
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const search = shelf.getByRole('searchbox');
+
+    // In Petra "pressed" is only in the glossary meaning, so a hit proves the
+    // mini-glossary is part of search and not just reader decoration.
+    await search.fill('pressed');
+    await expectOnlyRealMatches(
+      shelf.locator('[data-article-card]'),
+      'pressed',
+    );
+    await expect(
+      shelf.locator('[data-article-card="petra"]'),
+    ).toBeVisible();
+    await search.fill('');
+    await expect(shelf.locator('[data-article-card]')).toHaveCount(
+      Math.min(24, FULL_STORIES.length),
+    );
+
+    await showAllCards(shelf);
+    await shelf
+      .locator('[data-article-card="petra"] [data-article-open]')
+      .click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+
+    const card = dialog.locator('[data-reader-glossary]');
+    await expect(card).toBeVisible();
+    await expect(card.locator('[data-reader-glossary-label]')).toHaveText(
+      copy.explore.wordToKnow,
+    );
+
+    const items = card.locator('.reader__glossary-item');
+    await expect(items).toHaveCount(glossary.length);
+    for (const entry of glossary) {
+      const item = card.locator(`[data-glossary-word="${entry.word}"]`);
+      await expect(item).toBeVisible();
+      await expect(item.locator('dt')).toHaveText(entry.word);
+      await expect(item.locator('dd')).toHaveText(entry.meaning);
+    }
+    expect(await card.innerText()).not.toContain('—');
+
+    // A flat read-only card with a readable word/meaning step, never a
+    // pressable bevel, and no sideways overflow on either viewport.
+    const layout = await card.evaluate((node) => {
+      const style = getComputedStyle(node);
+      const word = node.querySelector('dt')!;
+      const meaning = node.querySelector('dd')!;
+      return {
+        shadow: style.boxShadow,
+        overflow: node.scrollWidth - node.clientWidth,
+        width: node.getBoundingClientRect().width,
+        wordSize: parseFloat(getComputedStyle(word).fontSize),
+        meaningSize: parseFloat(getComputedStyle(meaning).fontSize),
+        meaningColor: getComputedStyle(meaning).color,
+        background: getComputedStyle(node).backgroundColor,
+      };
+    });
+    expect(layout.shadow).toBe('none');
+    expect(layout.overflow).toBeLessThanOrEqual(1);
+    expect(layout.wordSize).toBeGreaterThan(layout.meaningSize);
+    expect(layout.meaningSize).toBeGreaterThanOrEqual(16);
+    expect(
+      contrastRatio(layout.meaningColor, layout.background),
+    ).toBeGreaterThanOrEqual(4.5);
+
+    const panelBox = await dialog.boundingBox();
+    expect(panelBox).not.toBeNull();
+    expect(layout.width).toBeLessThanOrEqual(panelBox!.width);
+
+    // Rex peeks over the Word to know card, bundled and decorative.
+    const peek = card.locator('[data-rex-pose="peeking"]');
+    await expect(peek).toBeVisible();
+    await expect(peek).toHaveAttribute('alt', '');
+    await expect(peek).toHaveAttribute('aria-hidden', 'true');
+    const peekInfo = await peek.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const style = getComputedStyle(img);
+      return {
+        loaded: img.complete && img.naturalWidth > 0,
+        src: img.getAttribute('src') ?? '',
+        animation: style.animationName,
+        iterations: style.animationIterationCount,
+        width: parseFloat(style.width),
+      };
+    });
+    expect(peekInfo.loaded).toBe(true);
+    expect(peekInfo.src).toContain('media/mascot/rex-peeking.webp');
+    expect(peekInfo.src).not.toMatch(/^https?:/);
+    expect(peekInfo.animation).toBe('rex-pop-in');
+    expect(peekInfo.iterations).toBe('1');
+    expect(peekInfo.width).toBeGreaterThanOrEqual(56);
+
+    // Let the one-shot pop-in settle, then check Rex never covers the meanings.
+    await peek.evaluate(async (node) => {
+      await Promise.all(
+        node.getAnimations().map((animation) =>
+          animation.finished.catch(() => undefined),
+        ),
+      );
+    });
+    const peekBox = await peek.boundingBox();
+    const cardBox = await card.boundingBox();
+    expect(peekBox).not.toBeNull();
+    expect(cardBox).not.toBeNull();
+    expect(peekBox!.x).toBeGreaterThanOrEqual(panelBox!.x);
+    expect(peekBox!.x + peekBox!.width).toBeLessThanOrEqual(
+      panelBox!.x + panelBox!.width,
+    );
+    for (const entry of glossary) {
+      const itemBox = await card
+        .locator(`[data-glossary-word="${entry.word}"]`)
+        .boundingBox();
+      expect(itemBox).not.toBeNull();
+      const overlaps =
+        peekBox!.x < itemBox!.x + itemBox!.width &&
+        itemBox!.x < peekBox!.x + peekBox!.width &&
+        peekBox!.y < itemBox!.y + itemBox!.height &&
+        itemBox!.y < peekBox!.y + peekBox!.height;
+      expect(overlaps).toBe(false);
+    }
+
+    // On a phone, Rex peeks above the list so definitions get the full width.
+    if (testInfo.project.name === 'phone') {
+      const listBox = await card.locator('.reader__glossary-list').boundingBox();
+      const meaningBox = await card
+        .locator('.reader__glossary-meaning')
+        .first()
+        .boundingBox();
+      expect(listBox).not.toBeNull();
+      expect(meaningBox).not.toBeNull();
+      expect(listBox!.y).toBeGreaterThanOrEqual(peekBox!.y + peekBox!.height - 1);
+      expect(meaningBox!.width).toBeGreaterThan(cardBox!.width - 50);
+    }
+
+    // Back steps out of the story instead of leaving the app.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+});
+
+test.describe('Story loader', () => {
+  test('loads a story once, caches it, and peekStory reads the cached body', async () => {
+    const id = 'loader-cache-test';
+    const raw = {
+      body: 'Short Explorer body.',
+      scholarBody: 'Longer Scholar body.',
+      facts: ['One fact.'],
+      word_to_know: { word: 'Glow', meaning: 'A soft light.' },
+    };
+    const originalFetch = globalThis.fetch;
+    let calls = 0;
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      calls += 1;
+      expect(String(input)).toContain(
+        `packs/starter/stories/${id}.json`,
+      );
+      return new Response(JSON.stringify(raw), { status: 200 });
+    }) as typeof fetch;
+    try {
+      expect(peekStory(id)).toBeUndefined();
+      const first = loadStory(id);
+      const second = loadStory(id);
+      expect(second).toBe(first);
+      const [a, b] = await Promise.all([first, second]);
+      expect(calls).toBe(1);
+      expect(b).toBe(a);
+      expect(a.quiz).toEqual([]);
+      expect(a.glossary).toEqual([{ word: 'Glow', meaning: 'A soft light.' }]);
+      expect(peekStory(id)).toEqual(a);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  test('preloadStory starts the load and ignores failures', async () => {
+    const id = 'loader-preload-test';
+    const originalFetch = globalThis.fetch;
+    let calls = 0;
+    globalThis.fetch = (async () => {
+      calls += 1;
+      return new Response(
+        JSON.stringify({
+          body: 'Preloaded body.',
+          scholarBody: 'Preloaded Scholar body.',
+          facts: [],
+        }),
+        { status: 200 },
+      );
+    }) as typeof fetch;
+    try {
+      preloadStory(id);
+      const loaded = await loadStory(id);
+      expect(calls).toBe(1);
+      expect(loaded.body).toBe('Preloaded body.');
+      expect(peekStory(id)).toEqual(loaded);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+
+    const badId = 'loader-preload-bad-test';
+    globalThis.fetch = (async () =>
+      new Response('missing', { status: 404 })) as typeof fetch;
+    try {
+      preloadStory(badId);
+      await expect(loadStory(badId)).rejects.toThrow(/was not found/);
+      expect(peekStory(badId)).toBeUndefined();
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  test('rejects a missing or bad story file and retries on the next call', async () => {
+    const originalFetch = globalThis.fetch;
+    const good = {
+      body: 'Good body.',
+      scholarBody: 'Good Scholar body.',
+      facts: ['A good fact.'],
+    };
+
+    const checkBad = async (
+      id: string,
+      firstResponse: Response,
+      pattern: RegExp,
+    ) => {
+      let calls = 0;
+      globalThis.fetch = (async () => {
+        calls += 1;
+        return calls === 1
+          ? firstResponse
+          : new Response(JSON.stringify(good), { status: 200 });
+      }) as typeof fetch;
+      try {
+        await expect(loadStory(id)).rejects.toThrow(pattern);
+        expect(peekStory(id)).toBeUndefined();
+        const loaded = await loadStory(id);
+        expect(calls).toBe(2);
+        expect(loaded.body).toBe('Good body.');
+        expect(peekStory(id)).toEqual(loaded);
+      } finally {
+        globalThis.fetch = originalFetch;
+      }
+    };
+
+    await checkBad(
+      'loader-missing-test',
+      new Response('missing', { status: 404 }),
+      /was not found/,
+    );
+    await checkBad(
+      'loader-bad-body-test',
+      new Response(
+        JSON.stringify({ body: '', scholarBody: 'ok', facts: [] }),
+        { status: 200 },
+      ),
+      /Explorer text/,
+    );
+    await checkBad(
+      'loader-bad-quiz-test',
+      new Response(
+        JSON.stringify({
+          ...good,
+          quiz: [{ prompt: 'Pick one', choices: [], answer: 0 }],
+        }),
+        { status: 200 },
+      ),
+      /choices and an answer/,
+    );
+  });
+
+  test('mapped blue-whale body equals the bundled full story entry', async () => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    );
+    expect(whale).toBeTruthy();
+    const indexKeys = new Set([
+      'id',
+      'category',
+      'tier',
+      'title',
+      'hook',
+      'photo',
+      'photoAlt',
+      'photoFocus',
+      'tags',
+      'related',
+      'search_words',
+    ]);
+    const expectedBody = Object.fromEntries(
+      Object.entries(whale!).filter(([key]) => !indexKeys.has(key)),
+    );
+
+    const originalFetch = globalThis.fetch;
+    const urls: string[] = [];
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      urls.push(String(input));
+      return new Response(JSON.stringify(blueWhaleStoryFile), {
+        status: 200,
+      });
+    }) as typeof fetch;
+    try {
+      const body = await loadStory('blue-whale');
+      expect(urls).toHaveLength(1);
+      expect(urls[0]).toContain('packs/starter/stories/blue-whale.json');
+      expect(body).toEqual(expectedBody);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+});
+
+test.describe('Story reader loads its own text', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+  const whaleStart = whale.body.slice(0, 48);
+  const whaleFact = factsWithoutSizeRepeats(whale)[0];
+  const whaleFile = '**/packs/starter/stories/blue-whale.json';
+
+  test('shows photo and title with a calm loading block, then the story, facts and quiz', async ({
+    page,
+  }) => {
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(whaleFile, async (route) => {
+      await gate;
+      await route.continue();
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    // Photo, shelf name, title and hook show straight away.
+    await expect(
+      reader.locator('[data-reader-photo="blue-whale"]'),
+    ).toBeVisible();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      whale.title,
+    );
+    await expect(reader.locator('[data-reader-eyebrow]')).toBeVisible();
+    await expect(reader.locator('.reader__hook')).toHaveText(whale.hook);
+
+    // One plain parchment block, no words, spinner or taps below it.
+    const loading = reader.locator('[data-reader-loading]');
+    await expect(loading).toBeVisible();
+    await expect(loading).toHaveAttribute('aria-busy', 'true');
+    expect((await loading.innerText()).trim()).toBe('');
+    await expect(loading.locator('svg, img')).toHaveCount(0);
+    const loadingBox = await loading.boundingBox();
+    const viewport = page.viewportSize();
+    expect(loadingBox).not.toBeNull();
+    expect(viewport).not.toBeNull();
+    expect(loadingBox!.height).toBeGreaterThanOrEqual(
+      viewport!.height * 0.55,
+    );
+    for (const selector of [
+      '[data-reader-text]',
+      '[data-reader-facts]',
+      '[data-reader-weird]',
+      '[data-reader-glossary]',
+      '[data-reader-mystery]',
+      '[data-reader-quiz]',
+      '[data-reader-read-it]',
+      '[data-reader-fact-card]',
+      '[data-reader-scholar-offer]',
+      '[data-reader-next]',
+      '[data-read-it]',
+    ]) {
+      await expect(reader.locator(selector)).toHaveCount(0);
+    }
+
+    release();
+    await expect(loading).toHaveCount(0);
+    await expect(reader.locator('[data-reader-text]')).toBeVisible();
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      whaleStart,
+    );
+    await expect(reader.locator('[data-reader-facts]')).toContainText(
+      whaleFact,
+    );
+    await expect(reader.locator('[data-reader-quiz]')).toBeVisible();
+    await expect(reader.locator('[data-read-it]')).toBeVisible();
+  });
+
+  test('Back while the story file is loading closes the reader with no console error', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    page.on('pageerror', (error) => errors.push(error.message));
+
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(whaleFile, async (route) => {
+      await gate;
+      await route.continue();
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader.locator('[data-reader-loading]')).toBeVisible();
+
+    const response = page.waitForResponse((item) =>
+      item.url().includes('packs/starter/stories/blue-whale.json'),
+    );
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // The late answer arrives after the reader closed and is ignored.
+    release();
+    await response;
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => resolve());
+          });
+        }),
+    );
+    expect(errors).toEqual([]);
+    await expect(reader).toBeHidden();
+  });
+
+  test('a 404 story file shows the story error screen with Back, then the same story opens once the file works', async ({
+    page,
+  }) => {
+    let missing = true;
+    await page.route(whaleFile, async (route) => {
+      if (missing) {
+        await route.fulfill({ status: 404, body: 'missing' });
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const openWhale = async () => {
+      await shelf
+        .locator('[data-article-card="blue-whale"] [data-article-open]')
+        .click();
+    };
+
+    await openWhale();
+    const errorScreen = page.locator('[data-error-screen="story"]');
+    await expect(errorScreen).toBeVisible();
+    await expect(errorScreen).toContainText(copy.error.storyMessage);
+    await expect(page.locator('[data-reader-loading]')).toHaveCount(0);
+
+    await page.goBack();
+    await expect(errorScreen).toHaveCount(0);
+    await expect(shelf).toBeVisible();
+
+    // The loader forgets the failed load, so tapping the story retries.
+    missing = false;
+    await openWhale();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-loading]')).toHaveCount(0);
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      whaleStart,
+    );
+  });
+
+  test('a Keep exploring hop shows the next story own text and Back steps back one story', async ({
+    page,
+  }) => {
+    const next = relatedStories(whale)[0];
+    const nextStory = FULL_STORIES.find(
+      (article) => article.id === next.id,
+    )!;
+    const nextStart = nextStory.body.slice(0, 48);
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const reader = page.getByRole('dialog');
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      whale.title,
+    );
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      whaleStart,
+    );
+
+    await reader.locator(`[data-reader-next-story="${next.id}"]`).click();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      next.title,
+    );
+    await expect(reader.locator('[data-reader-loading]')).toHaveCount(0);
+    await expect(
+      reader.locator(`[data-reader-photo="${next.id}"]`),
+    ).toBeVisible();
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      nextStart,
+    );
+    await expect(reader.locator('[data-reader-body]')).not.toContainText(
+      whaleStart,
+    );
+
+    await page.goBack();
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      whale.title,
+    );
+    await expect(
+      reader.locator('[data-reader-photo="blue-whale"]'),
+    ).toBeVisible();
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      whaleStart,
+    );
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+});

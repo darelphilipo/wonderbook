@@ -50,7 +50,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 
 ### Step 1 — Right-Sized Chunk & Complexity Gate
 1. Resume any task in `In Progress` before picking from `## Queue`.
-2. Scope work to **one small, completable chunk** (< 15 minutes). Split oversized tasks into `T#a`, `T#b` in `TASKS.md`. Make the first file edit within 6 minutes: write the app part first and only then look at tests, never open a file twice, and in `e2e/explore.spec.ts` (15,000 lines) search for test names and read only those tests (run #527 read for 20 of its 22 minutes and saved almost nothing). Read only the files the task names plus the lesson file it needs (table in Step 2), never print all of `content/sources/` or every story, and save each finished part right away. If a task needs facts for many stories or cannot be met with the stories we have, do not keep searching: write what is missing in a `**Handoff:**` line in `TASKS.md` and split the task.
+2. Scope work to **one small, completable chunk** (< 15 minutes). Split oversized tasks into `T#a`, `T#b` in `TASKS.md`. Make the first file edit within 6 minutes: write the app part first and only then look at tests, never open a file twice, and search test files for test names and read only those tests (run #527 read for 20 of its 22 minutes and saved almost nothing). Read only the files the task names plus the lesson file it needs (table in Step 2), never print all of `content/sources/` or every story, and save each finished part right away. If a task needs facts for many stories or cannot be met with the stories we have, do not keep searching: write what is missing in a `**Handoff:**` line in `TASKS.md` and split the task.
 3. **Apply Pre-Flight Research:** If `.autopilot/research/<task-id>.md` exists, apply its **Concrete UX Tweaks** and strictly respect its **Out of Scope** list.
 4. **Complexity Gate (Auto-Pause for Gemini Planning):**
    - If the active task modifies the SQLite schema, adds a new Capacitor native plugin, touches > 5 core files, or has failed twice, **DO NOT write application code**. The number of files does not count for T-NEW, T-PREP and T-SFX tasks, or for a task whose text says its plan is approved. A run that only ran out of time does not count as failed: its work comes back up to two times, so finish that work.
@@ -61,7 +61,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 ### Step 2 — Implement & Test
 1. Implement the scoped chunk cleanly, reusing existing hooks, themes, and `src/i18n/en.json`.
 2. Add or update Playwright E2E tests in `e2e/` covering **both** `phone` (`390x844`) and `tablet` (`1024x768`) viewports.
-3. Keep `e2e/smoke.spec.ts` fast (< 45s) and avoid duplicating assertions across multiple spec files.
+3. Keep `e2e/smoke.spec.ts` fast (< 45s) and avoid duplicating assertions across multiple spec files. A new test goes in the file of its subject. The Explore tests are split by subject: `explore` (home part), `discovery`, `shelf-page`, `search`, `story`, `story-more` (photos, Keep exploring), `fact-card`, `picks`, `progress`, `quiz`, `trophies` and `days-old`. Never merge them again; a test file over 3,000 lines is split by subject in a task of its own.
 4. Follow `DESIGN_SYSTEM.md` sections 6 to 8 (type scale, one exit, button roles, tablet layout) for every UI change, and keep `e2e/design-rules.spec.ts` passing on both viewports.
 5. **Bug patterns we have hit (never repeat them):**
    **New look**
@@ -118,7 +118,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 
 ### Step 3 — Fast 3-Tier Testing Rule (Avoid Timeouts)
 - **Inside your coding loop:** Run `npm run build`, `npm run typecheck`, and **ONLY** the 1–2 targeted Playwright specs you added or edited (`npx playwright test e2e/<spec>.spec.ts`).
-- **Run tests by name, never whole big files:** always add `-g "<words from the test names>"` for the tests you added or edited plus the ones that cover the code you changed. Never run all of `explore.spec.ts`, `notebook.spec.ts`, `levels.spec.ts`, `parents.spec.ts` or `design-rules.spec.ts`, not even as a last check (run #321 spent 14 of its 22 minutes on that and timed out). After a failure, rerun only the failed tests with `--last-failed`. If a test command would take over 2 minutes, narrow it. As soon as the named tests, build and typecheck pass, update `TASKS.md` and finish: CI runs the full files later.
+- **Run tests by name, never whole big files:** always add `-g "<words from the test names>"` for the tests you added or edited plus the ones that cover the code you changed. Never run all of `explore.spec.ts`, `story.spec.ts`, `progress.spec.ts`, `notebook.spec.ts`, `levels.spec.ts`, `parents.spec.ts` or `design-rules.spec.ts`, not even as a last check (run #321 spent 14 of its 22 minutes on that and timed out). After a failure, rerun only the failed tests with `--last-failed`. If a test command would take over 2 minutes, narrow it. As soon as the named tests, build and typecheck pass, update `TASKS.md` and finish: CI runs the full files later.
 - **Do NOT run the full `npm run test:e2e` suite** inside the coding loop. CI runs `e2e/smoke.spec.ts` on every push and the full regression + APK build every 5th push.
 
 ### Step 4 — Graceful Time-Cap Handoff

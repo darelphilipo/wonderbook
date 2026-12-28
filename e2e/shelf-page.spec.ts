@@ -1,0 +1,1536 @@
+/* Shelf pages, My favorites, shelf rules and colors. */
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
+import { MIN_SHELF_STORIES, SHELVES } from '../src/content/shelves';
+import { format } from '../src/i18n';
+import { buildStorySearch, searchStoryIds } from '../src/content/storySearch';
+import {
+  FULL_STORIES,
+  computedToken,
+  copy,
+  normalizeCssColor,
+  reloadSettled,
+  seedKidMode,
+  showAllCards,
+  unlockParents,
+  seedSeenBadges,
+  goToTrophies,
+  pickShelf,
+} from './helpers';
+
+test.describe('WonderBook explore feature: shelf page', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('shelf page Back closes photo, story and page one level at a time while a badge waits (T-NEW7a)', async ({
+    page,
+  }) => {
+    const animals = FULL_STORIES.filter(
+      (article) => article.category === 'animals',
+    );
+    const readAnimal = animals[0];
+    const story = animals[1];
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, [readAnimal.id]);
+    await page.goto('/');
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+
+    await pickShelf(page, 'animals');
+    const shelfPage = page.locator('[data-shelf-page]');
+    await expect(shelfPage).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.animals,
+    );
+    await expect(shelfPage.locator('[data-shelf-read-count]')).toHaveText(
+      format(copy.explore.shelfReadCount, {
+        current: 1,
+        total: animals.length,
+      }),
+    );
+
+    await shelfPage.locator(`[data-article-open="${story.id}"]`).click();
+    const reader = page.getByRole('dialog', { name: story.title });
+    await expect(reader).toBeVisible();
+    await reader.locator('[data-reader-photo-open]').click();
+    const lightbox = page.locator('.overlay__panel--lightbox');
+    await expect(lightbox).toBeVisible();
+    await expect(badge).toBeVisible();
+
+    // First Back closes only the photo.
+    await page.goBack();
+    await expect(lightbox).toBeHidden();
+    await expect(reader).toBeVisible();
+    await expect(badge).toBeVisible();
+
+    // Second Back closes only the story and returns to the same shelf page.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(page.locator('[data-shelf-page]')).toBeVisible();
+    await expect(page.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.animals,
+    );
+    await expect(badge).toBeVisible();
+
+    // Third Back closes the shelf page and lands on the home part.
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('.shelf__cats')).toBeVisible();
+    await expect(badge).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+  });
+
+  test('shelf page opens at its top, keeps its place and returns home to its place (T-NEW7a)', async ({
+    page,
+  }) => {
+    await seedSeenBadges(page);
+    await page.goto('/');
+    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+    const homePlace = await page.evaluate(() => {
+      window.scrollTo(0, 360);
+      return window.scrollY;
+    });
+    expect(homePlace).toBeGreaterThan(0);
+
+    // Trigger the chip directly so Playwright never scrolls the home row.
+    await home
+      .locator('.shelf-cat[data-category="animals"]')
+      .evaluate((node) => (node as HTMLElement).click());
+    const shelfPage = page.locator('[data-shelf-page]');
+    await expect(shelfPage).toBeVisible();
+    await expect(page.locator('[data-shelf-page-title]')).toBeFocused();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+    // A story opened from the page returns to the same place on the page.
+    const animals = FULL_STORIES.filter(
+      (article) => article.category === 'animals',
+    );
+    const story = animals[animals.length - 1];
+    const storyCard = shelfPage.locator(`[data-article-open="${story.id}"]`);
+    await storyCard.scrollIntoViewIfNeeded();
+    const storyPlace = await page.evaluate(() => window.scrollY);
+    expect(storyPlace).toBeGreaterThan(100);
+    await storyCard.click();
+    const reader = page.getByRole('dialog', { name: story.title });
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelfPage).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(storyPlace);
+
+    // A tab switch keeps the page and its own place.
+    const pagePlace = await page.evaluate(() => {
+      window.scrollTo(0, 600);
+      return window.scrollY;
+    });
+    expect(pagePlace).toBeGreaterThan(100);
+    await page.locator('.tabbar [data-tab="notebook"]').click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(page.locator('[data-shelf-page]')).toBeVisible();
+    await expect(page.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.animals,
+    );
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(pagePlace);
+
+    // Back closes the page and restores the home part's separate place.
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(page.locator('.shelf__cats')).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(homePlace);
+  });
+
+  test('every home chip opens its own page with title, count, color and Back (T-NEW7a)', async ({
+    page,
+  }) => {
+    const animalStory = FULL_STORIES.find(
+      (article) => article.category === 'animals',
+    )!;
+    const historyStory = FULL_STORIES.find(
+      (article) => article.category === 'history',
+    )!;
+    const spaceStory = FULL_STORIES.find(
+      (article) => article.category === 'space',
+    )!;
+    const readIds = [animalStory.id, historyStory.id];
+    const favoriteIds = [animalStory.id, spaceStory.id];
+    await seedSeenBadges(page);
+    await page.addInitScript(
+      ({ reads, favorites }) => {
+        if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+        window.localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(reads),
+        );
+        window.localStorage.setItem(
+          'wonderbook.favorites.v1',
+          JSON.stringify(favorites),
+        );
+      },
+      { reads: readIds, favorites: favoriteIds },
+    );
+    await page.goto('/');
+
+    const cases = [
+      {
+        id: 'all',
+        title: copy.explore.allStories,
+        total: FULL_STORIES.length,
+        read: readIds.length,
+        plain: true,
+        category: null as string | null,
+      },
+      ...EXPLORE_CATEGORIES.map((category) => {
+        const stories = FULL_STORIES.filter(
+          (article) => article.category === category,
+        );
+        return {
+          id: category,
+          title: copy.explore.categories[category],
+          total: stories.length,
+          read: stories.filter((article) =>
+            readIds.includes(article.id),
+          ).length,
+          plain: false,
+          category: category as string | null,
+        };
+      }),
+      {
+        id: 'favorites',
+        title: copy.explore.favorites,
+        total: favoriteIds.length,
+        read: favoriteIds.filter((id) => readIds.includes(id)).length,
+        plain: true,
+        category: null as string | null,
+      },
+    ];
+
+    for (const entry of cases) {
+      const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+      const chip =
+        entry.id === 'favorites'
+          ? home.locator('.shelf__fav-filter')
+          : home.locator(`.shelf-cat[data-category="${entry.id}"]`);
+      await expect(chip).toBeVisible();
+      await chip.click();
+
+      const shelfPage = page.locator('[data-shelf-page]');
+      await expect(shelfPage).toBeVisible();
+      await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+        entry.title,
+      );
+      await expect(shelfPage.locator('[data-shelf-read-count]')).toHaveText(
+        format(copy.explore.shelfReadCount, {
+          current: entry.read,
+          total: entry.total,
+        }),
+      );
+      await expect(shelfPage.getByRole('searchbox')).toHaveCount(0);
+      await expect(shelfPage.locator('[data-shelf-results]')).toHaveText(
+        entry.total === 1
+          ? copy.explore.resultOne
+          : format(copy.explore.results, { count: entry.total }),
+      );
+
+      const expectedColor = await computedToken(
+        page,
+        entry.plain
+          ? '--bg-header'
+          : `--${SHELVES.find((shelf) => shelf.id === entry.id)!.colorToken}-dark`,
+      );
+      const topColor = await shelfPage
+        .locator('[data-shelf-page-top]')
+        .evaluate((node) => getComputedStyle(node).backgroundColor);
+      expect(normalizeCssColor(topColor)).toBe(
+        normalizeCssColor(expectedColor),
+      );
+
+      const cards = shelfPage.locator('[data-article-card]');
+      await expect(cards).toHaveCount(Math.min(entry.total, 24));
+      if (entry.category) {
+        const categories = await cards.evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute('data-category')),
+        );
+        expect(new Set(categories)).toEqual(new Set([entry.category]));
+      }
+      if (entry.id === 'favorites') {
+        for (const id of favoriteIds) {
+          await expect(
+            shelfPage.locator(`[data-article-card="${id}"]`),
+          ).toBeVisible();
+        }
+      }
+      if (entry.total > 24) {
+        await expect(shelfPage.locator('[data-show-more]')).toBeVisible();
+      }
+
+      const back = shelfPage.locator('[data-shelf-back]');
+      await expect(back).toHaveAttribute('aria-label', copy.explore.back);
+      const backBox = (await back.boundingBox())!;
+      expect(backBox.width).toBeGreaterThanOrEqual(56);
+      expect(backBox.height).toBeGreaterThanOrEqual(56);
+      await back.click();
+      await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+      await expect(page.locator('.shelf__cats')).toBeVisible();
+    }
+  });
+
+  test('Dinosaurs shelf opens all its stories and a dinosaur story on phone and tablet', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const dinoStories = FULL_STORIES.filter(
+      (article) => article.category === 'dinosaurs',
+    );
+    const dinoCount = dinoStories.length;
+    expect(dinoCount).toBeGreaterThan(0);
+    const dinoShelfLabel = format(copy.explore.shelfStories, {
+      total: dinoCount,
+    });
+    const dinoResultsLabel = format(copy.explore.results, {
+      count: dinoCount,
+    });
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const dinoChip = shelf.locator('.shelf-cat[data-category="dinosaurs"]');
+    await expect(dinoChip).toBeVisible();
+    await expect(
+      dinoChip.locator('.shelf-cat__label'),
+    ).toHaveText(copy.explore.categories.dinosaurs);
+    await expect(dinoChip.locator('.shelf-cat__count')).toHaveText(
+      dinoShelfLabel,
+    );
+
+    await dinoChip.click();
+    const dinoPage = page.locator('[data-shelf-page]');
+    await expect(dinoPage).toBeVisible();
+    await expect(dinoPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.dinosaurs,
+    );
+    await expect(dinoPage.locator('[data-shelf-read-count]')).toHaveText(
+      format(copy.explore.shelfReadCount, { current: 0, total: dinoCount }),
+    );
+    const dinoCards = dinoPage.locator(
+      '[data-article-card][data-category="dinosaurs"]',
+    );
+    await expect(dinoCards).toHaveCount(dinoCount);
+    await expect(
+      dinoPage.locator('[data-article-card="tyrannosaurus-rex"]'),
+    ).toBeVisible();
+
+    const rex = FULL_STORIES.find(
+      (article) => article.id === 'tyrannosaurus-rex',
+    )!;
+    await dinoPage
+      .locator('[data-article-card="tyrannosaurus-rex"] [data-article-open]')
+      .click();
+    const dialog = page.getByRole('dialog', { name: rex.title });
+    await expect(dialog).toBeVisible();
+    const rexHero = dialog.locator(
+      '[data-reader-photo="tyrannosaurus-rex"]',
+    );
+    await expect(rexHero).toBeVisible();
+    const rexAlt = rex.photoAlt ?? '';
+    expect(rexAlt.length).toBeGreaterThan(0);
+    await expect(rexHero).toHaveAttribute('alt', rexAlt);
+    expect(
+      await rexHero.evaluate((node) => {
+        const img = node as HTMLImageElement;
+        return img.complete && img.naturalWidth > 0;
+      }),
+    ).toBe(true);
+    await expect(dialog.locator('[data-reader-eyebrow]')).toHaveText(
+      copy.explore.categories.dinosaurs,
+    );
+
+    // T-PHOTO2a: when a model photo became the hero, the old skeleton waits
+    // first in the More photos strip, with its loaded thumbnail and caption.
+    const rexExtras = rex.more_photos ?? [];
+    if (rexExtras.length > 0) {
+      const strip = dialog.locator('[data-reader-more-photos]');
+      await expect(strip).toBeVisible();
+      const thumbs = strip.locator('[data-more-photo]');
+      await expect(thumbs).toHaveCount(rexExtras.length);
+      const skeleton =
+        rexExtras.find((photo) =>
+          /skeleton|bones/i.test(`${photo.alt} ${photo.caption}`),
+        ) ?? rexExtras[0];
+      const skeletonThumb = strip.locator(
+        `[data-more-photo="${skeleton.file}"]`,
+      );
+      await expect(skeletonThumb).toBeVisible();
+      await expect(skeletonThumb.locator('img')).toHaveAttribute(
+        'alt',
+        skeleton.alt,
+      );
+      expect(
+        await skeletonThumb.locator('img').evaluate((node) => {
+          const img = node as HTMLImageElement;
+          return img.complete && img.naturalWidth > 0;
+        }),
+      ).toBe(true);
+      await expect(
+        strip.locator('[data-more-photo-caption]').first(),
+      ).toHaveText(skeleton.caption);
+    }
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(dinoPage).toBeVisible();
+    await expect(dinoPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.dinosaurs,
+    );
+
+    // T-PHOTO2b: every dinosaur story that gained a model photo shows it as
+    // the hero and keeps its old skeleton first in More photos.
+    for (const modelId of [
+      'triceratops',
+      'stegosaurus',
+      'brachiosaurus',
+      'spinosaurus',
+      'quetzalcoatlus',
+      'megalodon',
+      'woolly-mammoth',
+      'saber-toothed-cat',
+    ]) {
+      const modelStory = FULL_STORIES.find(
+        (article) => article.id === modelId,
+      )!;
+      const skeletonExtra = modelStory.more_photos?.[0];
+      expect(skeletonExtra?.file).toBe(`${modelId}-2.webp`);
+      await dinoPage
+        .locator(`[data-article-card="${modelId}"] [data-article-open]`)
+        .click();
+      const modelDialog = page.getByRole('dialog', {
+        name: modelStory.title,
+      });
+      await expect(modelDialog).toBeVisible();
+      const modelHero = modelDialog.locator(
+        `[data-reader-photo="${modelId}"]`,
+      );
+      await expect(modelHero).toHaveAttribute('alt', modelStory.photoAlt ?? '');
+      expect(
+        await modelHero.evaluate((node) => {
+          const img = node as HTMLImageElement;
+          return img.complete && img.naturalWidth > 0;
+        }),
+      ).toBe(true);
+      const skeletonThumb = modelDialog.locator(
+        `[data-more-photo="${skeletonExtra!.file}"]`,
+      );
+      await expect(skeletonThumb.locator('img')).toHaveAttribute(
+        'alt',
+        skeletonExtra!.alt,
+      );
+      expect(
+        await skeletonThumb.locator('img').evaluate((node) => {
+          const img = node as HTMLImageElement;
+          return img.complete && img.naturalWidth > 0;
+        }),
+      ).toBe(true);
+      await expect(
+        modelDialog.locator('[data-more-photo-caption]').first(),
+      ).toHaveText(skeletonExtra!.caption);
+      await page.goBack();
+      await expect(modelDialog).toBeHidden();
+    }
+
+    // Back returns home, where search always looks across every story.
+    await dinoPage.locator('[data-shelf-back]').click();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+    const search = home.getByRole('searchbox');
+    await search.fill('dinosaur');
+    await expect(home.locator('[data-shelf-results]')).toHaveText(
+      dinoResultsLabel,
+    );
+    await expect(
+      home.locator('[data-article-card][data-category="dinosaurs"]'),
+    ).toHaveCount(dinoCount);
+    await search.fill('');
+  });
+
+  test('a shelf stays hidden below 10 stories and opens with chip, color and badge at 10 (T-CU1)', async ({
+    page,
+  }) => {
+    const earthStory = (index: number) => ({
+      id: `earth-${index}`,
+      category: 'earth',
+      title: `Earth story ${index}`,
+      hook: `A short hook for earth story ${index}.`,
+      photoAlt: 'A green forest in the morning',
+      body: `Earth story ${index} has a small fact about nature.`,
+      scholarBody: `Earth story ${index} has a small fact about nature and the world around us.`,
+      facts: [`Earth story ${index} is a nature test story.`],
+    });
+    const stories = Array.from(
+      { length: MIN_SHELF_STORIES - 1 },
+      (_, index) => earthStory(index),
+    );
+    await page.route('**/src/content/explore.ts*', async (route) => {
+      const response = await route.fetch();
+      const injected = stories.map((story) => JSON.stringify(story)).join(',\n');
+      // Only the test stories are on this shelf, however many ship today.
+      const body = (await response.text())
+        .replace(
+          'const STARTER_ARTICLES_BASE = [',
+          `const STARTER_ARTICLES_BASE = [\n${injected},`,
+        )
+        .replace(
+          'STARTER_PACK_ARTICLES.map(mapStarterPackArticle)',
+          "STARTER_PACK_ARTICLES.filter((item) => item.category !== 'earth').map(mapStarterPackArticle)",
+        );
+      expect(body).toContain("item.category !== 'earth'");
+      await route.fulfill({ response, body });
+    });
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale', 'earth-0']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.stars.v1',
+        JSON.stringify({ version: 1, stars: ['blue-whale', 'earth-0'] }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: {
+            'first-story': '2026-12-20',
+            'first-star': '2026-12-20',
+          },
+          celebrated: ['first-story', 'first-star'],
+        }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.level.v1',
+        JSON.stringify({ version: 2, highest: 5, celebrated: 5 }),
+      );
+    });
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    // 9 stories: still hidden from Explore, stamps and My Trophies.
+    await expect(shelf.locator('.shelf-cat[data-category="earth"]')).toHaveCount(0);
+    await expect(shelf.locator('[data-article-card^="earth-"]')).toHaveCount(0);
+    const savedBefore = await page.evaluate(() =>
+      ['wonderbook.read.v1', 'wonderbook.stars.v1', 'wonderbook.badges.v1', 'wonderbook.level.v1'].map(
+        (key) => window.localStorage.getItem(key),
+      ),
+    );
+
+    await goToTrophies(page);
+    const trophies = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(trophies).toBeVisible();
+    await expect(trophies.locator('[data-trophy-stat="stories"]')).toContainText('1');
+    await expect(trophies.locator('[data-trophy-stat="stars"]')).toContainText('1');
+    await expect(trophies.locator('[data-trophy-shelf="earth"]')).toHaveCount(0);
+    await expect(trophies.locator('[data-trophy-badge="earth-expert"]')).toHaveCount(0);
+    await expect(trophies.locator('[data-trophies-stamps-count]')).toContainText(
+      `1 of ${STARTER_ARTICLES.filter((item) => item.category !== 'earth').length} stamps`,
+    );
+    await trophies.locator('[data-trophies-stamps-see-all]').click();
+    const stamps = page.getByRole('dialog', { name: copy.trophies.stampsTitle });
+    await expect(stamps).toBeVisible();
+    await expect(stamps.locator('[data-stamp-shelf="earth"]')).toHaveCount(0);
+    await page.goBack();
+    await expect(stamps).toBeHidden();
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+
+    // Opening the shelf at 10 stories never wipes saved reads, stars, badges or levels.
+    stories.push(earthStory(MIN_SHELF_STORIES - 1));
+    await reloadSettled(page);
+    const shelfOpen = page.locator('[data-explore-shelf]');
+    const earthChip = shelfOpen.locator('.shelf-cat[data-category="earth"]');
+    await expect(earthChip).toBeVisible();
+    await expect(earthChip).toContainText(copy.explore.categories.earth);
+    await expect(earthChip.locator('[data-shelf-read-progress="earth"]')).toHaveText(
+      `1 of ${MIN_SHELF_STORIES}`,
+    );
+    await earthChip.click();
+    const earthCard = shelfOpen.locator('[data-article-card="earth-1"]');
+    await expect(earthCard).toBeVisible();
+    await expect(earthCard.locator('.shelf-card__badge')).toHaveText(
+      copy.explore.categories.earth,
+    );
+    const cardDark = await earthCard.evaluate((node) =>
+      getComputedStyle(node).getPropertyValue('--cat-dark').trim(),
+    );
+    expect(normalizeCssColor(cardDark)).toBe(
+      normalizeCssColor(await computedToken(page, '--jewel-earth-dark')),
+    );
+    const savedAfter = await page.evaluate(() =>
+      ['wonderbook.read.v1', 'wonderbook.stars.v1', 'wonderbook.badges.v1', 'wonderbook.level.v1'].map(
+        (key) => window.localStorage.getItem(key),
+      ),
+    );
+    expect(savedAfter).toEqual(savedBefore);
+
+    await goToTrophies(page);
+    const openTrophies = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(openTrophies).toBeVisible();
+    await expect(openTrophies.locator('[data-trophy-stat="stories"]')).toContainText('2');
+    await expect(openTrophies.locator('[data-trophy-stat="stars"]')).toContainText('2');
+    const earthRow = openTrophies.locator('[data-trophy-shelf="earth"]');
+    await expect(earthRow.locator('.trophies__shelf-name')).toHaveText(
+      copy.trophies.shelves.earth,
+    );
+    await expect(earthRow.locator('.trophies__shelf-count')).toHaveText(
+      `1 of ${MIN_SHELF_STORIES}`,
+    );
+    const earthBadge = openTrophies.locator('[data-trophy-badge="earth-expert"]');
+    await expect(earthBadge).toBeVisible();
+    await expect(
+      earthBadge.locator('[data-trophy-left="earth-expert"]'),
+    ).toContainText('9 more stories to go');
+  });
+
+  test('every shelf in shelves.ts has its words, examples and its own Expert badge icon (T-CU1)', async ({
+    page,
+  }) => {
+    for (const shelf of SHELVES) {
+      expect(shelf.icon.length).toBeGreaterThan(0);
+      expect(copy.explore.categories[shelf.labelKey]).toBeTruthy();
+      expect(copy.trophies.shelves[shelf.id]).toBeTruthy();
+      const example = copy.explore.factCardPlaceholders[shelf.id];
+      expect(example?.name.trim().length).toBeGreaterThan(0);
+      expect(example?.habitat.trim().length).toBeGreaterThan(0);
+      expect(example?.fact.trim().length).toBeGreaterThan(0);
+      const badge = copy.progress.badges[`${shelf.id}-expert`];
+      expect(badge?.title.length).toBeGreaterThan(0);
+      expect(badge?.hint.length).toBeGreaterThan(0);
+      expect(badge?.praise.length).toBeGreaterThan(0);
+      expect(badge?.unitOne.length).toBeGreaterThan(0);
+      expect(badge?.unitMany.length).toBeGreaterThan(0);
+      const shelfReason =
+        copy.explore.trail.reasons.shelfReason[shelf.id];
+      expect(shelfReason.length).toBeGreaterThan(0);
+      expect(shelfReason).not.toContain('—');
+    }
+    expect(copy.explore.trail.reasons.shelfReason.animals).toBe('More animals');
+    expect(copy.explore.trail.reasons.shelfReason.body).toBe(
+      'More about your body',
+    );
+    expect(new Set(SHELVES.map((shelf) => shelf.icon)).size).toBe(
+      SHELVES.length,
+    );
+
+    // Every shelf Expert badge has its own icon, never shared with another badge.
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.badges.v1')) return;
+      const earned = Object.fromEntries(
+        ids.map((id) => [id, '2026-12-20']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({ version: 1, earned, celebrated: ids }),
+      );
+    }, SHELVES.map((shelf) => `${shelf.id}-expert`));
+    await page.goto('/');
+    await goToTrophies(page);
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    const icons: string[] = [];
+    for (const shelf of SHELVES) {
+      const medallion = dialog.locator(
+        `[data-trophy-medallion="${shelf.id}-expert"]`,
+      );
+      await expect(medallion).toBeVisible();
+      icons.push(await medallion.evaluate((node) => node.innerHTML));
+    }
+    expect(new Set(icons).size).toBe(icons.length);
+  });
+
+  test('My favorites chip stays last on phones until a start with a saved heart (T-KID1)', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+    const rowIds = (scope: Locator) =>
+      scope
+        .locator('.shelf__cats .shelf-cat, .shelf__cats .shelf__fav-filter')
+        .evaluateAll((nodes) =>
+          nodes.map(
+            (node) => node.getAttribute('data-category') ?? 'favorites',
+          ),
+        );
+
+    const shelf = page.locator('[data-explore-shelf]');
+    if (testInfo.project.name === 'phone') {
+      expect(await rowIds(shelf)).toEqual([
+        'all',
+        ...EXPLORE_CATEGORIES,
+        'favorites',
+      ]);
+      // Saving a first heart keeps the same row for this app start.
+      await shelf.locator('[data-favorite-toggle="blue-whale"]').click();
+      expect(await rowIds(shelf)).toEqual([
+        'all',
+        ...EXPLORE_CATEGORIES,
+        'favorites',
+      ]);
+      // The next app start puts My favorites right after All.
+      await reloadSettled(page);
+      const reloaded = page.locator('[data-explore-shelf]');
+      expect(await rowIds(reloaded)).toEqual([
+        'all',
+        'favorites',
+        ...EXPLORE_CATEGORIES,
+      ]);
+      const allBox = (await reloaded
+        .locator('.shelf__cats [data-category="all"]')
+        .boundingBox())!;
+      const favBox = (await reloaded
+        .locator('.shelf__cats .shelf__fav-filter')
+        .boundingBox())!;
+      const animalsBox = (await reloaded
+        .locator('.shelf__cats [data-category="animals"]')
+        .boundingBox())!;
+      expect(Math.abs(favBox.y - allBox.y)).toBeLessThanOrEqual(1);
+      expect(favBox.x).toBeGreaterThanOrEqual(allBox.x + allBox.width);
+      expect(favBox.x + favBox.width).toBeLessThanOrEqual(animalsBox.x);
+    } else {
+      // Tablets keep My favorites beside search, not in the shelf row.
+      expect(await rowIds(shelf)).toEqual(['all', ...EXPLORE_CATEGORIES]);
+      await expect(
+        shelf.locator('.shelf__search-row .shelf__fav-filter'),
+      ).toHaveCount(1);
+      await shelf.locator('[data-favorite-toggle="blue-whale"]').click();
+      await reloadSettled(page);
+      const reloaded = page.locator('[data-explore-shelf]');
+      await expect(
+        reloaded.locator('.shelf__search-row .shelf__fav-filter'),
+      ).toHaveCount(1);
+      await expect(
+        reloaded.locator('.shelf__search-row .shelf__fav-count'),
+      ).toHaveText('1');
+    }
+  });
+
+  test('favorites use the same heart on cards, filter and reader', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const cardHeart = shelf.locator(
+      '[data-favorite-toggle="blue-whale"] svg',
+    );
+    const filterHeart = shelf.locator('.shelf__fav-filter svg');
+    await expect(cardHeart).toBeVisible();
+    await expect(filterHeart).toBeVisible();
+    const pathMarkup = (locator: typeof cardHeart) =>
+      locator.evaluate((node) => node.innerHTML);
+    expect(await pathMarkup(filterHeart)).toBe(await pathMarkup(cardHeart));
+
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const dialog = page.getByRole('dialog');
+    const readerHeart = dialog.locator('[data-reader-favorite] svg');
+    await expect(readerHeart).toBeVisible();
+    expect(await pathMarkup(readerHeart)).toBe(await pathMarkup(cardHeart));
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('My favorites shows every saved story on its own page, whatever shelf was opened', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+    const shelfPage = page.locator('[data-shelf-page]');
+    const favorites = home.locator('.shelf__fav-filter');
+    const historyChip = home.locator('.shelf-cat[data-category="history"]');
+    const animalsChip = home.locator('.shelf-cat[data-category="animals"]');
+    const blueWhale = shelfPage.locator('[data-article-card="blue-whale"]');
+
+    // A kid hearts Blue Whale, then walks over to the History shelf page.
+    await home.locator('[data-favorite-toggle="blue-whale"]').click();
+    await expect(
+      home.locator('[data-favorite-toggle="blue-whale"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await historyChip.click();
+    await expect(shelfPage).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.history,
+    );
+    await expect(blueWhale).toHaveCount(0);
+
+    // T-FIX21: My favorites is its own page and shows every saved story.
+    await shelfPage.locator('[data-shelf-back]').click();
+    await expect(home).toBeVisible();
+    await favorites.click();
+    await expect(shelfPage).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.favorites,
+    );
+    await expect(blueWhale).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-empty]')).toHaveCount(0);
+    await expect(shelfPage.locator('[data-shelf-results]')).toHaveText(
+      copy.explore.resultOne,
+    );
+
+    // Opening a shelf page shows that shelf's full list; home chips stay quiet.
+    await shelfPage.locator('[data-shelf-back]').click();
+    await expect(home).toBeVisible();
+    await expect(
+      home.locator('.shelf__cats [aria-pressed], .shelf__cats [data-active]'),
+    ).toHaveCount(0);
+    await animalsChip.click();
+    await expect(shelfPage).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.animals,
+    );
+    await expect(blueWhale).toBeVisible();
+    await expect(
+      shelfPage.locator(`[data-article-card="${FULL_STORIES[0].id}"]`),
+    ).toHaveCount(1);
+  });
+
+  test('subject chips keep quiet edges with read progress pills and open their shelf page', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+    const quietChip = home.locator('.shelf-cat[data-category="space"]');
+    await expect(
+      home.locator('.shelf__cats [aria-pressed], .shelf__cats [data-active]'),
+    ).toHaveCount(0);
+
+    const readChip = (selector: string) =>
+      page.locator(selector).evaluate((node) => {
+        const style = getComputedStyle(node);
+        const badge = node.querySelector('.shelf-cat__count')!;
+        const label = node.querySelector('.shelf-cat__label')!;
+        const mark = node.querySelector('.shelf-cat__mark')!;
+        const badgeStyle = getComputedStyle(badge);
+        const chip = node.getBoundingClientRect();
+        const badgeBox = badge.getBoundingClientRect();
+        const labelBox = label.getBoundingClientRect();
+        const markBox = mark.getBoundingClientRect();
+        return {
+          borderWidth: style.borderTopWidth,
+          borderColor: style.borderTopColor,
+          badgeText: badge.textContent?.trim() ?? '',
+          badgeFontSize: parseFloat(badgeStyle.fontSize),
+          badgePadding: parseFloat(badgeStyle.paddingRight),
+          badgeHeight: badgeBox.height,
+          badgeWidth: badgeBox.width,
+          badgeWhiteSpace: badgeStyle.whiteSpace,
+          // Progress stacks under the label, left aligned beside the medallion.
+          gapFromLabel: badgeBox.top - labelBox.bottom,
+          leftAlign: Math.abs(badgeBox.left - labelBox.left),
+          insideChip:
+            badgeBox.left >= chip.left - 0.5 &&
+            badgeBox.right <= chip.right + 0.5,
+          clearOfMark: badgeBox.left >= markBox.right - 1,
+        };
+      });
+
+    const active = await readChip('.shelf-cat[data-category="all"]');
+    const quiet = await readChip('.shelf-cat[data-category="space"]');
+
+    // T-NEW7a: every home chip has the same quiet 1.5px edge, never a picked one.
+    // Chromium floors fractional border widths, so a 1.5px quiet edge computes to 1px.
+    for (const chip of [active, quiet]) {
+      expect(parseFloat(chip.borderWidth)).toBeGreaterThanOrEqual(1);
+      expect(parseFloat(chip.borderWidth)).toBeLessThan(2);
+    }
+    expect(active.borderColor).toBe(quiet.borderColor);
+
+    // Fresh local data shows each shelf's size with no zeros.
+    expect(active.badgeText).toBe(`${FULL_STORIES.length} stories`);
+    expect(quiet.badgeText).toBe(
+      `${
+        FULL_STORIES.filter((article) => article.category === 'space')
+          .length
+      } stories`,
+    );
+
+    for (const chip of [active, quiet]) {
+      // Progress pills stay readable (14px floor), one line, under the label.
+      expect(chip.badgeText).toMatch(/^\d+ stories$/);
+      expect(chip.badgeFontSize).toBeGreaterThanOrEqual(14);
+      expect(chip.badgeWhiteSpace).toBe('nowrap');
+      expect(chip.badgePadding).toBeLessThanOrEqual(7.5);
+      expect(chip.badgeHeight).toBeLessThanOrEqual(26);
+      // 90px leaves room for a wider fallback font before Atkinson swaps in.
+      expect(chip.badgeWidth).toBeLessThanOrEqual(90);
+      expect(chip.gapFromLabel).toBeGreaterThanOrEqual(-1);
+      expect(chip.gapFromLabel).toBeLessThanOrEqual(4);
+      expect(chip.leftAlign).toBeLessThanOrEqual(1);
+      expect(chip.insideChip).toBe(true);
+      expect(chip.clearOfMark).toBe(true);
+    }
+
+    // Tapping Space opens its page in the Space color with its title and count.
+    await quietChip.click();
+    const spacePage = page.locator('[data-shelf-page]');
+    await expect(spacePage).toBeVisible();
+    await expect(spacePage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.space,
+    );
+    const spaceTotal = FULL_STORIES.filter(
+      (article) => article.category === 'space',
+    ).length;
+    await expect(spacePage.locator('[data-shelf-read-count]')).toHaveText(
+      format(copy.explore.shelfReadCount, { current: 0, total: spaceTotal }),
+    );
+    const spaceToken = SHELVES.find((shelf) => shelf.id === 'space')!.colorToken;
+    const expectedTop = await computedToken(page, `--${spaceToken}-dark`);
+    const topColor = await spacePage
+      .locator('[data-shelf-page-top]')
+      .evaluate((node) => getComputedStyle(node).backgroundColor);
+    expect(normalizeCssColor(topColor)).toBe(normalizeCssColor(expectedTop));
+    await expect(spacePage.locator('.shelf__cats')).toHaveCount(0);
+
+    // A story still opens a Back-aware reader and Back returns to the page.
+    await spacePage.locator('[data-article-open="saturn-rings"]').click();
+    const dialog = page.getByRole('dialog', {
+      name: FULL_STORIES.find((article) => article.id === 'saturn-rings')!
+        .title,
+    });
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(spacePage).toBeVisible();
+    await expect(spacePage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.space,
+    );
+  });
+
+  test('shelf chips stay quiet and open their own page with no lingering picked tint', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+    const chips = home.locator('.shelf-cat');
+    await expect(chips).toHaveCount(EXPLORE_CATEGORIES.length + 1);
+
+    type ChipStyle = {
+      category: string | null;
+      active: string | null;
+      background: string;
+      border: string;
+      transition: string;
+    };
+    const readChips = () =>
+      chips.evaluateAll((nodes): ChipStyle[] =>
+        nodes.map((node) => {
+          const style = getComputedStyle(node);
+          return {
+            category: node.getAttribute('data-category'),
+            active: node.getAttribute('data-active'),
+            background: style.backgroundColor,
+            border: style.borderTopColor,
+            transition: style.transitionProperty,
+          };
+        }),
+      );
+
+    const before = await readChips();
+    const idle = before.find((chip) => chip.category === 'space')!;
+    for (const chip of before) {
+      // Only the press animates; every home chip shares the same quiet look.
+      expect(chip.transition).toBe('transform');
+      expect(chip.active).toBeNull();
+      expect(chip.background).toBe(idle.background);
+      expect(chip.border).toBe(idle.border);
+    }
+    await expect(chips.locator('[aria-pressed]')).toHaveCount(0);
+
+    // Tap Space: its page opens on the very next frame with the Space color.
+    const opened = await page.evaluate((): Promise<{
+      pageVisible: boolean;
+      title: string;
+      top: string;
+      chips: number;
+    }> => {
+      const target = document.querySelector(
+        '.shelf-cat[data-category="space"]',
+      ) as HTMLElement | null;
+      if (!target) throw new Error('Space shelf chip missing');
+      target.click();
+      return new Promise((resolve) => {
+        requestAnimationFrame(() => {
+          const pageNode = document.querySelector<HTMLElement>(
+            '[data-shelf-page]',
+          );
+          resolve({
+            pageVisible: !!pageNode,
+            title:
+              pageNode
+                ?.querySelector('[data-shelf-page-title]')
+                ?.textContent?.trim() ?? '',
+            top: pageNode
+              ? getComputedStyle(
+                  pageNode.querySelector<HTMLElement>('[data-shelf-page-top]')!,
+                ).backgroundColor
+              : '',
+            chips: document.querySelectorAll('.shelf__cats .shelf-cat').length,
+          });
+        });
+      });
+    });
+    expect(opened.pageVisible).toBe(true);
+    expect(opened.title).toBe(copy.explore.categories.space);
+    expect(opened.chips).toBe(0);
+    const spaceToken = SHELVES.find((shelf) => shelf.id === 'space')!.colorToken;
+    const expectedTop = await computedToken(page, `--${spaceToken}-dark`);
+    expect(normalizeCssColor(opened.top)).toBe(normalizeCssColor(expectedTop));
+
+    // Back returns home with every chip still in its quiet resting look.
+    await page.locator('[data-shelf-back]').click();
+    await expect(home).toBeVisible();
+    const after = await readChips();
+    expect(after).toEqual(before);
+  });
+
+  test('Explore keeps its shelf page, My favorites and search words across a Notebook switch and reset opens on All (T-FIX49)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+    const shelfPage = page.locator('[data-shelf-page]');
+    const notebookTab = page.locator('.tabbar [data-tab="notebook"]');
+    const exploreTab = page.locator('.tabbar [data-tab="explore"]');
+    const spaceStories = FULL_STORIES.filter(
+      (article) => article.category === 'space',
+    );
+    const waterCount = searchStoryIds(
+      buildStorySearch(FULL_STORIES, (article) => article.body),
+      'water',
+    ).length;
+    expect(waterCount).toBeGreaterThan(0);
+    const scrollToEnd = () =>
+      page.evaluate(() => {
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        return window.scrollY;
+      });
+
+    // Open Space, scroll down, switch to Notebook and back: the page stays
+    // open with its title and lands at the same scroll place.
+    const spaceChip = home.locator('.shelf__cats [data-category="space"]');
+    await spaceChip.click();
+    await expect(shelfPage).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.space,
+    );
+    await expect(shelfPage.locator('[data-article-card]')).toHaveCount(
+      spaceStories.length,
+    );
+    const spaceScroll = await scrollToEnd();
+    expect(spaceScroll).toBeGreaterThan(0);
+    await notebookTab.click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await exploreTab.click();
+    await expect(shelfPage).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.space,
+    );
+    const restoredSpaceCategories = await shelfPage
+      .locator('[data-article-card]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-category')),
+      );
+    expect(restoredSpaceCategories).toHaveLength(spaceStories.length);
+    expect(new Set(restoredSpaceCategories)).toEqual(new Set(['space']));
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(spaceScroll);
+
+    // Back from the page returns home, then My favorites opens its own page
+    // and comes back after a Notebook switch too.
+    await shelfPage.locator('[data-shelf-back]').click();
+    await expect(home).toBeVisible();
+    await home.locator('[data-favorite-toggle]').first().click();
+    const favoritesFilter = home.locator('.shelf__fav-filter');
+    await favoritesFilter.click();
+    await expect(shelfPage).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.favorites,
+    );
+    await expect(shelfPage.locator('[data-article-card]')).toHaveCount(1);
+    await notebookTab.click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await exploreTab.click();
+    await expect(shelfPage).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.favorites,
+    );
+    await expect(shelfPage.locator('[data-article-card]')).toHaveCount(1);
+    await shelfPage.locator('[data-shelf-back]').click();
+    await expect(home).toBeVisible();
+
+    // Search words on home come back with the full result list and scroll place.
+    const search = home.getByRole('searchbox');
+    await search.fill('water');
+    await expect(home.locator('[data-shelf-results]')).toHaveText(
+      format(copy.explore.results, { count: waterCount }),
+    );
+    // T-FIX53: fact-only matches swap their hook for a matching sentence
+    // after the index loads; wait for that layout before reading the scroll.
+    await expect(home.locator('[data-search-match]').first()).toBeVisible();
+    await showAllCards(home);
+    await expect(home.locator('[data-article-card]')).toHaveCount(waterCount);
+    const searchScroll = await scrollToEnd();
+    expect(searchScroll).toBeGreaterThan(0);
+    await notebookTab.click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await exploreTab.click();
+    await expect(home).toBeVisible();
+    await expect(home.getByRole('searchbox')).toHaveValue('water');
+    await expect(home.locator('[data-article-card]')).toHaveCount(waterCount);
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(searchScroll);
+
+    // A local reset forgets every remembered filter and opens on the home
+    // part with no picked chip.
+    await unlockParents(page);
+    await page.locator('[data-parents-reset-button]').click();
+    await page.locator('[data-parents-reset-confirm-button]').click();
+    await expect(page.locator('[data-parent-setup]')).toBeVisible();
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await expect(home).toBeVisible();
+    await expect(shelfPage).toHaveCount(0);
+    await expect(
+      home.locator('.shelf__cats [aria-pressed], .shelf__cats [data-active]'),
+    ).toHaveCount(0);
+    await expect(home.getByRole('searchbox')).toHaveValue('');
+    await expect(home.locator('[data-article-card]')).toHaveCount(
+      Math.min(24, FULL_STORIES.length),
+    );
+    await expect(home.locator('[data-show-more]')).toBeVisible();
+  });
+
+  test('phone Explore keeps its shelf page place on return and Picked for you uses the shared row fade (T-POLISH20b)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+    const row = home.locator('.shelf__cats');
+    const dino = row.locator('[data-category="dinosaurs"]');
+
+    // Picked for you hides its scroll bar and shows the same edge fade as the
+    // shelf row, only at edges that still have cards past them.
+    const trail = home.locator('[data-picked-for-you]');
+    await expect(trail).toBeVisible();
+    const trailList = trail.locator('.shelf-trail__list');
+    const trailWrap = trail.locator('.shelf-trail__wrap');
+    expect(
+      await trailList.evaluate((node) => getComputedStyle(node).scrollbarWidth),
+    ).toBe('none');
+    await expect(trailWrap).toHaveAttribute('data-fade-left', 'false');
+    await expect(trailWrap).toHaveAttribute('data-fade-right', 'true');
+    // T-NEW5: compact trail cards leave only two snap stops, so turn snap off
+    // just for this middle-position check that both edges can fade at once.
+    await trailList.evaluate((node) => {
+      node.style.scrollSnapType = 'none';
+      node.scrollLeft = (node.scrollWidth - node.clientWidth) / 2;
+    });
+    await expect(trailWrap).toHaveAttribute('data-fade-left', 'true');
+    await expect(trailWrap).toHaveAttribute('data-fade-right', 'true');
+    await trailList.evaluate((node) => {
+      node.style.scrollSnapType = '';
+      node.scrollLeft = 0;
+    });
+    await expect(trailWrap).toHaveAttribute('data-fade-left', 'false');
+
+    // Remember the home place, then open Dinosaurs from the chip row.
+    const homePlace = await page.evaluate(() => {
+      window.scrollTo(0, 300);
+      return window.scrollY;
+    });
+    expect(homePlace).toBe(300);
+    const dinoCount = FULL_STORIES.filter(
+      (article) => article.category === 'dinosaurs',
+    ).length;
+    await dino.evaluate((node) => (node as HTMLElement).click());
+    const shelfPage = page.locator('[data-shelf-page]');
+    await expect(shelfPage).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.dinosaurs,
+    );
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toBeFocused();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(shelfPage.locator('[data-article-card]')).toHaveCount(dinoCount);
+
+    // Scroll the page down, switch tabs and come back to the same page place.
+    const scrollPlace = await page.evaluate(() => {
+      window.scrollTo(
+        0,
+        Math.min(420, document.documentElement.scrollHeight - window.innerHeight),
+      );
+      return window.scrollY;
+    });
+    expect(scrollPlace).toBe(420);
+    await page.locator('.tabbar [data-tab="notebook"]').click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(shelfPage).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.categories.dinosaurs,
+    );
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(scrollPlace);
+    await expect(shelfPage.locator('[data-article-card]')).toHaveCount(dinoCount);
+
+    // Back returns to the separate home place, not the shelf page place.
+    await shelfPage.locator('[data-shelf-back]').click();
+    await expect(shelfPage).toHaveCount(0);
+    await expect(home).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(homePlace);
+  });
+
+  test('every shelf chip opens its own page at the top and a Space Expert jump opens Space at 390 and 360 (T-POLISH25)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone chip row only');
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.favorites.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    const titleFor = (category: string) =>
+      category === 'all'
+        ? copy.explore.allStories
+        : copy.explore.categories[category as keyof typeof copy.explore.categories];
+    for (const size of [
+      { width: 390, height: 844 },
+      { width: 360, height: 740 },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto('/');
+      const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+      const row = home.locator('.shelf__cats');
+      await expect(row).toBeVisible();
+
+      // The chip row no longer snaps, while Picked for you keeps its snap.
+      await expect
+        .poll(() =>
+          row.evaluate((node) => getComputedStyle(node).scrollSnapType),
+        )
+        .toBe('none');
+      await expect
+        .poll(() =>
+          home
+            .locator('.shelf-trail__list')
+            .evaluate((node) => getComputedStyle(node).scrollSnapType),
+        )
+        .toBe('x mandatory');
+
+      // Every chip opens its own page at the top, with its name at the top
+      // and the title focused, then Back returns to the home row.
+      for (const category of ['all', ...EXPLORE_CATEGORIES]) {
+        await row
+          .locator(`[data-category="${category}"]`)
+          .evaluate((node) => (node as HTMLElement).click());
+        const shelfPage = page.locator('[data-shelf-page]');
+        await expect(shelfPage).toBeVisible();
+        await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+          titleFor(category),
+        );
+        await expect(shelfPage.locator('[data-shelf-page-title]')).toBeFocused();
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+        await shelfPage.locator('[data-shelf-back]').click();
+        await expect(shelfPage).toHaveCount(0);
+        await expect(home).toBeVisible();
+      }
+
+      // Space Expert in My Trophies opens the Space shelf page at the top.
+      await goToTrophies(page);
+      const trophies = page.getByRole('dialog', { name: copy.trophies.title });
+      await expect(trophies).toBeVisible();
+      await trophies.locator('[data-trophy-open="space-expert"]').click();
+      const spacePage = page.locator('[data-shelf-page]');
+      await expect(spacePage).toBeVisible();
+      await expect(spacePage.locator('[data-shelf-page-title]')).toHaveText(
+        copy.explore.categories.space,
+      );
+      await expect
+        .poll(() => page.evaluate(() => window.scrollY))
+        .toBe(0);
+      await expect(spacePage.locator('[data-article-card]').first()).toBeVisible();
+      await spacePage.locator('[data-shelf-back]').click();
+      await expect(spacePage).toHaveCount(0);
+      await expect(home).toBeVisible();
+    }
+  });
+
+  test('My favorites opens its own page and stays open after a tab switch at 390 and 360 (T-FIX63)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone chip row only');
+    for (const size of [
+      { width: 390, height: 844 },
+      { width: 360, height: 740 },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto('/');
+      const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+      const favorites = home.locator('.shelf__cats .shelf__fav-filter');
+      await expect(favorites).toBeVisible();
+      // No home shelf chip looks picked any more.
+      await expect(
+        home.locator('.shelf__cats [aria-pressed], .shelf__cats [data-active]'),
+      ).toHaveCount(0);
+
+      // Trigger the chip directly so Playwright never scrolls the row for us.
+      await favorites.evaluate((node) => (node as HTMLElement).click());
+      const shelfPage = page.locator('[data-shelf-page]');
+      await expect(shelfPage).toBeVisible();
+      await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+        copy.explore.favorites,
+      );
+      await expect(shelfPage.locator('[data-shelf-page-title]')).toBeFocused();
+      await expect(shelfPage.locator('[data-shelf-empty]')).toBeVisible();
+      await expect(shelfPage.locator('[data-shelf-empty-note]')).toHaveText(
+        copy.explore.favoritesEmpty,
+      );
+
+      // Coming back from another tab keeps My favorites open.
+      await page.locator('.tabbar [data-tab="notebook"]').click();
+      await expect(page.locator('[data-notebook]')).toBeVisible();
+      await page.locator('.tabbar [data-tab="explore"]').click();
+      await expect(shelfPage).toBeVisible();
+      await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+        copy.explore.favorites,
+      );
+
+      // Back returns home where no chip is picked.
+      await shelfPage.locator('[data-shelf-back]').click();
+      await expect(shelfPage).toHaveCount(0);
+      await expect(home).toBeVisible();
+      await expect(
+        home.locator('.shelf__cats [aria-pressed], .shelf__cats [data-active]'),
+      ).toHaveCount(0);
+    }
+  });
+});
+
+test.describe('Explore card glide', () => {
+  // The rest of the suite runs with reduced motion; this one checks the glide.
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('un-hearting a story in My favorites glides its card away', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.favorites.v1',
+        JSON.stringify(['blue-whale', 'great-white-shark']),
+      );
+    });
+    await page.goto('/');
+
+    const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
+    const favorites = home.locator('.shelf__fav-filter');
+    await favorites.click();
+    const shelfPage = page.locator('[data-shelf-page]');
+    await expect(shelfPage).toBeVisible();
+    await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+      copy.explore.favorites,
+    );
+
+    const whaleCard = shelfPage.locator('[data-article-card="blue-whale"]');
+    const sharkCard = shelfPage.locator(
+      '[data-article-card="great-white-shark"]',
+    );
+    await expect(whaleCard).toHaveCount(1);
+    await expect(sharkCard).toHaveCount(1);
+
+    await shelfPage.locator('[data-favorite-toggle="blue-whale"]').click();
+    // AutoAnimate keeps the card mounted for the ~220ms fade, then removes it.
+    await expect(whaleCard).toHaveCount(0);
+    await expect(sharkCard).toHaveCount(1);
+
+    const saved = await page.evaluate(() =>
+      JSON.parse(
+        window.localStorage.getItem('wonderbook.favorites.v1') ?? '[]',
+      ),
+    );
+    expect(saved).toEqual(['great-white-shark']);
+  });
+
+  test('the story stamp lands with one short press-down move when motion is on', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog');
+    await expect(reader).toBeVisible();
+    const readIt = reader.locator('[data-reader-read-it]');
+    await readIt.scrollIntoViewIfNeeded();
+    await readIt.locator('[data-read-it]').click();
+    const stamp = readIt.locator('[data-read-it-stamp="blue-whale"]');
+    await expect(stamp).toBeVisible();
+    const motion = await stamp.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        name: style.animationName,
+        duration: parseFloat(style.animationDuration),
+      };
+    });
+    expect(motion.name).toBe('reader-stamp-land');
+    expect(motion.duration).toBeGreaterThan(0.1);
+    expect(motion.duration).toBeLessThanOrEqual(0.6);
+  });
+});
+
+type ShelfColors = Record<string, { light: string; dark: string; lip: string }>;
+
+/** Every shelf's colors, read from its token so a new color needs no new test. */
+async function readShelfColors(page: Page): Promise<ShelfColors> {
+  const colors: ShelfColors = {};
+  const tokens = [['all', 'jewel-dino'], ...SHELVES.map((shelf) => [shelf.id, shelf.colorToken])];
+  for (const [id, token] of tokens) {
+    colors[id] = {
+      light: await computedToken(page, `--${token}-light`),
+      dark: await computedToken(page, `--${token}-dark`),
+      lip: await computedToken(page, `--${token}-lip`),
+    };
+  }
+  return colors;
+}
+
+test.describe('Shelf colors come from the shelf list', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('chips, cards, trail cards and reader badges keep their shelf colors', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const SHELF_COLORS = await readShelfColors(page);
+    const usedColors = Object.values(SHELF_COLORS).map((color) => color.dark);
+    // `All` shares the Dinosaurs color, every other shelf has its own.
+    expect(new Set(usedColors).size).toBe(usedColors.length - 1);
+    const shelf = page.locator('[data-explore-shelf]');
+
+    for (const category of ['all', ...EXPLORE_CATEGORIES]) {
+      const tile = shelf.locator(
+        `.shelf-cat[data-category="${category}"]`,
+      );
+      await expect(tile).toBeVisible();
+      const colors = await tile.evaluate((node) => {
+        const count = getComputedStyle(
+          node.querySelector('.shelf-cat__count')!,
+        );
+        const mark = getComputedStyle(
+          node.querySelector('.shelf-cat__mark')!,
+        );
+        return { count: count.color, medallion: mark.backgroundColor };
+      });
+      const expected = SHELF_COLORS[category];
+      expect(normalizeCssColor(colors.count), `${category} chip count`).toBe(
+        normalizeCssColor(expected.lip),
+      );
+      expect(colors.medallion, `${category} chip medallion`).toContain(
+        expected.dark,
+      );
+    }
+
+    for (const category of EXPLORE_CATEGORIES) {
+      const card = shelf
+        .locator(`[data-article-card][data-category="${category}"]`)
+        .first();
+      await expect(card).toBeVisible();
+      const badge = await card.locator('.shelf-card__badge').evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { color: style.color, background: style.backgroundColor };
+      });
+      expect(normalizeCssColor(badge.background), `${category} card badge`).toBe(
+        normalizeCssColor(SHELF_COLORS[category].dark),
+      );
+      expect(normalizeCssColor(badge.color), `${category} card badge ink`).toBe(
+        normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
+      );
+    }
+
+    // Heart a story so Picked for you appears with its shelf badge.
+    const heartStory = FULL_STORIES.find(
+      (article) => article.category === 'space',
+    )!;
+    await shelf
+      .locator(`[data-favorite-toggle="${heartStory.id}"]`)
+      .click();
+    const trail = shelf.locator('[data-picked-for-you]');
+    await expect(trail).toBeVisible();
+    const trailCard = trail.locator('[data-trail-card]').first();
+    const trailCategory = (await trailCard.getAttribute('data-category'))!;
+    const trailBadge = await trailCard
+      .locator('.shelf-trail-card__badge')
+      .evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { color: style.color, background: style.backgroundColor };
+      });
+    expect(normalizeCssColor(trailBadge.background), 'trail card badge').toBe(
+      normalizeCssColor(SHELF_COLORS[trailCategory].dark),
+    );
+    expect(normalizeCssColor(trailBadge.color), 'trail card badge ink').toBe(
+      normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
+    );
+
+    // Reader eyebrow and Keep exploring badges keep their shelf colors.
+    await shelf.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: 'Blue Whale' });
+    await expect(reader).toBeVisible();
+    const eyebrow = reader.locator('[data-reader-eyebrow]');
+    expect(await eyebrow.getAttribute('data-category')).toBe('animals');
+    expect(
+      normalizeCssColor(
+        await eyebrow.evaluate((node) => getComputedStyle(node).color),
+      ),
+      'reader eyebrow',
+    ).toBe(normalizeCssColor(SHELF_COLORS.animals.dark));
+    const nextBadge = reader.locator('.reader__next-badge').first();
+    await expect(nextBadge).toBeVisible();
+    const nextCategory = (await nextBadge.getAttribute('data-category'))!;
+    expect(
+      normalizeCssColor(
+        await nextBadge.evaluate((node) => getComputedStyle(node).color),
+      ),
+      'next story badge',
+    ).toBe(normalizeCssColor(SHELF_COLORS[nextCategory].dark));
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+});

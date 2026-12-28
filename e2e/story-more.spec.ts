@@ -1,0 +1,1080 @@
+/* The end of a story: photos, the photo viewer and Keep exploring. */
+import { expect, test, type Locator } from '@playwright/test';
+import {
+  READER_RELATED_COUNT,
+  articlePhotoAlt,
+  relatedStories,
+} from '../src/content/explore';
+import {
+  FULL_STORIES,
+  PHONE,
+  TABLET,
+  computedToken,
+  contrastRatio,
+  copy,
+  injectStories,
+  seedKidMode,
+  showAllCards,
+} from './helpers';
+
+/** Escapes visible copy so it can be matched inside an accessible-name RegExp. */
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Checks a reader body against story text, with or without chunk headings. */
+async function expectReaderBody(reader: Locator, text: string): Promise<void> {
+  const body = reader.locator('[data-reader-body]');
+  const chunkTexts = body.locator('.reader__chunk-text');
+  if ((await chunkTexts.count()) > 0) {
+    const paragraphs = text
+      .split(/\n\s*\n/)
+      .map((paragraph) => paragraph.trim())
+      .filter(Boolean);
+    await expect(chunkTexts).toHaveCount(paragraphs.length);
+    for (let index = 0; index < paragraphs.length; index += 1) {
+      await expect(chunkTexts.nth(index)).toHaveText(paragraphs[index]);
+    }
+    return;
+  }
+  await expect(body).toHaveText(text);
+}
+
+test.describe('WonderBook explore feature: story more', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('a Space story shows its question hook on a Keep exploring card', async ({
+    page,
+  }) => {
+    const spaceStory = FULL_STORIES.find(
+      (article) => article.id === 'sun',
+    )!;
+    const pick = relatedStories(spaceStory).find(
+      (candidate) =>
+        candidate.category === 'space' &&
+        candidate.hook.trim().endsWith('?'),
+    )!;
+    expect(pick).toBeTruthy();
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await showAllCards(shelf);
+    await shelf
+      .locator('[data-article-card="sun"] [data-article-open]')
+      .click();
+    const dialog = page.getByRole('dialog', { name: spaceStory.title });
+    await expect(dialog).toBeVisible();
+    const card = dialog.locator(`[data-reader-next-story="${pick.id}"]`);
+    await expect(card).toBeVisible();
+    await expect(card.locator('[data-reader-next-hook]')).toHaveText(
+      pick.hook.trim(),
+    );
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('reader ends with two Keep exploring cards that open the next story at the top', async ({
+    page,
+  }, testInfo) => {
+    // Every Starter story suggests two other real stories, never itself.
+    for (const article of FULL_STORIES) {
+      const picks = relatedStories(article);
+      expect(picks).toHaveLength(READER_RELATED_COUNT);
+      expect(new Set(picks.map((pick) => pick.id)).size).toBe(
+        READER_RELATED_COUNT,
+      );
+      for (const pick of picks) {
+        expect(pick.id).not.toBe(article.id);
+      }
+      // Stable order so reopening a story never shuffles its cards.
+      expect(relatedStories(article).map((pick) => pick.id)).toEqual(
+        picks.map((pick) => pick.id),
+      );
+    }
+
+    // A pack's own `related` ids lead, and unknown ids fill from the shelf.
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const custom = relatedStories({
+      ...whale,
+      related: ['petra', 'not-a-real-story'],
+    });
+    expect(custom[0].id).toBe('petra');
+    expect(custom).toHaveLength(READER_RELATED_COUNT);
+    expect(custom[1].id).not.toBe('petra');
+    expect(custom[1].id).not.toBe('blue-whale');
+    expect(FULL_STORIES.map((article) => article.id)).toContain(
+      custom[1].id,
+    );
+
+    // T-FIX24: the story just left is skipped when other picks can fill both
+    // cards, so hops never ping-pong straight back.
+    const avoiding = relatedStories(
+      { ...whale, related: ['petra', 'giant-squid', 'narwhal'] },
+      READER_RELATED_COUNT,
+      ['petra'],
+    );
+    expect(avoiding).toHaveLength(READER_RELATED_COUNT);
+    expect(avoiding.map((pick) => pick.id)).not.toContain('petra');
+
+    const next = relatedStories(whale);
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+
+    const section = dialog.locator('[data-reader-next]');
+    await expect(section).toBeVisible();
+    await expect(section.locator('[data-reader-next-label]')).toHaveText(
+      copy.explore.keepExploring,
+    );
+    expect(await section.innerText()).not.toContain('—');
+
+    const cards = section.locator('[data-reader-next-story]');
+    await expect(cards).toHaveCount(READER_RELATED_COUNT);
+    for (const pick of next) {
+      const card = section.locator(`[data-reader-next-story="${pick.id}"]`);
+      await expect(card).toBeVisible();
+      const badge = copy.explore.categories[pick.category];
+      // The accessible name comes from the visible badge, title and CTA, so
+      // speech-input users can read what is on screen (WCAG 2.5.3).
+      expect(await card.getAttribute('aria-label')).toBeNull();
+      await expect(card).toHaveAccessibleName(
+        new RegExp(
+          `${escapeRegExp(badge)}.*${escapeRegExp(pick.title)}.*${escapeRegExp(
+            copy.explore.openStory,
+          )}`,
+        ),
+      );
+      await expect(card).toContainText(badge);
+      await expect(card).toContainText(pick.title);
+      if (pick.hook.trim().endsWith('?')) {
+        await expect(card.locator('[data-reader-next-hook]')).toHaveText(
+          pick.hook.trim(),
+        );
+      } else {
+        await expect(card.locator('[data-reader-next-hook]')).toHaveCount(0);
+      }
+    }
+
+    // Both cards are chunky 56px targets that fit the reading sheet.
+    const panelBox = await dialog.boundingBox();
+    const firstBox = await cards.nth(0).boundingBox();
+    const secondBox = await cards.nth(1).boundingBox();
+    expect(panelBox).not.toBeNull();
+    expect(firstBox).not.toBeNull();
+    expect(secondBox).not.toBeNull();
+    for (const box of [firstBox!, secondBox!]) {
+      expect(box.height).toBeGreaterThanOrEqual(56);
+      expect(box.width).toBeLessThanOrEqual(panelBox!.width);
+    }
+    const overflow = await section.evaluate(
+      (node) => node.scrollWidth - node.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    // Phone stacks the cards; tablet puts them side by side.
+    if (testInfo.project.name === 'phone') {
+      expect(secondBox!.y).toBeGreaterThanOrEqual(
+        firstBox!.y + firstBox!.height - 1,
+      );
+    } else {
+      expect(Math.abs(secondBox!.y - firstBox!.y)).toBeLessThan(2);
+      expect(secondBox!.x).toBeGreaterThanOrEqual(
+        firstBox!.x + firstBox!.width - 1,
+      );
+    }
+
+    // Reading down the story, then tapping a card swaps the story and lands
+    // back at the top of the new one in the same single dialog.
+    const modalBody = dialog.locator('[data-modal-body]');
+    await modalBody.evaluate((node) => {
+      node.scrollTop = 300;
+    });
+    expect(
+      await modalBody.evaluate((node) => node.scrollTop),
+    ).toBeGreaterThan(0);
+
+    const pick = next[1];
+    await section.locator(`[data-reader-next-story="${pick.id}"]`).click();
+
+    await expect(dialog.locator('#article-reader-title')).toHaveText(pick.title);
+    const pickStory = FULL_STORIES.find((article) => article.id === pick.id)!;
+    await expectReaderBody(dialog, pickStory.body);
+    await expect(
+      dialog.locator(`[data-reader-photo="${pick.id}"]`),
+    ).toBeVisible();
+    expect(await page.getByRole('dialog').count()).toBe(1);
+    await expect
+      .poll(() => modalBody.evaluate((node) => node.scrollTop))
+      .toBe(0);
+    expect(await modalBody.innerText()).not.toContain('—');
+
+    // T-FIX24: each swap adds one history step, so Back returns to the story
+    // the kid came from, and one more Back closes the reader to Explore.
+    await page.goBack();
+    await expect(dialog.locator('#article-reader-title')).toHaveText(
+      whale.title,
+    );
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
+  test('T-READER5: Keep exploring cards show loaded thumbnails and the reader photo has a quiet caption line', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+    const next = relatedStories(whale);
+
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    await shelf
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+
+    // The quiet line sits directly under the hero photo, matches the photo's
+    // checked alt text, and stays hidden from screen readers so it is not
+    // spoken twice. It is 14px at the default reading size.
+    const heroButton = dialog.locator('[data-reader-photo-open]');
+    const hero = dialog.locator('[data-reader-photo="blue-whale"]');
+    const expectedAlt = articlePhotoAlt(whale);
+    await expect(hero).toHaveAttribute('alt', expectedAlt);
+    const caption = dialog.locator('[data-reader-photo-caption]');
+    await expect(caption).toHaveText(expectedAlt);
+    await expect(caption).toHaveAttribute('aria-hidden', 'true');
+    const heroBox = await heroButton.boundingBox();
+    const captionBox = await caption.boundingBox();
+    expect(heroBox).not.toBeNull();
+    expect(captionBox).not.toBeNull();
+    expect(captionBox!.y).toBeGreaterThanOrEqual(
+      heroBox!.y + heroBox!.height - 1,
+    );
+    const captionFontSize = await caption.evaluate(
+      (node) => getComputedStyle(node).fontSize,
+    );
+    expect(captionFontSize).toBe('14px');
+
+    // Both next-read cards carry their story's small thumbnail, with empty
+    // alt text because the title sits beside it, using the shelf photo shape
+    // and crop.
+    const section = dialog.locator('[data-reader-next]');
+    await expect(section).toBeVisible();
+    const cards = section.locator('[data-reader-next-story]');
+    await expect(cards).toHaveCount(next.length);
+    expect(next).toHaveLength(READER_RELATED_COUNT);
+    for (const pick of next) {
+      const card = section.locator(`[data-reader-next-story="${pick.id}"]`);
+      const photo = card.locator(`[data-reader-next-photo="${pick.id}"]`);
+      await expect(photo).toBeVisible();
+      await expect(photo).toHaveAttribute('alt', '');
+      await expect
+        .poll(() =>
+          photo.evaluate((node) => {
+            const img = node as HTMLImageElement;
+            return img.complete && img.naturalWidth > 0;
+          }),
+        )
+        .toBe(true);
+      const photoInfo = await photo.evaluate((node) => {
+        const img = node as HTMLImageElement;
+        const style = getComputedStyle(img);
+        const box = img.getBoundingClientRect();
+        return {
+          src: img.currentSrc || img.src,
+          objectFit: style.objectFit,
+          ratio: box.width / box.height,
+          width: box.width,
+        };
+      });
+      // A sharp phone screen loads the 800px photo, others the small one.
+      expect(photoInfo.src).toMatch(new RegExp(`${pick.id}(-thumb)?\\.webp$`));
+      expect(photoInfo.objectFit).toBe('cover');
+      expect(
+        Math.abs(photoInfo.ratio - 3 / 2),
+        `${pick.id} thumbnail shape`,
+      ).toBeLessThanOrEqual(0.03);
+      expect(photoInfo.width).toBeGreaterThan(0);
+      const photoBox = await photo.boundingBox();
+      const titleBox = await card
+        .locator('.reader__next-title')
+        .boundingBox();
+      expect(photoBox).not.toBeNull();
+      expect(titleBox).not.toBeNull();
+      expect(photoBox!.y + photoBox!.height).toBeLessThanOrEqual(
+        titleBox!.y + 1,
+      );
+      const cardBox = await card.boundingBox();
+      expect(cardBox!.height).toBeGreaterThanOrEqual(56);
+      expect(cardBox!.width).toBeLessThanOrEqual(photoBox!.width + 34);
+    }
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
+  test('Back steps through 3 Keep exploring hops in order, then returns to Explore at the same scroll (T-FIX24)', async ({
+    page,
+  }) => {
+    const titleFor = (id: string) =>
+      FULL_STORIES.find((article) => article.id === id)!.title;
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+    const reader = page.getByRole('dialog');
+
+    // Keep Explore scrolled down before opening Pyramids of Giza, the start of
+    // the known Pyramids to Petra ping-pong pair.
+    const scrolledTo = await page.evaluate(() => {
+      const card = document.querySelector<HTMLElement>(
+        '[data-article-open="pyramids-of-giza"]',
+      );
+      const cardTop = card
+        ? card.getBoundingClientRect().top + window.scrollY
+        : 0;
+      window.scrollTo(0, Math.max(0, cardTop - 120));
+      return window.scrollY;
+    });
+    expect(scrolledTo).toBeGreaterThan(0);
+
+    await shelf.locator('[data-article-open="pyramids-of-giza"]').click();
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      titleFor('pyramids-of-giza'),
+    );
+    // Record the Explore scroll position once the story is open, then make sure
+    // the whole trail returns to exactly that spot.
+    const keptScroll = await page.evaluate(() => window.scrollY);
+    expect(keptScroll).toBeGreaterThan(0);
+
+    const visited = ['pyramids-of-giza'];
+    // Hop 1 lands on Petra, whose default related ids point back at Pyramids.
+    await reader.locator('[data-reader-next-story="petra"]').click();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      titleFor('petra'),
+    );
+    await expect(
+      reader.locator('[data-reader-next-story="pyramids-of-giza"]'),
+    ).toHaveCount(0);
+    visited.push('petra');
+
+    // Two more hops pick the first offered card each time.
+    for (let hop = 0; hop < 2; hop += 1) {
+      const previousId = visited[visited.length - 1];
+      const cards = reader.locator('[data-reader-next-story]');
+      await expect(cards).toHaveCount(READER_RELATED_COUNT);
+      const nextId = await cards.first().getAttribute('data-reader-next-story');
+      expect(nextId).not.toBeNull();
+      expect(nextId).not.toBe(previousId);
+      await cards.first().click();
+      await expect(reader.locator('#article-reader-title')).toHaveText(
+        titleFor(nextId!),
+      );
+      // The story just left is never offered back while other picks exist.
+      await expect(
+        reader.locator(`[data-reader-next-story="${previousId}"]`),
+      ).toHaveCount(0);
+      await expect(cards).toHaveCount(READER_RELATED_COUNT);
+      visited.push(nextId!);
+    }
+
+    // 3 hops: Back lands on each earlier story in order.
+    for (let step = visited.length - 2; step >= 0; step -= 1) {
+      await page.goBack();
+      await expect(reader).toBeVisible();
+      await expect(reader.locator('#article-reader-title')).toHaveText(
+        titleFor(visited[step]),
+      );
+    }
+
+    // The 4th Back returns to Explore with its scroll position kept.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(keptScroll);
+  });
+
+  test('Explore keeps the kid place across a Notebook tab switch and a 3-story Keep exploring chain (T-FIX38b)', async ({
+    page,
+  }) => {
+    const titleFor = (id: string) =>
+      FULL_STORIES.find((article) => article.id === id)!.title;
+    await page.goto('/');
+    const shelf = page.locator('[data-explore-shelf]');
+
+    // Switching to Notebook and back restores the shelf scroll position.
+    const scrolledTo = await page.evaluate(() => {
+      const card = document.querySelector<HTMLElement>(
+        '[data-article-open="blue-whale"]',
+      );
+      const cardTop = card
+        ? card.getBoundingClientRect().top + window.scrollY
+        : 0;
+      window.scrollTo(0, Math.max(0, cardTop - 110));
+      return window.scrollY;
+    });
+    expect(scrolledTo).toBeGreaterThan(0);
+    await page.locator('.tabbar [data-tab="notebook"]').click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(shelf).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrolledTo);
+
+    // A fresh kid has no Picked for you row yet. Open a card lower down and
+    // heart the story, which makes that row appear above the grid.
+    const openedTop = await page.evaluate(() => {
+      const card = document.querySelector<HTMLElement>(
+        '[data-article-open="pyramids-of-giza"]',
+      );
+      const cardTop = card
+        ? card.getBoundingClientRect().top + window.scrollY
+        : 0;
+      window.scrollTo(0, Math.max(0, cardTop - 120));
+      return (
+        document
+          .querySelector<HTMLElement>('[data-article-open="pyramids-of-giza"]')!
+          .getBoundingClientRect().top
+      );
+    });
+    const beforeChain = await page.evaluate(() => window.scrollY);
+    expect(beforeChain).toBeGreaterThan(0);
+    await expect(shelf.locator('[data-picked-for-you]')).toHaveCount(0);
+
+    await shelf.locator('[data-article-open="pyramids-of-giza"]').click();
+    const reader = page.getByRole('dialog');
+    await expect(reader).toBeVisible();
+    const heart = reader.locator('[data-reader-favorite]');
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'true');
+
+    // 3 stories: Pyramids of Giza -> Petra -> one more Keep exploring hop.
+    await reader.locator('[data-reader-next-story="petra"]').click();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      titleFor('petra'),
+    );
+    const nextCards = reader.locator('[data-reader-next-story]');
+    const nextId = await nextCards.first().getAttribute('data-reader-next-story');
+    expect(nextId).not.toBeNull();
+    await nextCards.first().click();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      titleFor(nextId!),
+    );
+
+    // Back walks the whole chain and then returns to Explore.
+    await page.goBack();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      titleFor('petra'),
+    );
+    await page.goBack();
+    await expect(reader.locator('#article-reader-title')).toHaveText(
+      titleFor('pyramids-of-giza'),
+    );
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+
+    // Picked for you now appears, moving the grid down. The opened card stays
+    // at the same height on screen instead of landing about 110px off.
+    await expect(shelf.locator('[data-picked-for-you]')).toBeVisible();
+    const cardTop = () =>
+      page.evaluate(() => {
+        const card = document.querySelector<HTMLElement>(
+          '[data-article-open="pyramids-of-giza"]',
+        );
+        return card ? card.getBoundingClientRect().top : 0;
+      });
+    await expect
+      .poll(async () => Math.abs((await cardTop()) - openedTop))
+      .toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(
+      beforeChain,
+    );
+
+    // Closing from the reader's Back button works the same way when clearing
+    // the heart makes Picked for you disappear again.
+    await shelf.locator('[data-article-open="pyramids-of-giza"]').click();
+    await expect(reader).toBeVisible();
+    await heart.click();
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await reader.locator('[data-reader-back]').click();
+    await expect(reader).toBeHidden();
+    await expect(shelf.locator('[data-picked-for-you]')).toHaveCount(0);
+    await expect
+      .poll(async () => Math.abs((await cardTop()) - openedTop))
+      .toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => window.scrollY)).toBe(beforeChain);
+  });
+
+  test('reader photo opens a zoom lightbox with caption, credit and one-level Back', async ({
+    page,
+  }, testInfo) => {
+    const whale = FULL_STORIES.find(
+      (article) => article.id === 'blue-whale',
+    )!;
+    const viewport = testInfo.project.name === 'phone' ? PHONE : TABLET;
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    // The reader hero is a chunky tappable photo button, not a flat picture.
+    const photoButton = reader.locator('[data-reader-photo-open]');
+    await expect(photoButton).toBeVisible();
+    await expect(photoButton).toHaveAccessibleName(
+      copy.explore.openPhoto.replace('{title}', whale.title),
+    );
+    const photoButtonBox = await photoButton.boundingBox();
+    expect(photoButtonBox).not.toBeNull();
+    expect(photoButtonBox!.height).toBeGreaterThanOrEqual(56);
+    await photoButton.click();
+
+    const lightbox = page.locator('.overlay__panel--lightbox');
+    await expect(lightbox).toBeVisible();
+    // Only the top lightbox is exposed as a modal: the covered reader is inert
+    // and hidden from TalkBack while the zoom plate is open.
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+    const stackedOverlays = page.locator('.overlay');
+    await expect(stackedOverlays).toHaveCount(2);
+    await expect(stackedOverlays.first()).toHaveAttribute('aria-hidden', 'true');
+    await expect(stackedOverlays.first()).toHaveAttribute('inert');
+    await expect(
+      stackedOverlays.first().locator('[role="dialog"]'),
+    ).not.toHaveAttribute('aria-modal', 'true');
+    await expect(lightbox).toHaveAttribute('aria-modal', 'true');
+    expect(await lightbox.innerText()).not.toContain('—');
+
+    // Caption sits in dark primary ink on a solid parchment strip under the photo.
+    const strip = lightbox.locator('[data-lightbox-caption-wrap]');
+    const caption = lightbox.locator('[data-lightbox-caption]');
+    await expect(caption).toHaveText(whale.photoAlt!);
+    const inkPrimary = await computedToken(page, '--ink-primary');
+    const cardSurface = await computedToken(page, '--surface-card');
+    const stripStyle = await strip.evaluate((node) => {
+      const figcaption = node.querySelector('figcaption');
+      return {
+        background: getComputedStyle(node).backgroundColor,
+        color: figcaption ? getComputedStyle(figcaption).color : '',
+      };
+    });
+    expect(stripStyle.background).toBe(cardSurface);
+    expect(stripStyle.color).toBe(inkPrimary);
+    expect(contrastRatio(stripStyle.color, stripStyle.background)).toBeGreaterThanOrEqual(4.5);
+
+    // Small credit line names the author and license from the bundled credits.
+    await expect(lightbox.locator('[data-lightbox-credit]')).toContainText(
+      'NMFS Northeast Fisheries Science Center (NOAA)',
+    );
+    await expect(lightbox.locator('[data-lightbox-credit]')).toContainText(
+      'Public domain',
+    );
+    await expect(lightbox.locator('[data-lightbox-hint]')).toHaveText(
+      copy.explore.photoZoomHint,
+    );
+
+    // 56px close X in the top-right corner of the dark stage.
+    const close = lightbox.locator('[data-overlay-close]');
+    const closeBox = await close.boundingBox();
+    expect(closeBox).not.toBeNull();
+    expect(closeBox!.width).toBeGreaterThanOrEqual(56);
+    expect(closeBox!.height).toBeGreaterThanOrEqual(56);
+    expect(closeBox!.x).toBeGreaterThan(viewport.width / 2);
+    expect(closeBox!.y).toBeLessThan(70);
+
+    // Photo loads at 1x; tapping the dark area leaves the lightbox open.
+    const stage = lightbox.locator('[data-lightbox-stage]');
+    const photo = lightbox.locator('[data-lightbox-photo="blue-whale"]');
+    expect(
+      await photo.evaluate((node) => {
+        const img = node as HTMLImageElement;
+        return img.complete && img.naturalWidth > 0;
+      }),
+    ).toBe(true);
+    await expect(stage).toHaveAttribute('data-lightbox-scale', '1.00');
+    await stage.click({ position: { x: 6, y: 6 } });
+    await expect(lightbox).toBeVisible();
+
+    // Double-tap / double-click toggles 2.5x, then back to 1x.
+    await stage.dblclick();
+    await expect(stage).toHaveAttribute('data-lightbox-scale', '2.50');
+    expect(
+      await photo.evaluate(
+        (node) => new DOMMatrixReadOnly(getComputedStyle(node).transform).a,
+      ),
+    ).toBeCloseTo(2.5, 1);
+    await stage.dblclick();
+    await expect(stage).toHaveAttribute('data-lightbox-scale', '1.00');
+
+    // Pinch zooms past 2.5x and stops at 4x; panning stays inside the photo edges.
+    const stageBox = await stage.boundingBox();
+    expect(stageBox).not.toBeNull();
+    const cx = stageBox!.x + stageBox!.width / 2;
+    const cy = stageBox!.y + stageBox!.height / 2;
+    const sendPointer = async (
+      type: string,
+      pointerId: number,
+      x: number,
+      y: number,
+    ) => {
+      await stage.evaluate((node, event) => {
+        node.dispatchEvent(
+          new PointerEvent(event.type, {
+            bubbles: true,
+            cancelable: true,
+            pointerId: event.pointerId,
+            pointerType: 'touch',
+            isPrimary: event.pointerId === 11,
+            button: 0,
+            buttons: event.type === 'pointerup' ? 0 : 1,
+            clientX: event.x,
+            clientY: event.y,
+          }),
+        );
+      }, { type, pointerId, x, y });
+    };
+    await sendPointer('pointerdown', 11, cx - 30, cy);
+    await sendPointer('pointerdown', 12, cx + 30, cy);
+    await sendPointer('pointermove', 11, cx - 220, cy);
+    await sendPointer('pointermove', 12, cx + 220, cy);
+    await expect(stage).toHaveAttribute('data-lightbox-scale', '4.00');
+    await sendPointer('pointerup', 11, cx - 220, cy);
+    await sendPointer('pointermove', 12, cx + 3000, cy + 3000);
+    await sendPointer('pointerup', 12, cx + 3000, cy + 3000);
+    const panCheck = await photo.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const stageEl = img.closest('[data-lightbox-stage]') as HTMLElement;
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(img).transform);
+      return {
+        x: matrix.e,
+        y: matrix.f,
+        scale: matrix.a,
+        maxX: Math.max(0, (img.offsetWidth * matrix.a - stageEl.clientWidth) / 2),
+        maxY: Math.max(0, (img.offsetHeight * matrix.a - stageEl.clientHeight) / 2),
+      };
+    });
+    expect(panCheck.scale).toBeCloseTo(4, 1);
+    expect(Math.abs(panCheck.x)).toBeLessThanOrEqual(panCheck.maxX + 1);
+    expect(Math.abs(panCheck.y)).toBeLessThanOrEqual(panCheck.maxY + 1);
+
+    // Back closes only the lightbox, leaving the reader open underneath.
+    await page.goBack();
+    await expect(lightbox).toBeHidden();
+    await expect(reader).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+    // The reader page is interactive again once the lightbox is gone, and as
+    // a page overlay it never announces aria-modal (T-FIX20).
+    await expect(page.locator('.overlay').first()).not.toHaveAttribute(
+      'aria-hidden',
+    );
+    await expect(page.locator('.overlay').first()).not.toHaveAttribute('inert');
+    await expect(reader).not.toHaveAttribute('aria-modal');
+    // Focus lands back on the reader panel underneath the closed lightbox.
+    await expect(reader).toBeFocused();
+
+    // Reopening resets to 1x, and Escape also closes only the lightbox.
+    await photoButton.click();
+    await expect(lightbox).toBeVisible();
+    await expect(stage).toHaveAttribute('data-lightbox-scale', '1.00');
+    await page.keyboard.press('Escape');
+    await expect(lightbox).toBeHidden();
+    await expect(reader).toBeVisible();
+
+    // The close X closes only the lightbox too, then a second Back leaves the story.
+    await photoButton.click();
+    await expect(lightbox).toBeVisible();
+    await lightbox.locator('[data-overlay-close]').click();
+    await expect(lightbox).toBeHidden();
+    await expect(reader).toBeVisible();
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await expect(shelf).toBeVisible();
+  });
+
+  test('a story with extra photos shows the More photos strip and lightbox arrows move through them', async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+    const extras = whale.more_photos!;
+    expect(extras).toHaveLength(2);
+    // Every real story now has extra photos, so inject a story without any.
+    const noExtras = {
+      id: 'test-no-more-photos',
+      category: 'animals',
+      title: 'Test No More Photos',
+      hook: 'What does a story with no extra photos look like?',
+      photo: 'blue-whale.webp',
+      photoAlt: 'A blue whale swimming in the ocean',
+      body: 'The test story has no extra photos.\n\nIt still reads in three parts.\n\nThe last part is here.',
+      scholarBody:
+        'The test story has no extra photos for Scholar readers.\n\nIt still reads in three parts.\n\nThe last part is here.',
+      chunk_headings: ['First part', 'Second part', 'Third part'],
+      facts: ['No extra photos means no strip.'],
+    };
+    await injectStories(page, [noExtras]);
+    await page.goto('/');
+
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    const strip = reader.locator('[data-reader-more-photos]');
+    await expect(strip).toBeVisible();
+    await expect(strip.locator('[data-reader-more-label]')).toHaveText(
+      copy.explore.morePhotos,
+    );
+    expect(copy.explore.morePhotos).not.toContain('—');
+    const thumbs = strip.locator('[data-more-photo]');
+    await expect(thumbs).toHaveCount(2);
+    for (let index = 0; index < extras.length; index += 1) {
+      const thumb = thumbs.nth(index);
+      await expect(thumb).toHaveAttribute('data-more-photo', extras[index].file);
+      await expect(thumb.locator('img')).toHaveAttribute(
+        'alt',
+        extras[index].alt,
+      );
+      await expect(thumb.locator('img')).toHaveAttribute(
+        'src',
+        new RegExp(extras[index].file.replace(/\.webp$/, '-thumb\\.webp')),
+      );
+      expect(
+        await thumb.locator('img').evaluate((node) => {
+          const img = node as HTMLImageElement;
+          return img.complete && img.naturalWidth > 0;
+        }),
+      ).toBe(true);
+      await expect(
+        strip.locator('[data-more-photo-caption]').nth(index),
+      ).toHaveText(extras[index].caption);
+      const box = await thumb.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    // The strip sits after the second story part and before the third.
+    const stripOrder = await reader.evaluate((node) => {
+      const chunks = [...node.querySelectorAll('[data-reader-chunk]')];
+      const more = node.querySelector('[data-reader-more-photos]');
+      if (!more || chunks.length < 3) return false;
+      const follows = (a: Element, b: Element) =>
+        Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+      return follows(chunks[1], more) && follows(more, chunks[2]);
+    });
+    expect(stripOrder).toBe(true);
+
+    // Tapping the second extra opens the lightbox on that photo.
+    await thumbs.nth(1).click();
+    const lightbox = page.locator('.overlay__panel--lightbox');
+    await expect(lightbox).toBeVisible();
+    const count = lightbox.locator('[data-lightbox-count]');
+    const credit = lightbox.locator('[data-lightbox-credit]');
+    await expect(
+      lightbox.locator('[data-lightbox-photo="blue-whale-3"]'),
+    ).toBeVisible();
+    await expect(lightbox.locator('[data-lightbox-caption]')).toHaveText(
+      extras[1].alt,
+    );
+    await expect(count).toHaveText('3 of 3');
+    await expect(credit).toContainText('AWeith');
+    await expect(credit).toContainText('CC BY-SA 4.0');
+
+    const prev = lightbox.locator('[data-lightbox-prev]');
+    const next = lightbox.locator('[data-lightbox-next]');
+    for (const arrow of [prev, next]) {
+      const box = await arrow.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+    await expect(prev).toHaveAccessibleName(copy.explore.photoPrevious);
+    await expect(next).toHaveAccessibleName(copy.explore.photoNext);
+
+    // The arrows stay under the finger however many lines the words need.
+    const arrowTop = async () => Math.round((await next.boundingBox())!.y);
+    const steady = await arrowTop();
+    await credit.evaluate((node) => {
+      node.style.display = 'none';
+    });
+    expect(await arrowTop()).toBe(steady);
+    await credit.evaluate((node) => {
+      node.style.display = '';
+      node.style.minHeight = '80px';
+    });
+    expect(await arrowTop()).toBe(steady);
+    await credit.evaluate((node) => {
+      node.style.minHeight = '';
+    });
+
+    // Previous moves to the middle photo with its own caption and credit.
+    await prev.click();
+    await expect(
+      lightbox.locator('[data-lightbox-photo="blue-whale-2"]'),
+    ).toBeVisible();
+    await expect(count).toHaveText('2 of 3');
+    await expect(lightbox.locator('[data-lightbox-caption]')).toHaveText(
+      extras[0].alt,
+    );
+    await expect(credit).toContainText('Shulman');
+
+    // Swiping left at 1x moves to the next photo.
+    const stage = lightbox.locator('[data-lightbox-stage]');
+    const stageBox = await stage.boundingBox();
+    expect(stageBox).not.toBeNull();
+    const cy = stageBox!.y + stageBox!.height / 2;
+    const sendPointer = async (type: string, x: number, y: number) => {
+      await stage.evaluate(
+        (node, event) => {
+          node.dispatchEvent(
+            new PointerEvent(event.type, {
+              bubbles: true,
+              cancelable: true,
+              pointerId: 21,
+              pointerType: 'touch',
+              isPrimary: true,
+              button: 0,
+              buttons: event.type === 'pointerup' ? 0 : 1,
+              clientX: event.x,
+              clientY: event.y,
+            }),
+          );
+        },
+        { type, x, y },
+      );
+    };
+    const startX = stageBox!.x + stageBox!.width * 0.75;
+    const endX = stageBox!.x + stageBox!.width * 0.25;
+    await sendPointer('pointerdown', startX, cy);
+    await sendPointer('pointermove', (startX + endX) / 2, cy);
+    await sendPointer('pointermove', endX, cy);
+    await sendPointer('pointerup', endX, cy);
+    await expect(
+      lightbox.locator('[data-lightbox-photo="blue-whale-3"]'),
+    ).toBeVisible();
+    await expect(count).toHaveText('3 of 3');
+
+    // Next arrow wraps to the main photo and its own credit.
+    await next.click();
+    await expect(
+      lightbox.locator('[data-lightbox-photo="blue-whale"]'),
+    ).toBeVisible();
+    await expect(count).toHaveText('1 of 3');
+    await expect(credit).toContainText(
+      'NMFS Northeast Fisheries Science Center (NOAA)',
+    );
+
+    // While zoomed, a swipe pans and never changes the photo.
+    await stage.dblclick();
+    await expect(stage).toHaveAttribute('data-lightbox-scale', '2.50');
+    await sendPointer('pointerdown', startX, cy);
+    await sendPointer('pointermove', endX, cy);
+    await sendPointer('pointerup', endX, cy);
+    await expect(count).toHaveText('1 of 3');
+
+    // Back closes only the lightbox and stays in the story.
+    await page.goBack();
+    await expect(lightbox).toBeHidden();
+    await expect(reader).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+
+    // A story without extra photos shows no strip.
+    await page.goBack();
+    await expect(reader).toBeHidden();
+    await page.locator('[data-article-open="test-no-more-photos"]').click();
+    const otherReader = page.getByRole('dialog', { name: noExtras.title });
+    await expect(otherReader).toBeVisible();
+    await expect(otherReader.locator('[data-reader-more-photos]')).toHaveCount(
+      0,
+    );
+  });
+
+  test('More photos keeps equal 18px gaps and shares the row with one or two photos (T-POLISH21)', async ({
+    page,
+  }) => {
+    const baseStory = {
+      category: 'animals',
+      hook: 'What do extra photos look like in a story?',
+      photo: 'blue-whale.webp',
+      photoAlt: 'A blue whale swimming in the ocean',
+      body: 'The test story has extra photos.\n\nThey sit between two text parts.\n\nThe last part comes after them.',
+      scholarBody:
+        'The test story has extra photos for Scholar readers.\n\nThey sit between two text parts.\n\nThe last part comes after them.',
+      chunk_headings: ['First part', 'Second part', 'Third part'],
+      facts: ['Extra photos sit between story parts.'],
+    };
+    const twoPhotoStory = {
+      ...baseStory,
+      id: 'test-two-more-photos',
+      title: 'Test Two More Photos',
+      more_photos: [
+        {
+          file: 'blue-whale-2.webp',
+          alt: 'A blue whale lifts its tail out of the ocean',
+          caption: 'A blue whale shows its tail',
+        },
+        {
+          file: 'blue-whale-3.webp',
+          alt: 'A blue whale blows a spray of water',
+          caption: 'A blue whale blows air and water',
+        },
+      ],
+    };
+    const onePhotoStory = {
+      ...baseStory,
+      id: 'test-one-more-photo',
+      title: 'Test One More Photo',
+      more_photos: [twoPhotoStory.more_photos[0]],
+    };
+    const cases = [
+      { id: twoPhotoStory.id, title: twoPhotoStory.title, count: 2 },
+      { id: onePhotoStory.id, title: onePhotoStory.title, count: 1 },
+    ];
+    await injectStories(page, [twoPhotoStory, onePhotoStory]);
+    for (const entry of cases) {
+      await page.goto('/');
+      await page.locator(`[data-article-open="${entry.id}"]`).click();
+      const reader = page.getByRole('dialog', { name: entry.title });
+      await expect(reader).toBeVisible();
+      const strip = reader.locator('[data-reader-more-photos]');
+      await expect(strip).toBeVisible();
+      await expect(strip.locator('[data-more-photo]')).toHaveCount(
+        entry.count,
+      );
+
+      const gaps = await reader.evaluate((node) => {
+        const more = node.querySelector('[data-reader-more-photos]')!;
+        const previous = more.previousElementSibling;
+        const next = more.nextElementSibling;
+        const moreBox = more.getBoundingClientRect();
+        return {
+          chunks: node.querySelectorAll('[data-reader-chunk]').length,
+          previousIsChunk:
+            previous?.matches('[data-reader-chunk]') ?? false,
+          nextIsChunk: next?.matches('[data-reader-chunk]') ?? false,
+          before: previous
+            ? moreBox.top - previous.getBoundingClientRect().bottom
+            : null,
+          after: next
+            ? next.getBoundingClientRect().top - moreBox.bottom
+            : null,
+        };
+      });
+      expect(gaps.chunks).toBeGreaterThanOrEqual(3);
+      expect(gaps.previousIsChunk).toBe(true);
+      expect(gaps.nextIsChunk).toBe(true);
+      expect(Math.abs(gaps.before! - 18)).toBeLessThanOrEqual(1);
+      expect(Math.abs(gaps.after! - 18)).toBeLessThanOrEqual(1);
+
+      const layout = await strip.evaluate((node) => {
+        const list = node.querySelector('.reader__more-list')!;
+        const listBox = list.getBoundingClientRect();
+        return {
+          listLeft: listBox.left,
+          listRight: listBox.right,
+          listWidth: listBox.width,
+          items: [...node.querySelectorAll('.reader__more-item')].map(
+            (item) => {
+              const box = item.getBoundingClientRect();
+              return { left: box.left, right: box.right, width: box.width };
+            },
+          ),
+        };
+      });
+      expect(layout.items).toHaveLength(entry.count);
+      if (entry.count === 2) {
+        // Two photos split the whole row evenly.
+        expect(
+          Math.abs(layout.items[0].width - layout.items[1].width),
+        ).toBeLessThanOrEqual(1);
+        expect(
+          Math.abs(layout.items[0].left - layout.listLeft),
+        ).toBeLessThanOrEqual(1);
+        expect(
+          Math.abs(layout.items[1].right - layout.listRight),
+        ).toBeLessThanOrEqual(1);
+      } else {
+        // One photo fills the row up to 420px.
+        expect(layout.items[0].width).toBeLessThanOrEqual(420.5);
+        if (layout.listWidth > 420) {
+          expect(Math.abs(layout.items[0].width - 420)).toBeLessThanOrEqual(
+            1,
+          );
+        } else {
+          expect(
+            Math.abs(layout.items[0].width - layout.listWidth),
+          ).toBeLessThanOrEqual(1);
+        }
+      }
+
+      await page.goBack();
+      await expect(reader).toBeHidden();
+    }
+  });
+
+  test('a story with one bad extra photo still opens and shows the good photo', async ({
+    page,
+  }) => {
+    const goodExtra = {
+      file: 'blue-whale-2.webp',
+      alt: 'A blue whale swimming seen from above',
+      caption: 'A good extra photo.',
+    };
+    const story = {
+      id: 'test-bad-extra-photo',
+      category: 'animals',
+      title: 'Test Bad Extra Photo',
+      hook: 'What happens to one bad extra photo?',
+      photo: 'blue-whale.webp',
+      photoAlt: 'A blue whale swimming in the ocean',
+      body: 'This test story has one good extra photo and one bad extra photo. Kids can still read it.',
+      scholarBody:
+        'This longer test story has one good extra photo and one bad extra photo, and kids can still read every part of it.',
+      facts: ['A bad extra photo is skipped.'],
+      more_photos: [
+        goodExtra,
+        { file: 'broken.webp', alt: 'Broken photo' },
+      ],
+    };
+    await injectStories(page, [story]);
+    await page.goto('/');
+
+    const shelf = page.locator('[data-explore-shelf]');
+    const card = shelf.locator('[data-article-card="test-bad-extra-photo"]');
+    await expect(card).toBeVisible();
+    await card.locator('[data-article-open]').click();
+    const reader = page.getByRole('dialog', { name: story.title });
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-reader-body]')).toContainText(
+      'one good extra photo',
+    );
+
+    const strip = reader.locator('[data-reader-more-photos]');
+    await expect(strip).toBeVisible();
+    await expect(strip.locator('[data-more-photo]')).toHaveCount(1);
+    await expect(strip.locator('[data-more-photo]')).toHaveAttribute(
+      'data-more-photo',
+      goodExtra.file,
+    );
+    // T-POLISH21: the gap stays when the photos sit outside the chunked body.
+    const outsideGap = await reader.evaluate((node) => {
+      const body = node.querySelector('[data-reader-body]')!;
+      const more = node.querySelector('[data-reader-more-photos]')!;
+      return more.getBoundingClientRect().top - body.getBoundingClientRect().bottom;
+    });
+    expect(Math.abs(outsideGap - 18)).toBeLessThanOrEqual(1);
+
+    await page.goBack();
+    await expect(reader).toBeHidden();
+  });
+});
