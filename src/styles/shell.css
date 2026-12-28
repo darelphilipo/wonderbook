@@ -676,6 +676,12 @@
   outline-offset: 3px;
 }
 
+/* A page as big as the screen has no room for a ring: only two stray gold
+   lines showed at its sides. */
+.overlay__panel--fullscreen:focus-visible {
+  outline: none;
+}
+
 /* Full-screen reading views: fill the phone screen, then become a centered
    full-height 760px sheet on tablets. The pinned top bar never scrolls, and
    the body wrapper owns all reading/credits scrolling below it. */
@@ -1088,26 +1094,25 @@
     bottom: 32px;
   }
 
-  /* Reading views stay full-height but narrow to a centered 760px sheet.
-     Stories take a wider 920px sheet so a landscape tablet reads like a book
-     spread instead of a narrow phone column. */
-  .overlay__panel--fullscreen {
-    width: min(760px, 100%);
-    max-width: 760px;
-    border-left: 1px solid var(--border-subtle);
-    border-right: 1px solid var(--border-subtle);
-    box-shadow: 0 26px 60px rgba(16, 32, 63, 0.35);
-  }
-
-  .overlay__panel--reader {
-    width: min(920px, 100%);
-    max-width: 920px;
-  }
-
   .modal__body {
     padding: 24px calc(32px + var(--wb-safe-right))
       calc(40px + var(--wb-safe-bottom))
       calc(32px + var(--wb-safe-left));
+  }
+
+  /* A full page fills the tablet too, with its content in one column. Dimmed
+     sides once closed Parents' Corner on one stray touch. */
+  .overlay__panel--fullscreen {
+    --page-column: 696px;
+  }
+
+  .overlay__panel--reader {
+    --page-column: 856px;
+  }
+
+  .overlay__panel--fullscreen:not(.overlay__panel--page, .overlay__panel--lightbox)
+    > .modal__body {
+    padding-inline: max(32px, calc((100% - var(--page-column)) / 2));
   }
 }
 

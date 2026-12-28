@@ -122,9 +122,8 @@ function syncModalAccessibility(): void {
 
 /**
  * One shared accessible overlay for stories, the reader and Parents' Corner.
- * `fullscreen` fills the phone screen and shows a centered full-height sheet on
- * tablets, with a pinned non-scrolling top bar above a dedicated scrolling
- * body. `page` is the same layout without the dimmed backdrop, placed below
+ * `fullscreen` fills the whole screen on phones and tablets, with a pinned
+ * non-scrolling top bar above a dedicated scrolling body. `page` is the same layout without the dimmed backdrop, placed below
  * the header (and beside the rail on tablets) so stories read like a real page.
  * `dialog` stays a compact centered card for the parental gate.
  */

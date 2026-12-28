@@ -875,8 +875,19 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       expect(dialogBox!.width).toBeGreaterThanOrEqual(PHONE.width - 1);
       expect(dialogBox!.height).toBeGreaterThanOrEqual(PHONE.height - 1);
     } else {
-      expect(dialogBox!.width).toBeLessThanOrEqual(760);
+      // A real full page: no dimmed sides, so a stray touch there never
+      // closes it and sends the grown-up back to the sum.
+      expect(dialogBox!.width).toBeGreaterThanOrEqual(TABLET.width - 1);
       expect(dialogBox!.height).toBeGreaterThanOrEqual(TABLET.height - 1);
+      await page.mouse.click(12, TABLET.height / 2);
+      await expect(dialog).toBeVisible();
+      expect(
+        await dialog.evaluate((node) => getComputedStyle(node).outlineStyle),
+      ).toBe('none');
+      const column = await dialog
+        .locator('[data-parents-prefs]')
+        .boundingBox();
+      expect(column!.width).toBeLessThanOrEqual(700);
     }
 
     const credits = page.locator('[data-parents-credits]');

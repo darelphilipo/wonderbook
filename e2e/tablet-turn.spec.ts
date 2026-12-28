@@ -2,6 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 
 /** T-FIX66: a real tablet is shorter than 1024x768 and has a status bar. */
 const SIDEWAYS = { width: 1200, height: 680 };
+/** What is left on a real tablet that shows Android's own buttons. */
+const SHORT = { width: 1200, height: 640 };
 const UPRIGHT = { width: 750, height: 1130 };
 const STATUS_BAR = 36;
 
@@ -46,25 +48,28 @@ async function draw(page: Page): Promise<void> {
   );
 }
 
-test('sideways Notebook shows every tool and the whole page without scrolling', async ({
-  page,
-}) => {
-  await page.goto('/');
-  await page.locator('[data-tab="notebook"]').click();
-  await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
-  const extra = await page.evaluate(
-    () => document.documentElement.scrollHeight - window.innerHeight,
-  );
-  expect(extra).toBeLessThanOrEqual(0);
-  for (const selector of [
-    '.notebook__stage',
-    '.notebook__actions--bottom',
-    '[data-notebook-stamps]',
-  ]) {
-    const area = await box(page, selector);
-    expect(area.y + area.height).toBeLessThanOrEqual(SIDEWAYS.height);
-  }
-});
+for (const size of [SIDEWAYS, SHORT]) {
+  test(`sideways Notebook shows every tool without scrolling at ${size.height}px tall`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    await page.locator('[data-tab="notebook"]').click();
+    await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
+    const extra = await page.evaluate(
+      () => document.documentElement.scrollHeight - window.innerHeight,
+    );
+    expect(extra).toBeLessThanOrEqual(0);
+    for (const selector of [
+      '.notebook__stage',
+      '.notebook__actions--bottom',
+      '[data-notebook-stamps]',
+    ]) {
+      const area = await box(page, selector);
+      expect(area.y + area.height).toBeLessThanOrEqual(size.height);
+    }
+  });
+}
 
 test('a drawing keeps its shape when the tablet turns and after reload', async ({
   page,

@@ -1140,9 +1140,6 @@ test.describe('WonderBook themes (T10b)', () => {
           ),
         )
         .toBe(style);
-    // A phone page covers the header. On tablets the header stays on top.
-    const isPhone = (page.viewportSize()?.width ?? 0) < 900;
-
     await page.goto('/');
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expectIcons('DARK');
@@ -1151,11 +1148,11 @@ test.describe('WonderBook themes (T10b)', () => {
     await goToTrophies(page);
     const trophies = page.locator('[data-trophies-panel]');
     await expect(trophies).toBeVisible();
-    await expectIcons(isPhone ? 'LIGHT' : 'DARK');
+    await expectIcons('LIGHT');
     await trophies.locator('[data-theme-option="space"]').click();
     await expectIcons('DARK');
     await trophies.locator('[data-theme-option="storybook"]').click();
-    await expectIcons(isPhone ? 'LIGHT' : 'DARK');
+    await expectIcons('LIGHT');
     await page.goBack();
     await expect(trophies).toBeHidden();
     await expectIcons('DARK');

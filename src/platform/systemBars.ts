@@ -3,7 +3,7 @@
  *
  * Android colors the clock and battery icons by the phone's own dark mode
  * unless the app asks for a style. While the dark header is on top the status
- * bar gets light icons (`Dark`). A page that fills a phone screen covers the
+ * bar gets light icons (`Dark`). A page that fills the screen covers the
  * header, so then the icons follow the color at the top of that page. The
  * navigation bar follows the bottom of the page, dark icons in Day and light
  * icons in Space.
@@ -36,10 +36,7 @@ function readColor(value: string): number[] | null {
 
 function statusBarStyle(): SystemBarsStyle {
   const panel = coveringPanel;
-  // On tablets a page is a centered sheet, so the header stays under the clock.
-  if (!panel?.isConnected || panel.offsetWidth < window.innerWidth) {
-    return SystemBarsStyle.Dark;
-  }
+  if (!panel?.isConnected) return SystemBarsStyle.Dark;
   const bar = panel.querySelector<HTMLElement>('[data-modal-bar]');
   const color =
     (bar && readColor(getComputedStyle(bar).backgroundColor)) ??
