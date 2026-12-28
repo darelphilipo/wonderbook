@@ -1,54 +1,59 @@
 #!/usr/bin/env node
 /**
- * Moves older completed tasks from TASKS.md's `## Done` section into
- * `.autopilot/DONE_ARCHIVE.md`, keeping the newest KEEP_RECENT items in TASKS.md
- * so agents stay fast and under context budgets.
+ * Moves older finished tasks from the `## Done` section of TASKS.md to
+ * `.autopilot/DONE_ARCHIVE.md` and keeps the newest 8, so a run reads less.
+ * `tidy-tasks.mjs` calls this before every save, so nobody has to run it.
  */
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const KEEP_RECENT = 8;
-const tasksPath = 'TASKS.md';
-const archivePath = '.autopilot/DONE_ARCHIVE.md';
+const TASKS = 'TASKS.md';
+const ARCHIVE = '.autopilot/DONE_ARCHIVE.md';
+/** The workflow queues this task again when its name is not in TASKS.md. */
+const ALWAYS_KEEP = /^- \[x\] \*\*T-CLEANUP\b/;
 
-const raw = fs.readFileSync(tasksPath, 'utf8');
-const doneMarker = '\n## Done\n';
-const idx = raw.indexOf(doneMarker);
-if (idx === -1) {
-  console.log('No ## Done section found; nothing to archive.');
-  process.exit(0);
+/** Plain text in, plain text out, so it can be tested without files. */
+export function archiveDone(tasks, archive) {
+  const section = tasks.match(/^## Done[ \t]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
+  if (!section) return { tasks, archive, moved: 0 };
+  // One item is its task line plus the lines under it.
+  const items = section[1]
+    .split(/^(?=- \[)/m)
+    .map((item) => item.trim())
+    .filter(Boolean);
+  const keep = items.filter(
+    (item, index) => index < KEEP_RECENT || ALWAYS_KEEP.test(item) || !item.startsWith('- [x]'),
+  );
+  const old = items.filter((item) => !keep.includes(item));
+  if (old.length === 0) return { tasks, archive, moved: 0 };
+  const known = new Set(archive.split(/^(?=- \[)/m).map((item) => item.trim()));
+  const added = old.filter((item) => !known.has(item));
+  const start = section.index;
+  const end = start + section[0].length;
+  const rest = tasks.slice(end);
+  return {
+    tasks: `${tasks.slice(0, start)}## Done\n\n${keep.join('\n')}\n${rest ? `\n${rest}` : ''}`,
+    archive: added.length ? `${archive.trimEnd()}\n${added.join('\n')}\n` : archive,
+    moved: old.length,
+  };
 }
 
-const beforeDone = raw.slice(0, idx + doneMarker.length);
-const afterDone = raw.slice(idx + doneMarker.length);
-
-// Preserve any trailing section after ## Done (e.g. Manual Play Console Checklist)
-const nextHeadingMatch = afterDone.match(/\n## [^\n]+/);
-const doneBody = nextHeadingMatch ? afterDone.slice(0, nextHeadingMatch.index) : afterDone;
-const trailing = nextHeadingMatch ? afterDone.slice(nextHeadingMatch.index) : '';
-
-const doneLines = doneBody.split(/\r?\n/).filter((l) => l.trim().length > 0);
-if (doneLines.length <= KEEP_RECENT) {
-  console.log(`Only ${doneLines.length} Done items (<= ${KEEP_RECENT}); nothing to archive.`);
-  process.exit(0);
+/** Saves the archive first, so a stop halfway never loses a finished task. */
+export function archiveDoneFiles() {
+  const archive = fs.existsSync(ARCHIVE)
+    ? fs.readFileSync(ARCHIVE, 'utf8')
+    : '# WonderBook: Completed Tasks Archive\n\n';
+  const next = archiveDone(fs.readFileSync(TASKS, 'utf8'), archive);
+  if (next.moved === 0) return 0;
+  fs.mkdirSync(path.dirname(ARCHIVE), { recursive: true });
+  fs.writeFileSync(ARCHIVE, next.archive);
+  fs.writeFileSync(TASKS, next.tasks);
+  return next.moved;
 }
 
-const keep = doneLines.slice(0, KEEP_RECENT);
-const toArchive = doneLines.slice(KEEP_RECENT);
-
-fs.mkdirSync('.autopilot', { recursive: true });
-let existingArchive = fs.existsSync(archivePath)
-  ? fs.readFileSync(archivePath, 'utf8')
-  : '# WonderBook — Completed Tasks Archive\n\n';
-
-const newArchiveLines = toArchive.filter((line) => !existingArchive.includes(line));
-if (newArchiveLines.length > 0) {
-  if (!existingArchive.endsWith('\n')) existingArchive += '\n';
-  existingArchive += newArchiveLines.join('\n') + '\n';
-  fs.writeFileSync(archivePath, existingArchive, 'utf8');
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const moved = archiveDoneFiles();
+  console.log(moved ? `Moved ${moved} finished tasks to the archive.` : 'Nothing to move.');
 }
-
-const updatedTasks = beforeDone + keep.join('\n') + '\n' + trailing;
-fs.writeFileSync(tasksPath, updatedTasks, 'utf8');
-console.log(
-  `Archived ${toArchive.length} Done items to ${archivePath}; kept ${keep.length} recent items in ${tasksPath} (${Buffer.byteLength(updatedTasks)} bytes).`
-);
