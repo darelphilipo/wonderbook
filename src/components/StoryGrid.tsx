@@ -12,6 +12,8 @@ type StoryGridProps = {
   readIds: string[];
   /** T-MOTION1: My favorites with no search typed, so un-hearting glides. */
   motionOn: boolean;
+  /** T-NEW7d: shelf pages on phones mix full-width and half-width cards. */
+  bigSmall?: boolean;
   hasMoreResults: boolean;
   onOpen: (articleId: string, tapped: HTMLElement | null) => void;
   onToggleFavorite: (articleId: string) => void;
@@ -29,6 +31,7 @@ export function StoryGrid({
   favorites,
   readIds,
   motionOn,
+  bigSmall = false,
   hasMoreResults,
   onOpen,
   onToggleFavorite,
@@ -51,7 +54,10 @@ export function StoryGrid({
 
   return (
     <>
-      <ul className="shelf__grid" ref={gridRef}>
+      <ul
+        className={`shelf__grid${bigSmall ? ' shelf__grid--big-small' : ''}`}
+        ref={gridRef}
+      >
         {shownResults.map((article) => (
           <StoryCard
             key={article.id}

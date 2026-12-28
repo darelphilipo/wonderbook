@@ -284,6 +284,7 @@ export function ShelfPage({
             favorites={favorites}
             readIds={readIds}
             motionOn={favoritesOnly}
+            bigSmall
             hasMoreResults={list.total > list.visibleCount}
             onOpen={onOpenArticle}
             onToggleFavorite={onToggleFavorite}

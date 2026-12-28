@@ -192,7 +192,48 @@
   outline-offset: 2px;
 }
 
+/* T-NEW7d: on phones shelf pages mix one full card, four half cards and then
+   another full card. Small cards show the title only and every row grows with
+   its longest title. Tablets keep the three even columns. */
 @media (max-width: 899px) {
+  .shelf__grid--big-small {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shelf__grid--big-small > .shelf-card:nth-child(5n + 1) {
+    grid-column: 1 / -1;
+  }
+
+  .shelf__grid--big-small
+    > .shelf-card:not(:nth-child(5n + 1))
+    .shelf-card__hook {
+    display: none;
+  }
+
+  .shelf__grid--big-small > .shelf-card:nth-child(5n + 1) .shelf-card__open {
+    min-height: 250px;
+  }
+
+  .shelf__grid--big-small
+    > .shelf-card:not(:nth-child(5n + 1))
+    .shelf-card__open {
+    min-height: 210px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .shelf__grid--big-small
+    > .shelf-card:not(:nth-child(5n + 1))
+    .shelf-card__title {
+    font-size: var(--text-base);
+  }
+
+  /* Extra large words like Therizinosaurus no longer fit in a half card, so
+     every card gets the full width and keeps its title whole. */
+  :root[data-text-size='xlarge'] .shelf__grid--big-small {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   :root[data-text-size='large'] .shelf-page__ring {
     right: -65px;
     transform: scale(0.9);

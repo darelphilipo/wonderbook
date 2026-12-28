@@ -351,3 +351,4 @@
 - [x] **T-PREP3b:** Moved the Explore story grid, My favorites glide motion and Show more into `StoryGrid.tsx` through props with no behavior or style change.
 - [x] **T-PREP3a:** Moved Explore list rules into `useExploreList` (search index, filters, matching lines, Show more); build, typecheck, named tests and affected-tests pass.
 - [x] **T-PREP4a:** Moved Read Aloud state, sentence following, sound notice and toggle from `ArticleReader` to `useStorySpeech`; build, typecheck and read-aloud tests on both viewports pass.
+- [x] **T-PREP4b:** Moved the reader bar to `StoryTools.tsx` and Quick facts to `StoryFacts.tsx` with plain props and no visible change; build, typecheck and named tests pass.

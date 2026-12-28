@@ -1740,6 +1740,167 @@ test.describe('WonderBook explore feature: shelf page', () => {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(360);
   });
+
+  test('shelf page mixes big and small cards and keeps them after Show more (T-NEW7d)', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+    await seedSeenBadges(page);
+    await pickShelf(page, 'all');
+    const shelfPage = page.locator('[data-shelf-page]');
+    const grid = shelfPage.locator('.shelf__grid');
+    const cards = grid.locator('[data-article-card]');
+    await expect(cards.first()).toBeVisible();
+    const tablet = testInfo.project.name === 'tablet';
+
+    const readLayout = () =>
+      grid.evaluate((node) => {
+        const box = (el: Element) => {
+          const r = el.getBoundingClientRect();
+          return {
+            left: r.left,
+            right: r.right,
+            top: r.top,
+            bottom: r.bottom,
+            width: r.width,
+            height: r.height,
+          };
+        };
+        const cards = Array.from(
+          node.querySelectorAll<HTMLElement>(':scope > .shelf-card'),
+        );
+        return {
+          columns: getComputedStyle(node).gridTemplateColumns
+            .split(' ')
+            .filter(Boolean).length,
+          cards: cards.map((card) => {
+            const hook = card.querySelector<HTMLElement>('.shelf-card__hook');
+            const heart = card.querySelector<HTMLElement>('.shelf-card__fav');
+            return {
+              ...box(card),
+              hookShown:
+                !!hook &&
+                getComputedStyle(hook).display !== 'none' &&
+                hook.getBoundingClientRect().height > 0,
+              heart: heart ? box(heart) : null,
+            };
+          }),
+        };
+      });
+
+    const first = await readLayout();
+    const [c0, c1, c2, c3, c4, c5] = first.cards;
+    for (const card of first.cards.slice(0, 6)) {
+      expect(card.heart, 'each card keeps its heart').not.toBeNull();
+      expect(card.heart!.width).toBeGreaterThanOrEqual(56);
+      expect(card.heart!.height).toBeGreaterThanOrEqual(56);
+      expect(card.heart!.left).toBeGreaterThanOrEqual(card.left - 0.5);
+      expect(card.heart!.right).toBeLessThanOrEqual(card.right + 0.5);
+      expect(card.heart!.top).toBeGreaterThanOrEqual(card.top - 0.5);
+      expect(card.heart!.bottom).toBeLessThanOrEqual(card.bottom + 0.5);
+    }
+
+    if (tablet) {
+      expect(first.columns).toBe(3);
+      expect(c1.left).toBeGreaterThan(c0.left);
+      expect(c2.left).toBeGreaterThan(c1.left);
+      expect(Math.abs(c0.top - c1.top)).toBeLessThanOrEqual(1);
+      expect(Math.abs(c1.top - c2.top)).toBeLessThanOrEqual(1);
+      expect(Math.abs(c0.width - c1.width)).toBeLessThanOrEqual(1);
+      expect(c0.hookShown && c1.hookShown && c2.hookShown).toBe(true);
+      expect(c3.top).toBeGreaterThan(c0.bottom - 1);
+    } else {
+      expect(first.columns).toBe(2);
+      expect(c0.width).toBeGreaterThan(c1.width + 40);
+      expect(c0.hookShown).toBe(true);
+      expect(Math.abs(c1.top - c2.top)).toBeLessThanOrEqual(1);
+      expect(c2.left).toBeGreaterThan(c1.left);
+      expect(Math.abs(c1.width - c2.width)).toBeLessThanOrEqual(1);
+      expect(c1.hookShown).toBe(false);
+      expect(c2.hookShown).toBe(false);
+      expect(c3.top).toBeGreaterThan(c1.bottom - 1);
+      expect(Math.abs(c3.top - c4.top)).toBeLessThanOrEqual(1);
+      expect(c3.hookShown).toBe(false);
+      expect(Math.abs(c5.width - c0.width)).toBeLessThanOrEqual(1);
+      expect(Math.abs(c5.left - c0.left)).toBeLessThanOrEqual(1);
+      expect(c5.top).toBeGreaterThan(c3.bottom - 1);
+      expect(c5.hookShown).toBe(true);
+      expect(c0.height).toBeGreaterThanOrEqual(249);
+      expect(c1.height).toBeGreaterThanOrEqual(209);
+      expect(c0.height).toBeGreaterThan(c1.height);
+    }
+
+    const more = shelfPage.locator('[data-show-more]');
+    const before = await cards.count();
+    await more.click();
+    await expect(cards).not.toHaveCount(before);
+    const after = await readLayout();
+    expect(after.cards.length).toBeGreaterThan(25);
+    if (tablet) {
+      expect(after.columns).toBe(3);
+      expect(Math.abs(after.cards[25].width - after.cards[0].width)).toBeLessThanOrEqual(1);
+    } else {
+      expect(after.columns).toBe(2);
+      // The fifth card after Show more is 26th in the list, so it starts a row full width.
+      expect(Math.abs(after.cards[25].width - after.cards[0].width)).toBeLessThanOrEqual(1);
+      expect(after.cards[25].hookShown).toBe(true);
+      expect(after.cards[26].hookShown).toBe(false);
+      expect(after.cards[26].width).toBeLessThan(after.cards[25].width - 40);
+    }
+  });
+
+  test('shelf page titles stay whole at 360 with Extra large text (T-NEW7d)', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts?.ready);
+    await pickShelf(page, 'world');
+    const shelfPage = page.locator('[data-shelf-page]');
+    await showAllCards(shelfPage);
+
+    const result = await shelfPage.locator('.shelf__grid').evaluate((grid) => {
+      const bad: string[] = [];
+      const cards = Array.from(
+        grid.querySelectorAll<HTMLElement>('[data-article-card]'),
+      );
+      for (const card of cards) {
+        const title = card.querySelector<HTMLElement>('.shelf-card__title')!;
+        const cardBox = card.getBoundingClientRect();
+        const titleBox = title.getBoundingClientRect();
+        if (
+          title.scrollWidth > title.clientWidth + 1 ||
+          title.scrollHeight > title.clientHeight + 1 ||
+          titleBox.left < cardBox.left - 0.5 ||
+          titleBox.right > cardBox.right + 0.5 ||
+          titleBox.top < cardBox.top - 0.5 ||
+          titleBox.bottom > cardBox.bottom + 0.5
+        ) {
+          bad.push(title.textContent ?? '');
+        }
+      }
+      return { bad, count: cards.length };
+    });
+    expect(result.count).toBeGreaterThan(24);
+    expect(result.bad).toEqual([]);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(360);
+  });
 });
 
 test.describe('Explore card glide', () => {
