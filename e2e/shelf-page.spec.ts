@@ -879,7 +879,8 @@ test.describe('WonderBook explore feature: shelf page', () => {
 
   test('chip row holds only shelves while the two rows sit last at every look (T-NEW8b)', async ({
     page,
-  }) => {
+  }, testInfo) => {
+    const tablet = testInfo.project.name === 'tablet';
     await page.goto('/');
     const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
     const chipCategories = await home
@@ -897,17 +898,34 @@ test.describe('WonderBook explore feature: shelf page', () => {
           isFavorite: node.classList.contains('shelf__fav-filter'),
         })),
       );
-    expect(rows).toEqual([
-      { category: null, isFavorite: true },
-      { category: 'all', isFavorite: false },
-    ]);
     const chipBox = (await home.locator('.shelf-tiles').boundingBox())!;
-    const favBox = (await home.locator('.shelf-rows .shelf__fav-filter').boundingBox())!;
     const allBox = (await home.locator('.shelf-rows [data-category="all"]').boundingBox())!;
-    expect(favBox.y).toBeGreaterThanOrEqual(chipBox.y + chipBox.height);
-    expect(allBox.y).toBeGreaterThanOrEqual(favBox.y + favBox.height);
-    expect(favBox.height).toBeGreaterThanOrEqual(72);
+    expect(allBox.y).toBeGreaterThanOrEqual(chipBox.y + chipBox.height);
     expect(allBox.height).toBeGreaterThanOrEqual(72);
+    if (tablet) {
+      // T-NEW11: tablets have only All stories as a row; My favorites is one
+      // of three round buttons beside Pick a shelf.
+      expect(rows).toEqual([{ category: 'all', isFavorite: false }]);
+      const actions = home.locator('.shelf-head__actions button');
+      await expect(actions).toHaveCount(3);
+      for (const action of await actions.all()) {
+        const box = (await action.boundingBox())!;
+        expect(box.width).toBeGreaterThanOrEqual(56);
+        expect(box.height).toBeGreaterThanOrEqual(56);
+      }
+      await expect(home.locator('.shelf-head .shelf__fav-filter')).toBeVisible();
+      await expect(home.locator('.shelf-head [data-surprise-me]')).toBeVisible();
+      await expect(home.locator('.shelf-head [data-search-open]')).toBeVisible();
+    } else {
+      expect(rows).toEqual([
+        { category: null, isFavorite: true },
+        { category: 'all', isFavorite: false },
+      ]);
+      const favBox = (await home.locator('.shelf-rows .shelf__fav-filter').boundingBox())!;
+      expect(favBox.y).toBeGreaterThanOrEqual(chipBox.y + chipBox.height);
+      expect(allBox.y).toBeGreaterThanOrEqual(favBox.y + favBox.height);
+      expect(favBox.height).toBeGreaterThanOrEqual(72);
+    }
   });
 
   test('favorites use the same heart on cards, filter and reader', async ({
@@ -923,7 +941,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
 
     const shelf = page.locator('[data-explore-shelf]');
     const filterHeart = shelf.locator(
-      '.shelf__fav-filter .shelf-row__icon--heart',
+      '.shelf__fav-filter .shelf-row__icon--heart, .shelf__fav-filter > svg',
     );
     await expect(filterHeart).toBeVisible();
     const pathMarkup = (locator: typeof filterHeart) =>

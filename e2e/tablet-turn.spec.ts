@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openAllStories } from './helpers';
+import { copy, openAllStories, pickShelf } from './helpers';
 
 /** T-FIX66: a real tablet is shorter than 1024x768 and has a status bar. */
 const SIDEWAYS = { width: 1200, height: 680 };
@@ -141,4 +141,317 @@ test('header buttons and their lips stay inside the header', async ({
     // The brass line is the last 2px of the header.
     expect(lip.bottom + 2).toBeLessThanOrEqual(header.y + header.height - 2);
   }
+});
+
+for (const size of [
+  { width: 1024, height: 768 },
+  SHORT,
+  UPRIGHT,
+] as const) {
+  test(`Explore uses the two-sided tablet layout at ${size.width}x${size.height} (T-NEW11)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    await page.evaluate(() => document.fonts?.ready);
+    const landscape = size.width >= 900;
+
+    const bar = await box(page, '.topbar');
+    const rail = await box(page, '.tabbar');
+    const hero = await box(page, '[data-discovery-hero]');
+    const sheet = await box(page, '[data-explore-shelf]:not([data-shelf-page])');
+    const cta = await box(page, '.discovery-hero__cta');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    // The photo's Read story button is seen without scrolling at every size.
+    expect(cta.x).toBeGreaterThanOrEqual(0);
+    expect(cta.x + cta.width).toBeLessThanOrEqual(size.width + 1);
+    expect(cta.y).toBeGreaterThanOrEqual(bar.height);
+    expect(cta.y + cta.height).toBeLessThanOrEqual(size.height);
+
+    // The words in the photo never overlap each other or leave the photo.
+    const heroBoxes = await Promise.all(
+      [
+        '.discovery-hero__eyebrow',
+        '.discovery-hero__title',
+        '.discovery-hero__hook',
+        '.discovery-hero__actions',
+      ].map(async (selector) => {
+        const found = await page.locator(selector).boundingBox();
+        expect(found, selector).not.toBeNull();
+        return found!;
+      }),
+    );
+    for (const [index, box] of heroBoxes.entries()) {
+      expect(box.x, `hero box ${index}`).toBeGreaterThanOrEqual(hero.x - 1);
+      expect(box.x + box.width, `hero box ${index}`).toBeLessThanOrEqual(
+        hero.x + hero.width + 1,
+      );
+      expect(box.y, `hero box ${index}`).toBeGreaterThanOrEqual(hero.y - 1);
+      expect(box.y + box.height, `hero box ${index}`).toBeLessThanOrEqual(
+        hero.y + hero.height + 1,
+      );
+      if (index > 0) {
+        const previous = heroBoxes[index - 1];
+        expect(box.y, `hero box ${index}`).toBeGreaterThanOrEqual(
+          previous.y + previous.height - 1,
+        );
+      }
+    }
+
+    if (landscape) {
+      // Tall sticky photo beside the shelf column, no sheet over the photo.
+      const expectedWidth = Math.max(
+        320,
+        Math.min(392, (size.width - rail.width) * 0.36),
+      );
+      expect(hero.x).toBeCloseTo(rail.x + rail.width, 0);
+      expect(hero.y).toBeCloseTo(bar.height, 0);
+      expect(hero.width).toBeCloseTo(expectedWidth, 0);
+      expect(hero.height).toBeCloseTo(size.height - bar.height, 0);
+      expect(sheet.x).toBeCloseTo(hero.x + hero.width, 0);
+      expect(sheet.y).toBeCloseTo(hero.y, 0);
+      expect(sheet.width).toBeCloseTo(
+        size.width - rail.width - hero.width,
+        0,
+      );
+      const sticky = await page.locator('[data-discovery-hero]').evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { position: style.position, top: style.top, radius: style.borderTopLeftRadius };
+      });
+      expect(sticky.position).toBe('sticky');
+      expect(sticky.top).toBe(`${bar.height}px`);
+      expect(sticky.radius).toBe('0px');
+
+      // Only the three round actions exist on the right, two tiles across.
+      await expect(page.locator('[data-search-open]')).toHaveCount(1);
+      await expect(page.locator('[data-surprise-me]')).toHaveCount(1);
+      await expect(page.locator('.shelf__fav-filter')).toHaveCount(1);
+      await expect(page.locator('[data-surprise-card]')).toHaveCount(0);
+      await expect(page.locator('.shelf-rows .shelf__fav-filter')).toHaveCount(0);
+      await expect(page.locator('.shelf-head__actions button')).toHaveCount(3);
+      const headingBox = (await page.locator('.shelf-head h2').boundingBox())!;
+      const actionsBox = (await page
+        .locator('.shelf-head__actions')
+        .boundingBox())!;
+      expect(headingBox.x + headingBox.width).toBeLessThanOrEqual(
+        actionsBox.x + 1,
+      );
+      expect(actionsBox.x + actionsBox.width).toBeLessThanOrEqual(
+        sheet.x + sheet.width + 1,
+      );
+      const tileColumns = await page
+        .locator('.shelf-tiles')
+        .evaluate(
+          (node) =>
+            getComputedStyle(node).gridTemplateColumns
+              .split(' ')
+              .filter(Boolean).length,
+        );
+      expect(tileColumns).toBe(2);
+      const tiles = await page.locator('.shelf-tile').evaluateAll((nodes) =>
+        nodes.slice(0, 2).map((node) => node.getBoundingClientRect().toJSON()),
+      );
+      expect(tiles).toHaveLength(2);
+      expect(tiles[0].top).toBeCloseTo(tiles[1].top, 0);
+      expect(tiles[0].right).toBeLessThanOrEqual(tiles[1].left + 0.5);
+
+      // Scrolling keeps the photo in place while the right side moves.
+      await page.evaluate(() => window.scrollTo(0, 180));
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
+      expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+      const shownHero = await box(page, '[data-discovery-hero]');
+      expect(shownHero.y).toBeCloseTo(bar.height, 0);
+    } else {
+      // Under 900px the phone layout stays, with four tiles across when wide.
+      expect(hero.width).toBeCloseTo(size.width, 0);
+      expect(sheet.y).toBeCloseTo(hero.y + hero.height - 32, 0);
+      expect(cta.y + cta.height).toBeLessThanOrEqual(sheet.y + 1);
+      await expect(page.locator('[data-search-open]')).toHaveCount(1);
+      await expect(page.locator('[data-surprise-me]')).toHaveCount(1);
+      await expect(page.locator('.shelf__fav-filter')).toHaveCount(1);
+      await expect(page.locator('.shelf-head__actions')).toHaveCount(0);
+      await expect(page.locator('[data-surprise-card]')).toBeVisible();
+      await expect(page.locator('.shelf-rows .shelf__fav-filter')).toBeVisible();
+      const tileColumns = await page
+        .locator('.shelf-tiles')
+        .evaluate(
+          (node) =>
+            getComputedStyle(node).gridTemplateColumns
+              .split(' ')
+              .filter(Boolean).length,
+        );
+      expect(tileColumns).toBe(4);
+    }
+
+    // The last row clears the bottom edge or the phone bottom bar.
+    await page.evaluate(() =>
+      window.scrollTo(0, document.documentElement.scrollHeight),
+    );
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    );
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    const allRow = await box(page, '.shelf-rows [data-category="all"]');
+    const bottomLimit = landscape
+      ? size.height
+      : (await box(page, '.tabbar')).y;
+    expect(allRow.y + allRow.height).toBeLessThanOrEqual(bottomLimit + 1);
+
+    if (landscape) {
+      // Tablet shelf pages keep a short top and three story cards across.
+      await pickShelf(page, 'space');
+      const shelfPage = page.locator('[data-shelf-page]');
+      await expect(shelfPage).toBeVisible();
+      const topBox = (await shelfPage
+        .locator('[data-shelf-page-top]')
+        .boundingBox())!;
+      expect(topBox.height).toBeLessThanOrEqual(240);
+      const columns = await shelfPage.locator('.shelf__grid').evaluate((node) =>
+        getComputedStyle(node).gridTemplateColumns
+          .split(' ')
+          .filter(Boolean).length,
+      );
+      expect(columns).toBe(3);
+    }
+  });
+}
+
+test('Explore keeps Read story clear at 1200x640 with Extra large text (T-NEW11)', async ({
+  page,
+}) => {
+  await page.setViewportSize(SHORT);
+  await page.addInitScript(() => {
+    window.localStorage.setItem(
+      'wonderbook.preferences.v1',
+      JSON.stringify({
+        readingLevel: 'explorer',
+        textSize: 'xlarge',
+        setupComplete: true,
+      }),
+    );
+  });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts?.ready);
+
+  const bar = await box(page, '.topbar');
+  const hero = await box(page, '[data-discovery-hero]');
+  const sheet = await box(page, '[data-explore-shelf]:not([data-shelf-page])');
+  const cta = await box(page, '.discovery-hero__cta');
+  expect(cta.y).toBeGreaterThanOrEqual(bar.height);
+  expect(cta.y + cta.height).toBeLessThanOrEqual(SHORT.height);
+  expect(cta.x).toBeGreaterThanOrEqual(hero.x - 1);
+  expect(cta.x + cta.width).toBeLessThanOrEqual(hero.x + hero.width + 1);
+
+  // Every word and action stays inside the tall photo with no overlap.
+  const boxes = await Promise.all(
+    [
+      '.discovery-hero__eyebrow',
+      '.discovery-hero__title',
+      '.discovery-hero__hook',
+      '.discovery-hero__actions',
+    ].map(async (selector) => (await page.locator(selector).boundingBox())!),
+  );
+  for (const [index, box] of boxes.entries()) {
+    expect(box.x, `box ${index}`).toBeGreaterThanOrEqual(hero.x - 1);
+    expect(box.x + box.width, `box ${index}`).toBeLessThanOrEqual(
+      hero.x + hero.width + 1,
+    );
+    expect(box.y, `box ${index}`).toBeGreaterThanOrEqual(hero.y - 1);
+    expect(box.y + box.height, `box ${index}`).toBeLessThanOrEqual(
+      hero.y + hero.height + 1,
+    );
+    if (index > 0) {
+      const previous = boxes[index - 1];
+      expect(box.y, `box ${index}`).toBeGreaterThanOrEqual(
+        previous.y + previous.height - 1,
+      );
+    }
+  }
+  expect(hero.width).toBeCloseTo(
+    Math.max(320, Math.min(392, (SHORT.width - 148) * 0.36)),
+    0,
+  );
+  expect(sheet.x).toBeCloseTo(hero.x + hero.width, 0);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test('turning the tablet keeps the open shelf, typed words and place (T-NEW11)', async ({
+  page,
+}) => {
+  await page.setViewportSize(SIDEWAYS);
+  await page.goto('/');
+  await pickShelf(page, 'space');
+  const shelfPage = page.locator('[data-shelf-page]');
+  await expect(shelfPage).toBeVisible();
+  await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+    copy.explore.categories.space,
+  );
+  const place = await page.evaluate(() => {
+    window.scrollTo(0, 180);
+    return window.scrollY;
+  });
+  expect(place).toBeGreaterThan(0);
+
+  await page.setViewportSize(UPRIGHT);
+  await expect(shelfPage).toBeVisible();
+  await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
+    copy.explore.categories.space,
+  );
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBe(place);
+
+  await page.setViewportSize(SIDEWAYS);
+  await expect(shelfPage).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBe(place);
+
+  // Back home, type words in Search, and turn again: page, words and place stay.
+  await shelfPage.locator('[data-shelf-back]').click();
+  await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+  await page.locator('[data-search-open]').click();
+  const searchPage = page.locator('[data-search-page]');
+  await expect(searchPage).toBeVisible();
+  const input = page.locator('#explore-search');
+  await input.fill('water');
+  await expect(searchPage.locator('[data-shelf-results]')).toBeVisible();
+  const searchPlace = await page.evaluate(() => {
+    window.scrollTo(0, 160);
+    return window.scrollY;
+  });
+  expect(searchPlace).toBeGreaterThan(0);
+  await page.evaluate(() => document.fonts?.ready);
+
+  await page.setViewportSize(UPRIGHT);
+  await expect(searchPage).toBeVisible();
+  await expect(input).toHaveValue('water');
+  await expect(searchPage.locator('[data-shelf-results]')).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBe(searchPlace);
+  await expect(page.locator('.tabbar')).toBeVisible();
+  await expect(page.locator('.shelf-head__actions')).toHaveCount(0);
+
+  await page.setViewportSize(SIDEWAYS);
+  await expect(searchPage).toBeVisible();
+  await expect(input).toHaveValue('water');
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBe(searchPlace);
 });

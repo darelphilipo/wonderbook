@@ -361,3 +361,4 @@
 - [x] **T-NEW7c (New Look: The Two Shelf Page Buttons):** Added shelf page `Surprise me` and shelf-only `My favorites` switch with filtering, persistence, and both-viewport tests; build, typecheck and named tests pass.
 - [x] **T-NEW7d (New Look: Big and Small Cards on Shelf Pages):** Shelf pages on phones now mix full-width cards with four small title-only cards, keep the pattern after Show more, and fit every title at 360 with Extra large text; tablets keep 3 columns.
 - [x] **T-PREP6a (Get Ready: Tests Open Stories Through Helpers):** Added `openAllStories(page)` and used it to make the home-list story tests in `fact-card`, `picks`, `explore`, `shelf-page`, `story` and `story-more` open All stories first, keeping home/Picked/search checks; typecheck, build and named phone tests pass.
+- [x] **T-PREP6b (Get Ready: The Other Test Files):** Used `openAllStories` and `searchBox`/`searchFor` helpers in remaining tests; build, typecheck pass.

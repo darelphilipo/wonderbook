@@ -319,8 +319,7 @@ test.describe('WonderBook explore feature', () => {
       copy.explore.pickShelf,
     );
 
-    const isTablet = testInfo.project.name === 'tablet';
-    const columns = isTablet ? 4 : 2;
+    const columns = 2;
 
     await expect(tiles).toHaveCount(EXPLORE_CATEGORIES.length);
     const tileBoxes = await tiles.evaluateAll((nodes) =>
@@ -386,7 +385,7 @@ test.describe('WonderBook explore feature', () => {
     expect(gridLook.columns).toBe(columns);
     expect(gridLook.scrollWidth).toBeLessThanOrEqual(gridLook.clientWidth + 1);
 
-    // Two across on phones, four across on tablets, every tile fully on screen.
+    // Two across on phones and on the tablet right side, every tile on screen.
     const rows = new Map<number, typeof tileBoxes>();
     for (const box of tileBoxes) {
       const top = Math.round(box.y);
@@ -639,7 +638,9 @@ test.describe('WonderBook explore feature', () => {
           ),
         ).toBeLessThanOrEqual(1);
 
-        const columns = width >= 900 ? 4 : 2;
+        // An upright tablet at 750px keeps the phone layout with four tiles
+        // across; landscape tablets use two across beside the tall photo.
+        const columns = width >= 600 && width < 900 ? 4 : 2;
         expect(rows.size).toBe(Math.ceil(SHELVES.length / columns));
         const gridOverflow = await shelf
           .locator('.shelf-tiles')
@@ -806,7 +807,7 @@ test.describe('WonderBook explore feature', () => {
       expect(box!.width).toBeGreaterThanOrEqual(56);
     }
 
-    // T-NEW8c: two tiles across on phones, four across on tablets, no
+    // T-NEW11: two tiles across on phones and on the tablet right side, no
     // sideways scrolling and every tile fits the screen.
     const gridLook = await shelf.locator('.shelf-tiles').evaluate((node) => ({
       columns: getComputedStyle(node).gridTemplateColumns
@@ -815,9 +816,7 @@ test.describe('WonderBook explore feature', () => {
       scrollWidth: node.scrollWidth,
       clientWidth: node.clientWidth,
     }));
-    expect(gridLook.columns).toBe(
-      testInfo.project.name === 'tablet' ? 4 : 2,
-    );
+    expect(gridLook.columns).toBe(2);
     expect(gridLook.scrollWidth).toBeLessThanOrEqual(gridLook.clientWidth + 1);
     for (const tile of await tiles.all()) {
       const box = (await tile.boundingBox())!;
@@ -935,7 +934,14 @@ test.describe('WonderBook explore feature', () => {
     await reloadSettled(page);
     const reloadedShelf = page.locator('[data-explore-shelf]');
     await expect(reloadedShelf.locator('[data-article-card]')).toHaveCount(0);
-    await expect(reloadedShelf.locator('.shelf__fav-count')).toHaveText('1');
+    if (testInfo.project.name === 'tablet') {
+      // T-NEW11: tablets use a round My favorites button with no count.
+      await expect(
+        reloadedShelf.locator('.shelf-head .shelf__fav-filter'),
+      ).toBeVisible();
+    } else {
+      await expect(reloadedShelf.locator('.shelf__fav-count')).toHaveText('1');
+    }
     await pickShelf(page, 'space');
     const spaceAfterReload = page.locator('[data-shelf-page]');
     await expect(
@@ -1993,69 +1999,124 @@ test.describe('WonderBook explore feature', () => {
     await expect(gold).toHaveCount(1);
     await expect(gold).toHaveText(copy.discovery.cta);
 
-    // T-NEW9b: Surprise me sits in the yellow Cannot pick? card with Rex
-    // peeking, and its dark blue button is a 56px flat kid target.
-    const surpriseCard = shelf.locator('[data-surprise-card]');
-    await expect(surpriseCard).toBeVisible();
-    await expect(
-      surpriseCard.getByRole('heading', { name: copy.explore.cannotPick }),
-    ).toBeVisible();
-    const cardStyle = await surpriseCard.evaluate((node) => {
-      const style = getComputedStyle(node);
-      return { background: style.backgroundColor, shadow: style.boxShadow };
-    });
-    expect(normalizeCssColor(cardStyle.background)).toBe(
-      normalizeCssColor(await computedToken(page, '--accent-gold')),
-    );
-    expect(cardStyle.shadow).toBe('none');
-    await expect(surpriseCard.locator('[data-rex-pose="peeking"]')).toBeVisible();
-    const surprise = surpriseCard.locator('[data-surprise-me]');
-    await expect(surprise).toHaveText(copy.explore.surpriseMe);
-    await expect(surprise).toHaveAttribute(
-      'aria-label',
-      copy.explore.surpriseMe,
-    );
-    const surpriseBox = (await surprise.boundingBox())!;
-    expect(surpriseBox.height).toBeGreaterThanOrEqual(56);
-    expect(surpriseBox.width).toBeGreaterThanOrEqual(56);
-    const surpriseStyle = await surprise.evaluate((node) => {
-      const style = getComputedStyle(node);
-      return { background: style.backgroundColor, shadow: style.boxShadow };
-    });
-    expect(normalizeCssColor(surpriseStyle.background)).toBe(
-      normalizeCssColor(await computedToken(page, '--bg-header')),
-    );
-    expect(surpriseStyle.shadow).toBe('none');
-
-    // T-NEW8b: My favorites and All stories are their own canvas rows,
-    // stacked in that order, at least 72px high with an arrow.
-    const favRow = shelf.locator('.shelf-rows .shelf__fav-filter');
-    const allRow = shelf.locator('.shelf-rows [data-category="all"]');
-    await expect(favRow).toBeVisible();
-    await expect(allRow).toBeVisible();
+    const tablet = testInfo.project.name === 'tablet';
     const canvas = normalizeCssColor(await computedToken(page, '--bg-canvas'));
-    const favRowBox = (await favRow.boundingBox())!;
+    const allRow = shelf.locator('.shelf-rows [data-category="all"]');
+    await expect(allRow).toBeVisible();
     const allRowBox = (await allRow.boundingBox())!;
-    expect(favRowBox.height).toBeGreaterThanOrEqual(72);
     expect(allRowBox.height).toBeGreaterThanOrEqual(72);
-    expect(allRowBox.y).toBeGreaterThanOrEqual(favRowBox.y + favRowBox.height);
-    for (const row of [favRow, allRow]) {
-      const style = await row.evaluate((node) => {
+    const allStyle = await allRow.evaluate((node) => {
+      const computed = getComputedStyle(node);
+      return {
+        background: computed.backgroundColor,
+        shadow: computed.boxShadow,
+      };
+    });
+    expect(normalizeCssColor(allStyle.background)).toBe(canvas);
+    expect(allStyle.shadow).toBe('none');
+    await expect(allRow.locator('svg').last()).toBeVisible();
+
+    if (tablet) {
+      // T-NEW11: tablets swap the yellow card and My favorites row for three
+      // round 56px actions beside Pick a shelf.
+      await expect(page.locator('[data-surprise-card]')).toHaveCount(0);
+      await expect(shelf.locator('.shelf-rows .shelf__fav-filter')).toHaveCount(0);
+      const actions = shelf.locator('.shelf-head__actions button');
+      await expect(actions).toHaveCount(3);
+      for (const action of await actions.all()) {
+        const box = (await action.boundingBox())!;
+        expect(box.width).toBeGreaterThanOrEqual(56);
+        expect(box.height).toBeGreaterThanOrEqual(56);
+        const style = await action.evaluate((node) => {
+          const computed = getComputedStyle(node);
+          return {
+            background: computed.backgroundColor,
+            shadow: computed.boxShadow,
+            radius: computed.borderTopLeftRadius,
+          };
+        });
+        expect(style.background, 'round action fill').not.toBe(
+          'rgba(0, 0, 0, 0)',
+        );
+        expect(style.shadow).toBe('none');
+        expect(style.radius).toBe('50%');
+      }
+      const surprise = shelf.locator('.shelf-head [data-surprise-me]');
+      await expect(surprise).toHaveAttribute(
+        'aria-label',
+        copy.explore.surpriseMe,
+      );
+      expect(
+        normalizeCssColor(
+          await surprise.evaluate((node) => getComputedStyle(node).backgroundColor),
+        ),
+      ).toBe(normalizeCssColor(await computedToken(page, '--accent-gold')));
+      await expect(
+        shelf.locator('.shelf-head .shelf__fav-filter'),
+      ).toHaveAttribute('aria-label', copy.explore.favorites);
+      await expect(
+        shelf.locator('.shelf-head [data-search-open]'),
+      ).toHaveAttribute('aria-label', copy.explore.searchLabel);
+    } else {
+      // T-NEW9b: Surprise me sits in the yellow Cannot pick? card with Rex
+      // peeking, and its dark blue button is a 56px flat kid target.
+      const surpriseCard = shelf.locator('[data-surprise-card]');
+      await expect(surpriseCard).toBeVisible();
+      await expect(
+        surpriseCard.getByRole('heading', { name: copy.explore.cannotPick }),
+      ).toBeVisible();
+      const cardStyle = await surpriseCard.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { background: style.backgroundColor, shadow: style.boxShadow };
+      });
+      expect(normalizeCssColor(cardStyle.background)).toBe(
+        normalizeCssColor(await computedToken(page, '--accent-gold')),
+      );
+      expect(cardStyle.shadow).toBe('none');
+      await expect(surpriseCard.locator('[data-rex-pose="peeking"]')).toBeVisible();
+      const surprise = surpriseCard.locator('[data-surprise-me]');
+      await expect(surprise).toHaveText(copy.explore.surpriseMe);
+      await expect(surprise).toHaveAttribute(
+        'aria-label',
+        copy.explore.surpriseMe,
+      );
+      const surpriseBox = (await surprise.boundingBox())!;
+      expect(surpriseBox.height).toBeGreaterThanOrEqual(56);
+      expect(surpriseBox.width).toBeGreaterThanOrEqual(56);
+      const surpriseStyle = await surprise.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { background: style.backgroundColor, shadow: style.boxShadow };
+      });
+      expect(normalizeCssColor(surpriseStyle.background)).toBe(
+        normalizeCssColor(await computedToken(page, '--bg-header')),
+      );
+      expect(surpriseStyle.shadow).toBe('none');
+
+      // T-NEW8b: My favorites and All stories are their own canvas rows,
+      // stacked in that order, at least 72px high with an arrow.
+      const favRow = shelf.locator('.shelf-rows .shelf__fav-filter');
+      await expect(favRow).toBeVisible();
+      const favRowBox = (await favRow.boundingBox())!;
+      expect(favRowBox.height).toBeGreaterThanOrEqual(72);
+      expect(allRowBox.y).toBeGreaterThanOrEqual(favRowBox.y + favRowBox.height);
+      const favStyle = await favRow.evaluate((node) => {
         const computed = getComputedStyle(node);
         return {
           background: computed.backgroundColor,
           shadow: computed.boxShadow,
         };
       });
-      expect(normalizeCssColor(style.background)).toBe(canvas);
-      expect(style.shadow).toBe('none');
-      await expect(row.locator('svg').last()).toBeVisible();
+      expect(normalizeCssColor(favStyle.background)).toBe(canvas);
+      expect(favStyle.shadow).toBe('none');
+      await expect(favRow.locator('svg').last()).toBeVisible();
     }
 
-    // T-NEW10a: Search is a round 56px button top right on the photo.
+    // Search is a round 56px button on the photo (phone) or beside Pick a
+    // shelf (tablet).
     const searchButton = (await page.locator('[data-search-open]').boundingBox())!;
     expect(searchButton.width).toBeGreaterThanOrEqual(56);
     expect(searchButton.height).toBeGreaterThanOrEqual(56);
+    await expect(page.locator('[data-search-open]')).toHaveCount(1);
     await expect(shelf.locator('.shelf__search')).toHaveCount(0);
 
     // Days Old moved to My Trophies, so Explore has no Try this card.
@@ -2201,7 +2262,7 @@ test.describe('WonderBook explore feature', () => {
 
   test('read-only preview pills stay flat while tappable controls have their own fill', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.goto('/');
 
     const shelf = page.locator(
@@ -2288,7 +2349,9 @@ test.describe('WonderBook explore feature', () => {
     // Tappable controls are flat with a fill of their own.
     for (const selector of [
       '.shelf-rows [data-category="all"]',
-      '.shelf-rows .shelf__fav-filter',
+      testInfo.project.name === 'tablet'
+        ? '.shelf-head .shelf-round'
+        : '.shelf-rows .shelf__fav-filter',
     ]) {
       const style = await shelf
         .locator(selector)
@@ -2326,18 +2389,32 @@ test.describe('WonderBook explore feature', () => {
   test('My favorites and All stories rows open their pages, keep counts and are not cut (T-NEW8b)', async ({
     page,
   }, testInfo) => {
+    const tablet = testInfo.project.name === 'tablet';
     await page.goto('/');
     const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-    const favRow = home.locator('.shelf-rows .shelf__fav-filter');
     const shelfPage = page.locator('[data-shelf-page]');
+    const favControl = (scope: typeof home) =>
+      tablet
+        ? scope.locator('.shelf-head .shelf__fav-filter')
+        : scope.locator('.shelf-rows .shelf__fav-filter');
+    const favRow = favControl(home);
 
-    // Zero saved: the count shows 0 and My favorites opens its empty words.
-    await expect(favRow.locator('.shelf__fav-count')).toHaveText('0');
+    // Zero saved: the count shows 0 on phones, while tablets use a round
+    // My favorites button that opens the same empty words.
+    if (tablet) {
+      await expect(home.locator('.shelf-rows .shelf__fav-filter')).toHaveCount(0);
+      await expect(favRow).toHaveAttribute('aria-label', copy.explore.favorites);
+    } else {
+      await expect(favRow.locator('.shelf__fav-count')).toHaveText('0');
+    }
     await page.evaluate(() => document.fonts?.ready);
-    await page.evaluate(() =>
-      window.scrollTo(0, document.documentElement.scrollHeight),
-    );
-    const homeScroll = await page.evaluate(() => window.scrollY);
+    let homeScroll = 0;
+    if (!tablet) {
+      await page.evaluate(() =>
+        window.scrollTo(0, document.documentElement.scrollHeight),
+      );
+      homeScroll = await page.evaluate(() => window.scrollY);
+    }
     await favRow.click();
     await expect(shelfPage).toBeVisible();
     await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
@@ -2352,7 +2429,7 @@ test.describe('WonderBook explore feature', () => {
       .poll(() => page.evaluate(() => window.scrollY))
       .toBe(homeScroll);
 
-    // One saved: the row count follows the saved heart.
+    // One saved: the phone row count follows the saved heart.
     await page.evaluate((ids) => {
       window.localStorage.setItem(
         'wonderbook.favorites.v1',
@@ -2361,11 +2438,16 @@ test.describe('WonderBook explore feature', () => {
     }, [FULL_STORIES[0].id]);
     await reloadSettled(page);
     const oneHome = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-    await expect(
-      oneHome.locator('.shelf-rows .shelf__fav-filter .shelf__fav-count'),
-    ).toHaveText('1');
+    if (!tablet) {
+      await expect(
+        oneHome.locator('.shelf-rows .shelf__fav-filter .shelf__fav-count'),
+      ).toHaveText('1');
+    } else {
+      await expect(favControl(oneHome)).toBeVisible();
+    }
 
-    // Twelve saved: the count reads 12 and the last row clears the bottom bar.
+    // Twelve saved: the phone count reads 12 and the last row clears the
+    // bottom bar on both viewports.
     await page.evaluate((ids) => {
       window.localStorage.setItem(
         'wonderbook.favorites.v1',
@@ -2374,21 +2456,29 @@ test.describe('WonderBook explore feature', () => {
     }, FULL_STORIES.slice(0, 12).map((article) => article.id));
     await reloadSettled(page);
     const fullHome = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-    const fullFavRow = fullHome.locator('.shelf-rows .shelf__fav-filter');
+    const fullFavRow = favControl(fullHome);
     const fullAllRow = fullHome.locator('.shelf-rows [data-category="all"]');
-    await expect(fullFavRow.locator('.shelf__fav-count')).toHaveText('12');
-    await expect(fullAllRow.locator('[data-shelf-read-progress="all"]')).toHaveText(
-      `${FULL_STORIES.length} stories`,
-    );
+    if (!tablet) {
+      await expect(fullFavRow.locator('.shelf__fav-count')).toHaveText('12');
+    }
+    await expect(
+      fullAllRow.locator('[data-shelf-read-progress="all"]'),
+    ).toHaveText(`${FULL_STORIES.length} stories`);
     await page.evaluate(() => document.fonts?.ready);
-    // The rows sit after Picked for you, My favorites above All stories.
+    // The rows sit after Picked for you. On phones My favorites sits above
+    // All stories; on tablets the round My favorites button is in the heading.
     const trailBox = (await fullHome
       .locator('[data-picked-for-you]')
       .boundingBox())!;
-    const favBox = (await fullFavRow.boundingBox())!;
     const allBox = (await fullAllRow.boundingBox())!;
-    expect(favBox.y).toBeGreaterThanOrEqual(trailBox.y + trailBox.height);
-    expect(allBox.y).toBeGreaterThanOrEqual(favBox.y + favBox.height);
+    expect(allBox.y).toBeGreaterThanOrEqual(trailBox.y + trailBox.height);
+    if (!tablet) {
+      const favBox = (await fullFavRow.boundingBox())!;
+      expect(allBox.y).toBeGreaterThanOrEqual(favBox.y + favBox.height);
+    } else {
+      await expect(fullHome.locator('.shelf-head .shelf__fav-filter')).toBeVisible();
+      await expect(fullHome.locator('.shelf-rows .shelf__fav-filter')).toHaveCount(0);
+    }
 
     // My favorites opens its page and Back returns to the same place.
     await page.evaluate(() =>
@@ -2396,16 +2486,22 @@ test.describe('WonderBook explore feature', () => {
     );
     const favScroll = await page.evaluate(() => window.scrollY);
     expect(favScroll).toBeGreaterThan(0);
+    if (tablet) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+    }
     await fullFavRow.click();
     await expect(shelfPage).toBeVisible();
     await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
       copy.explore.favorites,
     );
+    if (tablet) {
+      await expect(shelfPage.locator('[data-article-card]')).toHaveCount(12);
+    }
     await shelfPage.locator('[data-shelf-back]').click();
     await expect(shelfPage).toHaveCount(0);
     await expect
       .poll(() => page.evaluate(() => window.scrollY))
-      .toBe(favScroll);
+      .toBe(tablet ? 0 : favScroll);
 
     // All stories opens its page and Back returns to the same place.
     await page.evaluate(() =>
@@ -2551,7 +2647,11 @@ test.describe('WonderBook explore feature', () => {
     expect(look.tileRing.left).toBeGreaterThanOrEqual(look.tile.left - 0.5);
     expect(look.tileRing.right).toBeLessThanOrEqual(look.tile.right + 0.5);
     expect(look.tileRing.bottom).toBeLessThanOrEqual(look.tile.bottom + 0.5);
-    expect(look.trailCard.height).toBeGreaterThanOrEqual(300);
+    // T-NEW11: tablet picks sit two across at 220px high like the mockup;
+    // phone cards keep their 300px tall swipe row.
+    expect(look.trailCard.height).toBeGreaterThanOrEqual(
+      testInfo.project.name === 'phone' ? 300 : 220,
+    );
     expect(look.trailCard.width).toBeGreaterThanOrEqual(200);
     expect(look.trailCard.top).toBeGreaterThanOrEqual(look.trail.top - 0.5);
     expect(look.trailCard.bottom).toBeLessThanOrEqual(look.trail.bottom + 0.5);
@@ -2606,12 +2706,18 @@ test.describe('WonderBook explore feature', () => {
         },
         { readIds, favoriteIds },
       );
+      const tablet = testInfo.project.name === 'tablet';
       await page.goto('/');
       const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
       await expect(home).toBeVisible();
-      await expect(home.locator('[data-surprise-card]')).toBeVisible();
+      if (tablet) {
+        await expect(home.locator('[data-surprise-card]')).toHaveCount(0);
+        await expect(home.locator('.shelf-head__actions button')).toHaveCount(3);
+      } else {
+        await expect(home.locator('[data-surprise-card]')).toBeVisible();
+      }
 
-      const layout = await home.evaluate((node) => {
+      const layout = await home.evaluate((node, isTablet) => {
         const rectOf = (el: Element) => {
           const box = el.getBoundingClientRect();
           return {
@@ -2625,32 +2731,38 @@ test.describe('WonderBook explore feature', () => {
           const el = node.querySelector(selector);
           return el ? { selector, rect: rectOf(el) } : null;
         };
-        const blocks = [
-          pick('.shelf-tiles__title'),
-          pick('.shelf-tiles'),
-          pick('[data-picked-for-you] .shelf-trail__label'),
-          pick('[data-picked-for-you] .shelf-trail__list'),
-          pick('[data-surprise-card]'),
-          pick('.shelf-rows .shelf__fav-filter'),
-          pick('.shelf-rows [data-category="all"]'),
-        ].filter((block): block is { selector: string; rect: ReturnType<typeof rectOf> } => Boolean(block));
+        const selectors = [
+          '.shelf-head',
+          '.shelf-tiles',
+          '[data-picked-for-you] .shelf-trail__label',
+          '[data-picked-for-you] .shelf-trail__list',
+          ...(isTablet
+            ? []
+            : ['[data-surprise-card]', '.shelf-rows .shelf__fav-filter']),
+          '.shelf-rows [data-category="all"]',
+        ];
+        const blocks = selectors
+          .map((selector) => pick(selector))
+          .filter((block): block is { selector: string; rect: ReturnType<typeof rectOf> } => Boolean(block));
         return {
           blocks,
           rowGap: parseFloat(getComputedStyle(node).rowGap),
           overflow: document.documentElement.scrollWidth - window.innerWidth,
         };
-      });
+      }, tablet);
 
       expect(layout.overflow).toBeLessThanOrEqual(1);
-      expect(layout.blocks.length).toBeGreaterThanOrEqual(5);
-      expect(layout.blocks.map((block) => block.selector)).toContain(
-        '[data-surprise-card]',
-      );
+      expect(layout.blocks.length).toBeGreaterThanOrEqual(tablet ? 3 : 5);
+      if (!tablet) {
+        expect(layout.blocks.map((block) => block.selector)).toContain(
+          '[data-surprise-card]',
+        );
+      }
       expect(layout.blocks.map((block) => block.selector)).toContain(
         '.shelf-rows [data-category="all"]',
       );
-      // Pick a shelf heading and tiles, Picked for you (when it shows), the
-      // yellow card, My favorites, then All stories, in order.
+      // Pick a shelf heading and tiles, Picked for you (when it shows), then
+      // on phones the yellow card and My favorites, then All stories.
       for (let index = 1; index < layout.blocks.length; index += 1) {
         const previous = layout.blocks[index - 1];
         const current = layout.blocks[index];
@@ -2685,7 +2797,11 @@ test.describe('WonderBook explore feature', () => {
 
   test('Surprise me in the yellow card opens a story and Back keeps the place (T-NEW9b)', async ({
     page,
-  }) => {
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== 'phone',
+      'the yellow card is phone only (T-NEW11)',
+    );
     await seedSeenBadges(page);
     await page.addInitScript((ids) => {
       window.localStorage.setItem(

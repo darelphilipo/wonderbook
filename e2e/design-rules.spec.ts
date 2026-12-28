@@ -1273,7 +1273,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           .split(' ')
           .filter(Boolean).length,
       }));
-    expect(tilesLook).toEqual({ display: 'grid', columns: tablet ? 4 : 2 });
+    // T-NEW11: two tiles across beside the tall tablet photo, two on phones.
+    expect(tilesLook).toEqual({ display: 'grid', columns: 2 });
     await searchFor(page, 'whale');
     const shelfLook = await page.locator('[data-explore-shelf]').evaluate(
       (node) => {

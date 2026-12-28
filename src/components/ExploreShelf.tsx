@@ -512,18 +512,23 @@ export function ExploreShelf({
   return (
     <>
       {view === 'home' ? (
-        <>
+        <div className="explore-home" data-explore-home>
           <DiscoveryHero
             discovery={discovery}
             onOpen={onOpenDiscovery}
             saved={favorites.includes(discovery.id)}
             onToggleFavorite={() => toggleFavorite(discovery.id)}
             onOpenSearch={openSearchPage}
+            showSearch={isPhone}
           />
           <div className="shelf" data-explore-shelf>
             <ExploreControls
               readIds={readIds}
+              isPhone={isPhone}
               onOpenShelf={(id) => openShelfPage(id, false)}
+              onSurprise={surpriseMe}
+              onOpenFavorites={() => openShelfPage('all', true)}
+              onOpenSearch={openSearchPage}
             />
 
             {pickedForYou.length > 0 && (
@@ -539,16 +544,19 @@ export function ExploreShelf({
               />
             )}
 
-            <SurpriseCard hidden={false} onSurprise={surpriseMe} />
+            {isPhone && (
+              <SurpriseCard hidden={false} onSurprise={surpriseMe} />
+            )}
 
             <ExploreRows
               favoritesCount={favorites.length}
               readIds={readIds}
               onOpenFavorites={() => openShelfPage('all', true)}
               onOpenAll={() => openShelfPage('all', false)}
+              showFavorites={isPhone}
             />
           </div>
-        </>
+        </div>
       ) : view === 'search' ? (
         <SearchPage
           inputRef={searchRef}

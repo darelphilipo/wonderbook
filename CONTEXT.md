@@ -8,7 +8,8 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM section 0.
-- **Moved so far:** colors, clock, buttons, bars, story cards, Discovery, home story list hidden, search page (`SearchPage`, `SearchResults` tall rows, `Search stories` on Discovery, own Back, kept words/place), shelf page (`ShelfPage`, own scroll, `RingPhoto`, `Surprise me` + `My favorites`), shelf tiles (`ShelfTiles`, `Pick a shelf`, `RingPhoto`), Picked cards (`ExploreTrail`, 250x300), yellow `Cannot pick?` card (`SurpriseCard`) with Rex peeking (home order: Discovery, Pick a shelf, Picked cards, card, My favorites, All stories).
+- **Moved so far:** colors, clock, buttons, bars, all Explore parts (Discovery, tiles, picks, yellow card, rows, search, shelf pages), story cards.
+- **Explore tablet (>=900px):** sticky tall photo left; right shelf column with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
 - **Still old:** top header, story page, quiz, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--move`, `--wb-safe-*`.

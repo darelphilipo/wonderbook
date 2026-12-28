@@ -168,17 +168,10 @@ test.describe('WonderBook explore feature: discovery', () => {
     expect(heartBox.x).toBeGreaterThanOrEqual(ctaBox.x + ctaBox.width);
     expect(Math.abs(heartBox.y + heartBox.height / 2 - (ctaBox.y + ctaBox.height / 2))).toBeLessThanOrEqual(3);
 
-    // The white sheet slides 32px over the photo with round top corners.
     expect(sheetStyle.background).toBe(await computedToken(page, '--surface-card'));
     expect(sheetStyle.background).toBe(
       normalizeCssColor(await computedToken(page, '--surface-card')),
     );
-    expect(sheetStyle.radiusLeft).toBe('32px');
-    expect(sheetStyle.radiusRight).toBe('32px');
-    expect(sheetStyle.marginTop).toBe('-32px');
-    expect(Math.abs(sheetBox.y - (heroBox.y + heroBox.height - 32))).toBeLessThanOrEqual(1);
-    expect(sheetBox.x).toBeCloseTo(heroBox.x, 0);
-    expect(sheetBox.width).toBeCloseTo(heroBox.width, 0);
 
     // T-POLISH5: slim header, one-line app name and no tagline.
     const bar = (await page.locator('.topbar').boundingBox())!;
@@ -186,6 +179,13 @@ test.describe('WonderBook explore feature: discovery', () => {
     await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
 
     if (testInfo.project.name === 'phone') {
+      // The white sheet slides 32px over the photo with round top corners.
+      expect(sheetStyle.radiusLeft).toBe('32px');
+      expect(sheetStyle.radiusRight).toBe('32px');
+      expect(sheetStyle.marginTop).toBe('-32px');
+      expect(Math.abs(sheetBox.y - (heroBox.y + heroBox.height - 32))).toBeLessThanOrEqual(1);
+      expect(sheetBox.x).toBeCloseTo(heroBox.x, 0);
+      expect(sheetBox.width).toBeCloseTo(heroBox.width, 0);
       expect(heroBox.y).toBeGreaterThanOrEqual(bar.height - 1);
       expect(heroBox.x).toBeLessThanOrEqual(1);
       expect(heroBox.width).toBeGreaterThanOrEqual(
@@ -200,18 +200,36 @@ test.describe('WonderBook explore feature: discovery', () => {
       expect(searchButtonBox.y).toBeGreaterThanOrEqual(heroBox.y);
       expect(searchButtonBox.y + searchButtonBox.height).toBeLessThanOrEqual(navBox.y);
     } else {
-      expect(heroBox.height).toBeLessThanOrEqual(300);
-      expect(heroBox.height).toBeGreaterThanOrEqual(299);
+      // T-NEW11: the tall photo sits beside the shelf column with no sheet.
       const railBox = (await page.locator('.tabbar').boundingBox())!;
+      const viewport = page.viewportSize()!;
+      const expectedWidth = Math.max(
+        320,
+        Math.min(392, (viewport.width - railBox.width) * 0.36),
+      );
+      expect(sheetStyle.radiusLeft).toBe('0px');
+      expect(sheetStyle.radiusRight).toBe('0px');
+      expect(sheetStyle.marginTop).toBe('0px');
       expect(heroBox.x).toBeCloseTo(railBox.x + railBox.width, 0);
-      expect(heroBox.x + heroBox.width).toBeCloseTo(
-        page.viewportSize()!.width,
+      expect(heroBox.width).toBeCloseTo(expectedWidth, 0);
+      expect(heroBox.y).toBeCloseTo(bar.height, 0);
+      expect(heroBox.height).toBeCloseTo(viewport.height - bar.height, 0);
+      const heroStyle = await hero.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { position: style.position, top: style.top };
+      });
+      expect(heroStyle.position).toBe('sticky');
+      expect(heroStyle.top).toBe(`${bar.height}px`);
+      expect(sheetBox.x).toBeCloseTo(heroBox.x + heroBox.width, 0);
+      expect(sheetBox.y).toBeCloseTo(heroBox.y, 0);
+      expect(sheetBox.width).toBeCloseTo(
+        viewport.width - railBox.width - heroBox.width,
         0,
       );
     }
   });
 
-  test('Discovery tablet keeps the white sheet and shelves at 1200x640 (T-NEW6)', async ({
+  test('Discovery tablet shows the tall sticky photo beside the shelf column at 1200x640 (T-NEW11)', async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'tablet', 'tablet layout only');
@@ -224,16 +242,33 @@ test.describe('WonderBook explore feature: discovery', () => {
     await expect(sheet).toBeVisible();
     const heroBox = (await hero.boundingBox())!;
     const sheetBox = (await sheet.boundingBox())!;
+    const ctaBox = (await hero
+      .getByRole('button', { name: copy.discovery.cta })
+      .boundingBox())!;
     const searchButton = (await page.locator('[data-search-open]').boundingBox())!;
-    const firstChipBox = (await sheet.locator('.shelf-cat').first().boundingBox())!;
+    const firstChipBox = (await sheet.locator('.shelf-tile').first().boundingBox())!;
+    const bar = (await page.locator('.topbar').boundingBox())!;
 
-    expect(heroBox.height).toBeLessThanOrEqual(300);
-    expect(Math.abs(sheetBox.y - (heroBox.y + heroBox.height - 32))).toBeLessThanOrEqual(1);
+    expect(heroBox.height).toBeCloseTo(640 - bar.height, 0);
+    expect(sheetBox.y).toBeCloseTo(heroBox.y, 0);
+    expect(sheetBox.x).toBeCloseTo(heroBox.x + heroBox.width, 0);
+    // The photo's Read story button is seen without scrolling at 1200x640.
+    expect(ctaBox.y).toBeGreaterThanOrEqual(0);
+    expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(640);
     expect(searchButton.y).toBeGreaterThanOrEqual(0);
     expect(searchButton.y + searchButton.height).toBeLessThanOrEqual(640);
-    // The shelf starts showing, with the first shelf tile on screen.
+    // The shelf tiles start on screen; the yellow card and favorites row stay
+    // on phones, while the three round actions sit beside Pick a shelf.
     expect(firstChipBox.y).toBeLessThan(640);
     await expect(sheet.locator('[data-article-card]')).toHaveCount(0);
+    await expect(page.locator('[data-surprise-card]')).toHaveCount(0);
+    await expect(page.locator('.shelf-rows .shelf__fav-filter')).toHaveCount(0);
+    await expect(page.locator('.shelf-head [data-surprise-me]')).toBeVisible();
+    await expect(page.locator('.shelf-head .shelf__fav-filter')).toBeVisible();
+    await expect(page.locator('.shelf-head [data-search-open]')).toBeVisible();
+    await expect(page.locator('[data-search-open]')).toHaveCount(1);
+    await expect(page.locator('[data-surprise-me]')).toHaveCount(1);
+    await expect(page.locator('.shelf__fav-filter')).toHaveCount(1);
   });
 
   test('Discovery text never overlaps the Read story button or the sheet on small phones', async ({

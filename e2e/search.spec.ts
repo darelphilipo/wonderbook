@@ -562,7 +562,7 @@ test.describe('WonderBook explore feature: search', () => {
 
     // Back from search returns home; the favorites-empty state offers picks.
     await page.locator('[data-search-back]').click();
-    await page.locator('.shelf-rows .shelf__fav-filter').click();
+    await page.locator('.shelf__fav-filter').click();
     await expect(empty).toBeVisible();
     await expect(empty.locator('[data-shelf-try-card]')).toHaveCount(3);
     await expect(empty.locator('[data-shelf-empty-note]')).toHaveText(

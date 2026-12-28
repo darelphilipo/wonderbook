@@ -14,6 +14,8 @@ type DiscoveryHeroProps = {
   onToggleFavorite: () => void;
   /** T-NEW10a: opens the search page from the photo's top right corner. */
   onOpenSearch: () => void;
+  /** T-NEW11: tablets put the round Search button beside Pick a shelf. */
+  showSearch?: boolean;
 };
 
 /**
@@ -26,6 +28,7 @@ export function DiscoveryHero({
   saved,
   onToggleFavorite,
   onOpenSearch,
+  showSearch = true,
 }: DiscoveryHeroProps) {
   return (
     <section
@@ -47,15 +50,17 @@ export function DiscoveryHero({
         data-discovery-photo
         onClick={onOpen}
       />
-      <button
-        type="button"
-        className="discovery-hero__search"
-        data-search-open
-        aria-label={copy.explore.searchLabel}
-        onClick={onOpenSearch}
-      >
-        <MagnifyingGlass weight="bold" aria-hidden="true" focusable="false" />
-      </button>
+      {showSearch && (
+        <button
+          type="button"
+          className="discovery-hero__search"
+          data-search-open
+          aria-label={copy.explore.searchLabel}
+          onClick={onOpenSearch}
+        >
+          <MagnifyingGlass weight="bold" aria-hidden="true" focusable="false" />
+        </button>
+      )}
       <div className="discovery-hero__content">
         <div className="discovery-hero__fade" aria-hidden="true" />
         <p className="discovery-hero__eyebrow" onClick={onOpen}>

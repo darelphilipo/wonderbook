@@ -23,6 +23,8 @@ type ExploreRowsProps = {
   readIds: string[];
   onOpenFavorites: () => void;
   onOpenAll: () => void;
+  /** T-NEW11: tablets use a round My favorites button instead. */
+  showFavorites?: boolean;
 };
 
 /**
@@ -34,31 +36,34 @@ export function ExploreRows({
   readIds,
   onOpenFavorites,
   onOpenAll,
+  showFavorites = true,
 }: ExploreRowsProps) {
   return (
     <div className="shelf-rows" data-explore-rows>
-      <button
-        type="button"
-        className="shelf-row shelf__fav-filter"
-        onClick={onOpenFavorites}
-      >
-        <Heart
-          weight="fill"
-          aria-hidden="true"
-          focusable="false"
-          className="shelf-row__icon shelf-row__icon--heart"
-        />
-        <span className="shelf-row__label">{copy.explore.favorites}</span>
-        <span className="shelf-row__count shelf__fav-count">
-          {favoritesCount}
-        </span>
-        <CaretRight
-          weight="bold"
-          aria-hidden="true"
-          focusable="false"
-          className="shelf-row__arrow"
-        />
-      </button>
+      {showFavorites && (
+        <button
+          type="button"
+          className="shelf-row shelf__fav-filter"
+          onClick={onOpenFavorites}
+        >
+          <Heart
+            weight="fill"
+            aria-hidden="true"
+            focusable="false"
+            className="shelf-row__icon shelf-row__icon--heart"
+          />
+          <span className="shelf-row__label">{copy.explore.favorites}</span>
+          <span className="shelf-row__count shelf__fav-count">
+            {favoritesCount}
+          </span>
+          <CaretRight
+            weight="bold"
+            aria-hidden="true"
+            focusable="false"
+            className="shelf-row__arrow"
+          />
+        </button>
+      )}
 
       <button
         type="button"

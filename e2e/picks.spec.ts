@@ -35,7 +35,7 @@ test.describe('WonderBook explore feature: picks', () => {
     await seedKidMode(page);
   });
 
-  test('Picked for you waits for a first heart, skips Discovery, and tablet grid has three columns', async ({
+  test('Picked for you waits for a first heart, skips Discovery, and tablet grid has two columns', async ({
     page,
   }, testInfo) => {
     await page.goto('/');
@@ -108,13 +108,14 @@ test.describe('WonderBook explore feature: picks', () => {
     }
 
     if (testInfo.project.name === 'tablet') {
-      expect(await columnsOf(shelf, '.shelf-trail__list')).toBe(3);
+      // T-NEW11: the tablet right side fits two picks across.
+      expect(await columnsOf(shelf, '.shelf-trail__list')).toBe(2);
     }
   });
 
   test('Surprise Me opens a random unread story and stays Back-aware', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await seedSeenBadges(page);
     // Pure helpers: the read list only grows, and Surprise Me keeps its own
     // cycle list separate from read.v1.
@@ -147,24 +148,39 @@ test.describe('WonderBook explore feature: picks', () => {
     const shelf = page.locator('[data-explore-shelf]');
     const favorites = shelf.locator('.shelf__fav-filter');
     const surprise = shelf.locator('[data-surprise-me]');
+    const tablet = testInfo.project.name === 'tablet';
     await expect(favorites).toBeVisible();
     await expect(surprise).toBeVisible();
-    await expect(surprise).toHaveText(copy.explore.surpriseMe);
     expect(copy.explore.surpriseMe).not.toContain('—');
 
-    // T-NEW9b: Surprise me lives in the yellow card above My favorites, and
-    // the search box takes the whole row on its own.
-    const favBox = await favorites.boundingBox();
-    const surpriseBox = await surprise.boundingBox();
-    const cardBox = await shelf.locator('[data-surprise-card]').boundingBox();
-    expect(favBox).not.toBeNull();
-    expect(surpriseBox).not.toBeNull();
-    expect(cardBox).not.toBeNull();
-    expect(favBox!.width).toBeGreaterThanOrEqual(56);
-    expect(favBox!.height).toBeGreaterThanOrEqual(72);
-    expect(surpriseBox!.width).toBeGreaterThanOrEqual(56);
-    expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
-    expect(favBox!.y).toBeGreaterThanOrEqual(cardBox!.y + cardBox!.height);
+    if (tablet) {
+      // T-NEW11: tablets use three round 56px actions beside Pick a shelf.
+      await expect(surprise).toHaveAttribute('aria-label', copy.explore.surpriseMe);
+      await expect(favorites).toHaveAttribute('aria-label', copy.explore.favorites);
+      await expect(page.locator('[data-surprise-card]')).toHaveCount(0);
+      await expect(page.locator('[data-search-open]')).toHaveCount(1);
+      for (const action of await shelf.locator('.shelf-head__actions button').all()) {
+        const box = (await action.boundingBox())!;
+        expect(box.width).toBeGreaterThanOrEqual(56);
+        expect(box.height).toBeGreaterThanOrEqual(56);
+      }
+    } else {
+      await expect(surprise).toHaveText(copy.explore.surpriseMe);
+
+      // T-NEW9b: Surprise me lives in the yellow card above My favorites, and
+      // the search box takes the whole row on its own.
+      const favBox = await favorites.boundingBox();
+      const surpriseBox = await surprise.boundingBox();
+      const cardBox = await shelf.locator('[data-surprise-card]').boundingBox();
+      expect(favBox).not.toBeNull();
+      expect(surpriseBox).not.toBeNull();
+      expect(cardBox).not.toBeNull();
+      expect(favBox!.width).toBeGreaterThanOrEqual(56);
+      expect(favBox!.height).toBeGreaterThanOrEqual(72);
+      expect(surpriseBox!.width).toBeGreaterThanOrEqual(56);
+      expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
+      expect(favBox!.y).toBeGreaterThanOrEqual(cardBox!.y + cardBox!.height);
+    }
     const searchButton = (await page.locator('[data-search-open]').boundingBox())!;
     expect(searchButton.width).toBeGreaterThanOrEqual(56);
     expect(searchButton.height).toBeGreaterThanOrEqual(56);
@@ -241,7 +257,7 @@ test.describe('WonderBook explore feature: picks', () => {
 
   test('Surprise Me opens different stories from Explore home and keeps the cycle', async ({
     page,
-  }) => {
+  }, testInfo) => {
     const favorites = ['animals', 'history', 'dinosaurs'].map((category) =>
       FULL_STORIES.find((article) => article.category === category)!,
     );
@@ -256,24 +272,40 @@ test.describe('WonderBook explore feature: picks', () => {
     const favoritesButton = home.locator('.shelf__fav-filter');
     const surprise = home.locator('[data-surprise-me]');
     const dialog = page.getByRole('dialog');
+    const tablet = testInfo.project.name === 'tablet';
     await expect(favoritesButton).toBeVisible();
     await expect(surprise).toBeVisible();
-    await expect(surprise).toHaveText(copy.explore.surpriseMe);
     expect(copy.explore.surpriseMe).not.toContain('—');
 
-    // T-NEW9b: Surprise me is a chunky 56px+ kid target in the yellow card
-    // above My favorites and All stories, and search owns the whole row.
-    const favBox = await favoritesButton.boundingBox();
-    const surpriseBox = await surprise.boundingBox();
-    const cardBox = await home.locator('[data-surprise-card]').boundingBox();
-    expect(favBox).not.toBeNull();
-    expect(surpriseBox).not.toBeNull();
-    expect(cardBox).not.toBeNull();
-    expect(favBox!.width).toBeGreaterThanOrEqual(56);
-    expect(favBox!.height).toBeGreaterThanOrEqual(72);
-    expect(surpriseBox!.width).toBeGreaterThanOrEqual(56);
-    expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
-    expect(favBox!.y).toBeGreaterThanOrEqual(cardBox!.y + cardBox!.height);
+    if (tablet) {
+      // T-NEW11: the round Surprise me action opens the same cycle.
+      await expect(surprise).toHaveAttribute('aria-label', copy.explore.surpriseMe);
+      await expect(page.locator('[data-surprise-card]')).toHaveCount(0);
+      const surpriseBox = await surprise.boundingBox();
+      const favBox = await favoritesButton.boundingBox();
+      expect(favBox).not.toBeNull();
+      expect(surpriseBox).not.toBeNull();
+      expect(favBox!.width).toBeGreaterThanOrEqual(56);
+      expect(favBox!.height).toBeGreaterThanOrEqual(56);
+      expect(surpriseBox!.width).toBeGreaterThanOrEqual(56);
+      expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
+    } else {
+      await expect(surprise).toHaveText(copy.explore.surpriseMe);
+
+      // T-NEW9b: Surprise me is a chunky 56px+ kid target in the yellow card
+      // above My favorites and All stories, and search owns the whole row.
+      const favBox = await favoritesButton.boundingBox();
+      const surpriseBox = await surprise.boundingBox();
+      const cardBox = await home.locator('[data-surprise-card]').boundingBox();
+      expect(favBox).not.toBeNull();
+      expect(surpriseBox).not.toBeNull();
+      expect(cardBox).not.toBeNull();
+      expect(favBox!.width).toBeGreaterThanOrEqual(56);
+      expect(favBox!.height).toBeGreaterThanOrEqual(72);
+      expect(surpriseBox!.width).toBeGreaterThanOrEqual(56);
+      expect(surpriseBox!.height).toBeGreaterThanOrEqual(56);
+      expect(favBox!.y).toBeGreaterThanOrEqual(cardBox!.y + cardBox!.height);
+    }
     const searchButton = (await page.locator('[data-search-open]').boundingBox())!;
     expect(searchButton.width).toBeGreaterThanOrEqual(56);
     expect(searchButton.height).toBeGreaterThanOrEqual(56);
@@ -1051,16 +1083,22 @@ test.describe('Wonder Trail in the app', () => {
       trail.locator('button[aria-pressed]:not([data-trail-favorite])'),
     ).toHaveCount(0);
 
-    // Phone scrolls horizontally; tablet fits all 3 picks in one row.
+    // Phone scrolls horizontally; T-NEW11 puts two picks across on tablets,
+    // with the third pick wrapping under the first.
     const list = trail.locator('.shelf-trail__list');
     const boxes = await Promise.all(
       (await cards.all()).map((card) => card.boundingBox()),
     );
     for (const box of boxes) expect(box).not.toBeNull();
     expect(Math.abs(boxes[1]!.y - boxes[0]!.y)).toBeLessThanOrEqual(2);
-    expect(Math.abs(boxes[2]!.y - boxes[0]!.y)).toBeLessThanOrEqual(2);
     expect(boxes[1]!.x).toBeGreaterThan(boxes[0]!.x);
-    expect(boxes[2]!.x).toBeGreaterThan(boxes[1]!.x);
+    if (testInfo.project.name === 'phone') {
+      expect(Math.abs(boxes[2]!.y - boxes[0]!.y)).toBeLessThanOrEqual(2);
+      expect(boxes[2]!.x).toBeGreaterThan(boxes[1]!.x);
+    } else {
+      expect(boxes[2]!.y).toBeGreaterThanOrEqual(boxes[0]!.y + boxes[0]!.height);
+      expect(boxes[2]!.x).toBeCloseTo(boxes[0]!.x, 0);
+    }
     const metrics = await list.evaluate((node) => {
       const style = getComputedStyle(node);
       return {
@@ -1433,7 +1471,9 @@ test.describe('New Look: Picked for you cards (T-NEW9a)', () => {
     const gaps = await shelf.evaluate((root) => {
       const rect = (selector: string) =>
         root.querySelector(selector)!.getBoundingClientRect();
-      const shelfHeading = rect('[data-shelf-tiles-title]');
+      // T-NEW11: the heading row holds the round tablet actions too, so use
+      // the whole row to measure the gap above the tiles.
+      const shelfHeading = rect('.shelf-head');
       const tiles = rect('.shelf-tiles');
       const trailHeading = rect('.shelf-trail__label');
       const trailList = rect('.shelf-trail__list');
@@ -1448,7 +1488,9 @@ test.describe('New Look: Picked for you cards (T-NEW9a)', () => {
     await expect(cards).toHaveCount(3);
     for (const card of await cards.all()) {
       const box = (await card.boundingBox())!;
-      expect(box.height).toBeGreaterThanOrEqual(300);
+      expect(box.height).toBeGreaterThanOrEqual(
+        testInfo.project.name === 'phone' ? 300 : 220,
+      );
       if (testInfo.project.name === 'phone') {
         expect(Math.abs(box.width - 250)).toBeLessThanOrEqual(1);
       } else {
@@ -1501,7 +1543,7 @@ test.describe('New Look: Picked for you cards (T-NEW9a)', () => {
 
   test('Picked for you shows heading and cards for a kid with 10 reads', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await seedSeenBadges(page);
     const reads = [
       ...FULL_STORIES.filter((article) => article.category === 'animals').slice(
@@ -1541,7 +1583,10 @@ test.describe('New Look: Picked for you cards (T-NEW9a)', () => {
     await expect(cards).toHaveCount(3);
     for (const card of await cards.all()) {
       const box = (await card.boundingBox())!;
-      expect(box.height).toBeGreaterThanOrEqual(300);
+      // T-NEW11: the tablet right side uses 220px tall cards.
+      expect(box.height).toBeGreaterThanOrEqual(
+        testInfo.project.name === 'phone' ? 300 : 220,
+      );
       expect(box.width).toBeGreaterThanOrEqual(200);
       const reason = (
         await card.locator('[data-trail-reason]').innerText()
@@ -1553,7 +1598,7 @@ test.describe('New Look: Picked for you cards (T-NEW9a)', () => {
 
   test('Picked for you still shows heading and read cards when every story is read', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await seedSeenBadges(page);
     const allIds = FULL_STORIES.map((article) => article.id);
     await page.addInitScript((ids) => {
@@ -1576,7 +1621,9 @@ test.describe('New Look: Picked for you cards (T-NEW9a)', () => {
     await expect(cards).toHaveCount(3);
     for (const card of await cards.all()) {
       const box = (await card.boundingBox())!;
-      expect(box.height).toBeGreaterThanOrEqual(300);
+      expect(box.height).toBeGreaterThanOrEqual(
+        testInfo.project.name === 'phone' ? 300 : 220,
+      );
       expect(box.width).toBeGreaterThanOrEqual(200);
       const id = await card.getAttribute('data-trail-card');
       expect(id).not.toBeNull();

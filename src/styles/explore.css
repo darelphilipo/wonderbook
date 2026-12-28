@@ -2,6 +2,12 @@
 
 /* ---------- Explore shelf: search, jewel categories, story cards ---------- */
 
+.explore-home {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
 .shelf {
   position: relative;
   z-index: 1;
@@ -11,6 +17,57 @@
   padding: 26px calc(16px + var(--wb-safe-right))
     calc(24px + var(--wb-safe-bottom)) calc(16px + var(--wb-safe-left));
   background: var(--surface-card);
+}
+
+.shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.shelf-head__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.shelf-round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-canvas);
+  box-shadow: none;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: transform var(--move-fast) ease;
+}
+
+.shelf-round--gold {
+  background: var(--accent-gold);
+  color: var(--ink-on-gold);
+}
+
+.shelf-round:active {
+  transform: var(--press-small);
+}
+
+.shelf-round:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.shelf-round svg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
 }
 
 /* T-NEW6: Explore is edge to edge, with Today's Discovery photo under the
@@ -1046,7 +1103,15 @@
   margin-bottom: -2px;
 }
 
-/* ---------- Tablet: Explore shelf grid ---------- */
+/* T-NEW11: an upright tablet keeps the phone layout, with room for four
+   shelf tiles across. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .shelf-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Tablet: two-sided Explore home (T-NEW11) ---------- */
 
 @media (min-width: 900px) {
   .shelf,
@@ -1057,52 +1122,59 @@
     padding-left: calc(36px + var(--wb-safe-left));
   }
 
-  /* T-NEW6 tablet placeholder: same photo and sheet, at most 300px high so
-     shelves still show at 1200x640. T-NEW11 gives tablets their own layout. */
-  .discovery-hero {
-    min-height: 300px;
+  .explore-home {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
   }
 
-  /* Wide screens: words on the left, the clear photo on the right. */
-  .discovery-hero__photo {
-    padding: 0 0 0 36%;
+  /* Today's Discovery is one tall photo that stays in place while the right
+     side scrolls, with no round sheet over it. */
+  .explore-home > .discovery-hero {
+    position: sticky;
+    top: var(--topbar-height);
+    flex: 0 0 clamp(320px, 36%, 392px);
+    align-self: flex-start;
+    width: clamp(320px, 36%, 392px);
+    height: calc(100dvh - var(--topbar-height));
+    min-height: 0;
+    border-radius: 0;
   }
 
-  .discovery-hero__fade {
-    background: linear-gradient(
-      to right,
-      rgb(8, 16, 36) 36%,
-      rgba(8, 16, 36, 0.8) 52%,
-      rgba(8, 16, 36, 0) 72%
-    );
+  .explore-home > .discovery-hero .discovery-hero__photo {
+    padding-bottom: 0;
+  }
+
+  .explore-home > .shelf {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: calc(100dvh - var(--topbar-height));
+    margin-top: 0;
+    border-radius: 0;
+    padding-top: 24px;
+    padding-bottom: calc(24px + var(--wb-safe-bottom));
+    gap: 20px;
+  }
+
+  .explore-home > .shelf .shelf-trail {
+    gap: 20px;
   }
 
   .discovery-hero__content {
-    flex: 1;
-    justify-content: flex-end;
-    gap: 8px;
-    padding-top: 44px;
-    padding-right: calc(36px + var(--wb-safe-right));
-    padding-bottom: 52px;
-    padding-left: calc(36px + var(--wb-safe-left));
+    gap: 12px;
+    padding: 96px calc(28px + var(--wb-safe-right))
+      calc(36px + var(--wb-safe-bottom))
+      calc(28px + var(--wb-safe-left));
   }
 
-  .discovery-hero__eyebrow {
-    font-size: var(--text-sm);
-  }
-
-  .discovery-hero__hook {
-    font-size: var(--text-base);
-  }
-
-  /* Explore shelf: shelf tiles sit four across on tablets (T-NEW8c). */
+  /* The right side keeps two tiles across to leave the tall photo room. */
   .shelf-tiles {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .shelf__grid {
-    /* T-POLISH8b: three story cards across on tablets, matching Picked for
-       you, so more stories fit on screen. */
+    /* Three story cards across on tablet shelf pages. */
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
@@ -1111,12 +1183,12 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  /* Tablet: Picked for you fits all 3 picks in one row without scrolling. */
+  /* Picked for you sits two across under the shelf tiles. */
   .shelf-trail__list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 14px;
+    gap: 12px;
     margin: 0;
     overflow: visible;
     padding: 0;
@@ -1124,6 +1196,11 @@
 
   .shelf-trail-card {
     min-width: 0;
+  }
+
+  .shelf-trail-card,
+  .shelf-trail-card__open {
+    min-height: 220px;
   }
 
   .shelf__empty .rex--empty {
