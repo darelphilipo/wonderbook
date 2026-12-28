@@ -12,6 +12,7 @@ import {
   trophiesButton,
   goToTrophies,
   parentsButton,
+  openAllStories,
 } from './helpers';
 
 const animals = FULL_STORIES.filter(
@@ -461,6 +462,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(badge).toBeVisible();
 
     const story = animals[1];
+    await openAllStories(page);
     await page.locator(`[data-article-open="${story.id}"]`).click();
     // A covered page is aria-hidden, so keep the reader by its stable class.
     const reader = page.locator('.reader');

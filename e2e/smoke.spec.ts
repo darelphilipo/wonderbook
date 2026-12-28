@@ -15,6 +15,7 @@ import {
   seedKidMode,
   barsAreQuiet,
   soundButton,
+  openAllStories,
 } from './helpers';
 
 test.describe('WonderBook app shell', () => {
@@ -621,6 +622,7 @@ test.describe('WonderBook app shell', () => {
 
     // Explore story reader.
     const article = FULL_STORIES[0];
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expectOpensAtTop(reader);
@@ -756,6 +758,7 @@ test.describe('WonderBook app shell', () => {
     // Closing a story with its own button must not disarm the guard: only a
     // kid pressing Back may trigger the hint.
     const article = FULL_STORIES[0];
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expect(reader).toBeVisible();
@@ -768,6 +771,11 @@ test.describe('WonderBook app shell', () => {
     await expect(hint).toHaveCount(0);
 
     await expect(html).not.toHaveAttribute('data-exit-requested', 'true');
+    // One Back leaves All stories for the Explore home part.
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+    await expect(hint).toHaveCount(0);
+    // The next Back reaches the root and asks before leaving.
     await page.goBack();
     await expect(hint).toHaveText(copy.app.backHint);
     await expect(shell).toBeVisible();
@@ -792,6 +800,7 @@ test.describe('WonderBook app shell', () => {
     const firstReader = page.getByRole('dialog', { name: first.title });
     const secondReader = page.getByRole('dialog', { name: second.title });
 
+    await openAllStories(page);
     await page.locator(`[data-article-open="${first.id}"]`).click();
     await expect(firstReader).toBeVisible();
 
@@ -822,6 +831,10 @@ test.describe('WonderBook app shell', () => {
       'data-exit-requested',
       'true',
     );
+    // Leave All stories before the root guard can ask.
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+    await expect(page.locator('[data-back-hint]')).toHaveCount(0);
     await page.goBack();
     await expect(page.locator('[data-back-hint]')).toBeVisible();
     await expect(page.locator('html')).not.toHaveAttribute(
@@ -948,6 +961,7 @@ test.describe('WonderBook app shell', () => {
     await expect(story).toBeHidden();
 
     const article = FULL_STORIES[0];
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expect(reader).toBeVisible();

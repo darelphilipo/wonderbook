@@ -17,6 +17,7 @@ import {
   seedSeenBadges,
   goToTrophies,
   pickShelf,
+  searchBox,
 } from './helpers';
 
 test.describe('WonderBook explore feature: shelf page', () => {
@@ -449,7 +450,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
           total: entry.total,
         }),
       );
-      await expect(shelfPage.getByRole('searchbox')).toHaveCount(0);
+      await expect(searchBox(page)).toHaveCount(0);
       await expect(shelfPage.locator('[data-shelf-results]')).toHaveText(
         entry.total === 1
           ? copy.explore.resultOne
@@ -664,7 +665,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await dinoPage.locator('[data-shelf-back]').click();
     await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
     const home = page.locator('[data-explore-shelf]:not([data-shelf-page])');
-    const search = home.getByRole('searchbox');
+    const search = searchBox(page);
     await search.fill('dinosaur');
     await expect(home.locator('[data-shelf-results]')).toHaveText(
       dinoResultsLabel,
@@ -1295,7 +1296,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await expect(home).toBeVisible();
 
     // Search words on home come back with the full result list and scroll place.
-    const search = home.getByRole('searchbox');
+    const search = searchBox(page);
     await search.fill('water');
     await expect(home.locator('[data-shelf-results]')).toHaveText(
       format(copy.explore.results, { count: waterCount }),
@@ -1311,7 +1312,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await expect(page.locator('[data-notebook]')).toBeVisible();
     await exploreTab.click();
     await expect(home).toBeVisible();
-    await expect(home.getByRole('searchbox')).toHaveValue('water');
+    await expect(searchBox(page)).toHaveValue('water');
     await expect(home.locator('[data-article-card]')).toHaveCount(waterCount);
     await expect
       .poll(() => page.evaluate(() => window.scrollY))
@@ -1329,7 +1330,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await expect(
       home.locator('.shelf__cats [aria-pressed], .shelf__cats [data-active]'),
     ).toHaveCount(0);
-    await expect(home.getByRole('searchbox')).toHaveValue('');
+    await expect(searchBox(page)).toHaveValue('');
     await expect(home.locator('[data-article-card]')).toHaveCount(
       Math.min(24, FULL_STORIES.length),
     );

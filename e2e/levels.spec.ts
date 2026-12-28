@@ -24,6 +24,7 @@ import {
   seedSeenBadges,
   trophiesButton,
   goToTrophies,
+  openAllStories,
 } from './helpers';
 
 const STORY_IDS = STARTER_ARTICLES.map((article) => article.id);
@@ -687,6 +688,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await page.goBack();
     await expect(before).toBeHidden();
 
+    await openAllStories(page);
     await page.locator(`[data-article-open="${STORY_IDS[2]}"]`).click();
     const reader = page.locator('.reader');
     await expect(reader).toBeVisible();
@@ -949,6 +951,7 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();

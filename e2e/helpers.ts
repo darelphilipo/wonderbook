@@ -302,6 +302,16 @@ export function parentsButton(page: Page): Locator {
   return page.locator('[data-parents-trigger]');
 }
 
+/** The Explore search box. Update here when search moves to its own page. */
+export function searchBox(page: Page): Locator {
+  return page.locator('#explore-search');
+}
+
+/** Type words into the Explore search box. */
+export async function searchFor(page: Page, words: string): Promise<void> {
+  await searchBox(page).fill(words);
+}
+
 /** Open the All stories page from Explore home and wait for its first card. */
 export async function openAllStories(page: Page): Promise<void> {
   const shelfPage = page.locator('[data-shelf-page]');

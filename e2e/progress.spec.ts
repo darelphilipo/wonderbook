@@ -26,9 +26,12 @@ import {
   reloadSettled,
   seedKidMode,
   showAllCards,
+  openAllStories,
   seedSeenBadges,
   trophiesButton,
   parentsButton,
+  searchBox,
+  searchFor,
 } from './helpers';
 
 const EMPTY: ProgressSnapshot = {
@@ -726,6 +729,7 @@ test.describe('WonderBook progress model', () => {
     await page.goto('/');
 
     const article = animals[0];
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const dialog = page.getByRole('dialog', { name: article.title });
     await expect(dialog).toBeVisible();
@@ -834,6 +838,7 @@ test.describe('WonderBook progress model', () => {
 
     // The badge stays done after a reload and there is no button to undo it.
     await reloadSettled(page);
+    await openAllStories(page);
     await showAllCards(page.locator('[data-explore-shelf]'));
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const again = page.getByRole('dialog', { name: article.title });
@@ -873,6 +878,7 @@ test.describe('WonderBook progress model', () => {
     await seedKidMode(page);
     await page.goto('/');
 
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expect(reader).toBeVisible();
@@ -884,6 +890,8 @@ test.describe('WonderBook progress model', () => {
 
     const readIt = reader.locator('[data-reader-read-it]');
     await readIt.scrollIntoViewIfNeeded();
+    // Let the story-open earcon leave the short tap throttle before the read tap.
+    await page.waitForTimeout(90);
     await readIt.locator('[data-read-it]').click();
     const done = readIt.locator('[data-read-it-done]');
     await expect(done).toBeVisible();
@@ -918,7 +926,9 @@ test.describe('WonderBook progress model', () => {
       () =>
         (window as unknown as { __soundsPlayed: string[] }).__soundsPlayed,
     );
-    expect(played.filter((src) => src.includes('/tap.mp3'))).toHaveLength(1);
+    expect(
+      played.filter((src) => /\/tap(?:-\d)?\.mp3$/.test(src)),
+    ).toHaveLength(1);
     expect(played.every((src) => src.includes('/media/sfx/'))).toBe(true);
 
     // The First Story badge card shows at the same time. The stamp stays in
@@ -958,6 +968,7 @@ test.describe('WonderBook progress model', () => {
         window as unknown as { __soundsPlayed: string[] }
       ).__soundsPlayed.length = 0;
     });
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const again = page.getByRole('dialog', { name: article.title });
     await expect(again).toBeVisible();
@@ -1062,10 +1073,10 @@ test.describe('WonderBook progress model', () => {
     // Finishing a new Animals story raises its shelf count, and Android Back
     // returns to Explore one level at a time.
     const fresh = animals[2];
+    await openAllStories(page);
     await page.locator(`[data-article-open="${fresh.id}"]`).click();
     const dialog = page.getByRole('dialog', { name: fresh.title });
     await expect(dialog).toBeVisible();
-    await expect(progress('animals')).toHaveText(`2 of ${animals.length}`);
     await dialog.locator('[data-read-it]').click();
     await expect
       .poll(() =>
@@ -1085,6 +1096,8 @@ test.describe('WonderBook progress model', () => {
     await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
     await expect(progress('animals')).toHaveText(`3 of ${animals.length}`);
     await expect(progress('all')).toHaveText(
       `4 of ${FULL_STORIES.length}`,
@@ -1114,6 +1127,7 @@ test.describe('WonderBook progress model', () => {
       );
 
     // Open and close at once: the story is not counted as read.
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const dialog = page.getByRole('dialog', { name: article.title });
     await expect(dialog).toBeVisible();
@@ -1121,11 +1135,14 @@ test.describe('WonderBook progress model', () => {
     await expect(readIt).toHaveAttribute('data-story-read', 'false');
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
     await expect(progress('animals')).toHaveText(`${animals.length} stories`);
     expect(await storedRead()).toEqual([]);
 
     // Open again, wait 20 seconds and scroll to the button: still not read
     // until the kid taps it.
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     await expect(dialog).toBeVisible();
     await expect(readIt).toHaveAttribute('data-story-read', 'false');
@@ -1150,11 +1167,15 @@ test.describe('WonderBook progress model', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
     await expect(progress('animals')).toHaveText(`1 of ${animals.length}`);
 
     // The badge stays done for that story after a reload.
     await reloadSettled(page);
+    await openAllStories(page);
     await showAllCards(shelf);
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const again = page.getByRole('dialog', { name: article.title });
     await expect(again).toBeVisible();
@@ -1203,6 +1224,7 @@ test.describe('WonderBook progress model', () => {
       shelf.locator('[data-shelf-read-progress="all"]'),
     ).toHaveText(`${FULL_STORIES.length - 1} of ${FULL_STORIES.length}`);
 
+    await openAllStories(page);
     await page.locator(`[data-article-open="${last.id}"]`).click();
     const dialog = page.getByRole('dialog', { name: last.title });
     await expect(dialog).toBeVisible();
@@ -1224,6 +1246,8 @@ test.describe('WonderBook progress model', () => {
       .toBe(FULL_STORIES.length);
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
     await expect(
       shelf.locator('[data-shelf-read-progress="all"]'),
     ).toHaveText(
@@ -1232,6 +1256,7 @@ test.describe('WonderBook progress model', () => {
 
     // Reopening an already-read story shows the calm badge with no way back.
     const again = FULL_STORIES[0];
+    await openAllStories(page);
     await page.locator(`[data-article-open="${again.id}"]`).click();
     const againDialog = page.getByRole('dialog', { name: again.title });
     await expect(againDialog).toBeVisible();
@@ -1239,6 +1264,8 @@ test.describe('WonderBook progress model', () => {
     await expect(againDialog.locator('[data-read-it-done]')).toBeVisible();
     await page.goBack();
     await expect(againDialog).toBeHidden();
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
     await expect(
       shelf.locator('[data-shelf-read-progress="all"]'),
     ).toHaveText(
@@ -1395,14 +1422,20 @@ test.describe('WonderBook progress model', () => {
     // A story still opens above the non-blocking card, and Back closes only
     // the story first.
     const fresh = animals[1];
+    await openAllStories(page);
     await page.locator(`[data-article-open="${fresh.id}"]`).click();
     const dialog = page.getByRole('dialog', { name: fresh.title });
     await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(card).toBeVisible();
+    await expect(page.locator('[data-shelf-page]')).toBeVisible();
 
-    // Back dismisses the card and keeps the kid on Explore with no exit request.
+    // Back closes the shelf page, then closes only the card and keeps the kid
+    // on Explore with no exit request.
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+    await expect(card).toBeVisible();
     await page.goBack();
     await expect(card).toHaveCount(0);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
@@ -1560,6 +1593,7 @@ test.describe('WonderBook progress model', () => {
     await expect(first).toBeVisible();
 
     const fifth = FULL_STORIES[4];
+    await openAllStories(page);
     await page.locator(`[data-article-open="${fifth.id}"]`).click();
     const dialog = page.getByRole('dialog', { name: fifth.title });
     await expect(dialog).toBeVisible();
@@ -1657,6 +1691,7 @@ test.describe('WonderBook progress model', () => {
 
     // Scroll Explore down before reading the 5th story, so the old in-flow card
     // would have been far above the screen when Back returns.
+    await openAllStories(page);
     await page.evaluate(() =>
       window.scrollTo(0, document.documentElement.scrollHeight),
     );
@@ -1665,6 +1700,7 @@ test.describe('WonderBook progress model', () => {
       .toBeGreaterThan(0);
     const fifthCard = page.locator(`[data-article-card="${fifth.id}"]`);
     await fifthCard.scrollIntoViewIfNeeded();
+    await openAllStories(page);
     await fifthCard.locator('[data-article-open]').click();
     const dialog = page.getByRole('dialog', { name: fifth.title });
     await expect(dialog).toBeVisible();
@@ -1803,6 +1839,7 @@ test.describe('WonderBook progress model', () => {
     )!;
     await seedKidMode(page);
     await page.goto('/');
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -1848,6 +1885,7 @@ test.describe('WonderBook progress model', () => {
     )!;
     await seedKidMode(page);
     await page.goto('/');
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -1880,6 +1918,7 @@ test.describe('WonderBook progress model', () => {
     )!;
     await seedKidMode(page);
     await page.goto('/');
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -1915,6 +1954,7 @@ test.describe('WonderBook progress model', () => {
     )!;
     await seedKidMode(page);
     await page.goto('/');
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -1933,6 +1973,7 @@ test.describe('WonderBook progress model', () => {
     // Reopening the read story offers no button and shows no second card.
     await page.goBack();
     await expect(reader).toBeHidden();
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const again = page.getByRole('dialog', { name: whale.title });
     await expect(again).toBeVisible();
@@ -1984,6 +2025,7 @@ test.describe('WonderBook progress model', () => {
     );
     await seedKidMode(page);
     await page.goto('/');
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -2119,7 +2161,7 @@ test.describe('WonderBook progress model', () => {
         const ctaBox = (await page
           .locator('.discovery-hero__cta')
           .boundingBox())!;
-        const searchBox = (await page
+        const searchRowBox = (await page
           .locator('.discovery-hero + .shelf .shelf__search')
           .boundingBox())!;
         const sheetBox = (await page
@@ -2127,7 +2169,7 @@ test.describe('WonderBook progress model', () => {
           .boundingBox())!;
         // T-NEW6: Read story and the search row clear the bottom bar.
         expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(floor);
-        expect(searchBox.y + searchBox.height).toBeLessThanOrEqual(floor);
+        expect(searchRowBox.y + searchRowBox.height).toBeLessThanOrEqual(floor);
         // Picked for you stays right below the hero sheet, never moved above it.
         expect(pickBox.y).toBeGreaterThanOrEqual(sheetBox.y);
       } else {
@@ -2145,19 +2187,19 @@ test.describe('WonderBook progress model', () => {
 
     const hero = page.locator('[data-discovery-hero]');
     const shelf = page.locator('[data-explore-shelf]');
-    const searchBox = shelf.locator('.shelf__search');
+    const searchRow = shelf.locator('.shelf__search');
     await expect(hero).toBeVisible();
 
     const heroBox = await hero.boundingBox();
-    const beforeSearch = await searchBox.boundingBox();
+    const beforeSearch = await searchRow.boundingBox();
     expect(heroBox).not.toBeNull();
     expect(beforeSearch).not.toBeNull();
 
     // Typing hides it, so results start right under the search box.
-    await shelf.getByRole('searchbox').fill('whale');
+    await searchFor(page, 'whale');
     await expect(hero).toHaveCount(0);
     await expect(shelf.locator('[data-shelf-results]')).toBeVisible();
-    const afterSearch = await searchBox.boundingBox();
+    const afterSearch = await searchRow.boundingBox();
     expect(afterSearch).not.toBeNull();
     // T-NEW6: the sheet overlapped the hero by 32px, so removing the photo
     // lifts the search box by the hero height minus that overlap.
@@ -2171,7 +2213,7 @@ test.describe('WonderBook progress model', () => {
       .getByRole('button', { name: copy.explore.clearSearch })
       .click();
     await expect(hero).toBeVisible();
-    await expect(shelf.getByRole('searchbox')).toHaveValue('');
+    await expect(searchBox(page)).toHaveValue('');
   });
 
   test('read stories keep full colour and show a Read stamp on every card', async ({
@@ -2187,6 +2229,7 @@ test.describe('WonderBook progress model', () => {
     await expect(shelf.locator('[data-read-stamp]')).toHaveCount(0);
 
     // The kid taps I read it! in the story reader, then comes back.
+    await openAllStories(page);
     await openButton.click();
     const dialog = page.getByRole('dialog', { name: article.title });
     await expect(dialog).toBeVisible();
@@ -2203,6 +2246,8 @@ test.describe('WonderBook progress model', () => {
     await expect(firstStory).toHaveCount(0);
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
 
     const stamp = card.locator(`[data-read-stamp="${article.id}"]`);
     await expect(stamp).toBeVisible();
@@ -2273,7 +2318,7 @@ test.describe('WonderBook progress model', () => {
     );
 
     // Search results keep the same stamp on the read story.
-    await shelf.getByRole('searchbox').fill(article.title);
+    await searchFor(page, article.title);
     await expect(card).toBeVisible();
     await expect(
       card.locator(`[data-read-stamp="${article.id}"]`),

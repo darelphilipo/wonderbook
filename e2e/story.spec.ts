@@ -19,6 +19,7 @@ import {
   goToTrophies,
   soundButton,
   parentsButton,
+  searchBox,
 } from './helpers';
 
 /** Checks a reader body against story text, with or without chunk headings. */
@@ -1967,7 +1968,7 @@ test.describe('WonderBook explore feature: story', () => {
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
-    const search = shelf.getByRole('searchbox');
+    const search = searchBox(page);
 
     // Empty search: the magnifying Rex turns a typo into a next step.
     await search.fill('zzzz');
@@ -2186,7 +2187,7 @@ test.describe('WonderBook explore feature: story', () => {
 
     await page.goto('/');
     const shelf = page.locator('[data-explore-shelf]');
-    const search = shelf.getByRole('searchbox');
+    const search = searchBox(page);
 
     // In Petra "pressed" is only in the glossary meaning, so a hit proves the
     // mini-glossary is part of search and not just reader decoration.

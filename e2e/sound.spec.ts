@@ -9,6 +9,8 @@ import {
   reloadSettled,
   seedKidMode,
   soundButton,
+  openAllStories,
+  searchFor,
 } from './helpers';
 
 type SoundProbe = {
@@ -194,8 +196,7 @@ test.describe('WonderBook bundled earcons', () => {
 
     // Rex pops in on an empty search and plays the quiet rex-pop earcon.
     await pauseBetweenTaps();
-    const search = page.getByRole('searchbox');
-    await search.fill('zzzz');
+    await searchFor(page, 'zzzz');
     await expect(
       page.locator('[data-shelf-empty] [data-rex-pose="magnifying"]'),
     ).toBeVisible();
@@ -206,12 +207,15 @@ test.describe('WonderBook bundled earcons', () => {
 
     // Opening a story and the discovery story uses their own earcons.
     await pauseBetweenTaps();
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expect(reader).toBeVisible();
     await hasPlayed('/media/sfx/story-open.mp3');
     await page.goBack();
     await expect(reader).toBeHidden();
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
 
     await pauseBetweenTaps();
     await page.getByRole('button', { name: copy.discovery.cta }).click();
@@ -255,6 +259,7 @@ test.describe('WonderBook bundled earcons', () => {
     const playsWhileMuted = (await getProbe()).plays.length;
 
     await pauseBetweenTaps();
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     await expect(reader).toBeVisible();
     await page.goBack();
@@ -324,11 +329,14 @@ test.describe('WonderBook bundled earcons', () => {
     const favorite = page.locator(`[data-favorite-toggle="${article.id}"]`);
     await favorite.click();
     await page.waitForTimeout(90);
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expect(reader).toBeVisible();
     await page.goBack();
     await expect(reader).toBeHidden();
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
 
     await page.waitForTimeout(90);
     await page.getByRole('button', { name: copy.discovery.cta }).click();
@@ -492,6 +500,7 @@ test.describe('WonderBook bundled earcons', () => {
         )
       ).filter((src) => src.endsWith('/media/sfx/back.mp3')).length;
 
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expect(reader).toBeVisible();
@@ -502,6 +511,7 @@ test.describe('WonderBook bundled earcons', () => {
     await page.waitForTimeout(120);
     expect(await backPlays()).toBe(1);
 
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     await expect(reader).toBeVisible();
     await page.waitForTimeout(90);
@@ -595,6 +605,7 @@ test.describe('WonderBook bundled earcons', () => {
     });
     await page.goto('/');
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await openAllStories(page);
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expect(reader).toBeVisible();

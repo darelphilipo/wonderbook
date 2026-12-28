@@ -18,7 +18,7 @@
 - **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on real phones. Phones: `position: fixed`, `[data-repaint]`.
 - **Clock icons:** `platform/systemBars.ts` reads the color at the top of a full page; the header itself always gets white icons.
 - **CSS order:** `main.tsx` imports shell, setup, explore, reader, quiz, lightbox, notebook, trophies, days-old, stamps, parents, readers.
-- **Tests:** one file per subject (`explore`, `discovery`, `shelf-page`, `search`, `story`, `story-more`, `picks`, ...); `e2e/helpers.ts` finds buttons and places (`goToTrophies`, `pickShelf`, `openAllStories`, `computedToken`); end with `affected-tests.mjs`.
+- **Tests:** one file per subject (`explore`, `discovery`, `shelf-page`, `search`, `story`, `story-more`, `picks`, ...); `e2e/helpers.ts` finds buttons and places (`goToTrophies`, `pickShelf`, `openAllStories`, `searchBox`, `searchFor`, `computedToken`); end with `affected-tests.mjs`.
 
 ## Tech Stack & Gates
 - **Web:** Vite 7, React 19, TS (`base: './'`, no StrictMode), Phosphor icons. Body font Atkinson with a plain 0.

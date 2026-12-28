@@ -10,6 +10,7 @@ import {
   seedKidMode,
   showAllCards,
   trophiesButton,
+  openAllStories,
 } from './helpers';
 
 const STARS_KEY = 'wonderbook.stars.v1';
@@ -73,6 +74,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     const quizData = whale.quiz!;
 
     await page.goto('/');
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -309,6 +311,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
     // Reopening the story remembers the saved star on the quiz header.
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     await expect(reader).toBeVisible();
     await expect(quiz.locator('[data-quiz-saved]')).toContainText(
@@ -326,6 +329,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       (article) => article.id === 'blue-whale',
     )!;
     await page.goto('/');
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -424,6 +428,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
     await reloadSettled(page);
+    await openAllStories(page);
     await showAllCards(page.locator('[data-explore-shelf]'));
     await page.locator('[data-article-open="blue-whale"]').click();
     const again = page.getByRole('dialog', { name: whale.title });
@@ -473,6 +478,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -527,6 +533,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       );
 
     await page.goto('/');
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     const quiz = reader.locator('[data-reader-quiz]');
@@ -568,6 +575,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       ),
     );
     await reloadSettled(page);
+    await openAllStories(page);
     await page.locator('[data-article-open="cheetah"]').click();
     const scholarReader = page.getByRole('dialog', { name: cheetah.title });
     const scholarQuiz = scholarReader.locator('[data-reader-quiz]');
@@ -590,6 +598,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     const quizData = whale.quiz!;
 
     await page.goto('/');
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     const quiz = reader.locator('[data-reader-quiz]');
@@ -678,6 +687,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     const quizData = whale.quiz!;
 
     await page.goto('/');
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     const quiz = reader.locator('[data-reader-quiz]');

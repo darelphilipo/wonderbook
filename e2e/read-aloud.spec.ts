@@ -9,6 +9,7 @@ import {
   seedKidMode,
   unlockParents,
   soundButton,
+  openAllStories,
 } from './helpers';
 
 type FakeVoice = {
@@ -265,6 +266,7 @@ async function seedPreferences(
 
 async function openWhale(page: Page) {
   await page.goto('/');
+  await openAllStories(page);
   const shelf = page.locator('[data-explore-shelf]');
   await expect(shelf).toBeVisible();
   await shelf.locator('[data-article-open="blue-whale"]').click();
@@ -557,6 +559,7 @@ test.describe('Read Aloud button', () => {
     expect((await fake(page).log()).length).toBe(1);
 
     // Reopening the same story starts from a quiet speaker, never mid-voice.
+    await openAllStories(page);
     await shelf.locator('[data-article-open="blue-whale"]').click();
     await expect(story).toBeVisible();
     const reopened = story.locator('[data-read-aloud]');
@@ -915,6 +918,7 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
     // A story uses the saved speed and voice after the reload.
     const shelf = page.locator('[data-explore-shelf]');
     await expect(shelf).toBeVisible();
+    await openAllStories(page);
     await shelf.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -1329,6 +1333,7 @@ test.describe('Read Myself Only (T11)', () => {
     // Back closes Parents' Corner, then the story has no Read Aloud controls.
     await page.goBack();
     await expect(parents).toBeHidden();
+    await openAllStories(page);
     await shelf.locator('[data-article-open="blue-whale"]').click();
     const readerAgain = page.getByRole('dialog', { name: whale.title });
     await expect(readerAgain.locator('[data-reader-body]')).toBeVisible();
@@ -1343,6 +1348,7 @@ test.describe('Read Myself Only (T11)', () => {
 
     // The choice survives a cold start.
     await reloadSettled(page);
+    await openAllStories(page);
     await page.locator('[data-explore-shelf] [data-article-open="blue-whale"]').click();
     const readerReload = page.getByRole('dialog', { name: whale.title });
     await expect(readerReload.locator('[data-reader-body]')).toBeVisible();
@@ -1358,6 +1364,7 @@ test.describe('Read Myself Only (T11)', () => {
     ).toHaveAttribute('data-selected', 'true');
     await page.goBack();
     await expect(parentsAgain).toBeHidden();
+    await openAllStories(page);
     await page.locator('[data-explore-shelf] [data-article-open="blue-whale"]').click();
     const readerBack = page.getByRole('dialog', { name: whale.title });
     await expect(readerBack.locator('[data-reader-body]')).toBeVisible();

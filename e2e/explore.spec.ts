@@ -23,6 +23,8 @@ import {
   goToTrophies,
   openAllStories,
   pickShelf,
+  searchBox,
+  searchFor,
 } from './helpers';
 
 test.describe('WonderBook explore feature', () => {
@@ -785,7 +787,7 @@ test.describe('WonderBook explore feature', () => {
     }
 
     // Search narrows the shelf and can come up empty without breaking.
-    const search = shelf.getByRole('searchbox');
+    const search = searchBox(page);
     await expect(search).toHaveAttribute(
       'placeholder',
       copy.explore.searchPlaceholder,
@@ -1084,7 +1086,7 @@ test.describe('WonderBook explore feature', () => {
     }
 
     // Search result cards use the small thumbnails.
-    const search = shelf.getByRole('searchbox');
+    const search = searchBox(page);
     await search.fill('whale');
     const searchPhotos = shelf.locator(
       '[data-article-card] [data-article-photo]',
@@ -1257,8 +1259,7 @@ test.describe('WonderBook explore feature', () => {
     expect(badge.ratio).toBeGreaterThanOrEqual(4.5);
 
     const surfaceCard = await computedToken(page, '--surface-card');
-    const placeholder = await page
-      .locator('#explore-search')
+    const placeholder = await searchBox(page)
       .evaluate((node) => ({
         color: getComputedStyle(node, '::placeholder').color,
         background: getComputedStyle(node).backgroundColor,
@@ -1668,7 +1669,7 @@ test.describe('WonderBook explore feature', () => {
     expect(report.firstTop).toBeLessThan(report.tabbarTop);
 
     // The yellow Read mark stays inside the card and clear of the heart.
-    await shelf.getByRole('searchbox').fill('Blue Whale');
+    await searchFor(page, 'Blue Whale');
     const readCard = shelf.locator('[data-article-card="blue-whale"]');
     await expect(readCard).toBeVisible();
     await readCard.scrollIntoViewIfNeeded();
@@ -1988,7 +1989,7 @@ test.describe('WonderBook explore feature', () => {
     }
 
     // Empty-search story picks are 56px flat buttons with their own fill.
-    await shelf.getByRole('searchbox').fill('zzzz');
+    await searchFor(page, 'zzzz');
     const tryCard = shelf.locator('[data-shelf-try-card]').first();
     await expect(tryCard).toBeVisible();
     const tryCardStyle = await tryCard.evaluate((node) => {

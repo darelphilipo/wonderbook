@@ -12,6 +12,9 @@ import {
   goToTrophies,
   soundButton,
   pickShelf,
+  openAllStories,
+  searchBox,
+  searchFor,
 } from './helpers';
 
 /**
@@ -546,6 +549,7 @@ async function checkNotebookRules(page: Page): Promise<Scan> {
 }
 
 async function checkStoryRules(page: Page) {
+  await openAllStories(page);
   await page.locator('[data-article-open]').first().click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
@@ -799,6 +803,7 @@ async function visitMainScreens(
   await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
   const dialog = page.getByRole('dialog');
+  await openAllStories(page);
   await page.locator('[data-article-open]').first().click();
   await expect(dialog).toBeVisible();
   await visit(`story ${tag}`);
@@ -897,7 +902,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'phone layout only');
     const shelf = page.locator('[data-explore-shelf]');
-    const search = page.locator('#explore-search');
+    const search = searchBox(page);
     await expect(search).toHaveValue('');
     await expect(shelf.locator('[data-shelf-results]')).toBeHidden();
     await page.evaluate(() => document.fonts?.ready);
@@ -911,7 +916,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       );
 
     const measure = () =>
-      page.evaluate(() => {
+      searchBox(page).evaluate((inputNode) => {
+        const input = inputNode as HTMLInputElement;
         const rect = (selector: string) => {
           const el = document.querySelector(selector);
           if (!el) return null;
@@ -940,7 +946,6 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
             height: box.height,
           };
         };
-        const input = document.querySelector<HTMLInputElement>('#explore-search')!;
         const inputStyle = getComputedStyle(input);
         const probe = document.createElement('span');
         probe.textContent = input.placeholder;
@@ -1133,7 +1138,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     page,
   }, testInfo) => {
     const shelf = page.locator('[data-explore-shelf]');
-    const search = page.locator('#explore-search');
+    const search = searchBox(page);
     await expect(search).toHaveValue('');
     if (testInfo.project.name === 'phone') {
       await expect(shelf.locator('[data-shelf-results]')).toBeHidden();
@@ -1149,7 +1154,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       );
 
     const measure = () =>
-      page.evaluate(() => {
+      searchBox(page).evaluate((inputNode) => {
+        const input = inputNode as HTMLInputElement;
         const rect = (el: Element) => {
           const r = el.getBoundingClientRect();
           return {
@@ -1161,7 +1167,6 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
             height: r.height,
           };
         };
-        const input = document.querySelector<HTMLInputElement>('#explore-search')!;
         const inputStyle = getComputedStyle(input);
         const probe = document.createElement('span');
         probe.textContent = input.placeholder;
@@ -1293,9 +1298,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
         'data-text-size',
         textSize,
       );
-      const search = page.getByRole('searchbox', {
-        name: copy.explore.searchLabel,
-      });
+      const search = searchBox(page);
       await expect(search).toHaveAttribute(
         'placeholder',
         copy.explore.searchPlaceholder,
@@ -1304,8 +1307,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       for (const size of sizes) {
         await page.setViewportSize(size);
         await page.evaluate(() => document.fonts?.ready);
-        const measure = await page
-          .locator('#explore-search')
+        const measure = await searchBox(page)
           .evaluate((node) => {
             const input = node as HTMLInputElement;
             const style = getComputedStyle(input);
@@ -1364,12 +1366,12 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       catsDisplay: tablet ? 'grid' : 'flex',
     });
 
-    await page.getByRole('searchbox').fill('xyzzy');
+    await searchFor(page, 'xyzzy');
     await expect(page.locator('[data-shelf-empty]')).toBeVisible();
     await checkExploreRules(page, 'empty search');
 
     // A shelf page has one Back exit and keeps the same clean kid rules.
-    await page.getByRole('searchbox').fill('');
+    await searchFor(page, '');
     await pickShelf(page, 'space');
     const shelfPage = await scan(page, '.app-shell');
     expectCleanScreen(shelfPage);
@@ -1431,6 +1433,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(cardHeart.svgWidth).toBe(22);
     expect(cardHeart.radius).toBe('50%');
 
+    await openAllStories(page);
     await page.locator('[data-article-open]').first().click();
     const reader = page.getByRole('dialog').first();
     await expect(reader).toBeVisible();
@@ -1827,6 +1830,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     page,
   }) => {
     const shelf = page.locator('[data-explore-shelf]');
+    await openAllStories(page);
     await page.evaluate(() => {
       window.__wbTestCrash = 'story';
     });
@@ -1983,6 +1987,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
   test('both fact card sheets keep exactly one exit', async ({ page }) => {
     // Story sheet, opened from the end of a story.
+    await openAllStories(page);
     await page.locator('[data-article-open]').first().click();
     const reader = page.getByRole('dialog').first();
     await expect(reader).toBeVisible();
@@ -2096,6 +2101,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(page.locator('[data-shelf-page]')).toBeHidden();
 
     // Reader: scroll the full-page story to the end.
+    await openAllStories(page);
     await page.locator('[data-article-open]').first().click();
     const reader = page.getByRole('dialog');
     await expect(reader).toBeVisible();
@@ -2141,6 +2147,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     const badge = page.locator('[data-badge-celebration="first-story"]');
     await expect(badge).toBeVisible();
 
+    await openAllStories(page);
     await page.locator('[data-article-open]').first().click();
     const reader = page.getByRole('dialog');
     await expect(reader).toBeVisible();
@@ -2292,6 +2299,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(cardOpen.getByText(copy.explore.openStory)).toHaveCount(0);
     expect(await cardOpen.getAttribute('aria-label')).toBeNull();
 
+    await openAllStories(page);
     await shelf.locator('[data-article-open]').first().click();
     const reader = page.getByRole('dialog').last();
     await expect(reader).toBeVisible();

@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
-import { copy, seedKidMode } from './helpers';
+import { copy, openAllStories, seedKidMode } from './helpers';
 
 /** 1280x800 landscape Android tablet, run only by the `tablet-wide` project. */
 const WIDE = { width: 1280, height: 800 };
@@ -126,6 +126,7 @@ test.describe('WonderBook wide tablet layout', () => {
     page,
   }) => {
     await page.goto('/');
+    await openAllStories(page);
     const shelf = page.locator('[data-explore-shelf]');
     const whale = STARTER_ARTICLES.find(
       (article) => article.id === 'blue-whale',

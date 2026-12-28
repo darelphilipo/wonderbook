@@ -25,6 +25,7 @@ import {
   reloadSettled,
   seedKidMode,
   showAllCards,
+  openAllStories,
   unlockParents,
   seedSeenBadges,
   trophiesButton,
@@ -1917,6 +1918,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
+    await openAllStories(page);
     await page
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();
@@ -1978,6 +1980,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
+    await openAllStories(page);
     await page
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();
@@ -2275,6 +2278,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
     )!;
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
@@ -2347,6 +2351,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.goto('/');
 
     const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     await expect(timeUp).toBeVisible();
     await expect(timeUp.locator('[data-time-up-wins]')).toHaveText(
@@ -2368,6 +2373,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       );
     });
     await reloadSettled(page);
+    await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     await expect(timeUp).toBeVisible();
     await expect(timeUp.locator('[data-time-up-wins]')).toHaveCount(0);
@@ -2401,6 +2407,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       (article) => article.id === 'blue-whale',
     )!;
     const reader = page.getByRole('dialog', { name: whale.title });
+    await openAllStories(page);
     await page
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();
@@ -2426,6 +2433,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toBeVisible();
 
     // Trying to read again shows Time's Up instead of a story.
+    await openAllStories(page);
     await page
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();
@@ -2436,6 +2444,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     // A cold start cannot reset the daily limit.
     await reloadSettled(page);
+    await openAllStories(page);
     await page
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();
@@ -2458,6 +2467,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       page.getByRole('dialog', { name: copy.parents.title }),
     ).toBeHidden();
 
+    await openAllStories(page);
     await page
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();
@@ -2494,6 +2504,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
 
     // Today starts fresh instead of inheriting the future day's used time.
+    await openAllStories(page);
     await page
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();
@@ -2505,6 +2516,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // The next real day is also a clean start, so no lockout piles up.
     await page.clock.setSystemTime(new Date('2026-12-18T09:00:00'));
     await reloadSettled(page);
+    await openAllStories(page);
     await page
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();
@@ -2538,6 +2550,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const reader = page.getByRole('dialog', { name: whale.title });
     const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
 
+    await openAllStories(page);
     await page
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();
@@ -2580,10 +2593,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     )!;
     const reader = page.getByRole('dialog', { name: whale.title });
     const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
-    const openWhale = () =>
-      page
+    const openWhale = async () => {
+      await openAllStories(page);
+      await page
         .locator('[data-article-card="blue-whale"] [data-article-open]')
         .click();
+    };
 
     // On the same day the used-up limit still pauses reading.
     await openWhale();
@@ -2747,6 +2762,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         await expect(gate).toBeHidden();
 
         // The Time's Up dialog uses the same pinned X and centered heading.
+        await openAllStories(page);
         await page.locator('[data-article-open="blue-whale"]').first().click();
         const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
         await expect(timeUp).toBeVisible();
@@ -3564,6 +3580,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     // The saved Scholar reading level shows the longer story text.
     const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+    await openAllStories(page);
+    await showAllCards(shelf);
     await shelf
       .locator('[data-article-card="blue-whale"] [data-article-open]')
       .click();

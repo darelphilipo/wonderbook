@@ -17,6 +17,8 @@ import {
   seedSeenBadges,
   computedToken,
   goToTrophies,
+  openAllStories,
+  searchBox,
 } from './helpers';
 
 /**
@@ -658,7 +660,7 @@ test.describe('WonderBook themes (T10b)', () => {
 
       const theme = look === 'day' ? 'Day' : 'Space';
       const shelf = page.locator('[data-explore-shelf]');
-      const search = shelf.getByRole('searchbox');
+      const search = searchBox(page);
       await expect(search).toBeVisible();
       for (const article of stories) {
         await search.fill(article.title);
@@ -1360,6 +1362,7 @@ test.describe('WonderBook themes (T10b)', () => {
     await expectIcons('DARK');
 
     // A story keeps the header, and the photo viewer is dark.
+    await openAllStories(page);
     await page.locator('[data-article-open]').first().click();
     await page.locator('[data-reader-photo-open], .reader__hero button').first().click();
     await expect(page.locator('[data-photo-lightbox]')).toBeVisible();

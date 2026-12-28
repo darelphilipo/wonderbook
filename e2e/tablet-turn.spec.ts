@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openAllStories } from './helpers';
 
 /** T-FIX66: a real tablet is shorter than 1024x768 and has a status bar. */
 const SIDEWAYS = { width: 1200, height: 680 };
@@ -107,6 +108,7 @@ test('the opened photo fits above its caption on short tablet screens', async ({
 }) => {
   await page.setViewportSize({ width: 1200, height: 600 });
   await page.goto('/');
+  await openAllStories(page);
   await page.locator('[data-article-card] button').first().click();
   await page.locator('[data-reader-photo]').first().click();
   await expect(page.locator('.lightbox__img')).toBeVisible();

@@ -353,3 +353,4 @@
 - [x] **T-PREP4a:** Moved Read Aloud state, sentence following, sound notice and toggle from `ArticleReader` to `useStorySpeech`; build, typecheck and read-aloud tests on both viewports pass.
 - [x] **T-PREP4b:** Moved the reader bar to `StoryTools.tsx` and Quick facts to `StoryFacts.tsx` with plain props and no visible change; build, typecheck and named tests pass.
 - [x] **T-SOUND2b (My Body Sounds):** Added heartbeat, sneeze, yawn, laughing, breathing, snoring clips; skipped hiccup (no 4 s+ free clip); build, typecheck and named tests pass.
+- [x] **T-SOUND2c (Wild Earth Sounds):** Added thunder, rain, wind, geyser and volcano clips with photos and credits; build, typecheck and named Sound Lab and credits tests pass.

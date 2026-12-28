@@ -1,6 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { format } from '../src/i18n';
-import { copy, reloadSettled, seedKidMode, unlockParents } from './helpers';
+import {
+  copy,
+  openAllStories,
+  reloadSettled,
+  seedKidMode,
+  unlockParents,
+} from './helpers';
 
 /**
  * T10a-2: a device with 2 or more readers switches with one tap from the
@@ -309,6 +315,7 @@ test('switching with a story open lands on Explore and Back closes only the pop-
   page,
 }) => {
   await addReader(page, 'Mia', 'fish');
+  await openAllStories(page);
   await page.locator('[data-article-open]').first().click();
   const story = page.locator('.overlay--page');
   await expect(story).toBeVisible();

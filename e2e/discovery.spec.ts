@@ -13,6 +13,7 @@ import {
   copy,
   normalizeCssColor,
   seedKidMode,
+  searchFor,
 } from './helpers';
 
 /** Checks a reader body against story text, with or without chunk headings. */
@@ -465,7 +466,7 @@ test.describe('WonderBook explore feature: discovery', () => {
 
     // Find the same story's own card through search and check its heart.
     const shelf = page.locator('[data-explore-shelf]');
-    await shelf.getByRole('searchbox').fill(discovery.title);
+    await searchFor(page, discovery.title);
     await expect(page.locator('[data-discovery-hero]')).toHaveCount(0);
     const card = shelf.locator(`[data-article-card="${discovery.id}"]`);
     await expect(card).toBeVisible();
@@ -483,7 +484,7 @@ test.describe('WonderBook explore feature: discovery', () => {
       'aria-pressed',
       'true',
     );
-    await shelf.getByRole('searchbox').fill(discovery.title);
+    await searchFor(page, discovery.title);
     await expect(
       shelf.locator(`[data-article-card="${discovery.id}"] [data-favorite-toggle]`),
     ).toHaveAttribute('aria-pressed', 'true');
@@ -503,7 +504,7 @@ test.describe('WonderBook explore feature: discovery', () => {
         page.evaluate(() => localStorage.getItem('wonderbook.favorites.v1')),
       )
       .not.toContain(discovery.id);
-    await shelf.getByRole('searchbox').fill(discovery.title);
+    await searchFor(page, discovery.title);
     await expect(
       shelf.locator(`[data-article-card="${discovery.id}"] [data-favorite-toggle]`),
     ).toHaveAttribute('aria-pressed', 'false');
