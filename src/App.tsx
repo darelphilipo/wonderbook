@@ -54,7 +54,7 @@ import {
   requestAppExit,
 } from './platform/appExit';
 import { hapticTap } from './platform/haptics';
-import { playSound, preloadSounds } from './platform/sound';
+import { playSound, preloadSounds, stopWinSounds } from './platform/sound';
 import { stopSoundLab } from './platform/soundLab';
 import {
   loadLevelProgress,
@@ -236,8 +236,11 @@ export default function App() {
       saveSoundMuted(next);
       applySoundMuted(next);
       setSoundMuted(next);
-      // Turning sound off also silences the Sound Lab right away.
-      if (next) stopSoundLab();
+      // Turning sound off also silences the Sound Lab and any win tune right away.
+      if (next) {
+        stopSoundLab();
+        stopWinSounds();
+      }
       // Turning sound back on plays a small confirmation tap.
       if (!next) playSound('tap');
       void hapticTap();
@@ -253,7 +256,7 @@ export default function App() {
     // Tabs still on placeholder copy stay shut, so a kid never opens an
     // empty room. They appear once their tab flag flips (T7/T8/T9).
     if (!isTabReady(next)) return;
-    playSound('tap');
+    playSound('tab');
     void hapticTap();
     // T-FIX38b: remember where the kid was on Explore before leaving the tab.
     if (activeTab === 'explore' && next !== 'explore') {
@@ -477,7 +480,9 @@ export default function App() {
     const key = celebrationKey(currentCelebration);
     if (announcedCelebrationsRef.current.has(key)) return;
     announcedCelebrationsRef.current.add(key);
-    playSound('celebration', { force: true });
+    playSound(currentCelebration.kind === 'level' ? 'level-up' : 'badge', {
+      force: true,
+    });
   }, [currentCelebration]);
 
   // An app left open past local midnight refreshes Today's Discovery as soon

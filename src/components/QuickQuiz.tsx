@@ -88,11 +88,12 @@ export function QuickQuiz({
       onStarEarned?.();
       // T-FIX54a: check badges right after the last answer is done.
       onQuizFinished?.();
-      // T-SOUND1b: the star unlock is the one big win in a story, so play
-      // the celebration earcon instead of a plain tap.
-      playSound('celebration');
+      // The star unlock is the one big win in a story, so play the star tune.
+      playSound('star');
     } else {
-      playSound(originalIndex === correctOriginal ? 'tap' : 'gentle-try-again');
+      playSound(
+        originalIndex === correctOriginal ? 'right' : 'gentle-try-again',
+      );
     }
     void hapticTap();
     setPicked(originalIndex);

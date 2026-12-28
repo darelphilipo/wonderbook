@@ -9207,7 +9207,7 @@ test.describe('WonderBook progress model', () => {
         () =>
           (
             window as unknown as { __badgePlays: string[] }
-          ).__badgePlays.filter((src) => src.includes('/media/sfx/celebration.mp3'))
+          ).__badgePlays.filter((src) => src.includes('/media/sfx/badge.mp3'))
             .length,
       );
     await expect.poll(celebrationPlays).toBeGreaterThanOrEqual(1);
@@ -9345,7 +9345,7 @@ test.describe('WonderBook progress model', () => {
     await expect(card).toHaveCount(0);
   });
 
-  test('two level-up cards in one session each play the celebration sound once', async ({
+  test('two level-up cards in one session each play the level-up sound once', async ({
     page,
   }) => {
     await page.addInitScript(() => {
@@ -9379,7 +9379,7 @@ test.describe('WonderBook progress model', () => {
           (
             window as unknown as { __celebrationPlays: string[] }
           ).__celebrationPlays.filter((src) =>
-            src.includes('/media/sfx/celebration.mp3'),
+            src.includes('/media/sfx/level-up.mp3'),
           ).length,
       );
     const setReads = async (ids: string[]) => {

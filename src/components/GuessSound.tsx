@@ -196,7 +196,7 @@ export function GuessSound({
     }
     void hapticTap();
     if (sound.id === round.answerId) {
-      playSound('favorite-on');
+      playSound('right');
       stopSoundLab();
     } else {
       playSound('gentle-try-again');

@@ -1,3 +1,5 @@
+import { readdirSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { STARTER_ARTICLES, todaysDiscovery } from '../src/content/explore';
 import { SOUND_IDS } from '../src/platform/sound';
@@ -15,6 +17,10 @@ type SoundProbe = {
 
 type ReadProbe = {
   __soundKeyReads: number;
+};
+
+type EventProbe = {
+  __soundEvents: string[];
 };
 
 const article = STARTER_ARTICLES[0];
@@ -261,5 +267,135 @@ test.describe('WonderBook bundled earcons', () => {
     await favorite.click();
 
     expect(await readCount()).toBe(readsAtBoot);
+  });
+
+  test('the three tap clips take turns in order', async ({ page }) => {
+    await page.addInitScript(() => {
+      const probe = window as unknown as SoundProbe;
+      probe.__soundPlays = [];
+      const originalPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        probe.__soundPlays.push(this.src);
+        return originalPlay.call(this);
+      };
+    });
+    await page.goto('/');
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await page.evaluate(() => {
+      (window as unknown as SoundProbe).__soundPlays.length = 0;
+    });
+
+    // Picking a shelf plays a tap every time; four taps wrap back around.
+    const allChip = page.locator('[data-category="all"]');
+    for (let index = 0; index < 4; index += 1) {
+      await allChip.click();
+      await page.waitForTimeout(90);
+    }
+    const played = await page.evaluate(() =>
+      (window as unknown as SoundProbe).__soundPlays.map((src) =>
+        src.split('/').pop(),
+      ),
+    );
+    expect(played).toEqual(['tap.mp3', 'tap-2.mp3', 'tap-3.mp3', 'tap.mp3']);
+  });
+
+  test('a badge and a level each play their own win sound once, and mute or leaving stops them', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const probe = window as unknown as EventProbe;
+      probe.__soundEvents = [];
+      const originalPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        probe.__soundEvents.push(`play:${this.src.split('/').pop()}`);
+        return originalPlay.call(this);
+      };
+      const originalPause = HTMLMediaElement.prototype.pause;
+      HTMLMediaElement.prototype.pause = function () {
+        probe.__soundEvents.push(`pause:${this.src.split('/').pop()}`);
+        return originalPause.call(this);
+      };
+    });
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, [article.id]);
+    await page.goto('/');
+
+    const events = () =>
+      page.evaluate(() => (window as unknown as EventProbe).__soundEvents);
+    const playCount = async (file: string) =>
+      (await events()).filter((event) => event === `play:${file}`).length;
+    const stoppedAfterPlay = async (file: string) => {
+      const list = await events();
+      const lastPlay = list.lastIndexOf(`play:${file}`);
+      return (
+        lastPlay >= 0 && list.slice(lastPlay + 1).includes(`pause:${file}`)
+      );
+    };
+
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+    await expect.poll(() => playCount('badge.mp3')).toBe(1);
+
+    // Turning sound off stops a playing win tune right away.
+    await soundButton(page).click();
+    await expect(soundButton(page)).toHaveAttribute(
+      'data-sound-state',
+      'muted',
+    );
+    await expect.poll(() => stoppedAfterPlay('badge.mp3')).toBe(true);
+    await soundButton(page).click();
+    await expect(soundButton(page)).toHaveAttribute('data-sound-state', 'on');
+
+    // The Got it tap is a small sound: the badge tune never plays twice.
+    await badge.locator('[data-badge-dismiss]').click();
+    await expect(badge).toHaveCount(0);
+    await page.waitForTimeout(120);
+    expect(await playCount('badge.mp3')).toBe(1);
+
+    // Two reads reach Level 2 and play the level-up tune once.
+    await page.evaluate((ids) => {
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, STARTER_ARTICLES.slice(0, 2).map((story) => story.id));
+    await page.locator('.tabbar [data-tab="notebook"]').click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    const level = page.locator('[data-level-celebration="2"]');
+    await expect(level).toBeVisible();
+    await expect.poll(() => playCount('level-up.mp3')).toBe(1);
+    expect(await playCount('badge.mp3')).toBe(1);
+
+    // Leaving the app stops a playing win tune too.
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'visibilityState', {
+        configurable: true,
+        get: () => 'hidden',
+      });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await expect.poll(() => stoppedAfterPlay('level-up.mp3')).toBe(true);
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'visibilityState', {
+        configurable: true,
+        get: () => 'visible',
+      });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+  });
+
+  test('every bundled sfx clip stays under 40 KB and the folder stays under 200 KB', () => {
+    const dir = fileURLToPath(new URL('../public/media/sfx/', import.meta.url));
+    const files = readdirSync(dir).filter((file) => file.endsWith('.mp3'));
+    expect(files.length).toBeGreaterThan(0);
+    let total = 0;
+    for (const file of files) {
+      const bytes = statSync(`${dir}/${file}`).size;
+      expect(bytes, file).toBeGreaterThan(0);
+      expect(bytes, file).toBeLessThan(40 * 1024);
+      total += bytes;
+    }
+    expect(total, 'total sfx folder size').toBeLessThan(200 * 1024);
   });
 });
