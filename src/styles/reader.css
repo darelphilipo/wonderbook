@@ -1153,6 +1153,7 @@
     overflow: hidden;
     clip-path: inset(50%);
     border: 0;
+    color: var(--ink-on-jewel);
     white-space: nowrap;
   }
 
@@ -1429,7 +1430,7 @@
 }
 
 @media (max-width: 899px) {
-  body:has(.overlay--page) .tabbar {
+  body:has(.story-bar) .tabbar {
     display: none;
   }
 }

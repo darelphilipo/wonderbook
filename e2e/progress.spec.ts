@@ -746,7 +746,7 @@ test.describe('WonderBook progress model', () => {
     expect(copy.explore.readItButton).not.toContain('—');
     expect(copy.explore.readItDone).not.toContain('—');
 
-    // The button is a full-width 56px gold primary control with a green check.
+    // The button is a full-width 60px flat green primary control with a check.
     const buttonBox = await button.boundingBox();
     const columnBox = await dialog.locator('.story-column').boundingBox();
     expect(buttonBox).not.toBeNull();
@@ -756,12 +756,14 @@ test.describe('WonderBook progress model', () => {
     const buttonStyle = await button.evaluate((node) => {
       const icon = node.querySelector('svg') as SVGElement;
       return {
-        background: getComputedStyle(node).backgroundImage,
+        background: getComputedStyle(node).backgroundColor,
         iconColor: getComputedStyle(icon).color,
         iconWidth: icon.getBoundingClientRect().width,
       };
     });
-    expect(buttonStyle.background).toContain('linear-gradient');
+    expect(normalizeCssColor(buttonStyle.background)).toBe(
+      normalizeCssColor(await computedToken(page, '--jewel-explore-dark')),
+    );
     expect(buttonStyle.iconWidth).toBeGreaterThanOrEqual(20);
 
     // The button sits after the Quick Quiz card and just above Keep exploring.
@@ -1723,17 +1725,22 @@ test.describe('WonderBook progress model', () => {
     expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 0.5);
     expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height + 0.5);
 
-    // Phone: clear of the bottom bar. Tablet: bottom center, clear of the rail.
-    const tabBox = await tabbar.boundingBox();
-    expect(tabBox).not.toBeNull();
+    // Phone: clear of the story bar that replaces the tab bar. Tablet: bottom
+    // center, clear of the rail.
     if (testInfo.project.name === 'tablet') {
+      const tabBox = await tabbar.boundingBox();
+      expect(tabBox).not.toBeNull();
       const center = box!.x + box!.width / 2;
       expect(Math.abs(center - (viewport.width / 2 + 74))).toBeLessThanOrEqual(
         2,
       );
       expect(box!.x).toBeGreaterThanOrEqual(tabBox!.x + tabBox!.width);
     } else {
-      expect(box!.y + box!.height).toBeLessThanOrEqual(tabBox!.y);
+      const storyBar = page.locator('[data-story-bar]');
+      await expect(storyBar).toBeVisible();
+      const storyBarBox = await storyBar.boundingBox();
+      expect(storyBarBox).not.toBeNull();
+      expect(box!.y + box!.height).toBeLessThanOrEqual(storyBarBox!.y);
     }
 
     // Got it closes only the card; Back then closes the story.
