@@ -640,7 +640,7 @@ export default function App() {
         {copy.app.skipToContent}
       </a>
 
-      {tabId !== 'explore' && !(tabId === 'top10' && isPhone) && (
+      {tabId !== 'explore' && tabId !== 'top10' && (
         <PhoneTopStrip tone={tabId === 'sounds' ? 'sounds' : 'canvas'} />
       )}
 

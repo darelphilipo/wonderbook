@@ -19,7 +19,7 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
    - Pin `@capacitor-community/sqlite >= 7.0.1` (`sqlcipher-android >= 4.6.1`) for mandatory 16 KB ELF page alignment on 64-bit devices.
    - Wrap any first-launch SQLite copy or seeding in a single bulk transaction so cold start never freezes low-end phones.
 4. **Dual-Viewport First (Phone Portrait + Tablet Landscape):**
-   - Every UI feature must work cleanly on **Android Phone (`390x844` portrait)** (chunky bottom nav bar, single-column stack) and **Android Tablet (`1024x768` landscape)** (left navigation rail, story cards in 3 columns on Explore, horizontal Top-10 carousel, side-by-side Field Notebook).
+   - Every UI feature must work cleanly on **Android Phone (`390x844` portrait)** (chunky bottom nav bar, single-column stack) and **Android Tablet (`1024x768` landscape)** (left navigation rail, story cards in 3 columns on Explore, tall Top-10 photo with rows beside it, side-by-side Field Notebook).
    - Minimum touch target size: **56x56 dp** (56px) for primary kid controls.
 5. **Browser / Android Back Navigation (Mandatory):**
    - Every modal, lightbox, article view, or sub-view must integrate with `useOverlayHistory` so pressing Android/Browser Back steps back one level cleanly instead of exiting the app.

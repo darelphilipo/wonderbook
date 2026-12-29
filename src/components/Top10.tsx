@@ -111,16 +111,15 @@ export function Top10({
       ? lists.find((list) => list.id === selectedListId) ?? lists[0]
       : null;
 
-  // T8c: on tablets the picked list is one sideways row of large cards with
-  // the shared edge fade. T-NEW23a: phones lead with a full-bleed rank 1 photo
-  // and a white sheet for ranks 2 to 10.
+  // T-NEW23a: phones lead with a full-bleed rank 1 photo and a white sheet for
+  // ranks 2 to 10. T-NEW23b: tablets keep rank 1 as a tall sticky photo on the
+  // left, with the list buttons and ranks 2 to 10 scrolling on the right.
   const isPhone = usePhoneLayout();
+  const sideRef = useRef<HTMLDivElement>(null);
   // T-NEW23a: the phone clock icons sit on the rank 1 photo, which loads late.
   useEffect(() => {
     refreshStatusBar();
   }, [activeList?.id]);
-  const { wrapRef: rowWrapRef, rowRef: rowRef } =
-    useScrollFade<HTMLUListElement>(!isPhone, [activeList?.id]);
 
   // The row of list buttons fades at an edge that still has more, and the
   // picked button is always in view, also after coming back to the tab.
@@ -139,21 +138,40 @@ export function Top10({
     rememberTop10List(activeList.id);
   }, [activeList, selectedListId]);
 
-  // A newly picked list starts at rank 1 instead of keeping the last row place.
-  useLayoutEffect(() => {
-    if (isPhone) return;
-    const row = rowRef.current;
-    if (row) row.scrollLeft = 0;
-  }, [activeList?.id, isPhone, rowRef]);
+  // Turning the tablet between the two layouts keeps the place. Ignore scroll
+  // events while the browser clamps the old pane before React puts it back.
+  const turningRef = useRef(false);
+  useEffect(() => {
+    let timer = 0;
+    const onResize = () => {
+      turningRef.current = true;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        turningRef.current = false;
+      }, 150);
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.clearTimeout(timer);
+    };
+  }, []);
 
-  // Keep the scroll place in memory while the list is open.
+  // Keep the scroll place in memory while the list is open, on the page
+  // (phones) or in the right side (tablets).
   useEffect(() => {
     const onScroll = () => {
+      if (turningRef.current) return;
       if (openArticleId === null) rememberTop10Scroll();
     };
+    const side = sideRef.current;
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [openArticleId]);
+    side?.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      side?.removeEventListener('scroll', onScroll);
+    };
+  }, [openArticleId, isPhone, activeList?.id]);
 
   // Returning to the tab puts the kid back where they were.
   const restoredPlaceRef = useRef(false);
@@ -162,6 +180,14 @@ export function Top10({
     restoredPlaceRef.current = true;
     restoreTop10Place();
   }, [activeList]);
+
+  // Turning across the 900px breakpoint moves the place to the new scroller.
+  const wasPhoneRef = useRef(isPhone);
+  useLayoutEffect(() => {
+    if (wasPhoneRef.current === isPhone) return;
+    wasPhoneRef.current = isPhone;
+    restoreTop10Place();
+  }, [isPhone]);
 
   // Closing a story brings the same list and scroll place back.
   const wasOpenRef = useRef(openArticleId !== null);
@@ -207,11 +233,13 @@ export function Top10({
   const renderCard = (
     record: Top10List['records'][number],
     index: number,
-    phone: boolean,
+    mode: 'phone-hero' | 'phone-row' | 'tablet-hero' | 'tablet-row',
   ) => {
     const article = STORY_BY_ID.get(record.story);
     if (!article) return null;
     const rank = index + 1;
+    const isHero = mode === 'phone-hero' || mode === 'tablet-hero';
+    const key = `${activeList?.id ?? ''}-${record.story}`;
     const content = (
       <button
         type="button"
@@ -221,21 +249,19 @@ export function Top10({
         onClick={(event) =>
           openFromList(record.story, false, event.currentTarget)
         }
-        onFocus={(event) => {
-          if (isPhone || !rowRef.current) return;
-          const card = event.currentTarget.closest<HTMLElement>(
-            '[data-top10-card]',
-          );
-          if (!card) return;
-          scrollRowItemIntoView(rowRef.current, card, 12);
-        }}
       >
         <span className="top10-card__media">
           <img
             className="top10-card__photo"
             src={articleThumbSrc(article)}
             srcSet={`${articleThumbSrc(article)} 400w, ${articlePhotoSrc(article)} 800w`}
-            sizes={phone ? '100vw' : '272px'}
+            sizes={
+              mode === 'phone-hero'
+                ? '100vw'
+                : mode === 'tablet-hero'
+                  ? '(min-width: 900px) 392px'
+                  : '84px'
+            }
             alt=""
             width="400"
             height="267"
@@ -269,35 +295,30 @@ export function Top10({
         </span>
       </button>
     );
-    if (phone) {
-      const key = `${activeList?.id ?? ''}-${record.story}`;
-      if (rank === 1) {
-        return (
-          <div
-            key={key}
-            className="top10-card top10-card--phone top10-card--hero"
-            data-top10-card={record.story}
-            data-top10-rank={rank}
-          >
-            {content}
-          </div>
-        );
-      }
+    if (isHero) {
       return (
-        <li
+        <div
           key={key}
-          className="top10-card top10-card--phone"
+          className={`top10-card top10-card--hero${
+            mode === 'phone-hero'
+              ? ' top10-card--phone'
+              : ' top10-card--tablet-hero'
+          }`}
           data-top10-card={record.story}
           data-top10-rank={rank}
         >
           {content}
-        </li>
+        </div>
       );
     }
     return (
       <li
-        key={`${activeList?.id ?? ''}-${record.story}`}
-        className="top10-card"
+        key={key}
+        className={
+          mode === 'phone-row'
+            ? 'top10-card top10-card--phone'
+            : 'top10-card top10-card--tablet-row'
+        }
         data-top10-card={record.story}
         data-top10-rank={rank}
       >
@@ -305,6 +326,41 @@ export function Top10({
       </li>
     );
   };
+
+  const renderListPicker = (
+    loadedLists: Top10List[],
+    picked: Top10List,
+  ) => (
+    <div
+      className="shelf-scroll-wrap top10__lists-wrap"
+      ref={listsWrapRef}
+      data-top10-lists-wrap
+    >
+      <div
+        className="top10__lists"
+        ref={listsRowRef}
+        role="group"
+        aria-label={copy.top10.listsLabel}
+      >
+        {loadedLists.map((list) => {
+          const selected = list.id === picked.id;
+          return (
+            <button
+              key={list.id}
+              type="button"
+              className="top10__list-btn"
+              data-top10-pick={list.id}
+              data-list-id={list.id}
+              aria-pressed={selected}
+              onClick={() => pickList(list.id)}
+            >
+              {list.title}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   return (
     <div className="top10" data-top10 data-top10-active-list={activeList?.id ?? ''}>
@@ -334,75 +390,54 @@ export function Top10({
         </p>
       )}
 
-      {lists && lists.length > 0 && activeList && (
+      {lists && lists.length > 0 && activeList && isPhone && (
         <>
-          <div
-            className="shelf-scroll-wrap top10__lists-wrap"
-            ref={listsWrapRef}
-            data-top10-lists-wrap
-          >
-            <div
-              className="top10__lists"
-              ref={listsRowRef}
-              role="group"
-              aria-label={copy.top10.listsLabel}
-            >
-              {lists.map((list) => {
-                const selected = list.id === activeList.id;
-                return (
-                  <button
-                    key={list.id}
-                    type="button"
-                    className="top10__list-btn"
-                    data-top10-pick={list.id}
-                    data-list-id={list.id}
-                    aria-pressed={selected}
-                    onClick={() => pickList(list.id)}
-                  >
-                    {list.title}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
+          {renderListPicker(lists, activeList)}
           <div
             className="shelf-scroll-wrap top10__row-wrap"
-            ref={rowWrapRef}
             data-top10-row-wrap
             data-fade-left="false"
             data-fade-right="false"
           >
-            {isPhone ? (
-              <div
-                className="top10__phone"
-                data-top10-grid
-                aria-label={activeList.title}
-              >
-                {renderCard(activeList.records[0], 0, true)}
-                <div className="top10__sheet">
-                  <h2 className="top10__list-title">{activeList.title}</h2>
-                  <ol className="top10__rows" start={2}>
-                    {activeList.records
-                      .slice(1)
-                      .map((record, index) =>
-                        renderCard(record, index + 1, true),
-                      )}
-                  </ol>
-                </div>
+            <div
+              className="top10__phone"
+              data-top10-grid
+              aria-label={activeList.title}
+            >
+              {renderCard(activeList.records[0], 0, 'phone-hero')}
+              <div className="top10__sheet">
+                <h2 className="top10__list-title">{activeList.title}</h2>
+                <ol className="top10__rows" start={2}>
+                  {activeList.records
+                    .slice(1)
+                    .map((record, index) =>
+                      renderCard(record, index + 1, 'phone-row'),
+                    )}
+                </ol>
               </div>
-            ) : (
-              <ul
-                className="top10__grid"
-                ref={rowRef}
-                data-top10-grid
-                aria-label={activeList.title}
-              >
-                {activeList.records.map((record, index) =>
-                  renderCard(record, index, false),
+            </div>
+          </div>
+        </>
+      )}
+
+      {lists && lists.length > 0 && activeList && !isPhone && (
+        <>
+          {renderCard(activeList.records[0], 0, 'tablet-hero')}
+          <div className="top10__side" ref={sideRef} data-top10-side>
+            {renderListPicker(lists, activeList)}
+            <h2 className="top10__list-title">{activeList.title}</h2>
+            <ol
+              className="top10__rows top10__rows--tablet"
+              start={2}
+              data-top10-grid
+              aria-label={activeList.title}
+            >
+              {activeList.records
+                .slice(1)
+                .map((record, index) =>
+                  renderCard(record, index + 1, 'tablet-row'),
                 )}
-              </ul>
-            )}
+            </ol>
           </div>
         </>
       )}

@@ -123,7 +123,8 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
 
     await expectListCards(0);
 
-    // Phone cards stack in one column; tablet cards sit in one sideways row.
+    // Phone cards stack in one column; tablets put rank 1 tall on the left
+    // and ranks 2 to 10 in rows on the right.
     const firstBox = (await page.locator('[data-top10-card]').nth(0).boundingBox())!;
     const secondBox = (await page.locator('[data-top10-card]').nth(1).boundingBox())!;
     const thirdBox = (await page.locator('[data-top10-card]').nth(2).boundingBox())!;
@@ -134,10 +135,13 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
       expect(secondBox.y).toBeGreaterThan(firstBox.y + 20);
       expect(Math.abs(secondBox.x - thirdBox.x)).toBeLessThan(2);
     } else {
-      expect(Math.abs(firstBox.y - secondBox.y)).toBeLessThan(2);
-      expect(secondBox.x).toBeGreaterThan(firstBox.x + 40);
-      expect(Math.abs(thirdBox.y - firstBox.y)).toBeLessThan(2);
-      expect(thirdBox.x).toBeGreaterThan(secondBox.x + 40);
+      expect(firstBox.width).toBeGreaterThanOrEqual(319);
+      expect(secondBox.x).toBeGreaterThanOrEqual(
+        firstBox.x + firstBox.width - 1,
+      );
+      expect(secondBox.y).toBeGreaterThan(firstBox.y + 20);
+      expect(Math.abs(secondBox.x - thirdBox.x)).toBeLessThan(2);
+      expect(thirdBox.y).toBeGreaterThan(secondBox.y);
     }
 
     // Picking every other list swaps all 10 cards in data order.
@@ -162,31 +166,33 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
   }, testInfo) => {
     await page.goto('/');
     await openTop10(page);
-    const row = page.locator('[data-top10-grid]');
+    const side = page.locator('[data-top10-side]');
+    const phone = testInfo.project.name === 'phone';
 
     const pickedList = LISTS[LISTS.length - 1];
     await page.locator(`[data-top10-pick="${pickedList.id}"]`).click();
     await expect(page.locator('[data-top10-card]')).toHaveCount(10);
 
-    // Scroll to a card low on the screen (or off the sideways row) and open it.
+    // Scroll to a card low on the screen (or down the tablet's right side).
     const targetRecord = pickedList.records[7];
     const targetCard = page.locator(
       `[data-top10-card="${targetRecord.story}"]`,
     );
     await targetCard.scrollIntoViewIfNeeded();
-    if (testInfo.project.name === 'phone') {
+    if (phone) {
       await expect
         .poll(() => page.evaluate(() => window.scrollY))
         .toBeGreaterThan(0);
     } else {
-      // Tablets keep rank 8 inside the sideways row instead of the page.
       await expect
-        .poll(() => row.evaluate((node) => node.scrollLeft))
+        .poll(() => side.evaluate((node) => node.scrollTop))
         .toBeGreaterThan(0);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
     }
     const place = await page.evaluate(() => window.scrollY);
-    const rowPlace = await row.evaluate((node) => node.scrollLeft);
-    expect(rowPlace).toBeGreaterThanOrEqual(0);
+    const sidePlace = phone
+      ? 0
+      : await side.evaluate((node) => node.scrollTop);
     const cardTop = await targetCard.evaluate(
       (node) => node.getBoundingClientRect().top,
     );
@@ -216,14 +222,14 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
         nodes.map((node) => node.getAttribute('data-top10-card')),
       ),
     ).toEqual(pickedList.records.map((record) => record.story));
-    if (testInfo.project.name === 'phone') {
+    if (phone) {
       await expect
         .poll(() => page.evaluate(() => window.scrollY))
         .toBeGreaterThanOrEqual(place - 2);
     } else {
       await expect
-        .poll(() => row.evaluate((node) => node.scrollLeft))
-        .toBeGreaterThanOrEqual(rowPlace - 2);
+        .poll(() => side.evaluate((node) => node.scrollTop))
+        .toBeGreaterThanOrEqual(sidePlace - 2);
     }
     const backTop = await page
       .locator(`[data-top10-card="${targetRecord.story}"]`)
@@ -264,95 +270,92 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     await expect(wrap).toHaveAttribute('data-fade-right', 'false');
   });
 
-  test('tablets show one sideways row of large cards with the shared fade and keyboard reach while phones show the hero and sheet', async ({
+  test('tablets show a tall rank 1 photo on the left and rows 2 to 10 on the right while phones show the hero and sheet', async ({
     page,
   }, testInfo) => {
     await page.goto('/');
     await openTop10(page);
 
-    const row = page.locator('[data-top10-grid]');
     const wrap = page.locator('[data-top10-row-wrap]');
     const cards = page.locator('[data-top10-card]');
+    const side = page.locator('[data-top10-side]');
     const layout = await page.evaluate(() => {
-      const row = document.querySelector<HTMLElement>('[data-top10-grid]')!;
-      const rowBox = row.getBoundingClientRect();
-      const items = [...document.querySelectorAll<HTMLElement>('[data-top10-card]')];
-      const boxes = items.map((card) => card.getBoundingClientRect());
-      const first = boxes[0];
-      const second = boxes[1];
-      const whole = boxes.filter(
-        (box) =>
-          box.left >= rowBox.left - 1 &&
-          box.right <= rowBox.right + 1 &&
-          box.top >= rowBox.top - 1 &&
-          box.bottom <= rowBox.bottom + 1 &&
-          box.bottom <= window.innerHeight,
-      ).length;
+      const boxes = [
+        ...document.querySelectorAll<HTMLElement>('[data-top10-card]'),
+      ].map((card) => card.getBoundingClientRect().toJSON());
+      const side = document.querySelector<HTMLElement>('[data-top10-side]');
       return {
-        overflow: row.scrollWidth > row.clientWidth + 1,
-        sameTop: Math.abs(second.top - first.top) <= 2,
-        cardWidth: first.width,
-        whole,
+        boxes,
+        side: side?.getBoundingClientRect().toJSON() ?? null,
+        sideOverflow: side ? getComputedStyle(side).overflowY : null,
+        heroClass:
+          document
+            .querySelector<HTMLElement>('[data-top10-card]')
+            ?.className ?? '',
       };
     });
 
     if (testInfo.project.name === 'phone') {
       // Phones show the hero and sheet with no sideways fades.
-      expect(layout.overflow).toBe(false);
-      expect(layout.sameTop).toBe(false);
+      expect(layout.side).toBeNull();
+      expect(layout.boxes[1].top).toBeGreaterThan(layout.boxes[0].top + 20);
+      expect(
+        Math.abs(layout.boxes[1].left - layout.boxes[2].left),
+      ).toBeLessThan(2);
       await expect(wrap).toHaveAttribute('data-fade-left', 'false');
       await expect(wrap).toHaveAttribute('data-fade-right', 'false');
       return;
     }
 
-    // Tablet: one row of large cards, at least 3 whole cards in view at 1024.
-    expect(layout.overflow).toBe(true);
-    expect(layout.sameTop).toBe(true);
-    expect(layout.cardWidth).toBeGreaterThanOrEqual(220);
-    expect(layout.whole).toBeGreaterThanOrEqual(3);
-    await expect(wrap).toHaveAttribute('data-fade-left', 'false');
-    await expect(wrap).toHaveAttribute('data-fade-right', 'true');
+    const hero = layout.boxes[0];
+    const sideBox = layout.side!;
+    expect(layout.heroClass).toContain('top10-card--tablet-hero');
+    expect(layout.sideOverflow).toBe('auto');
+    expect(hero.width).toBeGreaterThanOrEqual(319);
+    expect(hero.width).toBeLessThanOrEqual(393);
+    expect(hero.height).toBeGreaterThanOrEqual(767);
+    expect(sideBox.x).toBeGreaterThanOrEqual(hero.x + hero.width - 1);
+    expect(layout.boxes[1].top).toBeGreaterThan(hero.top);
+    for (let index = 1; index < 10; index += 1) {
+      expect(layout.boxes[index].x).toBeGreaterThanOrEqual(sideBox.x - 1);
+    }
 
-    // Swiping moves the fade to the side that still has cards past it.
-    await row.evaluate((node) => {
-      node.scrollLeft = Math.round((node.scrollWidth - node.clientWidth) / 2);
+    // Only the right side scrolls; the tall photo stays in place.
+    const scrollable = await side.evaluate((node) => ({
+      height: node.scrollHeight,
+      client: node.clientHeight,
+    }));
+    expect(scrollable.height).toBeGreaterThan(scrollable.client);
+    await side.evaluate((node) => {
+      node.scrollTop = 240;
     });
-    await expect(wrap).toHaveAttribute('data-fade-left', 'true');
-    await expect(wrap).toHaveAttribute('data-fade-right', 'true');
-    await row.evaluate((node) => {
-      node.scrollLeft = node.scrollWidth;
-    });
-    await expect(wrap).toHaveAttribute('data-fade-left', 'true');
-    await expect(wrap).toHaveAttribute('data-fade-right', 'false');
-    const lastWhole = await cards.last().evaluate((node) => {
-      const row = node.closest<HTMLElement>('[data-top10-grid]')!;
-      const rowBox = row.getBoundingClientRect();
-      const box = node.getBoundingClientRect();
-      return box.left >= rowBox.left - 1 && box.right <= rowBox.right + 1;
-    });
-    expect(lastWhole).toBe(true);
+    await expect
+      .poll(() => side.evaluate((node) => node.scrollTop))
+      .toBeGreaterThan(100);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    const heroAfter = await cards
+      .first()
+      .evaluate((node) => node.getBoundingClientRect().toJSON());
+    expect(Math.abs(heroAfter.top - hero.top)).toBeLessThan(1);
+    expect(Math.abs(heroAfter.left - hero.x)).toBeLessThan(1);
 
-    // Keyboard: Tab through every card and each focused card sits whole in view.
-    await row.evaluate((node) => {
-      node.scrollLeft = 0;
+    // Keyboard: Tab through ranks 2 to 10 and each one scrolls into view.
+    await side.evaluate((node) => {
+      node.scrollTop = 0;
     });
-    await expect(wrap).toHaveAttribute('data-fade-left', 'false');
-    const firstList = LISTS[0];
-    await cards.nth(0).locator('[data-top10-open]').focus();
-    for (let index = 0; index < firstList.records.length; index += 1) {
-      if (index > 0) await page.keyboard.press('Tab');
+    await cards.nth(1).locator('[data-top10-open]').focus();
+    for (let index = 1; index < 10; index += 1) {
+      if (index > 1) await page.keyboard.press('Tab');
       const open = cards.nth(index).locator('[data-top10-open]');
       await expect(open).toBeFocused();
-      const wholeInRow = await open.evaluate((node) => {
-        const row = node.closest<HTMLElement>('[data-top10-grid]')!;
-        const rowBox = row.getBoundingClientRect();
+      const wholeInSide = await open.evaluate((node) => {
+        const side = document.querySelector<HTMLElement>('[data-top10-side]')!;
+        const sideBox = side.getBoundingClientRect();
         const box = node.getBoundingClientRect();
-        return box.left >= rowBox.left - 1 && box.right <= rowBox.right + 1;
+        return box.top >= sideBox.top - 1 && box.bottom <= sideBox.bottom + 1;
       });
-      expect(wholeInRow, `card ${index + 1} in view`).toBe(true);
+      expect(wholeInSide, `card ${index + 1} in view`).toBe(true);
     }
-    await expect(wrap).toHaveAttribute('data-fade-left', 'true');
-    await expect(wrap).toHaveAttribute('data-fade-right', 'false');
   });
 
   test('finishing a Top 10 story saves the read and shows the First Story badge over the story', async ({
@@ -939,5 +942,234 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
       (node) => node.getBoundingClientRect().top,
     );
     expect(Math.abs(backTop - cardTop)).toBeLessThanOrEqual(2);
+  });
+
+  const TABLET_CASES = [
+    { label: '1024x768', width: 1024, height: 768, xlarge: false },
+    {
+      label: '1200x640 with Extra large text',
+      width: 1200,
+      height: 640,
+      xlarge: true,
+    },
+    { label: '1280x800', width: 1280, height: 800, xlarge: false },
+  ] as const;
+
+  for (const tabletCase of TABLET_CASES) {
+    test(`tablets fit Top 10 at ${tabletCase.label} (T-NEW23b)`, async ({
+      page,
+    }) => {
+      test.skip(
+        test.info().project.name !== 'tablet',
+        'sets its own tablet size',
+      );
+      await page.setViewportSize({
+        width: tabletCase.width,
+        height: tabletCase.height,
+      });
+      if (tabletCase.xlarge) {
+        await page.addInitScript((key) => {
+          window.localStorage.setItem(
+            key,
+            JSON.stringify({
+              readingLevel: 'explorer',
+              textSize: 'xlarge',
+              setupComplete: true,
+            }),
+          );
+        }, SETUP_KEY);
+      }
+      await page.goto('/');
+      if (tabletCase.xlarge) {
+        await expect(page.locator('html')).toHaveAttribute(
+          'data-text-size',
+          'xlarge',
+        );
+      }
+      await openTop10(page);
+
+      const hero = page.locator('.top10-card--tablet-hero');
+      await expect(hero).toHaveCount(1);
+      const side = page.locator('[data-top10-side]');
+      await expect(side).toBeVisible();
+      const issues = await page.evaluate(
+        ({ width, height, twoAcross }) => {
+          const found: string[] = [];
+          if (document.documentElement.scrollWidth > window.innerWidth + 1) {
+            found.push('page scrolls sideways');
+          }
+          const hero = document.querySelector<HTMLElement>(
+            '.top10-card--tablet-hero',
+          );
+          if (!hero) return [...found, 'no tablet hero'];
+          const heroBox = hero.getBoundingClientRect();
+          if (heroBox.width < 319 || heroBox.width > 393) {
+            found.push(`hero width ${heroBox.width}`);
+          }
+          if (Math.abs(heroBox.height - height) > 1) {
+            found.push(`hero height ${heroBox.height} at ${height}`);
+          }
+          for (const selector of [
+            '[data-top10-value]',
+            '[data-top10-what]',
+            '.top10-card__rank',
+          ]) {
+            const part = hero.querySelector<HTMLElement>(selector);
+            if (!part) {
+              found.push(`hero misses ${selector}`);
+              continue;
+            }
+            if (part.scrollWidth > part.clientWidth + 1) {
+              found.push(`hero ${selector} clips sideways`);
+            }
+            const range = document.createRange();
+            range.selectNodeContents(part);
+            for (const rect of [...range.getClientRects()]) {
+              if (
+                rect.left < heroBox.left - 1 ||
+                rect.right > heroBox.right + 1 ||
+                rect.top < heroBox.top - 1 ||
+                rect.bottom > heroBox.bottom + 1
+              ) {
+                found.push(`hero ${selector} is cut`);
+              }
+            }
+          }
+          const side = document.querySelector<HTMLElement>('[data-top10-side]')!;
+          const sideBox = side.getBoundingClientRect();
+          if (sideBox.right > window.innerWidth + 1) {
+            found.push('right side crosses the screen edge');
+          }
+          if (side.scrollWidth > side.clientWidth + 1) {
+            found.push('right side scrolls sideways');
+          }
+          const cards = [
+            ...document.querySelectorAll<HTMLElement>('[data-top10-card]'),
+          ];
+          const boxes = cards.map((card) => card.getBoundingClientRect());
+          for (let index = 1; index < cards.length; index += 1) {
+            const box = boxes[index];
+            if (box.left < sideBox.left - 1 || box.right > sideBox.right + 1) {
+              found.push(`card ${index + 1} sits past the right side`);
+            }
+            for (const selector of [
+              '[data-top10-value]',
+              '[data-top10-what]',
+              '.top10-card__rank',
+            ]) {
+              const part = cards[index].querySelector<HTMLElement>(selector);
+              if (!part) {
+                found.push(`card ${index + 1} misses ${selector}`);
+                continue;
+              }
+              if (part.scrollWidth > part.clientWidth + 1) {
+                found.push(`card ${index + 1} ${selector} clips sideways`);
+              }
+            }
+          }
+          const twoAcrossTop = boxes[1]?.top ?? 0;
+          const twoAcrossLeft = boxes[1]?.left ?? 0;
+          if (twoAcross) {
+            if (Math.abs(boxes[2].top - twoAcrossTop) > 2) {
+              found.push('ranks 2 and 3 are not side by side');
+            }
+            if (boxes[2].left <= twoAcrossLeft + 40) {
+              found.push('rank 3 does not sit beside rank 2');
+            }
+          } else if (Math.abs(boxes[2].left - twoAcrossLeft) > 2) {
+            found.push('ranks 2 and 3 spill sideways');
+          }
+          const picks = [
+            ...document.querySelectorAll<HTMLElement>('[data-top10-pick]'),
+          ];
+          for (const button of picks) {
+            const box = button.getBoundingClientRect();
+            if (box.width < 56 || box.height < 56) {
+              found.push('a list button is under 56px');
+            }
+            if (button.scrollWidth > button.clientWidth + 1) {
+              found.push('a list button clips its words');
+            }
+          }
+          if (width < 1200 && twoAcross) {
+            found.push('unexpected two across below 1200');
+          }
+          return found;
+        },
+        {
+          width: tabletCase.width,
+          height: tabletCase.height,
+          twoAcross: tabletCase.width >= 1200,
+        },
+      );
+      expect(issues, tabletCase.label).toEqual([]);
+    });
+  }
+
+  test('turning the tablet keeps the Top 10 list and place, and Back from a story returns to it (T-NEW23b)', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'tablet',
+      'sets its own tablet size',
+    );
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto('/');
+    await openTop10(page);
+    const list = LISTS[LISTS.length - 1];
+    const pick = page.locator(`[data-top10-pick="${list.id}"]`);
+    await pick.scrollIntoViewIfNeeded();
+    await pick.click();
+    await expect(pick).toHaveAttribute('aria-pressed', 'true');
+
+    const side = page.locator('[data-top10-side]');
+    const targetRecord = list.records[8];
+    const targetCard = page.locator(
+      `[data-top10-card="${targetRecord.story}"]`,
+    );
+    await targetCard.scrollIntoViewIfNeeded();
+    const place = await side.evaluate((node) => {
+      node.scrollTop = Math.max(node.scrollTop, 180);
+      return node.scrollTop;
+    });
+    expect(place).toBeGreaterThan(100);
+    const cardTop = await targetCard.evaluate(
+      (node) => node.getBoundingClientRect().top,
+    );
+
+    // Back from a story keeps the picked list and right-side place.
+    await targetCard.locator('[data-top10-open]').click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-top10]')).toBeVisible();
+    await expect(pick).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-top10-card]')).toHaveCount(10);
+    await expect
+      .poll(() => side.evaluate((node) => node.scrollTop))
+      .toBeGreaterThanOrEqual(place - 2);
+    const backTop = await targetCard.evaluate(
+      (node) => node.getBoundingClientRect().top,
+    );
+    expect(Math.abs(backTop - cardTop)).toBeLessThanOrEqual(2);
+
+    // Turn upright: the phone layout keeps the same list and a real place.
+    await page.setViewportSize({ width: 750, height: 1130 });
+    await expect(page.locator('[data-top10-side]')).toHaveCount(0);
+    await expect(pick).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-top10-card]')).toHaveCount(10);
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(0);
+
+    // Turn back sideways: the tablet layout keeps the same list and place.
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await expect(page.locator('[data-top10-side]')).toBeVisible();
+    await expect(pick).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-top10-card]')).toHaveCount(10);
+    await expect
+      .poll(() => side.evaluate((node) => node.scrollTop))
+      .toBeGreaterThan(0);
   });
 });

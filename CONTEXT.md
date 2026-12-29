@@ -8,9 +8,9 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, moves, sounds), `screens/`, DESIGN_SYSTEM 0.
-- **Moved so far:** colors, clock, buttons, bars, Explore, story parts/cards/top/quiz/bar, tablet story, badge card, `LevelPage`, My Trophies, reader trigger, shelf bars, badges + Days Old, no header, Sound Lab + Guess, Top 10 phone hero + sheet.
+- **Moved so far:** colors, clock, buttons, bars, Explore, story parts/cards/top/quiz/bar, tablet story, badge card, `LevelPage`, My Trophies, reader trigger, shelf bars, badges + Days Old, no header, Sound Lab + Guess, Top 10 phone + tablet.
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf column with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
-- **Still old:** Top 10 tablets, Notebook, Parents' Corner.
+- **Still old:** Notebook, Parents' Corner.
 - **Looks:** Day (`storybook`) and Space in `content/themes.ts`; tokens only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--wb-safe-*`.
 - **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `StoryReaderOverlay`, `useStoryReader`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
@@ -46,7 +46,7 @@
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.
 - **Sound Lab:** lazy; orange player (ring, waves, Play/Stop, fact, Read story via shared hook); 4 habitats + shelf groups; Guess the Sound dark card (yellow Play), 3 fair choices, no repeats; Steam Train photo matches clip.
 - **Sounds:** 24 clips (8 animal, 6 body, 5 earth, 5 machines); Back plays `back`; Solar System plays `space-open`/`planet` (stops on close/mute); only wins play over voice/Sound Lab at 0.35.
-- **Top 10:** lazy, 9 lists from `records.json`; phone rank 1 hero + sheet rows 2 to 10; sideways cards on tablets.
+- **Top 10:** lazy, 9 lists; phone rank 1 hero + sheet rows 2 to 10; tablet tall rank 1 photo left, lists + rows 2 to 10 scroll right.
 - **Notebook:** strokes replay on load; `notebookCanvas`, `notebookLiveInk`, `floodFill`; tools, stamps, fact cards, My saves.
 - **My Trophies:** `MyTrophies` loads progress; `LevelCard`, `TrophyLooks`, `TrophyBadges`, stamps, Days Old. Levels in `levels.ts`, never go down.
 - **Parents' Corner:** `ParentSetup` first, then PIN or sum gate; lazy readers/voice/credits preload before unlock; log, timer, reset, privacy.

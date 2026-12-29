@@ -388,3 +388,4 @@
 - [x] **T-NEW19a (New Look: Stamps and Shelf Bars):** My stamps and full stamps page use flat RingPhoto rings, heading count beside title, white page and flat shelf headings; shelf bars flat in shelf color on pale track.
 - [x] **T-NEW19b (New Look: Badges and Days Old):** Flat round badges (3 phone, 2 xlarge, 5 tablet), pale Days Old cards, and wrap, all-earned and layout tests.
 - [x] **T-NEW20 (New Look: Sound, Lock and Readers in My Trophies):** My Trophies gained sound, lock and Who is reading? buttons using the header handlers, with Back-aware layers; tests pass both views.
+- [x] **T-NEW21a (New Look: The Reader's Picture on Explore):** Added the 64px reader-picture trigger with ring and level on phone Discovery and tablet rail; tests pass both views.

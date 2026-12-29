@@ -611,7 +611,6 @@ async function checkMySavesRules(page: Page): Promise<Locator> {
 /** Grids from DESIGN_SYSTEM section 8: badges, notebook colors and paper. */
 const BALANCED_GRID_SELECTORS = [
   '.trophies__grid',
-  '.top10__grid',
   '.readers__grid',
   '[data-notebook-colors]',
   '[data-notebook-papers]',
@@ -1646,7 +1645,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('Top 10 follows the rules with one row of lists, a sideways card row on tablets and one exit in its story', async ({
+  test('Top 10 follows the rules with one row of lists, a tall rank 1 photo on tablets and one exit in its story', async ({
     page,
   }, testInfo) => {
     await page.locator('[data-tab="top10"]').first().click();
@@ -1671,8 +1670,10 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       expect(layout.secondCard.top).toBeGreaterThan(layout.firstCard.top + 20);
       expect(layout.secondCard.left).toBeGreaterThan(layout.firstCard.left + 10);
     } else {
-      expect(Math.abs(layout.secondCard.top - layout.firstCard.top)).toBeLessThan(2);
-      expect(layout.secondCard.left).toBeGreaterThan(layout.firstCard.left + 40);
+      expect(layout.secondCard.left).toBeGreaterThanOrEqual(
+        layout.firstCard.x + layout.firstCard.width - 1,
+      );
+      expect(layout.secondCard.top).toBeGreaterThan(layout.firstCard.top + 20);
     }
 
     await page

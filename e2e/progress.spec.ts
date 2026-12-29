@@ -2605,6 +2605,10 @@ test.describe('WonderBook progress model', () => {
           .poll(() =>
             page.evaluate(() => {
               window.scrollTo(0, document.documentElement.scrollHeight);
+              const side = document.querySelector<HTMLElement>(
+                '[data-top10-side]',
+              );
+              if (side) side.scrollTop = side.scrollHeight;
               const top = document
                 .querySelector('.badge-card')!
                 .getBoundingClientRect().top;

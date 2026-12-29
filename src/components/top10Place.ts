@@ -14,7 +14,22 @@ export function rememberTop10List(id: string): void {
   pickedListId = id;
 }
 
-export function rememberTop10Scroll(y = window.scrollY): void {
+function sideScroller(): HTMLElement | null {
+  return document.querySelector<HTMLElement>('[data-top10-side]');
+}
+
+function currentScroll(): number {
+  const side = sideScroller();
+  return side ? side.scrollTop : window.scrollY;
+}
+
+function setScroll(top: number): void {
+  const side = sideScroller();
+  if (side) side.scrollTop = top;
+  else window.scrollTo(0, top);
+}
+
+export function rememberTop10Scroll(y = currentScroll()): void {
   if (Number.isFinite(y)) scrollPlace = y;
 }
 
@@ -22,7 +37,7 @@ export function rememberTop10Anchor(
   storyId: string,
   tapped: HTMLElement | null,
 ): void {
-  scrollPlace = window.scrollY;
+  scrollPlace = currentScroll();
   const card =
     tapped?.closest<HTMLElement>('[data-top10-card]') ??
     document.querySelector<HTMLElement>(`[data-top10-card="${storyId}"]`);
@@ -33,13 +48,16 @@ export function rememberTop10Anchor(
 
 export function restoreTop10Place(): void {
   if (scrollPlace === null) return;
-  const maxScroll = Math.max(
-    0,
-    document.documentElement.scrollHeight - window.innerHeight,
-  );
+  const side = sideScroller();
+  const maxScroll = side
+    ? Math.max(0, side.scrollHeight - side.clientHeight)
+    : Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
   const clamp = (value: number) => Math.min(Math.max(0, value), maxScroll);
   let target = clamp(scrollPlace);
-  window.scrollTo(0, target);
+  setScroll(target);
   if (cardAnchor) {
     const card = document.querySelector<HTMLElement>(
       `[data-top10-card="${cardAnchor.storyId}"]`,
@@ -48,7 +66,7 @@ export function restoreTop10Place(): void {
       const shift = card.getBoundingClientRect().top - cardAnchor.top;
       if (Math.abs(shift) >= 0.5) {
         target = clamp(target + shift);
-        window.scrollTo(0, target);
+        setScroll(target);
       }
     }
   }
