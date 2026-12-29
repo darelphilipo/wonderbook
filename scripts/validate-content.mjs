@@ -509,6 +509,20 @@ function validateSoundLibrary(articleAttributionByFile, knownStoryIds) {
       }
     }
 
+    if (entry.photoFocus !== undefined) {
+      const match =
+        typeof entry.photoFocus === 'string'
+          ? /^(\d{1,3})% (\d{1,3})%$/.exec(entry.photoFocus)
+          : null;
+      if (
+        !match ||
+        Number(match[1]) > 100 ||
+        Number(match[2]) > 100
+      ) {
+        error(scope, 'photoFocus must look like "50% 50%"');
+      }
+    }
+
     if (entry.alike !== undefined) {
       alikeChecks.push({ scope, alike: entry.alike });
     }

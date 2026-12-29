@@ -8,7 +8,7 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, moves, sounds), `screens/`, DESIGN_SYSTEM 0.
-- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards/top/boxes/headings/quiz/bar, tablet two-pane story, badge card, `LevelPage`, My Trophies top + look + stamps + buttons, Explore reader trigger, shelf bars, badges + Days Old, no header (`PhoneTopStrip` on pale tabs), Sound Lab player + Now playing card + Guess card.
+- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards/top/boxes/headings/quiz/bar, tablet two-pane story, badge card, `LevelPage`, My Trophies top + look + stamps + buttons, Explore reader trigger, shelf bars, badges + Days Old, no header (`PhoneTopStrip` on pale tabs), Sound Lab player + Now playing card + Guess card + round sound cards.
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf column with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
 - **Still old:** other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Tokens only from `styles/tokens.css`.

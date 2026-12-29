@@ -36,6 +36,7 @@ import {
 import type { ReadingLevel } from '../storage/preferences';
 import { StoryReaderOverlay } from './StoryReaderOverlay';
 import { GuessSound } from './GuessSound';
+import { photoFocusStyle } from '../content/articleText';
 
 const STORY_IDS = new Set(STARTER_ARTICLES.map((article) => article.id));
 
@@ -309,6 +310,7 @@ export function SoundLab({
                 height="533"
                 loading="eager"
                 decoding="async"
+                style={photoFocusStyle(pickedSound)}
               />
               <svg
                 key={`${pickedSound.id}-${pickedIsPlaying ? 'play' : 'idle'}`}
@@ -509,15 +511,18 @@ export function SoundLab({
                           }}
                         >
                           <span className="sound-tile__media">
-                            <img
-                              className="sound-tile__photo"
-                              src={soundMediaSrc(sound.photo)}
-                              alt={sound.photoAlt}
-                              width="800"
-                              height="533"
-                              loading="eager"
-                              decoding="async"
-                            />
+                            <span className="sound-tile__disc">
+                              <img
+                                className="sound-tile__photo"
+                                src={soundMediaSrc(sound.photo)}
+                                alt={sound.photoAlt}
+                                width="800"
+                                height="533"
+                                loading="eager"
+                                decoding="async"
+                                style={photoFocusStyle(sound)}
+                              />
+                            </span>
                             {isPlaying && (
                               <span
                                 className="sound-tile__wave"
@@ -525,37 +530,33 @@ export function SoundLab({
                                 aria-hidden="true"
                               />
                             )}
-                          </span>
-                          <span className="sound-tile__body">
-                            <span className="sound-tile__top">
-                              <span className="sound-tile__name">
-                                {sound.name}
-                              </span>
-                              <span className="sound-tile__action">
-                                {isPlaying ? (
-                                  <Stop
-                                    weight="fill"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                  />
-                                ) : (
-                                  <Play
-                                    weight="fill"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                  />
-                                )}
-                                {isPlaying
-                                  ? copy.soundsLab.stop
-                                  : copy.soundsLab.play}
-                              </span>
-                            </span>
                             <span
-                              className="sound-tile__fact"
-                              id={`sound-fact-${sound.id}`}
+                              className="sound-tile__action"
+                              aria-hidden="true"
                             >
-                              {sound.fact}
+                              {isPlaying ? (
+                                <Stop weight="fill" focusable="false" />
+                              ) : (
+                                <Play weight="fill" focusable="false" />
+                              )}
                             </span>
+                          </span>
+                          <span className="sound-tile__name">
+                            {sound.name}
+                          </span>
+                          {isPlaying && (
+                            <span
+                              className="sound-tile__stop-word"
+                              aria-hidden="true"
+                            >
+                              {copy.soundsLab.stop}
+                            </span>
+                          )}
+                          <span
+                            className="sr-only sound-tile__fact"
+                            id={`sound-fact-${sound.id}`}
+                          >
+                            {sound.fact}
                           </span>
                         </button>
                       </li>

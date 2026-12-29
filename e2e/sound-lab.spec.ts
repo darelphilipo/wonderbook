@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import soundsData from '../public/media/sounds/sounds.json' with { type: 'json' };
 import {
+  computedToken,
   copy,
   seedKidMode,
   tapSoundSwitch,
@@ -26,6 +27,7 @@ type SoundRow = {
   shelf?: string;
   photo: string;
   photoAlt: string;
+  photoFocus?: string;
   audio: string;
   durationSec: number;
   fact: string;
@@ -161,7 +163,8 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
       ).toEqual(expectedIds);
     }
 
-    // Every card has its real photo, sound name, fact and a 56px target.
+    // Every card has its round photo, sound name, fact for screen readers
+    // and a 56px target.
     for (const sound of SOUNDS) {
       const tile = page.locator(`[data-sound-tile="${sound.id}"]`);
       await expect(tile).toBeVisible();
@@ -172,16 +175,33 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
         'aria-label',
         format(copy.soundsLab.playLabel, { name: soundName(sound) }),
       );
+      await expect(tile).toHaveAttribute(
+        'aria-describedby',
+        `sound-fact-${sound.id}`,
+      );
+      await expect(page.locator(`#sound-fact-${sound.id}`)).toHaveText(
+        sound.fact,
+      );
       const img = tile.locator('img');
       await expect(img).toHaveAttribute('alt', sound.photoAlt);
       await expect(img).toHaveAttribute(
         'src',
         new RegExp(`${sound.photo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`),
       );
+      await expect(img).toHaveCSS('object-fit', 'cover');
+      expect(
+        await img.evaluate((node) => getComputedStyle(node).objectPosition),
+      ).toBe(sound.photoFocus ?? '50% 50%');
       const box = await tile.boundingBox();
       expect(box).not.toBeNull();
       expect(box!.width).toBeGreaterThanOrEqual(56);
       expect(box!.height).toBeGreaterThanOrEqual(56);
+      const media = (await tile.locator('.sound-tile__media').boundingBox())!;
+      expect(Math.abs(media.width - media.height)).toBeLessThanOrEqual(2);
+      const radius = await tile
+        .locator('.sound-tile__disc')
+        .evaluate((node) => getComputedStyle(node).borderRadius);
+      expect(radius).toBe('50%');
     }
     await expect
       .poll(() =>
@@ -197,40 +217,86 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
       )
       .toBe(true);
 
-    // Phone stacks one card per row; tablet uses two columns and centers the
-    // lone Savanna card in its row instead of leaving a hole.
-    const blueBox = (await page
-      .locator('[data-sound-tile="blue-whale"]')
-      .boundingBox())!;
-    const orcaBox = (await page.locator('[data-sound-tile="orca"]').boundingBox())!;
-    if (testInfo.project.name === 'tablet') {
-      expect(Math.abs(blueBox.y - orcaBox.y)).toBeLessThanOrEqual(2);
-      expect(orcaBox.x).toBeGreaterThanOrEqual(blueBox.x + blueBox.width);
-      const savannaGrid = (await page
-        .locator('[data-sound-group="Savanna"] .sound-lab__grid')
-        .boundingBox())!;
-      const cheetahBox = (await page
-        .locator('[data-sound-tile="cheetah"]')
-        .boundingBox())!;
-      const leftGap = cheetahBox.x - savannaGrid.x;
-      const rightGap =
-        savannaGrid.x + savannaGrid.width - (cheetahBox.x + cheetahBox.width);
-      expect(Math.abs(leftGap - rightGap)).toBeLessThanOrEqual(2);
-      expect(cheetahBox.width).toBeLessThan(savannaGrid.width * 0.6);
-    } else {
-      expect(orcaBox.y).toBeGreaterThanOrEqual(blueBox.y + blueBox.height);
+    // Phone puts two round cards across; tablet (1024px) puts four across.
+    const bodyBoxes = await page
+      .locator('[data-sound-group="body"] [data-sound-tile]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const box = node.getBoundingClientRect();
+          return { x: box.x, y: box.y, width: box.width, height: box.height };
+        }),
+      );
+    expect(bodyBoxes.length).toBeGreaterThanOrEqual(5);
+    const columns = testInfo.project.name === 'tablet' ? 4 : 2;
+    for (let index = 1; index < columns; index += 1) {
+      expect(Math.abs(bodyBoxes[index].y - bodyBoxes[0].y)).toBeLessThanOrEqual(
+        2,
+      );
+      expect(bodyBoxes[index].x).toBeGreaterThanOrEqual(
+        bodyBoxes[index - 1].x + bodyBoxes[index - 1].width,
+      );
     }
+    expect(bodyBoxes[columns].y).toBeGreaterThanOrEqual(
+      bodyBoxes[0].y + bodyBoxes[0].height,
+    );
+
+    // Every last row is centered, so it looks tidy with any number of sounds.
+    const untidyRows = await page.evaluate(() => {
+      const untidy: string[] = [];
+      for (const grid of document.querySelectorAll<HTMLElement>(
+        '.sound-lab__grid',
+      )) {
+        const gridBox = grid.getBoundingClientRect();
+        const items = [...grid.children].map((item) =>
+          item.getBoundingClientRect(),
+        );
+        if (items.length === 0) continue;
+        const lastTop = Math.max(...items.map((item) => item.top));
+        const lastRow = items.filter(
+          (item) => Math.abs(item.top - lastTop) <= 2,
+        );
+        const left = Math.min(...lastRow.map((item) => item.left)) - gridBox.left;
+        const right =
+          gridBox.right - Math.max(...lastRow.map((item) => item.right));
+        if (Math.abs(left - right) > 2) {
+          untidy.push(
+            `${grid.parentElement?.getAttribute('data-sound-group')}: ${left} vs ${right}`,
+          );
+        }
+      }
+      return untidy;
+    });
+    expect(untidyRows).toEqual([]);
     const overflow = await page.evaluate(() => ({
       scroll: document.documentElement.scrollWidth,
       width: window.innerWidth,
     }));
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
 
-    // Tap once: the right clip starts, one tile shows the wave ring.
+    // Tap once: the right clip starts, the ring turns yellow, the mark shows
+    // Stop and the wave ring plays.
     const blueTile = page.locator('[data-sound-tile="blue-whale"]');
+    const gold = await computedToken(page, '--accent-gold');
+    const idleRing = await blueTile
+      .locator('.sound-tile__disc')
+      .evaluate((node) => getComputedStyle(node).borderTopColor);
+    expect(idleRing).not.toBe(gold);
+    const idleMark = await blueTile
+      .locator('.sound-tile__action')
+      .innerHTML();
     await blueTile.click();
     await expect(blueTile).toHaveAttribute('aria-pressed', 'true');
     await expect(blueTile).toHaveAttribute('data-sound-playing', 'true');
+    const playingRing = await blueTile
+      .locator('.sound-tile__disc')
+      .evaluate((node) => getComputedStyle(node).borderTopColor);
+    expect(playingRing).toBe(gold);
+    expect(
+      await blueTile.locator('.sound-tile__action').innerHTML(),
+    ).not.toBe(idleMark);
+    await expect(blueTile.locator('.sound-tile__stop-word')).toHaveText(
+      copy.soundsLab.stop,
+    );
     await expect(blueTile).toHaveAttribute(
       'aria-label',
       format(copy.soundsLab.stopLabel, { name: 'Blue Whale' }),
@@ -369,6 +435,38 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     ).toHaveCount(0);
     await expect(page.locator('[data-sound-wave]')).toHaveCount(0);
     expect((await labAudio(page)).plays.length).toBe(playsBeforeReturn);
+  });
+
+  test('round sound cards show five across on wide tablets', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'screen size check runs once');
+    await seedKidMode(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .click();
+    await expect(page.locator('[data-sound-tile]')).toHaveCount(SOUNDS.length);
+    const boxes = await page
+      .locator('[data-sound-group="body"] [data-sound-tile]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const box = node.getBoundingClientRect();
+          return { x: box.x, y: box.y, width: box.width, height: box.height };
+        }),
+      );
+    expect(boxes.length).toBeGreaterThanOrEqual(6);
+    for (let index = 1; index < 5; index += 1) {
+      expect(Math.abs(boxes[index].y - boxes[0].y)).toBeLessThanOrEqual(2);
+      expect(boxes[index].x).toBeGreaterThanOrEqual(
+        boxes[index - 1].x + boxes[index - 1].width,
+      );
+    }
+    expect(boxes[5].y).toBeGreaterThanOrEqual(
+      boxes[0].y + boxes[0].height,
+    );
   });
 
   test('plays the Steam Train clip and photo in Sound Lab and Guess the Sound', async ({
@@ -638,9 +736,9 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
       const found: string[] = [];
       const selectors = [
         '.sound-tile',
+        '.sound-tile__media',
         '.sound-tile__name',
         '.sound-tile__action',
-        '.sound-tile__fact',
         '.sound-lab__habitat-title',
       ];
       for (const selector of selectors) {
@@ -660,13 +758,12 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
       }
       for (const tile of document.querySelectorAll<HTMLElement>('.sound-tile')) {
         const tileBox = tile.getBoundingClientRect();
-        const padding = parseFloat(getComputedStyle(tile).paddingRight);
-        for (const part of ['.sound-tile__name', '.sound-tile__action', '.sound-tile__fact']) {
+        for (const part of ['.sound-tile__media', '.sound-tile__name']) {
           const box = tile.querySelector(part)!.getBoundingClientRect();
-          if (box.left < tileBox.left + padding - 1) {
+          if (box.left < tileBox.left - 1) {
             found.push(`${part} crosses the tile's left edge`);
           }
-          if (box.right > tileBox.right - padding + 1) {
+          if (box.right > tileBox.right + 1) {
             found.push(`${part} crosses the tile's right edge`);
           }
         }
@@ -682,6 +779,36 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
           name.top < action.bottom - 1 &&
           action.top < name.bottom - 1;
         if (overlaps) found.push('name and action overlap');
+        const nameEl = tile.querySelector<HTMLElement>('.sound-tile__name')!;
+        const style = getComputedStyle(nameEl);
+        if (
+          style.overflowWrap === 'anywhere' ||
+          style.wordBreak === 'break-all' ||
+          style.hyphens !== 'none'
+        ) {
+          found.push(`name "${nameEl.textContent}" allows breaking inside a word`);
+        }
+        const walker = document.createTreeWalker(nameEl, NodeFilter.SHOW_TEXT);
+        let textNode: Node | null;
+        while ((textNode = walker.nextNode())) {
+          const value = textNode.textContent ?? '';
+          for (const match of value.matchAll(/\S+/g)) {
+            const range = document.createRange();
+            range.setStart(textNode, match.index ?? 0);
+            range.setEnd(
+              textNode,
+              (match.index ?? 0) + match[0].length,
+            );
+            const tops = new Set(
+              [...range.getClientRects()]
+                .filter((rect) => rect.width > 0.5)
+                .map((rect) => Math.round(rect.top)),
+            );
+            if (tops.size > 1) {
+              found.push(`"${match[0]}" breaks inside the word`);
+            }
+          }
+        }
       }
       return found;
     });

@@ -40,6 +40,7 @@ export type SoundCard = {
   kind: SoundKind;
   photo: string;
   photoAlt: string;
+  photoFocus?: string;
   audio: string;
   durationSec: number;
   fact: string;
@@ -63,6 +64,14 @@ const PHOTO_PATH_RE =
 const CREDIT_FILE_RE =
   /^public\/media\/(?:sounds\/[a-z0-9-]+\.ogg|sounds\/[a-z0-9-]+\.webp|articles\/[a-z0-9-]+\.webp)$/;
 const ID_RE = /^[a-z0-9-]+$/;
+const FOCUS_RE = /^(\d{1,3})% (\d{1,3})%$/;
+
+function isFocusPoint(value: unknown): value is string {
+  if (typeof value !== 'string') return false;
+  const match = FOCUS_RE.exec(value);
+  if (!match) return false;
+  return Number(match[1]) <= 100 && Number(match[2]) <= 100;
+}
 
 function isCleanText(value: unknown): value is string {
   return (
@@ -126,6 +135,12 @@ function toSoundCard(raw: unknown): SoundCard | null {
     return null;
   }
 
+  let photoFocus: string | undefined;
+  if (record.photoFocus !== undefined) {
+    if (!isFocusPoint(record.photoFocus)) return null;
+    photoFocus = record.photoFocus;
+  }
+
   let story: string | undefined;
   if (record.story !== undefined) {
     if (!isCleanText(record.story) || !ID_RE.test(record.story)) return null;
@@ -150,6 +165,7 @@ function toSoundCard(raw: unknown): SoundCard | null {
     kind,
     photo,
     photoAlt,
+    ...(photoFocus !== undefined ? { photoFocus } : {}),
     audio,
     durationSec,
     fact,
