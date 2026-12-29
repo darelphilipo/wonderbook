@@ -117,6 +117,7 @@ jobs:
               const s=JSON.parse(fs.readFileSync('.autopilot/state.json','utf8'));
               s.commits_since_regression=0;
               s.regression_fix_attempts=0;
+              delete s.regression_strikes;
               fs.writeFileSync('.autopilot/state.json', JSON.stringify(s,null,2)+'\n');
             "
             git add -A
@@ -125,23 +126,15 @@ jobs:
               bash .github/scripts/ci-push.sh
             fi
           else
+            # Writes the list, counts the strikes and pauses only when really stuck.
             node .github/scripts/failures.mjs web-fail /tmp/halves
-            node -e "
-              const fs=require('fs');
-              const st=JSON.parse(fs.readFileSync('.autopilot/state.json','utf8'));
-              st.regression_fix_attempts=(st.regression_fix_attempts||0)+1;
-              if (st.regression_fix_attempts >= 3) {
-                st.paused=true;
-                st.pause_reason='Regression failed three times in a row';
-              }
-              fs.writeFileSync('.autopilot/state.json', JSON.stringify(st,null,2)+'\n');
-            "
 
             ESCALATE=$(node -e "console.log(JSON.parse(require('fs').readFileSync('.autopilot/state.json','utf8')).paused ? 'yes' : 'no')")
             if [ "$ESCALATE" = "yes" ]; then
-              node scripts/bundle-plan-context.mjs "REGRESSION-FIX" "Full regression failed three times in a row."
+              WHY=$(node -e "console.log(JSON.parse(require('fs').readFileSync('.autopilot/state.json','utf8')).pause_reason)")
+              node scripts/bundle-plan-context.mjs "REGRESSION-FIX" "$WHY"
               gh label create "needs-human-plan" --color "D93F0B" 2>/dev/null || true
-              gh issue create --title "Regression Escalation: Needs Gemini Plan" --label "needs-human-plan" --body "Full regression failed three times in a row. \`PLAN_REQUEST.md\` has been generated. Reply with \`/plan <plan>\` to resume."
+              gh issue create --title "Regression Escalation: Needs Gemini Plan" --label "needs-human-plan" --body "$WHY. \`PLAN_REQUEST.md\` has been generated. Reply with \`/plan <plan>\` to resume."
             fi
 
             git add -A

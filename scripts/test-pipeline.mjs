@@ -8,7 +8,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { failingTests, readHalves, updateFailures } from '../.github/scripts/failures.mjs';
+import { countStrike, failingTests, readHalves, updateFailures } from '../.github/scripts/failures.mjs';
 
 const script = path.resolve('.github/scripts/ci-push.sh');
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-pipeline-'));
@@ -113,5 +113,19 @@ try {
 } finally {
   fs.rmSync(halves, { recursive: true, force: true });
 }
+
+// The pipeline pauses when it is stuck on one test, not when each check finds something new.
+const failed = (...names) => names.map((name) => `- **a.spec.ts :: ${name}** (phone): Error: x`).join('\n');
+const check = (...bodies) => bodies.reduce(countStrike, { paused: false, last_outcome: 'main' });
+assert.equal(check(failed('one'), failed('two'), failed('three')).paused, false);
+assert.equal(check(failed('one'), failed('one'), failed('two'), failed('one')).paused, false);
+const stuck = check(failed('one', 'two'), failed('one'), failed('three', 'one'));
+assert.equal(stuck.paused, true);
+assert.match(stuck.pause_reason, /a\.spec\.ts :: one/);
+assert.equal(stuck.last_outcome, 'main', 'the rest of the state stays');
+const shaky = '- **a.spec.ts :: one** (phone) [flaky: passed on retry, check only if it repeats]: x';
+assert.equal(check(shaky, shaky, shaky).paused, false, 'a test that passed on retry is no strike');
+assert.equal(check('- Playwright failed; see stderr:', '- Playwright failed; see stderr:', '- Playwright failed; see stderr:').paused, true);
+assert.equal(check(...['a', 'b', 'c', 'd', 'e', 'f'].map((name) => failed(name))).paused, true, 'six bad checks in a row stop it');
 
 console.log('pipeline: saving and failure list tests passed.');

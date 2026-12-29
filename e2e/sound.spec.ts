@@ -214,6 +214,8 @@ test.describe('WonderBook bundled earcons', () => {
     // Opening a story and the discovery story uses their own earcons.
     await pauseBetweenTaps();
     await openAllStories(page);
+    // Two sounds within 60ms count as one, so wait like a real finger does.
+    await pauseBetweenTaps();
     await page.locator(`[data-article-open="${article.id}"]`).click();
     const reader = page.getByRole('dialog', { name: article.title });
     await expect(reader).toBeVisible();

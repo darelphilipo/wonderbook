@@ -7,6 +7,8 @@
  *   node failures.mjs web-pass
  *   node failures.mjs web-fail <folder with the results of both halves>
  *   node failures.mjs android <file with the text>
+ *
+ * `web-fail` also counts strikes in `.autopilot/state.json`, see `countStrike`.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -55,6 +57,29 @@ export function failingTests(results) {
   return lines;
 }
 
+/**
+ * One more full check failed. The pipeline stops for the owner only when it is
+ * really stuck: the same test failed three checks in a row, or six checks in a
+ * row failed for any reason. New failures after a fix start again at one (on
+ * December 29 it stopped although each check had failed on something else).
+ */
+export function countStrike(state, body) {
+  const names = body
+    .split('\n')
+    .filter((line) => line.startsWith('- ') && !line.includes('[flaky:'))
+    .map((line) => line.match(/^- \*\*(.+?)\*\* \(/)?.[1] ?? 'no readable results');
+  const before = state.regression_strikes || {};
+  const strikes = {};
+  for (const name of names) strikes[name] = (before[name] || 0) + 1;
+  const attempts = (state.regression_fix_attempts || 0) + 1;
+  const stuck = Object.keys(strikes).find((name) => strikes[name] >= 3);
+  const next = { ...state, regression_fix_attempts: attempts, regression_strikes: strikes };
+  if (stuck) next.pause_reason = `The same test failed three full checks in a row: ${stuck}`;
+  else if (attempts >= 6) next.pause_reason = 'Six full checks in a row failed';
+  if (stuck || attempts >= 6) next.paused = true;
+  return next;
+}
+
 /** What failed in both halves of the full check. */
 export function readHalves(folder) {
   const lines = [];
@@ -86,4 +111,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   fs.mkdirSync('.autopilot', { recursive: true });
   if (text) fs.writeFileSync(FILE, text);
   else fs.rmSync(FILE, { force: true });
+  if (kind === 'web-fail') {
+    const state = JSON.parse(fs.readFileSync('.autopilot/state.json', 'utf8'));
+    fs.writeFileSync('.autopilot/state.json', JSON.stringify(countStrike(state, body), null, 2) + '\n');
+  }
 }

@@ -43,6 +43,7 @@ jobs:
             s.pause_reason='';
             s.consecutive_failures=0;
             s.regression_fix_attempts=0;
+            delete s.regression_strikes;
             s.cooldown_until='1970-01-01T00:00:00Z';
             fs.writeFileSync('.autopilot/state.json', JSON.stringify(s,null,2)+'\n');
           "
