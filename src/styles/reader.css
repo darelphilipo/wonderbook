@@ -368,6 +368,7 @@
 
 .reader__text .reader__body {
   color: inherit;
+  line-height: 1.6;
 }
 
 /* Reader: Quick facts carry the same reading weight as the story body. */
@@ -469,11 +470,11 @@
   flex: 1;
   min-width: 0;
   margin: 0;
-  color: var(--ink-primary);
-  font-size: var(--text-md);
+  color: var(--cat-ink, var(--cat-dark));
+  font-size: var(--text-lg);
   font-weight: 700;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .reader__chunk-head .reader__read-aloud {
@@ -702,7 +703,10 @@
 
 .reader__read-it-btn {
   width: 100%;
-  min-height: 56px;
+  min-height: 60px;
+  border-color: var(--jewel-explore-dark);
+  background: var(--jewel-explore-dark);
+  color: var(--ink-on-jewel);
   font-size: var(--text-base);
 }
 
@@ -717,7 +721,7 @@
 }
 
 .reader__read-it-btn .reader__read-it-check {
-  color: var(--brand-lip);
+  color: var(--ink-on-jewel);
 }
 
 .reader__read-it-done {

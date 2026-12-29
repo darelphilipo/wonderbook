@@ -425,6 +425,28 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await page.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: whale.title });
     await expect(reader).toBeVisible();
+    const storyRead = reader.locator('[data-read-it]');
+    await expect(storyRead).toBeVisible();
+    const storyReadLook = await storyRead.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        background: style.backgroundColor,
+        color: style.color,
+        radius: style.borderRadius,
+      };
+    });
+    const storyReadBox = await storyRead.boundingBox();
+    expect(storyReadBox).not.toBeNull();
+    expect(storyReadBox!.height).toBeGreaterThanOrEqual(60);
+    expect(normalizeCssColor(storyReadLook.background)).toBe(
+      normalizeCssColor(await computedToken(page, '--jewel-explore-dark')),
+    );
+    expect(normalizeCssColor(storyReadLook.color)).toBe(
+      normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
+    );
+    expect(
+      contrastRatio(storyReadLook.color, storyReadLook.background),
+    ).toBeGreaterThanOrEqual(4.5);
     const quiz = await openQuiz(page);
     const answerAll = async () => {
       const questions = whale.quiz!;
@@ -465,7 +487,26 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     const retryBox = await retry.boundingBox();
     expect(quizReadBox).not.toBeNull();
     expect(retryBox).not.toBeNull();
-    expect(quizReadBox!.height).toBeGreaterThanOrEqual(56);
+    expect(quizReadBox!.height).toBeGreaterThanOrEqual(60);
+    // The story and quiz I read it! buttons share one green class and look.
+    const quizReadLook = await quizRead.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        background: style.backgroundColor,
+        color: style.color,
+        radius: style.borderRadius,
+      };
+    });
+    expect(normalizeCssColor(quizReadLook.background)).toBe(
+      normalizeCssColor(storyReadLook.background),
+    );
+    expect(normalizeCssColor(quizReadLook.color)).toBe(
+      normalizeCssColor(storyReadLook.color),
+    );
+    expect(quizReadLook.radius).toBe(storyReadLook.radius);
+    expect(Math.abs(quizReadBox!.height - storyReadBox!.height)).toBeLessThanOrEqual(
+      1,
+    );
     // First on phones, on the left on tablets. Never on top of Play again.
     if ((page.viewportSize()?.width ?? 0) >= 900) {
       expect(Math.abs(quizReadBox!.y - retryBox!.y)).toBeLessThanOrEqual(1);

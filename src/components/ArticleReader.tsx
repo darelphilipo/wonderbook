@@ -394,7 +394,12 @@ export function ArticleReader({
             />
           ) : (
             <>
-          <div className="reader__text" data-reader-text data-reader-tier={readerTier}>
+          <div
+            className="reader__text"
+            data-reader-text
+            data-reader-tier={readerTier}
+            style={shelfColorStyle(article.category)}
+          >
             {scholarPreview && (
               <div
                 className="reader__scholar reader__scholar--top"
@@ -583,7 +588,7 @@ export function ArticleReader({
           ) : (
             <button
               type="button"
-              className="wb-btn wb-btn--gold reader__read-it-btn"
+              className="wb-btn reader__read-it-btn"
               data-read-it
               onClick={scholarPreview ? markScholarReadNow : markReadNow}
             >

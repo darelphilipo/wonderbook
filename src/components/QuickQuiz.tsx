@@ -342,7 +342,7 @@ export function QuickQuiz({
               {!readDone && onReadIt && (
                 <button
                   type="button"
-                  className="wb-btn wb-btn--gold reader__read-it-btn reader__quiz-read-it"
+                  className="wb-btn reader__read-it-btn reader__quiz-read-it"
                   data-quiz-read-it
                   onClick={onReadIt}
                 >

@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import sharp from 'sharp';
 import { relatedStories, todaysDiscovery } from '../src/content/explore';
 import { factsWithoutSizeRepeats } from '../src/content/articleText';
-import { shelfById } from '../src/content/shelves';
+import { SHELVES, shelfById } from '../src/content/shelves';
 import { loadStory, peekStory, preloadStory } from '../src/content/storyLoader';
 import blueWhaleStoryFile from '../public/packs/starter/stories/blue-whale.json' with { type: 'json' };
 import {
@@ -1116,6 +1116,9 @@ test.describe('WonderBook explore feature: story', () => {
             headingFontSize: parseFloat(headingStyle.fontSize),
             headingWeight: Number(headingStyle.fontWeight),
             headingColor: headingStyle.color,
+            textLineHeight:
+              parseFloat(getComputedStyle(text).lineHeight) /
+              parseFloat(getComputedStyle(text).fontSize),
             headingBelow: headingBox.bottom <= textBox.top + 1,
             headingLeft: headingBox.left,
             textLeft: textBox.left,
@@ -1129,17 +1132,24 @@ test.describe('WonderBook explore feature: story', () => {
         }),
       );
       expect(chunks).toHaveLength(paragraphs.length);
-      const ink = await dialog.evaluate((node) =>
+      const bodyInk = await dialog.evaluate((node) =>
         getComputedStyle(node.querySelector('[data-reader-body]')!).color,
+      );
+      const shelfInk = normalizeCssColor(
+        await computedToken(page, '--jewel-notebook-ink'),
       );
       chunks.forEach((chunk, index) => {
         expect(chunk.heading).toBe(chunkStory.chunk_headings[index]);
         expect(chunk.text).toBe(paragraphs[index]);
-        // Heading sits right above its own paragraph, 19px bold ink.
+        // Heading sits right above its own paragraph, shelf ink at --text-lg.
         expect(chunk.headingBelow).toBe(true);
-        expect(chunk.headingFontSize).toBeCloseTo(19, 0);
+        expect(chunk.headingFontSize).toBeCloseTo(24, 0);
         expect(chunk.headingWeight).toBeGreaterThanOrEqual(700);
-        expect(chunk.headingColor).toBe(ink);
+        expect(normalizeCssColor(chunk.headingColor)).toBe(shelfInk);
+        expect(normalizeCssColor(chunk.headingColor)).not.toBe(
+          normalizeCssColor(bodyInk),
+        );
+        expect(chunk.textLineHeight).toBeCloseTo(1.6, 2);
         // Same 640px reading column, nothing past the viewport edge.
         expect(chunk.textWidth).toBeLessThanOrEqual(640.5);
         expect(chunk.headingLeft).toBeCloseTo(chunk.textLeft, 0);
@@ -1278,6 +1288,61 @@ test.describe('WonderBook explore feature: story', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
   });
+
+  for (const look of ['day', 'space'] as const) {
+    test(`${look === 'day' ? 'Day' : 'Space'} story headings use shelf ink and clear 4.5 to 1`, async ({
+      page,
+    }) => {
+      const headingStory = {
+        id: 'test-heading-ink',
+        category: 'space',
+        title: 'Test Heading Ink',
+        hook: 'Does every shelf color keep words easy to read?',
+        photo: 'saturn-rings.webp',
+        photoAlt: 'A test planet with bright rings',
+        body: 'The test sky glows at night.\n\nTiny bits of ice bounce the light.',
+        scholarBody:
+          'The test sky glows at night.\n\nTiny bits of ice bounce the light.',
+        chunk_headings: ['What is it?', 'How does it work?'],
+        facts: ['The test sky glows at night.'],
+      };
+      await injectStories(page, [headingStory]);
+      await page.goto('/');
+      if (look === 'space') {
+        await page.evaluate(() =>
+          document.documentElement.setAttribute('data-theme', 'space'),
+        );
+      }
+      const sheet = await computedToken(page, '--surface-card');
+      for (const shelf of SHELVES) {
+        const ink = await computedToken(page, `--${shelf.colorToken}-ink`);
+        expect(
+          contrastRatio(ink, sheet),
+          `${look} ${shelf.id} heading ink`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+      await openAllStories(page);
+      await page
+        .locator('[data-article-card="test-heading-ink"] [data-article-open]')
+        .click();
+      const reader = page.getByRole('dialog', { name: headingStory.title });
+      await expect(reader).toBeVisible();
+      const heading = reader.locator('[data-reader-chunk-heading]').first();
+      await expect(heading).toBeVisible();
+      expect(await pixelTextContrast(page, heading)).toBeGreaterThanOrEqual(
+        4.5,
+      );
+      expect(
+        normalizeCssColor(
+          await heading.evaluate((node) => getComputedStyle(node).color),
+        ),
+      ).toBe(
+        normalizeCssColor(await computedToken(page, '--jewel-notebook-ink')),
+      );
+      await page.goBack();
+      await expect(reader).toBeHidden();
+    });
+  }
 
   test('Size it up and Quick facts use the new boxes on phone and tablet', async ({
     page,
