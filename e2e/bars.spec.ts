@@ -75,8 +75,9 @@ test.describe('Fixed bars stay painted', () => {
         () => document.documentElement.scrollHeight > window.innerHeight + 60,
       );
       if (!canScroll) continue;
-      // T-NEW21c: Explore has no top strip on either viewport (the photo owns the top).
-      if (tab !== 'explore') {
+      // T-NEW21c/T-NEW23a: Explore and phone Top 10 have no top strip
+      // (the photo owns the top); tablet Top 10 still has its pale strip.
+      if (tab !== 'explore' && !(phone && tab === 'top10')) {
         await redrawsDuring(page, topBar, scrollPage);
       }
       await redrawsDuring(page, '.tabbar', scrollPage);

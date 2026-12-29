@@ -1669,7 +1669,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     }
     if (testInfo.project.name === 'phone') {
       expect(layout.secondCard.top).toBeGreaterThan(layout.firstCard.top + 20);
-      expect(Math.abs(layout.secondCard.left - layout.firstCard.left)).toBeLessThan(2);
+      expect(layout.secondCard.left).toBeGreaterThan(layout.firstCard.left + 10);
     } else {
       expect(Math.abs(layout.secondCard.top - layout.firstCard.top)).toBeLessThan(2);
       expect(layout.secondCard.left).toBeGreaterThan(layout.firstCard.left + 40);

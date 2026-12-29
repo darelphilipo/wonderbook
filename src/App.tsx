@@ -640,7 +640,7 @@ export default function App() {
         {copy.app.skipToContent}
       </a>
 
-      {tabId !== 'explore' && (
+      {tabId !== 'explore' && !(tabId === 'top10' && isPhone) && (
         <PhoneTopStrip tone={tabId === 'sounds' ? 'sounds' : 'canvas'} />
       )}
 
@@ -651,7 +651,9 @@ export default function App() {
             ? 'content content--explore'
             : tabId === 'sounds'
               ? 'content content--sounds'
-              : 'content'
+              : tabId === 'top10'
+                ? 'content content--top10'
+                : 'content'
         }
         tabIndex={-1}
       >

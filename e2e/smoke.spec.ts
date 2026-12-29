@@ -365,8 +365,8 @@ test.describe('WonderBook app shell', () => {
       expect(searchBack.y, `search back at ${safeTop}`).toBeGreaterThanOrEqual(safeTop);
       await page.goBack();
       await expect(page.locator('[data-search-page]')).toBeHidden();
-      // Sound Lab, Top 10 and Notebook start below the clock and show one thin strip.
-      for (const tab of ['sounds', 'top10', 'notebook']) {
+      // Sound Lab and Notebook start below the clock and show one thin strip.
+      for (const tab of ['sounds', 'notebook']) {
         await page.locator(`.tabbar [data-tab="${tab}"]`).click();
         await expect(page.locator(`.tabbar [data-tab="${tab}"]`)).toHaveAttribute('aria-current', 'page');
         await expect(page.locator('.phone-top-strip')).toHaveCount(1);
@@ -376,6 +376,18 @@ test.describe('WonderBook app shell', () => {
           .boundingBox();
         if (title) expect(title.y, `${tab} title at ${safeTop}`).toBeGreaterThanOrEqual(safeTop);
       }
+      // T-NEW23a: Top 10's rank 1 photo owns the top under the clock, so it
+      // has no strip; the list buttons stay below the clock.
+      await page.locator('.tabbar [data-tab="top10"]').click();
+      await expect(page.locator('[data-top10-card]')).toHaveCount(10);
+      await expect(page.locator('.phone-top-strip')).toHaveCount(0);
+      const top10PhotoTop = await page
+        .locator('[data-top10-card]')
+        .first()
+        .evaluate((node) => node.getBoundingClientRect().top);
+      expect(top10PhotoTop).toBeLessThanOrEqual(0.5);
+      const listButton = (await page.locator('[data-top10-pick]').first().boundingBox())!;
+      expect(listButton.y, `Top 10 list buttons at ${safeTop}`).toBeGreaterThanOrEqual(safeTop);
       // A story starts at the top with its bar below the clock.
       await page.locator('.tabbar [data-tab="explore"]').click();
       await openAllStories(page);

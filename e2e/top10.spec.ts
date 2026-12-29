@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import sharp from 'sharp';
 import { loadTop10Lists } from '../src/content/records';
 import { STARTER_ARTICLES } from '../src/content/explore';
 import { VISIBLE_TAB_IDS } from '../src/tabs';
@@ -127,7 +128,9 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     const secondBox = (await page.locator('[data-top10-card]').nth(1).boundingBox())!;
     const thirdBox = (await page.locator('[data-top10-card]').nth(2).boundingBox())!;
     if (testInfo.project.name === 'phone') {
-      expect(Math.abs(firstBox.x - secondBox.x)).toBeLessThan(2);
+      // Rank 1 is the full-bleed photo; ranks 2 and 3 sit inside the sheet.
+      expect(firstBox.x).toBeLessThan(2);
+      expect(secondBox.x).toBeGreaterThan(firstBox.x + 10);
       expect(secondBox.y).toBeGreaterThan(firstBox.y + 20);
       expect(Math.abs(secondBox.x - thirdBox.x)).toBeLessThan(2);
     } else {
@@ -261,7 +264,7 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     await expect(wrap).toHaveAttribute('data-fade-right', 'false');
   });
 
-  test('tablets show one sideways row of large cards with the shared fade and keyboard reach while phones stay stacked', async ({
+  test('tablets show one sideways row of large cards with the shared fade and keyboard reach while phones show the hero and sheet', async ({
     page,
   }, testInfo) => {
     await page.goto('/');
@@ -294,7 +297,7 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     });
 
     if (testInfo.project.name === 'phone') {
-      // Phones keep the one-column stack and never show sideways fades.
+      // Phones show the hero and sheet with no sideways fades.
       expect(layout.overflow).toBe(false);
       expect(layout.sameTop).toBe(false);
       await expect(wrap).toHaveAttribute('data-fade-left', 'false');
@@ -612,5 +615,329 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     });
     expect(xlargeCardIssues).toEqual([]);
     expect(PHONE.width).toBe(390);
+  });
+
+  const PHONE_CASES = [
+    { label: '390x844', width: 390, height: 844, xlarge: false },
+    { label: '360x740 with Extra large text', width: 360, height: 740, xlarge: true },
+  ];
+
+  for (const phoneCase of PHONE_CASES) {
+    test(`phones show every list at ${phoneCase.label} with nothing cut (T-NEW23a)`, async ({
+      page,
+    }) => {
+      test.skip(
+        test.info().project.name !== 'phone',
+        'sets its own phone size',
+      );
+      await page.setViewportSize({
+        width: phoneCase.width,
+        height: phoneCase.height,
+      });
+      if (phoneCase.xlarge) {
+        await page.addInitScript((key) => {
+          window.localStorage.setItem(
+            key,
+            JSON.stringify({
+              readingLevel: 'explorer',
+              textSize: 'xlarge',
+              setupComplete: true,
+            }),
+          );
+        }, SETUP_KEY);
+      } else {
+        await seedKidMode(page);
+      }
+      await page.goto('/');
+      if (phoneCase.xlarge) {
+        await expect(page.locator('html')).toHaveAttribute(
+          'data-text-size',
+          'xlarge',
+        );
+      }
+      await openTop10(page);
+
+      for (let listIndex = 0; listIndex < LISTS.length; listIndex += 1) {
+        const list = LISTS[listIndex];
+        const pick = page.locator(`[data-top10-pick="${list.id}"]`);
+        await pick.scrollIntoViewIfNeeded();
+        await pick.click();
+        await expect(pick).toHaveAttribute('aria-pressed', 'true');
+
+        const hero = page.locator('.top10-card--hero');
+        await expect(hero).toHaveCount(1);
+        await expect(hero).toContainText(list.records[0].what);
+        await expect(hero).toContainText(list.records[0].value);
+        const heroBox = (await hero.boundingBox())!;
+        expect(heroBox.x).toBeGreaterThanOrEqual(-1);
+        expect(heroBox.width).toBeGreaterThanOrEqual(phoneCase.width - 1);
+        expect(heroBox.x + heroBox.width).toBeLessThanOrEqual(
+          phoneCase.width + 1,
+        );
+        expect(heroBox.height).toBeGreaterThanOrEqual(330);
+        const sheetBox = (await page.locator('.top10__sheet').boundingBox())!;
+        const overlap = heroBox.y + heroBox.height - sheetBox.y;
+        expect(overlap).toBeGreaterThanOrEqual(30);
+        expect(overlap).toBeLessThanOrEqual(34);
+        await expect(
+          page.getByRole('heading', { level: 2, name: list.title }),
+        ).toBeVisible();
+
+        const cards = page.locator('[data-top10-card]');
+        await expect(cards).toHaveCount(10);
+        for (let index = 0; index < list.records.length; index += 1) {
+          await expect(cards.nth(index)).toContainText(list.records[index].what);
+          await expect(cards.nth(index)).toContainText(
+            list.records[index].value,
+          );
+        }
+
+        const issues = await page.evaluate(
+          ({ width }) => {
+            const found: string[] = [];
+            if (document.documentElement.scrollWidth > window.innerWidth + 1) {
+              found.push('page scrolls sideways');
+            }
+            const hero = document.querySelector<HTMLElement>(
+              '.top10-card--hero',
+            );
+            if (!hero) return [...found, 'no hero card'];
+            const heroBox = hero.getBoundingClientRect();
+            if (
+              Math.abs(heroBox.left) > 1 ||
+              Math.abs(heroBox.right - width) > 1
+            ) {
+              found.push('hero is not edge to edge');
+            }
+            const cards = [
+              ...document.querySelectorAll<HTMLElement>('[data-top10-card]'),
+            ];
+            for (const [index, card] of cards.entries()) {
+              const cardBox = card.getBoundingClientRect();
+              if (cardBox.left < -1 || cardBox.right > width + 1) {
+                found.push(`card ${index + 1} sits past the screen edge`);
+              }
+              for (const selector of [
+                '[data-top10-value]',
+                '[data-top10-what]',
+                '.top10-card__rank',
+              ]) {
+                const part = card.querySelector<HTMLElement>(selector);
+                if (!part) {
+                  found.push(`card ${index + 1} misses ${selector}`);
+                  continue;
+                }
+                if (part.scrollWidth > part.clientWidth + 1) {
+                  found.push(`card ${index + 1} ${selector} clips sideways`);
+                }
+                const range = document.createRange();
+                range.selectNodeContents(part);
+                for (const rect of [...range.getClientRects()]) {
+                  if (
+                    rect.left < cardBox.left - 1 ||
+                    rect.right > cardBox.right + 1
+                  ) {
+                    found.push(`card ${index + 1} ${selector} crosses card`);
+                  }
+                  if (rect.left < -1 || rect.right > width + 1) {
+                    found.push(`card ${index + 1} ${selector} crosses screen`);
+                  }
+                  if (
+                    rect.top < cardBox.top - 1 ||
+                    rect.bottom > cardBox.bottom + 1
+                  ) {
+                    found.push(`card ${index + 1} ${selector} is cut vertically`);
+                  }
+                }
+              }
+            }
+            const picks = [
+              ...document.querySelectorAll<HTMLElement>('[data-top10-pick]'),
+            ];
+            const firstTop = picks[0]?.getBoundingClientRect().top ?? 0;
+            for (const [index, button] of picks.entries()) {
+              const box = button.getBoundingClientRect();
+              if (Math.abs(box.top - firstTop) > 2) {
+                found.push(`pick ${index + 1} is not on one row`);
+              }
+              if (box.width < 56 || box.height < 56) {
+                found.push(`pick ${index + 1} is under 56px`);
+              }
+              const range = document.createRange();
+              range.selectNodeContents(button);
+              const rects = [...range.getClientRects()];
+              if (rects.length !== 1) {
+                found.push(`pick ${index + 1} wraps to more than one line`);
+              }
+              for (const rect of rects) {
+                if (
+                  rect.left < box.left - 1 ||
+                  rect.right > box.right + 1 ||
+                  rect.top < box.top - 1 ||
+                  rect.bottom > box.bottom + 1
+                ) {
+                  found.push(`pick ${index + 1} text is cut`);
+                }
+              }
+            }
+            return found;
+          },
+          { width: phoneCase.width },
+        );
+        expect(issues, `${list.title} at ${phoneCase.label}`).toEqual([]);
+      }
+    });
+  }
+
+  test('phone hero white words keep 4.5 to 1 contrast on every list photo (T-NEW23a)', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'phone hero layout only',
+    );
+    await page.goto('/');
+    await openTop10(page);
+    await page.addStyleTag({
+      content: `.top10-card--hero [data-top10-value],
+        .top10-card--hero [data-top10-what],
+        .top10-card--hero .top10-card__rank { color: transparent !important; }`,
+    });
+
+    const toLinear = (value: number) =>
+      value <= 0.03928
+        ? value / 12.92
+        : Math.pow((value + 0.055) / 1.055, 2.4);
+
+    for (let listIndex = 0; listIndex < LISTS.length; listIndex += 1) {
+      const list = LISTS[listIndex];
+      const pick = page.locator(`[data-top10-pick="${list.id}"]`);
+      await pick.scrollIntoViewIfNeeded();
+      await pick.click();
+      await expect(pick).toHaveAttribute('aria-pressed', 'true');
+
+      const hero = page.locator('.top10-card--hero');
+      await expect(hero).toHaveCount(1);
+      const heroBox = (await hero.boundingBox())!;
+      const png = await hero.screenshot({ type: 'png' });
+      const boxes = await hero.evaluate((node) => {
+        const heroRect = node.getBoundingClientRect();
+        return [
+          '[data-top10-value]',
+          '[data-top10-what]',
+          '.top10-card__rank',
+        ].map((selector) => {
+          const part = node.querySelector<HTMLElement>(selector)!;
+          const rect = part.getBoundingClientRect();
+          const left = Math.max(0, rect.left - heroRect.left);
+          const top = Math.max(0, rect.top - heroRect.top);
+          return {
+            selector,
+            left,
+            top,
+            width: Math.min(rect.width, heroRect.width - left),
+            height: Math.min(rect.height, heroRect.height - top),
+          };
+        });
+      });
+      const { data, info } = await sharp(png)
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      const scale = info.width / heroBox.width;
+      for (const box of boxes) {
+        const left = Math.floor(box.left * scale);
+        const top = Math.floor(box.top * scale);
+        const width = Math.max(1, Math.ceil(box.width * scale));
+        const height = Math.max(1, Math.ceil(box.height * scale));
+        let brightest = 0;
+        for (
+          let y = top;
+          y < Math.min(info.height, top + height);
+          y += 2
+        ) {
+          for (
+            let x = left;
+            x < Math.min(info.width, left + width);
+            x += 2
+          ) {
+            const at = (y * info.width + x) * info.channels;
+            const luminance =
+              0.2126 * toLinear(data[at] / 255) +
+              0.7152 * toLinear(data[at + 1] / 255) +
+              0.0722 * toLinear(data[at + 2] / 255);
+            if (luminance > brightest) brightest = luminance;
+          }
+        }
+        const ratio = 1.05 / (brightest + 0.05);
+        expect(
+          ratio,
+          `${list.title} ${box.selector} contrast`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  test('phone opens rank 1 and rank 10 stories and Back keeps the list and place (T-NEW23a)', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'phone hero layout only',
+    );
+    await page.goto('/');
+    await openTop10(page);
+    const list = LISTS[LISTS.length - 1];
+    const pick = page.locator(`[data-top10-pick="${list.id}"]`);
+    await pick.scrollIntoViewIfNeeded();
+    await pick.click();
+    await expect(pick).toHaveAttribute('aria-pressed', 'true');
+
+    const firstRecord = list.records[0];
+    const firstArticle = STARTER_ARTICLES.find(
+      (item) => item.id === firstRecord.story,
+    )!;
+    await page
+      .locator('[data-top10-card][data-top10-rank="1"] [data-top10-open]')
+      .click();
+    const firstDialog = page.getByRole('dialog', {
+      name: firstArticle.title,
+    });
+    await expect(firstDialog).toBeVisible();
+    await page.goBack();
+    await expect(firstDialog).toBeHidden();
+    await expect(page.locator('[data-top10]')).toBeVisible();
+    await expect(pick).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-top10-card]')).toHaveCount(10);
+
+    const lastRecord = list.records[9];
+    const lastArticle = STARTER_ARTICLES.find(
+      (item) => item.id === lastRecord.story,
+    )!;
+    const lastCard = page.locator(
+      '[data-top10-card][data-top10-rank="10"]',
+    );
+    await lastCard.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(0);
+    const place = await page.evaluate(() => window.scrollY);
+    const cardTop = await lastCard.evaluate(
+      (node) => node.getBoundingClientRect().top,
+    );
+    await lastCard.locator('[data-top10-open]').click();
+    const lastDialog = page.getByRole('dialog', { name: lastArticle.title });
+    await expect(lastDialog).toBeVisible();
+    await page.goBack();
+    await expect(lastDialog).toBeHidden();
+    await expect(page.locator('[data-top10]')).toBeVisible();
+    await expect(pick).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-top10-card]')).toHaveCount(10);
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThanOrEqual(place - 2);
+    const backTop = await lastCard.evaluate(
+      (node) => node.getBoundingClientRect().top,
+    );
+    expect(Math.abs(backTop - cardTop)).toBeLessThanOrEqual(2);
   });
 });
