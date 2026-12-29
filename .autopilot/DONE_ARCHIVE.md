@@ -371,3 +371,4 @@
 - [x] **T-NEW10b (New Look: Search Results):** Search results are tall rows with photo, shelf ink, match line and no heart, two across on tablets; empty search ends in the yellow card; tests pass.
 - [x] **T-NEW11 (New Look: Explore on Tablets):** Added tablet two-sided sticky Explore with 3 round actions, 2-across tiles/picks and 3-across shelf pages; tests pass.
 - [x] **T-SOUND3 (The Train Sound Matches Its Picture):** Renamed Train to Steam Train with a public-domain steam locomotive photo, removed its Maglev story link; clip tests pass on both viewports.
+- [x] **T-NEW14a (New Look: Color Boxes in a Story):** Made Weird but true, Still a mystery and Word to know flat 22px color boxes with heading labels, no icons; pixel contrast, equal gaps and long-text tests pass on both viewports.

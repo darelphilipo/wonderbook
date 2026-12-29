@@ -603,28 +603,45 @@ test.describe('WonderBook explore feature: story', () => {
     await firstStory.locator('[data-badge-dismiss]').click();
     await expect(firstStory).toHaveCount(0);
 
-    // Finishing the story reveals the Scholar offer under I read it!.
+    const phone = (page.viewportSize()?.width ?? 0) < 900;
+    const bar = dialog.locator('.story-bar');
+
+    // Finishing the story reveals the Scholar offer under I read it!. On
+    // phones T-NEW13b moves that job into the bottom story bar.
     const offer = dialog.locator('[data-try-scholar]');
     await expect(offer).toBeVisible();
-    await expect(offer).toHaveText(copy.explore.tryScholar);
+    await expect(offer).toHaveText(
+      phone ? copy.explore.storyBarLonger : copy.explore.tryScholar,
+    );
     expect(copy.explore.tryScholar).not.toContain('—');
 
-    const readBox = await dialog
-      .locator('[data-reader-read-it]')
-      .boundingBox();
-    const offerBox = await offer.boundingBox();
-    const nextBox = await dialog.locator('[data-reader-next]').boundingBox();
-    expect(readBox).not.toBeNull();
-    expect(offerBox).not.toBeNull();
-    expect(nextBox).not.toBeNull();
-    expect(offerBox!.width).toBeGreaterThanOrEqual(56);
-    expect(offerBox!.height).toBeGreaterThanOrEqual(56);
-    expect(offerBox!.y).toBeGreaterThanOrEqual(
-      readBox!.y + readBox!.height - 1,
-    );
-    expect(nextBox!.y).toBeGreaterThanOrEqual(
-      offerBox!.y + offerBox!.height - 1,
-    );
+    if (phone) {
+      await expect(bar.locator('[data-try-scholar]')).toHaveCount(1);
+      await expect(dialog.locator('[data-reader-scholar-offer]')).toHaveCount(
+        0,
+      );
+      const box = await offer.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    } else {
+      const readBox = await dialog
+        .locator('[data-reader-read-it]')
+        .boundingBox();
+      const offerBox = await offer.boundingBox();
+      const nextBox = await dialog.locator('[data-reader-next]').boundingBox();
+      expect(readBox).not.toBeNull();
+      expect(offerBox).not.toBeNull();
+      expect(nextBox).not.toBeNull();
+      expect(offerBox!.width).toBeGreaterThanOrEqual(56);
+      expect(offerBox!.height).toBeGreaterThanOrEqual(56);
+      expect(offerBox!.y).toBeGreaterThanOrEqual(
+        readBox!.y + readBox!.height - 1,
+      );
+      expect(nextBox!.y).toBeGreaterThanOrEqual(
+        offerBox!.y + offerBox!.height - 1,
+      );
+    }
 
     // Tapping it swaps the same reader to Scholar text, jumps to the top and
     // hides the offer, while the saved Explorer level stays untouched.
@@ -651,42 +668,55 @@ test.describe('WonderBook explore feature: story', () => {
       .toBe(0);
 
     // T-FIX51: the shorter-story button sits at the top of the text and again
-    // after the facts, so the kid is never stuck in the longer story.
+    // after the facts, so the kid is never stuck in the longer story. On
+    // phones T-NEW13b keeps that one job in the story bar.
     const shorterTop = dialog.locator('[data-read-shorter="top"]');
     const shorterBottom = dialog.locator('[data-read-shorter="bottom"]');
-    await expect(shorterTop).toBeVisible();
-    await expect(shorterBottom).toBeVisible();
-    await expect(shorterTop).toHaveText(copy.explore.readShorter);
-    await expect(shorterBottom).toHaveText(copy.explore.readShorter);
-    expect(copy.explore.readShorter).not.toContain('—');
-    for (const button of [shorterTop, shorterBottom]) {
-      const box = await button.boundingBox();
+    const barShorter = bar.locator('[data-read-shorter="bar"]');
+    if (phone) {
+      await expect(shorterTop).toHaveCount(0);
+      await expect(shorterBottom).toHaveCount(0);
+      await expect(barShorter).toBeVisible();
+      await expect(barShorter).toHaveText(copy.explore.storyBarShorter);
+      const box = await barShorter.boundingBox();
       expect(box).not.toBeNull();
       expect(box!.width).toBeGreaterThanOrEqual(56);
       expect(box!.height).toBeGreaterThanOrEqual(56);
+    } else {
+      await expect(shorterTop).toBeVisible();
+      await expect(shorterBottom).toBeVisible();
+      await expect(shorterTop).toHaveText(copy.explore.readShorter);
+      await expect(shorterBottom).toHaveText(copy.explore.readShorter);
+      expect(copy.explore.readShorter).not.toContain('—');
+      for (const button of [shorterTop, shorterBottom]) {
+        const box = await button.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.width).toBeGreaterThanOrEqual(56);
+        expect(box!.height).toBeGreaterThanOrEqual(56);
+      }
+      const topBox = await shorterTop.boundingBox();
+      const bottomBox = await shorterBottom.boundingBox();
+      const longerBodyBox = await dialog
+        .locator('[data-reader-body]')
+        .boundingBox();
+      const factsBox = await dialog.locator('[data-reader-facts]').boundingBox();
+      expect(topBox).not.toBeNull();
+      expect(bottomBox).not.toBeNull();
+      expect(longerBodyBox).not.toBeNull();
+      expect(factsBox).not.toBeNull();
+      expect(topBox!.y + topBox!.height).toBeLessThanOrEqual(
+        longerBodyBox!.y + 1,
+      );
+      expect(bottomBox!.y).toBeGreaterThanOrEqual(
+        factsBox!.y + factsBox!.height - 1,
+      );
     }
-    const topBox = await shorterTop.boundingBox();
-    const bottomBox = await shorterBottom.boundingBox();
-    const longerBodyBox = await dialog
-      .locator('[data-reader-body]')
-      .boundingBox();
-    const factsBox = await dialog.locator('[data-reader-facts]').boundingBox();
-    expect(topBox).not.toBeNull();
-    expect(bottomBox).not.toBeNull();
-    expect(longerBodyBox).not.toBeNull();
-    expect(factsBox).not.toBeNull();
-    expect(topBox!.y + topBox!.height).toBeLessThanOrEqual(
-      longerBodyBox!.y + 1,
-    );
-    expect(bottomBox!.y).toBeGreaterThanOrEqual(
-      factsBox!.y + factsBox!.height - 1,
-    );
 
     // The bottom button swaps back to the shorter text and jumps to the top.
     await bodyScroll.evaluate((node) => {
       node.scrollTop = node.scrollHeight;
     });
-    await shorterBottom.click();
+    await (phone ? barShorter : shorterBottom).click();
     await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
       'data-reader-tier',
       'explorer',
@@ -705,7 +735,7 @@ test.describe('WonderBook explore feature: story', () => {
       'data-reader-tier',
       'scholar',
     );
-    await shorterTop.click();
+    await (phone ? barShorter : shorterTop).click();
     await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
       'data-reader-tier',
       'explorer',
@@ -756,6 +786,159 @@ test.describe('WonderBook explore feature: story', () => {
     await expect(dialog.locator('[data-read-shorter]')).toHaveCount(0);
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('T-NEW13b: story bar holds Card and Longer/Shorter at 390x844 with one job each', async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== 'phone',
+      'the phone story bar only shows these buttons below 900px',
+    );
+    await seedKidMode(page);
+    const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+    await page.goto('/');
+    await openAllStories(page);
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+
+    const bar = reader.locator('.story-bar');
+    await expect(bar).toBeVisible();
+    const textSize = bar.locator('[data-reader-size-toggle]');
+    const card = bar.locator('[data-make-fact-card]');
+    await expect(textSize).toBeVisible();
+    await expect(card).toBeVisible();
+    await expect(card).toHaveText(copy.explore.storyBarCard);
+    await expect(card).toHaveAttribute(
+      'aria-label',
+      copy.explore.factCardButton,
+    );
+    // The old in-story jobs are gone on phones, so each job has one button.
+    await expect(reader.locator('[data-make-fact-card]')).toHaveCount(1);
+    await expect(reader.locator('[data-reader-fact-card]')).toHaveCount(0);
+    await expect(reader.locator('[data-reader-scholar-offer]')).toHaveCount(0);
+    await expect(bar.locator('[data-try-scholar]')).toHaveCount(0);
+    await expect(reader.locator('[data-read-shorter]')).toHaveCount(0);
+
+    // Card opens the same sheet and Back returns to the same story place.
+    const bodyScroll = reader.locator('[data-modal-body]');
+    await bodyScroll.evaluate((node) => {
+      node.scrollTop = 240;
+    });
+    const before = await bodyScroll.evaluate((node) => node.scrollTop);
+    await card.click();
+    const cardDialog = page.getByRole('dialog', {
+      name: copy.explore.factCardTitle,
+    });
+    await expect(cardDialog).toBeVisible();
+    await page.goBack();
+    await expect(cardDialog).toBeHidden();
+    await expect(reader).toBeVisible();
+    await expect
+      .poll(() => bodyScroll.evaluate((node) => node.scrollTop))
+      .toBe(before);
+
+    // A saved fact card says so above the bar, in view.
+    await card.click();
+    await expect(cardDialog).toBeVisible();
+    await cardDialog.locator('[data-story-fact-card-save]').click();
+    await expect(cardDialog).toBeHidden();
+    const firstCard = page.locator('[data-badge-celebration="first-card"]');
+    await expect(firstCard).toBeVisible();
+    await firstCard.locator('[data-badge-dismiss]').click();
+    await expect(firstCard).toHaveCount(0);
+    const saved = reader.locator('[data-story-fact-card-saved]');
+    await expect(saved).toBeVisible();
+    await expect(saved).toHaveText(copy.explore.factCardSaved);
+    const savedBox = await saved.boundingBox();
+    const barBox = await bar.boundingBox();
+    const viewport = page.viewportSize()!;
+    expect(savedBox).not.toBeNull();
+    expect(barBox).not.toBeNull();
+    expect(savedBox!.y).toBeGreaterThanOrEqual(0);
+    expect(savedBox!.y + savedBox!.height).toBeLessThanOrEqual(barBox!.y + 1);
+    expect(savedBox!.y + savedBox!.height).toBeLessThanOrEqual(viewport.height);
+
+    // Finishing the shorter story adds Longer to the same bar row.
+    await reader.locator('[data-read-it]').scrollIntoViewIfNeeded();
+    await reader.locator('[data-read-it]').click();
+    const firstStory = page.locator(
+      '[data-badge-celebration="first-story"]',
+    );
+    await expect(firstStory).toBeVisible();
+    await firstStory.locator('[data-badge-dismiss]').click();
+    await expect(firstStory).toHaveCount(0);
+    const longer = bar.locator('[data-try-scholar]');
+    await expect(longer).toBeVisible();
+    await expect(longer).toHaveText(copy.explore.storyBarLonger);
+    for (const item of [textSize, card, longer]) {
+      const box = await item.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+      expect(box!.x).toBeGreaterThanOrEqual(barBox!.x - 1);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(
+        barBox!.x + barBox!.width + 1,
+      );
+      const fits = await item.evaluate((node) => ({
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+      }));
+      expect(fits.scrollWidth).toBeLessThanOrEqual(fits.clientWidth + 1);
+    }
+
+    // Longer swaps to the longer story and becomes Shorter; Shorter swaps
+    // back. Both start at the top and keep only one swap button.
+    await bodyScroll.evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+    await longer.click();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'scholar',
+    );
+    await expect(bar.locator('[data-try-scholar]')).toHaveCount(0);
+    const shorter = bar.locator('[data-read-shorter="bar"]');
+    await expect(shorter).toBeVisible();
+    await expect(shorter).toHaveText(copy.explore.storyBarShorter);
+    await expect(reader.locator('[data-read-shorter]')).toHaveCount(1);
+    await expect(reader.locator('[data-reader-shorter-top]')).toHaveCount(0);
+    await expect(reader.locator('[data-reader-shorter-bottom]')).toHaveCount(0);
+    await expect.poll(() => bodyScroll.evaluate((node) => node.scrollTop)).toBe(0);
+    await bodyScroll.evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+    await shorter.click();
+    await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
+      'data-reader-tier',
+      'explorer',
+    );
+    await expect(bar.locator('[data-read-shorter]')).toHaveCount(0);
+    await expect(longer).toBeVisible();
+    await expect.poll(() => bodyScroll.evaluate((node) => node.scrollTop)).toBe(0);
+
+    // A Scholar kid has no Longer or Shorter button and leaves no hole.
+    await page.evaluate(() =>
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({ readingLevel: 'scholar', setupComplete: true }),
+      ),
+    );
+    await reloadSettled(page);
+    await openAllStories(page);
+    await page.locator('[data-article-open]').first().click();
+    const scholarReader = page.getByRole('dialog').first();
+    await expect(scholarReader).toBeVisible();
+    await expect(
+      scholarReader.locator('.story-bar [data-try-scholar]'),
+    ).toHaveCount(0);
+    await expect(
+      scholarReader.locator('.story-bar [data-read-shorter]'),
+    ).toHaveCount(0);
+    await expect(
+      scholarReader.locator('.story-bar [data-make-fact-card]'),
+    ).toBeVisible();
   });
 
   test('Longer story needs its own I read it! tap and Back still closes in one step', async ({

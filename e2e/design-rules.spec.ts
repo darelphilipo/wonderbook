@@ -1379,14 +1379,20 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(readerHeart.radius).toBe(cardHeart.radius);
 
     // Story buttons (I read it! and Make a fact card) share 16px text and a
-    // 22px icon instead of the old 19px.
-    for (const selector of [
-      '.reader__read-it-btn',
-      '.reader__fact-card-btn',
-    ]) {
-      const button = await styles(selector);
-      expect(button.fontSize, selector).toBe(16);
-      expect(button.svgWidth, selector).toBe(22);
+    // 22px icon instead of the old 19px. On phones T-NEW13b moves the fact
+    // card job into the bottom story bar with its white 14px+ label.
+    const phone = (page.viewportSize()?.width ?? 0) < 900;
+    const readItButton = await styles('.reader__read-it-btn');
+    expect(readItButton.fontSize).toBe(16);
+    expect(readItButton.svgWidth).toBe(22);
+    if (phone) {
+      const barCard = await styles('.story-bar [data-make-fact-card]');
+      expect(barCard.fontSize).toBeGreaterThanOrEqual(14);
+      expect(barCard.svgWidth).toBe(26);
+    } else {
+      const factCardButton = await styles('.reader__fact-card-btn');
+      expect(factCardButton.fontSize).toBe(16);
+      expect(factCardButton.svgWidth).toBe(22);
     }
 
     // Back is a pill in the reader and the fact card sheet keeps its round

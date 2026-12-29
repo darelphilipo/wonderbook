@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { readerBody } from '../src/content/explore';
 import { buildSpeech, type SpeechItem } from '../src/content/speechText';
 import {
@@ -666,63 +666,134 @@ test.describe('Read Aloud button', () => {
     await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
   });
 
-  test('reader bar fits at 360x740 with Extra large text', async ({ page }) => {
-    test.skip(
-      test.info().project.name !== 'phone',
-      'sets its own size, so once is enough',
-    );
-    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
-    await seedPreferences(page, {
-      readingLevel: 'explorer',
-      textSize: 'xlarge',
-    });
-    await page.setViewportSize({ width: 360, height: 740 });
-    const { reader } = await openWhale(page);
-    await expect(page.locator('html')).toHaveAttribute(
-      'data-text-size',
-      'xlarge',
-    );
-    const button = reader.locator('.story-bar [data-read-aloud]');
-    await expect(button).toBeVisible();
-    const bar = reader.locator('.story-bar');
-    const items = [
-      button,
-      reader.locator('.story-bar [data-reader-size-toggle]'),
-    ];
-    const boxes = await Promise.all(items.map((item) => item.boundingBox()));
-    const barBox = await bar.boundingBox();
-    expect(barBox).not.toBeNull();
-    for (const box of boxes) {
-      expect(box).not.toBeNull();
-      expect(box!.width).toBeGreaterThanOrEqual(56);
-      expect(box!.height).toBeGreaterThanOrEqual(56);
-      expect(box!.x).toBeGreaterThanOrEqual(barBox!.x - 1);
-      expect(box!.x + box!.width).toBeLessThanOrEqual(
-        barBox!.x + barBox!.width + 1,
+  for (const size of [
+    { width: 390, height: 844, xlarge: false },
+    { width: 360, height: 740, xlarge: true },
+  ]) {
+    test(`T-NEW13b: all four story bar buttons fit at ${size.width}x${size.height}${size.xlarge ? ' with Extra large text' : ''}`, async ({
+      page,
+    }) => {
+      test.skip(
+        test.info().project.name !== 'phone',
+        'sets its own size, so once is enough',
       );
-      expect(box!.x + box!.width).toBeLessThanOrEqual(360);
-    }
-    expect(boxes[0]!.x + boxes[0]!.width).toBeLessThanOrEqual(boxes[1]!.x + 1);
-    // The top bar keeps only Back and the heart.
-    const topBar = reader.locator('.reader__bar');
-    await expect(topBar.locator('[data-reader-back]')).toBeVisible();
-    await expect(topBar.locator('[data-reader-favorite]')).toBeVisible();
-    await expect(topBar.locator('[data-read-aloud]')).toHaveCount(0);
-    await expect(topBar.locator('[data-reader-size-toggle]')).toHaveCount(0);
-    const buttonText = await button.evaluate((node) => ({
-      scrollWidth: node.scrollWidth,
-      clientWidth: node.clientWidth,
-    }));
-    expect(buttonText.scrollWidth).toBeLessThanOrEqual(buttonText.clientWidth + 1);
-    const overflow = await bar.evaluate((node) => ({
-      scrollWidth: node.scrollWidth,
-      clientWidth: node.clientWidth,
-    }));
-    expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth + 1);
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBeLessThanOrEqual(360);
-  });
+      await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+      await seedPreferences(page, {
+        readingLevel: 'explorer',
+        ...(size.xlarge ? { textSize: 'xlarge' } : {}),
+      });
+      await page.setViewportSize({ width: size.width, height: size.height });
+      const { reader } = await openWhale(page);
+      if (size.xlarge) {
+        await expect(page.locator('html')).toHaveAttribute(
+          'data-text-size',
+          'xlarge',
+        );
+      }
+      // Finish the shorter story so Longer joins the bar too.
+      await reader.locator('[data-read-it]').scrollIntoViewIfNeeded();
+      await reader.locator('[data-read-it]').click();
+      const firstStory = page.locator(
+        '[data-badge-celebration="first-story"]',
+      );
+      await expect(firstStory).toBeVisible();
+      await firstStory.locator('[data-badge-dismiss]').click();
+      await expect(firstStory).toHaveCount(0);
+
+      const bar = reader.locator('.story-bar');
+      await expect(bar).toBeVisible();
+      const assertItemsFit = async (items: Locator[]) => {
+        const barBox = await bar.boundingBox();
+        expect(barBox).not.toBeNull();
+        const boxes = [];
+        for (const item of items) {
+          await expect(item).toBeVisible();
+          const box = await item.boundingBox();
+          expect(box).not.toBeNull();
+          boxes.push(box!);
+          expect(box!.width).toBeGreaterThanOrEqual(56);
+          expect(box!.height).toBeGreaterThanOrEqual(56);
+          expect(box!.x).toBeGreaterThanOrEqual(barBox!.x - 1);
+          expect(box!.x + box!.width).toBeLessThanOrEqual(
+            barBox!.x + barBox!.width + 1,
+          );
+          expect(box!.x + box!.width).toBeLessThanOrEqual(size.width);
+          const detail = await item.evaluate((node) => {
+            const label = node.querySelector('span');
+            const rect = node.getBoundingClientRect();
+            const labelRect = label?.getBoundingClientRect();
+            return {
+              scrollWidth: node.scrollWidth,
+              clientWidth: node.clientWidth,
+              labelInside:
+                !label ||
+                !labelRect ||
+                (labelRect.left >= rect.left - 0.5 &&
+                  labelRect.right <= rect.right + 0.5),
+              fontSize: parseFloat(getComputedStyle(node).fontSize),
+              color: getComputedStyle(node).color,
+            };
+          });
+          expect(detail.scrollWidth).toBeLessThanOrEqual(
+            detail.clientWidth + 1,
+          );
+          expect(detail.labelInside).toBe(true);
+          expect(detail.fontSize).toBeGreaterThanOrEqual(14);
+          if ((await item.getAttribute('data-read-aloud')) === null) {
+            expect(detail.color).toBe('rgb(255, 255, 255)');
+          }
+        }
+        for (let index = 1; index < boxes.length; index += 1) {
+          expect(boxes[index - 1].x + boxes[index - 1].width).toBeLessThanOrEqual(
+            boxes[index].x + 1,
+          );
+        }
+        const overflow = await bar.evaluate((node) => ({
+          scrollWidth: node.scrollWidth,
+          clientWidth: node.clientWidth,
+        }));
+        expect(overflow.scrollWidth).toBeLessThanOrEqual(
+          overflow.clientWidth + 1,
+        );
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(size.width);
+      };
+
+      const listen = bar.locator('[data-read-aloud]');
+      const card = bar.locator('[data-make-fact-card]');
+      const longer = bar.locator('[data-try-scholar]');
+      await assertItemsFit([
+        listen,
+        bar.locator('[data-reader-size-toggle]'),
+        card,
+        longer,
+      ]);
+      const buttonText = await listen.evaluate((node) => ({
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+      }));
+      expect(buttonText.scrollWidth).toBeLessThanOrEqual(
+        buttonText.clientWidth + 1,
+      );
+
+      // The longest word, Shorter, also fits after tapping Longer.
+      await longer.click();
+      await assertItemsFit([
+        listen,
+        bar.locator('[data-reader-size-toggle]'),
+        card,
+        bar.locator('[data-read-shorter="bar"]'),
+      ]);
+
+      // The top bar keeps only Back and the heart.
+      const topBar = reader.locator('.reader__bar');
+      await expect(topBar.locator('[data-reader-back]')).toBeVisible();
+      await expect(topBar.locator('[data-reader-favorite]')).toBeVisible();
+      await expect(topBar.locator('[data-read-aloud]')).toHaveCount(0);
+      await expect(topBar.locator('[data-reader-size-toggle]')).toHaveCount(0);
+    });
+  }
 
   test('finishing the voice shows Now you read it! once and never marks the story read', async ({
     page,

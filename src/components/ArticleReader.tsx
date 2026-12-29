@@ -34,6 +34,7 @@ import { shelfColorStyle } from '../content/shelves';
 import { preloadStory } from '../content/storyLoader';
 import { copy, format } from '../i18n';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
+import { usePhoneLayout } from '../hooks/usePhoneLayout';
 import { useStory } from '../hooks/useStory';
 import { useStorySpeech } from '../hooks/useStorySpeech';
 import { hapticTap } from '../platform/haptics';
@@ -125,6 +126,7 @@ export function ArticleReader({
     starSaved: hasEarnedStar(article.id),
   }));
   const voiceAvailable = useOfflineVoiceAvailable();
+  const isPhone = usePhoneLayout();
   const readRef = useRef(isRead);
   const readerRef = useRef<HTMLDivElement>(null);
   const readerTier: ReadingLevel = scholarPreview ? 'scholar' : readingLevel;
@@ -207,6 +209,12 @@ export function ArticleReader({
   const lastScale = READER_FONT_SCALES.length - 1;
   const clampedScale = Math.min(Math.max(scaleIndex, 0), lastScale);
   const scale = READER_FONT_SCALES[clampedScale];
+
+  const openFactCard = () => {
+    playSound('tap');
+    void hapticTap();
+    setFactCardOpen(true);
+  };
 
   // T-SCHOLAR1a: let an Explorer kid peek at the richer version in the same
   // reader, then jump back to the top without changing the saved level.
@@ -394,7 +402,7 @@ export function ArticleReader({
             data-reader-tier={readerTier}
             style={shelfColorStyle(article.category)}
           >
-            {scholarPreview && (
+            {scholarPreview && !isPhone && (
               <div
                 className="reader__scholar reader__scholar--top"
                 data-reader-shorter-top
@@ -464,7 +472,7 @@ export function ArticleReader({
           <ReaderWeird fact={story.weird_but_true} />
 
           <StoryFacts story={story} category={article.category} />
-            {scholarPreview && (
+            {scholarPreview && !isPhone && (
               <div
                 className="reader__scholar reader__scholar--bottom"
                 data-reader-shorter-bottom
@@ -597,39 +605,38 @@ export function ArticleReader({
           )}
         </section>
 
-        {/* T9c-3a: the story hands a ready-made card to the Field Notebook. */}
-        <section className="reader__fact-card" data-reader-fact-card>
-          <button
-            type="button"
-            className="wb-btn wb-btn--ghost reader__fact-card-btn"
-            data-make-fact-card
-            aria-haspopup="dialog"
-            onClick={() => {
-              playSound('tap');
-              void hapticTap();
-              setFactCardOpen(true);
-            }}
-          >
-            <NotePencil weight="bold" aria-hidden="true" focusable="false" />
-            <span>{copy.explore.factCardButton}</span>
-          </button>
-          {factCardSaved && (
-            <p
-              className="reader__fact-card-saved"
-              role="status"
-              data-story-fact-card-saved
+        {/* T9c-3a: the story hands a ready-made card to the Field Notebook.
+            T-NEW13b: on phones this lives in the story bar instead. */}
+        {!isPhone && (
+          <section className="reader__fact-card" data-reader-fact-card>
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost reader__fact-card-btn"
+              data-make-fact-card
+              aria-haspopup="dialog"
+              onClick={openFactCard}
             >
-              <CheckCircle
-                weight="fill"
-                aria-hidden="true"
-                focusable="false"
-              />
-              <span>{copy.explore.factCardSaved}</span>
-            </p>
-          )}
-        </section>
+              <NotePencil weight="bold" aria-hidden="true" focusable="false" />
+              <span>{copy.explore.factCardButton}</span>
+            </button>
+            {factCardSaved && (
+              <p
+                className="reader__fact-card-saved"
+                role="status"
+                data-story-fact-card-saved
+              >
+                <CheckCircle
+                  weight="fill"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+                <span>{copy.explore.factCardSaved}</span>
+              </p>
+            )}
+          </section>
+        )}
 
-        {showScholarOffer && (
+        {showScholarOffer && !isPhone && (
           <section className="reader__scholar" data-reader-scholar-offer>
             <button
               type="button"
@@ -660,6 +667,13 @@ export function ArticleReader({
         onToggleReadAloud={toggleReadAloud}
         scaleIndex={scaleIndex}
         onScaleChange={changeScale}
+        isPhone={isPhone}
+        factCardSaved={factCardSaved}
+        onMakeFactCard={openFactCard}
+        canShowLonger={showScholarOffer}
+        showingShorter={scholarPreview}
+        onTryScholar={tryScholarVersion}
+        onTryShorter={tryShorterVersion}
       />
       </Modal>
 
