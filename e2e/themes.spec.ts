@@ -130,6 +130,16 @@ async function collectTextTargets(
       return value;
     };
 
+    const layerZ = (node: Element): number => {
+      let current: Element | null = node;
+      while (current && current !== document.documentElement) {
+        const value = Number.parseInt(getComputedStyle(current).zIndex, 10);
+        if (Number.isFinite(value)) return value;
+        current = current.parentElement;
+      }
+      return 0;
+    };
+
     const blockedByBar = (element: Element, rect: DOMRect): boolean => {
       const cx = Math.min(
         viewportWidth - 1,
@@ -139,10 +149,12 @@ async function collectTextTargets(
         viewportHeight - 1,
         Math.max(0, (rect.top + rect.bottom) / 2),
       );
+      const elementLayer = layerZ(element);
       return obstacles.some((bar) => {
         if (bar === element || bar.contains(element) || element.contains(bar)) {
           return false;
         }
+        if (layerZ(bar) < elementLayer) return false;
         const barRect = bar.getBoundingClientRect();
         return (
           cx >= barRect.left &&
@@ -696,6 +708,40 @@ test.describe('WonderBook themes (T10b)', () => {
             .join('\n')}`,
         ).toEqual([]);
       }
+    });
+
+    test(`${look === 'day' ? 'Day' : 'Space'} new badge card words keep real-pixel contrast (T-NEW17a)`, async ({
+      page,
+    }) => {
+      await page.addInitScript((ids) => {
+        if (window.localStorage.getItem('wonderbook.read.v1')) return;
+        window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+      }, [FULL_STORIES[0].id]);
+      await page.goto('/');
+      if (look === 'space') {
+        await page.evaluate(() =>
+          document.documentElement.setAttribute('data-theme', 'space'),
+        );
+        await expect(page.locator('html')).toHaveAttribute(
+          'data-theme',
+          'space',
+        );
+      } else {
+        await expect(page.locator('html')).not.toHaveAttribute(
+          'data-theme',
+          /.*/,
+        );
+      }
+      const card = page.locator('[data-badge-celebration="first-story"]');
+      await expect(card).toBeVisible();
+      const theme = look === 'day' ? 'Day' : 'Space';
+      await expectThemeContrast(
+        page,
+        theme,
+        'New badge card',
+        '.badge-card',
+        4,
+      );
     });
   }
 

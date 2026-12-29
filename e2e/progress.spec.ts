@@ -1,5 +1,5 @@
 /* Progress, stars and badges. */
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { EXPLORE_CATEGORIES, markStoryRead } from '../src/content/explore';
 import {
   BADGES_KEY,
@@ -1385,6 +1385,168 @@ test.describe('WonderBook progress model', () => {
       expect.arrayContaining(['first-story', 'stories-5']),
     );
     expect(stored?.earned?.['first-story']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  test('new badge card gives long names and praise room at 360x740 with Extra large text (T-NEW17a)', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
+    const readIds = FULL_STORIES.slice(0, 100).map((story) => story.id);
+    const days = Array.from(
+      { length: 14 },
+      (_, index) => `2026-11-${String(index + 1).padStart(2, '0')}`,
+    );
+    const celebrated = BADGE_RULES.map((rule) => rule.id).filter(
+      (id) => id !== 'stories-100' && id !== 'days-14',
+    );
+    await seedKidMode(page);
+    await page.addInitScript(
+      ({ ids, dayKeys, shown, badgesKey, prefsKey, daysKey }) => {
+        localStorage.setItem(
+          prefsKey,
+          JSON.stringify({
+            readingLevel: 'explorer',
+            textSize: 'xlarge',
+            setupComplete: true,
+          }),
+        );
+        localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+        localStorage.setItem(daysKey, JSON.stringify({ version: 1, days: dayKeys }));
+        localStorage.setItem(
+          badgesKey,
+          JSON.stringify({ version: 1, earned: {}, celebrated: shown }),
+        );
+      },
+      {
+        ids: readIds,
+        dayKeys: days,
+        shown: celebrated,
+        badgesKey: BADGES_KEY,
+        prefsKey: 'wonderbook.preferences.v1',
+        daysKey: 'wonderbook.days.v1',
+      },
+    );
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts?.ready);
+
+    const surface = await computedToken(page, '--surface-card');
+    const tintWord = await computedToken(page, '--tint-word');
+    const radius = await page.evaluate(
+      () =>
+        getComputedStyle(document.documentElement)
+          .getPropertyValue('--radius-lg')
+          .trim(),
+    );
+    const badgeTextSize = await page.evaluate(() => {
+      const probe = document.createElement('span');
+      probe.style.fontSize = 'var(--text-lg)';
+      document.body.append(probe);
+      const size = getComputedStyle(probe).fontSize;
+      probe.remove();
+      return size;
+    });
+
+    const checkCard = async (
+      card: Locator,
+      badgeId: keyof typeof copy.progress.badges,
+    ) => {
+      await expect(card).toBeVisible();
+      await expect(card.locator('.badge-card__eyebrow')).toHaveText(
+        copy.progress.celebration.eyebrow,
+      );
+      await expect(card.locator('.badge-card__eyebrow')).toHaveCSS(
+        'text-transform',
+        'none',
+      );
+      const title = card.locator('.badge-card__title');
+      const praise = card.locator('[data-badge-praise]');
+      await expect(title).toHaveText(copy.progress.badges[badgeId].title);
+      await expect(praise).toHaveText(copy.progress.badges[badgeId].praise);
+
+      // T-NEW17a: flat white card, no gold frame or gradient, one soft float.
+      await expect(card).toHaveCSS('background-color', surface);
+      await expect(card).toHaveCSS('background-image', 'none');
+      await expect(card).toHaveCSS('border-top-width', '0px');
+      await expect(card).toHaveCSS('border-top-left-radius', radius);
+      const shadow = await card.evaluate(
+        (node) => getComputedStyle(node).boxShadow,
+      );
+      expect(shadow).not.toBe('none');
+      expect(shadow).not.toContain('inset');
+
+      // Rex cheers on a soft yellow circle, and the title uses the larger size.
+      const rex = card.locator('[data-rex-pose="celebrating"]');
+      await expect(rex).toBeVisible();
+      await expect(rex).toHaveCSS('background-color', tintWord);
+      const rexRadius = await rex.evaluate(
+        (node) => getComputedStyle(node).borderRadius,
+      );
+      expect(rexRadius).toBe('50%');
+      await expect(title).toHaveCSS('font-size', badgeTextSize);
+      await expect(title).toHaveCSS('overflow-wrap', 'normal');
+
+      // No word splits in the middle, and nothing is clipped on the phone.
+      for (const line of [title, praise]) {
+        const report = await line.evaluate((node) => {
+          const text = node.textContent ?? '';
+          const textNode = node.firstChild;
+          const words: { word: string; lines: number }[] = [];
+          if (textNode && textNode.nodeType === Node.TEXT_NODE) {
+            let index = 0;
+            for (const part of text.match(/\S+|\s+/g) ?? []) {
+              if (part.trim()) {
+                const range = document.createRange();
+                range.setStart(textNode, index);
+                range.setEnd(textNode, index + part.length);
+                const tops = new Set(
+                  [...range.getClientRects()].map((rect) =>
+                    Math.round(rect.top),
+                  ),
+                );
+                words.push({ word: part, lines: tops.size });
+              }
+              index += part.length;
+            }
+          }
+          const style = getComputedStyle(node);
+          return {
+            words,
+            overflowWrap: style.overflowWrap,
+            clipped: node.scrollWidth > node.clientWidth + 1,
+          };
+        });
+        expect(report.words.length).toBeGreaterThan(0);
+        expect(report.words.every((word) => word.lines === 1)).toBe(true);
+        expect(report.overflowWrap).not.toBe('anywhere');
+        expect(report.clipped).toBe(false);
+      }
+      const box = (await card.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(360);
+      expect(box.y + box.height).toBeLessThanOrEqual(740);
+      const scrollsInside = await card.evaluate(
+        (node) => node.scrollHeight > node.clientHeight + 1,
+      );
+      expect(scrollsInside).toBe(false);
+      const dismiss = card.locator('[data-badge-dismiss]');
+      await expect(dismiss).toBeVisible();
+      const button = (await dismiss.boundingBox())!;
+      expect(button.height).toBeGreaterThanOrEqual(56);
+      expect(button.y + button.height).toBeLessThanOrEqual(740);
+    };
+
+    const longestName = page.locator('[data-badge-celebration="stories-100"]');
+    await checkCard(longestName, 'stories-100');
+    await longestName.locator('[data-badge-dismiss]').click();
+    await expect(longestName).toHaveCount(0);
+
+    const longestPraise = page.locator('[data-badge-celebration="days-14"]');
+    await checkCard(longestPraise, 'days-14');
   });
 
   test('Back closes the badge card one level and it never blocks a story', async ({
