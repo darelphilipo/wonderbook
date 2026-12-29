@@ -26,9 +26,9 @@
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  /* The fixed phone header still takes its own row in the layout. */
-  padding-top: var(--topbar-height);
-  /* 64px slim header + ~66px bottom bar + breathing room; safe-area is extra. */
+  /* T-NEW21b: phones have no header, so the page starts at the very top. */
+  padding-top: 0;
+  /* ~66px bottom bar + breathing room; safe-area is extra. */
   padding-bottom: calc(94px + var(--wb-safe-bottom));
 }
 
@@ -230,7 +230,22 @@
   max-width: 1040px;
   margin: 0 auto;
   /* The app shell already leaves room for the bar and the Android buttons. */
-  padding: 18px 16px 24px;
+  padding: calc(18px + var(--wb-safe-top)) 16px 24px;
+}
+
+/* T-NEW21b: a thin fixed strip in the page color covers the clock area on
+   pale-page tabs when cards scroll under it. */
+.phone-top-strip {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 15;
+  height: var(--wb-safe-top);
+  background: var(--bg-canvas);
+  pointer-events: none;
+}
+
+.phone-top-strip[data-repaint='b'] {
+  background: color-mix(in srgb, var(--bg-canvas) 99%, var(--ink-primary));
 }
 
 .panel {
@@ -969,6 +984,22 @@
 /* On phones the live bottom tab bar sits over the story page, so the last
    row of story content still scrolls clear above it (T-FIX20). */
 @media (max-width: 899px) {
+  /* T-NEW21b: no header on phones, so pages and bars start at the very top. */
+  .topbar {
+    display: none;
+  }
+
+  .overlay.overlay--page {
+    inset: 0;
+  }
+
+  .overlay__panel--page .modal__bar {
+    min-height: calc(72px + var(--wb-safe-top));
+    padding: calc(8px + var(--wb-safe-top))
+      calc(14px + var(--wb-safe-right)) 8px
+      calc(14px + var(--wb-safe-left));
+  }
+
   .overlay--page .modal__body {
     padding-bottom: calc(88px + var(--wb-safe-bottom));
     /* Scroll-into-view keeps controls clear of the live bottom tab bar. */

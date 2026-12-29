@@ -173,10 +173,15 @@ test.describe('WonderBook explore feature: discovery', () => {
       normalizeCssColor(await computedToken(page, '--surface-card')),
     );
 
-    // T-POLISH5: slim header, one-line app name and no tagline.
-    const bar = (await page.locator('.topbar').boundingBox())!;
-    expect(bar.height).toBeLessThanOrEqual(64);
-    await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
+    if (testInfo.project.name === 'phone') {
+      // T-NEW21b: no header on phones; the photo starts at the very top.
+      await expect(page.locator('.topbar')).toHaveCount(0);
+    } else {
+      // T-POLISH5: slim header, one-line app name and no tagline.
+      const bar = (await page.locator('.topbar').boundingBox())!;
+      expect(bar.height).toBeLessThanOrEqual(64);
+      await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
+    }
 
     if (testInfo.project.name === 'phone') {
       // The white sheet slides 32px over the photo with round top corners.
@@ -186,7 +191,7 @@ test.describe('WonderBook explore feature: discovery', () => {
       expect(Math.abs(sheetBox.y - (heroBox.y + heroBox.height - 32))).toBeLessThanOrEqual(1);
       expect(sheetBox.x).toBeCloseTo(heroBox.x, 0);
       expect(sheetBox.width).toBeCloseTo(heroBox.width, 0);
-      expect(heroBox.y).toBeGreaterThanOrEqual(bar.height - 1);
+      expect(heroBox.y).toBeLessThanOrEqual(1);
       expect(heroBox.x).toBeLessThanOrEqual(1);
       expect(heroBox.width).toBeGreaterThanOrEqual(
         (page.viewportSize()?.width ?? 0) - 1,
@@ -201,6 +206,7 @@ test.describe('WonderBook explore feature: discovery', () => {
       expect(searchButtonBox.y + searchButtonBox.height).toBeLessThanOrEqual(navBox.y);
     } else {
       // T-NEW11: the tall photo sits beside the shelf column with no sheet.
+      const bar = (await page.locator('.topbar').boundingBox())!;
       const railBox = (await page.locator('.tabbar').boundingBox())!;
       const viewport = page.viewportSize()!;
       const expectedWidth = Math.max(

@@ -141,19 +141,24 @@ test.describe('WonderBook explore feature: story', () => {
     expect(overlayChrome.background).toBe('rgba(0, 0, 0, 0)');
     expect(overlayChrome.backdropFilter).toBe('none');
 
-    const topbarBox = (await page.locator('.topbar').boundingBox())!;
     const viewport = page.viewportSize()!;
     const sheetBox = await dialog.boundingBox();
     expect(sheetBox).not.toBeNull();
     expect(
       await dialog.evaluate((node) => getComputedStyle(node).borderRadius),
     ).toBe('0px');
-    expect(sheetBox!.y).toBeGreaterThanOrEqual(
-      topbarBox.y + topbarBox.height - 1,
-    );
-    expect(sheetBox!.y).toBeLessThanOrEqual(
-      topbarBox.y + topbarBox.height + 1,
-    );
+    if (testInfo.project.name === 'phone') {
+      // T-NEW21b: phones have no header, so the story page starts at the top.
+      expect(sheetBox!.y).toBeLessThanOrEqual(1);
+    } else {
+      const topbarBox = (await page.locator('.topbar').boundingBox())!;
+      expect(sheetBox!.y).toBeGreaterThanOrEqual(
+        topbarBox.y + topbarBox.height - 1,
+      );
+      expect(sheetBox!.y).toBeLessThanOrEqual(
+        topbarBox.y + topbarBox.height + 1,
+      );
+    }
     expect(sheetBox!.y + sheetBox!.height).toBeGreaterThanOrEqual(
       viewport.height - 1,
     );
@@ -2349,14 +2354,15 @@ test.describe('WonderBook explore feature: story', () => {
         .evaluate((node) => node.hasAttribute('inert')),
     ).toBe(false);
 
-    // Sound toggles on a story page and the story stays open.
-    const sound = soundButton(page);
-    const soundBefore = await sound.getAttribute('data-sound-state');
-    await sound.click();
-    await expect(sound).not.toHaveAttribute('data-sound-state', soundBefore!);
-    await expect(reader).toBeVisible();
-
     if (testInfo.project.name === 'tablet') {
+      // On tablets the header stays live on a story page (T-NEW21b removes it
+      // on phones). Sound toggles and the story stays open.
+      const sound = soundButton(page);
+      const soundBefore = await sound.getAttribute('data-sound-state');
+      await sound.click();
+      await expect(sound).not.toHaveAttribute('data-sound-state', soundBefore!);
+      await expect(reader).toBeVisible();
+
       // The rail's reader picture opens My Trophies on top of the story; Back
       // returns to it. T-NEW21a: on phones it lives on Explore home only.
       await goToTrophies(page);
@@ -2364,17 +2370,18 @@ test.describe('WonderBook explore feature: story', () => {
       await page.goBack();
       await expect(page.locator('[data-trophies-panel]')).toBeHidden();
       await expect(reader).toBeVisible();
+
+      // The lock opens the parent gate on top; Back returns to the story.
+      await parentsButton(page).click();
+      const gate = page.getByRole('dialog', { name: copy.parents.title });
+      await expect(gate).toBeVisible();
+      await page.goBack();
+      await expect(gate).toBeHidden();
+      await expect(reader).toBeVisible();
     } else {
+      await expect(page.locator('.topbar')).toHaveCount(0);
       await expect(page.locator('[data-trophies-trigger]')).toHaveCount(0);
     }
-
-    // The lock opens the parent gate on top; Back returns to the story.
-    await parentsButton(page).click();
-    const gate = page.getByRole('dialog', { name: copy.parents.title });
-    await expect(gate).toBeVisible();
-    await page.goBack();
-    await expect(gate).toBeHidden();
-    await expect(reader).toBeVisible();
 
     if (testInfo.project.name === 'phone') {
       // The bottom story bar takes the tab bar's place until Back returns.
@@ -3274,11 +3281,15 @@ test.describe('WonderBook explore feature: story', () => {
     expect(discoveryOverlay.background).toBe('rgba(0, 0, 0, 0)');
     expect(discoveryOverlay.backdropFilter).toBe('none');
     const storyBox = await story.boundingBox();
-    const discoveryTopbar = (await page.locator('.topbar').boundingBox())!;
     expect(storyBox).not.toBeNull();
-    expect(storyBox!.y).toBeGreaterThanOrEqual(
-      discoveryTopbar.y + discoveryTopbar.height - 1,
-    );
+    if (testInfo.project.name === 'phone') {
+      expect(storyBox!.y).toBeLessThanOrEqual(1);
+    } else {
+      const discoveryTopbar = (await page.locator('.topbar').boundingBox())!;
+      expect(storyBox!.y).toBeGreaterThanOrEqual(
+        discoveryTopbar.y + discoveryTopbar.height - 1,
+      );
+    }
     expect(storyBox!.y + storyBox!.height).toBeGreaterThanOrEqual(
       page.viewportSize()!.height - 1,
     );

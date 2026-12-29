@@ -885,7 +885,15 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
   test('header is a slim 64px bar with a 44px medallion and 56px controls', async ({
     page,
-  }) => {
+  }, testInfo) => {
+    if (testInfo.project.name === 'phone') {
+      // T-NEW21b: the header is gone under 900px.
+      await expect(page.locator('.topbar')).toHaveCount(0);
+      const triggerBox = (await trophiesButton(page).boundingBox())!;
+      expect(Math.round(triggerBox.width)).toBe(64);
+      expect(Math.round(triggerBox.height)).toBe(64);
+      return;
+    }
     const topbar = page.locator('.topbar');
     const bar = (await topbar.boundingBox())!;
     expect(bar.height).toBeLessThanOrEqual(64);
@@ -985,12 +993,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
             height: box.height,
           };
         };
-        const name = document.querySelector('.wordmark__name')!;
-        const nameStyle = getComputedStyle(name);
-        const nameBox = name.getBoundingClientRect();
-        const actions = rect('.topbar__actions')!;
-        const topbar = rect('.topbar')!;
-        const wordmarkText = document.querySelector('.wordmark__text')!;
+        const headerGone = !document.querySelector('.topbar');
         const photoBox = boxOf(photo);
         return {
           overflow: document.documentElement.scrollWidth - window.innerWidth,
@@ -1018,35 +1021,14 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           ).gridTemplateColumns
             .split(' ')
             .filter(Boolean).length,
-          nameText: name.textContent?.trim() ?? '',
-          nameVisible:
-            nameStyle.display !== 'none' &&
-            getComputedStyle(wordmarkText).display !== 'none' &&
-            nameBox.width > 0 &&
-            nameBox.height > 0,
-          nameScrollWidth: name.scrollWidth,
-          nameClientWidth: name.clientWidth,
-          nameTextOverflow: nameStyle.textOverflow,
-          nameLeft: nameBox.left,
-          nameRight: nameBox.right,
-          actionsLeft: actions.left,
-          actionsRight: actions.right,
-          topbarRight: topbar.right,
+          headerGone,
         };
       });
 
     const expectHeaderFits = async () => {
       const view = await measure();
       expect(view.overflow).toBeLessThanOrEqual(1);
-      expect(view.nameText).toBe(copy.app.name);
-      expect(view.nameVisible).toBe(true);
-      expect(view.nameTextOverflow).not.toBe('ellipsis');
-      expect(view.nameScrollWidth).toBeLessThanOrEqual(
-        view.nameClientWidth + 1,
-      );
-      expect(view.nameLeft).toBeGreaterThanOrEqual(0);
-      expect(view.nameRight).toBeLessThanOrEqual(view.actionsLeft);
-      expect(view.actionsRight).toBeLessThanOrEqual(view.topbarRight + 0.5);
+      expect(view.headerGone).toBe(true);
       return view;
     };
 
@@ -1134,7 +1116,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     const measure = async () =>
       (await searchBox(page)).evaluate((inputNode) => {
         const input = inputNode as HTMLInputElement;
-        const rect = (el: Element) => {
+        const rect = (el: Element | null) => {
+          if (!el) return null;
           const r = el.getBoundingClientRect();
           return {
             left: r.left,
@@ -1164,9 +1147,9 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           parseFloat(inputStyle.borderRightWidth) -
           parseFloat(inputStyle.paddingLeft) -
           parseFloat(inputStyle.paddingRight);
-        const name = document.querySelector('.wordmark__name')!;
-        const nameStyle = getComputedStyle(name);
-        const nameBox = name.getBoundingClientRect();
+        const name = document.querySelector('.wordmark__name');
+        const nameStyle = name ? getComputedStyle(name) : null;
+        const nameBox = name?.getBoundingClientRect() ?? null;
         const surprise = document.querySelector('[data-surprise-me]')!;
         const surpriseLabel = surprise.querySelector('span')!;
         const surpriseStyle = getComputedStyle(surpriseLabel);
@@ -1181,15 +1164,16 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
         const cardOverflow = getComputedStyle(card).overflow;
         return {
           overflow: document.documentElement.scrollWidth - window.innerWidth,
-          topbar: rect(document.querySelector('.topbar')!),
-          mark: rect(document.querySelector('.wordmark__mark')!),
-          actions: rect(document.querySelector('.topbar__actions')!),
+          topbar: rect(document.querySelector('.topbar')),
+          mark: rect(document.querySelector('.wordmark__mark')),
+          actions: rect(document.querySelector('.topbar__actions')),
           nameVisible:
-            nameStyle.display !== 'none' &&
-            nameBox.width > 0 &&
-            nameBox.height > 0,
-          nameRight: nameBox.right,
-          actionsLeft: rect(document.querySelector('.topbar__actions')!).left,
+            Boolean(name && nameStyle && nameBox) &&
+            nameStyle!.display !== 'none' &&
+            nameBox!.width > 0 &&
+            nameBox!.height > 0,
+          nameRight: nameBox?.right ?? 0,
+          actionsLeft: rect(document.querySelector('.topbar__actions'))?.left ?? 0,
           card: {
             left: cardBox.left,
             right: cardBox.right,
@@ -1245,14 +1229,23 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       expect(view.placeholderWidth, label).toBeLessThanOrEqual(
         view.inputContentWidth + 0.5,
       );
-      expect(view.mark.left, label).toBeGreaterThanOrEqual(view.topbar.left);
-      expect(view.mark.right, label).toBeLessThanOrEqual(view.actions.left);
-      expect(view.actions.right, label).toBeLessThanOrEqual(
-        view.topbar.right + 0.5,
-      );
+      if (phone) {
+        expect(view.topbar, label).toBeNull();
+        expect(view.nameVisible, label).toBe(false);
+      } else {
+        expect(view.mark!.left, label).toBeGreaterThanOrEqual(
+          view.topbar!.left,
+        );
+        expect(view.mark!.right, label).toBeLessThanOrEqual(
+          view.actions!.left,
+        );
+        expect(view.actions!.right, label).toBeLessThanOrEqual(
+          view.topbar!.right + 0.5,
+        );
+      }
       // The search box fits its hint and the yellow card holds Surprise me
       // without Rex covering its words, even on small phones.
-      expect(view.search.width, label).toBeGreaterThanOrEqual(200);
+      expect(view.search!.width, label).toBeGreaterThanOrEqual(200);
       expect(view.card.left, label).toBeGreaterThanOrEqual(0);
       expect(view.card.right, label).toBeLessThanOrEqual(size.width);
       expect(view.surprise.height, label).toBeGreaterThanOrEqual(56);
@@ -1265,7 +1258,9 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       expect(view.surpriseLabelVisible, label).toBe(true);
       expect(view.icon.width, label).toBeGreaterThanOrEqual(20);
       expect(view.icon.height, label).toBeGreaterThanOrEqual(20);
-      if (size.width < 360) {
+      if (phone) {
+        expect(view.nameVisible, label).toBe(false);
+      } else if (size.width < 360) {
         expect(view.nameVisible, label).toBe(false);
       } else {
         expect(view.nameVisible, label).toBe(true);
@@ -1891,11 +1886,14 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(backBox.width).toBeGreaterThanOrEqual(MIN_TARGET_PX);
     expect(backBox.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
 
-    // The header stays live while the story error page is open.
-    const sound = soundButton(page);
-    await expect(sound).toHaveAttribute('data-sound-state', 'on');
-    await sound.click();
-    await expect(sound).toHaveAttribute('data-sound-state', 'muted');
+    // On tablets the header stays live while the story error page is open;
+    // on phones there is no header since T-NEW21b.
+    if ((await page.locator('.topbar').count()) > 0) {
+      const sound = soundButton(page);
+      await expect(sound).toHaveAttribute('data-sound-state', 'on');
+      await sound.click();
+      await expect(sound).toHaveAttribute('data-sound-state', 'muted');
+    }
 
     await page.goBack();
     await expect(errorScreen).toBeHidden();

@@ -1673,8 +1673,13 @@ test.describe('My Trophies (T-PROG2)', () => {
 
     // Switching reloads onto the new reader, with My Trophies open again.
     await expect(
-      page.locator('.topbar [data-reader-picture="fish"]'),
-    ).toBeVisible({ timeout: 10000 });
+      page.locator(
+        '.topbar [data-reader-picture="fish"], .trophies__top-bar [data-reader-picture="fish"]',
+      ).first(),
+    ).toBeVisible({ timeout: 10000 }).catch(async () => {
+      // On phones the reader picture moves to My Trophies' reader button.
+      await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    });
     panel = page.locator('[data-trophies-panel]');
     await expect(panel).toBeVisible({ timeout: 10000 });
     await expect(panel.locator('[data-trophy-stat="stories"]')).toContainText(

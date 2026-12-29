@@ -167,7 +167,12 @@ export async function unlockParents(
 ): Promise<Locator> {
   const dialog = page.getByRole('dialog', { name: copy.parents.title });
   if (!options.gateOpen) {
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    const lock = page.getByRole('button', { name: copy.parents.open });
+    // T-NEW21b: phones have no header, so the lock lives in My Trophies.
+    if (!(await lock.first().isVisible().catch(() => false))) {
+      await goToTrophies(page);
+    }
+    await lock.first().click();
   }
   await expect(dialog).toBeVisible();
   const input = dialog.getByRole('textbox');
@@ -310,17 +315,31 @@ export async function goToTrophies(page: Page): Promise<void> {
   await trophiesButton(page).click();
 }
 
-/** Header controls stay first until T-NEW21 moves them off the header. */
+/**
+ * T-NEW21b: on tablets the controls stay in the header; on phones the header
+ * is gone and the same jobs live in My Trophies (T-NEW20). Callers that run
+ * on phones open My Trophies first.
+ */
 export function soundButton(page: Page): Locator {
-  return page.locator('.topbar [data-sound-toggle]');
+  return page
+    .locator('.topbar [data-sound-toggle], .trophies__top-bar [data-sound-toggle]')
+    .last();
 }
 
 export function parentsButton(page: Page): Locator {
-  return page.locator('.topbar [data-parents-trigger]');
+  return page
+    .locator(
+      '.topbar [data-parents-trigger], .trophies__top-bar [data-parents-trigger]',
+    )
+    .last();
 }
 
 export function readerSwitchButton(page: Page): Locator {
-  return page.locator('.topbar [data-reader-switch]');
+  return page
+    .locator(
+      '.topbar [data-reader-switch], [data-trophies-panel] [data-reader-switch]',
+    )
+    .last();
 }
 
 /** T-NEW20 controls on My Trophies, found inside its bar or panel. */

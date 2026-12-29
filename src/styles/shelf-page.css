@@ -13,11 +13,30 @@
   flex-direction: column;
   justify-content: flex-end;
   min-height: 300px;
-  padding: 112px calc(20px + var(--wb-safe-right)) 54px
+  padding: calc(112px + var(--wb-safe-top))
+    calc(20px + var(--wb-safe-right)) 54px
     calc(20px + var(--wb-safe-left));
   overflow: hidden;
   background: var(--cat-dark, var(--bg-header));
   color: var(--ink-on-jewel);
+}
+
+/* T-NEW21b: the page color starts under the clock on phones, with a soft
+   dark fade behind the clock icons. */
+@media (max-width: 899px) {
+  .shelf-page__top::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 0;
+    height: calc(104px + var(--wb-safe-top));
+    background: linear-gradient(
+      to bottom,
+      rgba(8, 16, 36, 0.45),
+      rgba(8, 16, 36, 0)
+    );
+    pointer-events: none;
+  }
 }
 
 /* All stories and My favorites use the dark blue header, never a shelf jewel. */
@@ -27,7 +46,7 @@
 
 .shelf-page__back {
   position: absolute;
-  top: 40px;
+  top: calc(40px + var(--wb-safe-top));
   left: calc(20px + var(--wb-safe-left));
   display: inline-flex;
   align-items: center;
@@ -62,7 +81,7 @@
 
 .shelf-page__ring {
   position: absolute;
-  top: 34px;
+  top: calc(34px + var(--wb-safe-top));
   right: -58px;
   pointer-events: none;
   transform-origin: top right;
@@ -304,6 +323,12 @@
   padding: 20px calc(20px + var(--wb-safe-right))
     calc(24px + var(--wb-safe-bottom)) calc(20px + var(--wb-safe-left));
   background: var(--surface-card);
+}
+
+@media (max-width: 899px) {
+  .search-page {
+    padding-top: calc(20px + var(--wb-safe-top));
+  }
 }
 
 .search-page__top {

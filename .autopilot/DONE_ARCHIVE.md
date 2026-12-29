@@ -381,3 +381,4 @@
 - [x] **T-NEW13a (New Look: The Bottom Story Bar):** Dark fixed bottom story bar with Listen and Text; top bar keeps Back and heart; tab bar hides on phones and returns on Back; tests pass both views.
 - [x] **T-NEW13b (New Look: Card and Longer in the Story Bar):** Phone story bar adds Card and Longer/Shorter, hides old in-story jobs, saved status shows above bar; tests pass both views.
 - [x] **T-NEW16 (New Look: Stories on Tablets):** Two-pane tablet story beside the rail with sticky photo/title, round Back/heart on photo, one shared bar and right-only scroll; tests pass both views.
+- [x] **T-NEW17a (New Look: The Small Badge Card):** Flat white `--radius-lg` badge card with Rex on a `--tint-word` circle, sentence-case eyebrow, larger wrapping title and yellow `Got it`; length and pixel-contrast tests pass.

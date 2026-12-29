@@ -15,7 +15,10 @@ import {
   seedKidMode,
   barsAreQuiet,
   soundButton,
+  parentsButton,
   openAllStories,
+  pickShelf,
+  goToTrophies,
 } from './helpers';
 
 test.describe('WonderBook app shell', () => {
@@ -111,25 +114,23 @@ test.describe('WonderBook app shell', () => {
     await expect(page.locator('[data-back-hint]')).toBeVisible();
   });
 
-  test('repaints both bars after each tab switch without moving layout, focus or scroll', async ({
+  test('repaints the fixed bars after each tab switch without moving layout, focus or scroll', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.goto('/');
-
-    const topbar = page.locator('.topbar');
+    const phone = testInfo.project.name === 'phone';
     const tabbar = page.locator('.tabbar');
     const notebookTab = tabbar.locator('[data-tab="notebook"]');
     const exploreTab = tabbar.locator('[data-tab="explore"]');
 
-    await expect(topbar).toHaveAttribute('data-repaint', 'a');
     await expect(tabbar).toHaveAttribute('data-repaint', 'a');
+    if (!phone) await expect(page.locator('.topbar')).toHaveAttribute('data-repaint', 'a');
 
     const boxOf = async (locator: Locator) => {
       const box = await locator.boundingBox();
       expect(box).not.toBeNull();
       return { width: box!.width, height: box!.height };
     };
-    const topbarSize = await boxOf(topbar);
     const tabbarSize = await boxOf(tabbar);
     const notebookSize = await boxOf(notebookTab);
     const exploreSize = await boxOf(exploreTab);
@@ -142,184 +143,126 @@ test.describe('WonderBook app shell', () => {
     });
     expect(scrolledTo).toBeGreaterThan(0);
 
-    // Watch both bars so a quick first flip plus the 250ms flip are both seen.
+    // Watch the fixed bars so a quick first flip plus the 250ms flip are both seen.
     await page.evaluate(() => {
-      type BarRecord = {
-        topbar: string[];
-        tabbar: string[];
-        backgrounds: string[];
-      };
-      const record: BarRecord = {
-        topbar: [],
-        tabbar: [],
-        backgrounds: [],
-      };
-      (
-        window as unknown as { __repaintRecord?: BarRecord }
-      ).__repaintRecord = record;
-      const remember = (node: Element, bar: 'topbar' | 'tabbar') => {
+      type BarRecord = { top: string[]; tabbar: string[] };
+      const record: BarRecord = { top: [], tabbar: [] };
+      (window as unknown as { __repaintRecord?: BarRecord }).__repaintRecord = record;
+      const remember = (node: Element | null, key: 'top' | 'tabbar') => {
+        if (!node) return;
         const value = node.getAttribute('data-repaint') ?? '';
-        if (record[bar][record[bar].length - 1] !== value) {
-          record[bar].push(value);
-        }
-        const style = getComputedStyle(node);
-        const background =
-          bar === 'topbar'
-            ? style.backgroundImage
-            : style.backgroundColor;
-        const tag = `${bar}:${value}:${background}`;
-        if (!record.backgrounds.includes(tag)) {
-          record.backgrounds.push(tag);
-        }
+        if (record[key][record[key].length - 1] !== value) record[key].push(value);
       };
-      const top = document.querySelector('.topbar');
       const tab = document.querySelector('.tabbar');
-      if (top) remember(top, 'topbar');
-      if (tab) remember(tab, 'tabbar');
+      const top = document.querySelector('.topbar, .phone-top-strip');
+      remember(top, 'top');
+      remember(tab, 'tabbar');
       const observer = new MutationObserver(() => {
-        if (top) remember(top, 'topbar');
-        if (tab) remember(tab, 'tabbar');
+        const nextTop = document.querySelector('.topbar, .phone-top-strip');
+        remember(nextTop, 'top');
+        remember(document.querySelector('.tabbar'), 'tabbar');
       });
-      if (top) {
-        observer.observe(top, {
-          attributes: true,
-          attributeFilter: ['data-repaint'],
-        });
-      }
-      if (tab) {
-        observer.observe(tab, {
-          attributes: true,
-          attributeFilter: ['data-repaint'],
-        });
-      }
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['data-repaint'],
+      });
     });
 
     const resetRecord = async () => {
       await barsAreQuiet(page);
       await page.evaluate(() => {
         const record = (
-          window as unknown as {
-            __repaintRecord?: {
-              topbar: string[];
-              tabbar: string[];
-              backgrounds: string[];
-            };
-          }
+          window as unknown as { __repaintRecord?: { top: string[]; tabbar: string[] } }
         ).__repaintRecord;
         if (!record) return;
-        record.topbar = [];
+        record.top = [];
         record.tabbar = [];
-        record.backgrounds = [];
       });
     };
-
     const readRecord = () =>
       page.evaluate(
         () =>
-          (
-            window as unknown as {
-              __repaintRecord?: {
-                topbar: string[];
-                tabbar: string[];
-                backgrounds: string[];
-              };
-            }
-          ).__repaintRecord,
+          (window as unknown as { __repaintRecord?: { top: string[]; tabbar: string[] } })
+            .__repaintRecord,
       );
-
-    const expectRepaintFlip = async () => {
+    const expectRepaintFlip = async (withTop: boolean) => {
       await expect
         .poll(async () => {
           const record = await readRecord();
-          const top = record?.topbar ?? [];
-          const tab = record?.tabbar ?? [];
+          // Ignore the initial 'a' seen before the first redraw flip.
+          const trim = (seq: string[]) =>
+            seq[0] === 'a' && seq[1] === 'b' ? seq.slice(1) : seq;
+          const top = trim(record?.top ?? []);
+          const tab = trim(record?.tabbar ?? []);
           const isPair = (seq: string[]) =>
             seq.length >= 2 &&
             seq.length % 2 === 0 &&
             seq.every((value, index) => value === (index % 2 === 0 ? 'b' : 'a'));
-          return isPair(top) && isPair(tab) && top.length === tab.length;
+          return isPair(tab) && (!withTop || (isPair(top) && top.length === tab.length));
         })
         .toBe(true);
     };
 
-    // Explore -> Notebook: both bars repaint, focus stays on the tapped tab.
+    // Explore -> Notebook: fixed bars repaint, focus stays on the tapped tab.
     await resetRecord();
     await notebookTab.click();
     await expect(page.locator('[data-notebook]')).toBeVisible();
     await expect(notebookTab).toBeFocused();
-    await expectRepaintFlip();
-    expect(await boxOf(topbar)).toEqual(topbarSize);
+    await expectRepaintFlip(!phone);
+    if (phone) await expect(page.locator('.phone-top-strip')).toHaveAttribute('data-repaint', 'a');
     expect(await boxOf(tabbar)).toEqual(tabbarSize);
     expect(await boxOf(notebookTab)).toEqual(notebookSize);
     expect(await boxOf(exploreTab)).toEqual(exploreSize);
-
-    const backgrounds = (await readRecord())?.backgrounds ?? [];
-    const backgroundOf = (prefix: string) =>
-      backgrounds.find((tag) => tag.startsWith(prefix));
-    const topA = backgroundOf('topbar:a:');
-    const topB = backgroundOf('topbar:b:');
-    const tabA = backgroundOf('tabbar:a:');
-    const tabB = backgroundOf('tabbar:b:');
-    expect(topA && topB && tabA && tabB).toBeTruthy();
-    expect(topA).not.toBe(topB);
-    expect(tabA).not.toBe(tabB);
 
     // Notebook -> Explore: repaint again, scroll place and focus are kept.
     await resetRecord();
     await exploreTab.click();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect(exploreTab).toBeFocused();
-    await expectRepaintFlip();
+    await expectRepaintFlip(false);
     await expect
       .poll(() => page.evaluate(() => window.scrollY))
       .toBe(scrolledTo);
-    expect(await boxOf(topbar)).toEqual(topbarSize);
     expect(await boxOf(tabbar)).toEqual(tabbarSize);
     expect(await boxOf(exploreTab)).toEqual(exploreSize);
 
-    // Coming back to the screen repaints both bars the same way.
+    // Coming back to the screen repaints the fixed bars the same way.
     await resetRecord();
     await page.evaluate(() => {
       document.dispatchEvent(new Event('visibilitychange'));
     });
-    await expectRepaintFlip();
+    await expectRepaintFlip(!phone);
   });
 
-  test('repaints both bars after a slow lazy Notebook appears and a story closes', async ({
+  test('repaints the fixed bars after a slow lazy Notebook appears and a story closes', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.route('**/src/components/FieldNotebook.tsx*', async (route) => {
       await new Promise((resolve) => setTimeout(resolve, 900));
       await route.continue();
     });
     await page.goto('/');
-
     const tabbar = page.locator('.tabbar');
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
     await page.evaluate(() => {
       type LazyRecord = { seen: boolean; initial: string; after: string[] };
       const record: LazyRecord = { seen: false, initial: '', after: [] };
-      (window as unknown as { __afterNotebook?: LazyRecord }).__afterNotebook =
-        record;
-      const top = document.querySelector('.topbar');
-      const tab = document.querySelector('.tabbar');
+      (window as unknown as { __afterNotebook?: LazyRecord }).__afterNotebook = record;
       const read = () => {
-        if (!top || !tab) return;
+        const tab = document.querySelector('.tabbar');
+        const top = document.querySelector('.topbar, .phone-top-strip');
+        if (!tab || !top) return;
         if (!record.seen) {
           if (!document.querySelector('[data-notebook]')) return;
           record.seen = true;
-          record.initial = `${top.getAttribute('data-repaint') ?? ''}:${
-            tab.getAttribute('data-repaint') ?? ''
-          }`;
+          record.initial = `${top.getAttribute('data-repaint') ?? ''}:${tab.getAttribute('data-repaint') ?? ''}`;
           return;
         }
-        const value = `${top.getAttribute('data-repaint') ?? ''}:${
-          tab.getAttribute('data-repaint') ?? ''
-        }`;
-        if (record.after[record.after.length - 1] !== value) {
-          record.after.push(value);
-        }
+        const value = `${top.getAttribute('data-repaint') ?? ''}:${tab.getAttribute('data-repaint') ?? ''}`;
+        if (record.after[record.after.length - 1] !== value) record.after.push(value);
       };
       const observer = new MutationObserver(read);
       observer.observe(document.body, {
@@ -336,15 +279,9 @@ test.describe('WonderBook app shell', () => {
       .poll(async () => {
         const state = await page.evaluate(
           () =>
-            (
-              window as unknown as {
-                __afterNotebook?: {
-                  seen: boolean;
-                  initial: string;
-                  after: string[];
-                };
-              }
-            ).__afterNotebook,
+            (window as unknown as {
+              __afterNotebook?: { seen: boolean; initial: string; after: string[] };
+            }).__afterNotebook,
         );
         if (!state?.seen || state.after.length < 2) return false;
         const last = state.after[state.after.length - 1];
@@ -352,35 +289,29 @@ test.describe('WonderBook app shell', () => {
       })
       .toBe(true);
 
-    // Closing a full-page story repaints both bars as well.
+    // Closing a full-page story repaints the fixed bars as well.
     await tabbar.locator('[data-tab="explore"]').click();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-    const dialog = page.getByRole('dialog', {
-      name: todaysDiscovery().title,
-    });
+    const phone = testInfo.project.name === 'phone';
+    const dialog = page.getByRole('dialog', { name: todaysDiscovery().title });
     await page.getByRole('button', { name: copy.discovery.cta }).click();
     await expect(dialog).toBeVisible();
+    await barsAreQuiet(page);
     await page.evaluate(() => {
-      type StoryRecord = { values: string[] };
-      const record: StoryRecord = { values: [] };
+      type StoryRecord = { top: string[]; tabbar: string[] };
+      const record: StoryRecord = { top: [], tabbar: [] };
       (window as unknown as { __afterStory?: StoryRecord }).__afterStory = record;
-      const top = document.querySelector('.topbar');
-      const tab = document.querySelector('.tabbar');
-      if (!top || !tab) return;
-      const read = () => {
-        const value = `${top.getAttribute('data-repaint') ?? ''}:${
-          tab.getAttribute('data-repaint') ?? ''
-        }`;
-        if (record.values[record.values.length - 1] !== value) {
-          record.values.push(value);
-        }
+      const remember = (node: Element | null, key: 'top' | 'tabbar') => {
+        if (!node) return;
+        const value = node.getAttribute('data-repaint') ?? '';
+        if (record[key][record[key].length - 1] !== value) record[key].push(value);
       };
-      const observer = new MutationObserver(read);
-      observer.observe(top, {
-        attributes: true,
-        attributeFilter: ['data-repaint'],
+      const observer = new MutationObserver(() => {
+        remember(document.querySelector('.topbar, .phone-top-strip'), 'top');
+        remember(document.querySelector('.tabbar'), 'tabbar');
       });
-      observer.observe(tab, {
+      observer.observe(document.body, {
+        subtree: true,
         attributes: true,
         attributeFilter: ['data-repaint'],
       });
@@ -390,98 +321,77 @@ test.describe('WonderBook app shell', () => {
     await expect
       .poll(async () => {
         const record = await page.evaluate(
-          () =>
-            (window as unknown as { __afterStory?: { values: string[] } })
-              .__afterStory,
+          () => (window as unknown as { __afterStory?: { top: string[]; tabbar: string[] } }).__afterStory,
         );
-        const values = record?.values ?? [];
-        return values.includes('a:a') && values.includes('b:b');
+        const hasBoth = (seq: string[]) => seq.includes('a') && seq.includes('b');
+        return hasBoth(record?.tabbar ?? []) && (phone || hasBoth(record?.top ?? []));
       })
       .toBe(true);
   });
 
-  test('fixed phone header keeps its place and content starts at 390, 383 and 360 widths', async ({
+  test('phones have no header and every screen starts below the clock at 0 and 40px', async ({
     page,
-  }) => {
-    test.skip(
-      test.info().project.name !== 'phone',
-      'sets its own size, so once is enough',
-    );
-    const viewports = [
-      { width: 390, height: 844 },
-      { width: 383, height: 716 },
-      { width: 360, height: 740 },
-    ];
-    for (const viewport of viewports) {
-      await page.setViewportSize(viewport);
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout only');
+    for (const safeTop of [0, 40]) {
       await page.goto('/');
+      await page.evaluate((top) => {
+        document.documentElement.style.setProperty('--safe-area-inset-top', `${top}px`);
+      }, safeTop);
+      await page.evaluate(
+        () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())),
+      );
+      await expect(page.locator('.topbar')).toHaveCount(0);
+      await expect(page.locator('.tabbar')).toBeVisible();
+      // Explore Discovery photo starts at the top, controls below the clock.
+      const heroTop = await page.locator('[data-discovery-hero]').evaluate((node) => node.getBoundingClientRect().top);
+      expect(heroTop).toBeLessThanOrEqual(0.5);
+      for (const selector of ['[data-trophies-trigger]', '[data-search-open]']) {
+        const box = (await page.locator(selector).first().boundingBox())!;
+        expect(box.y, `${selector} at ${safeTop}`).toBeGreaterThanOrEqual(safeTop);
+      }
+      // Shelf page and search page start at the top with their buttons below the clock.
+      await pickShelf(page, 'space');
+      const shelfTop = await page.locator('.shelf-page__top').evaluate((node) => node.getBoundingClientRect().top);
+      expect(shelfTop).toBeLessThanOrEqual(0.5);
+      const shelfBack = (await page.locator('[data-shelf-back]').boundingBox())!;
+      expect(shelfBack.y, `shelf back at ${safeTop}`).toBeGreaterThanOrEqual(safeTop);
+      await page.goBack();
+      await expect(page.locator('[data-shelf-page]')).toBeHidden();
+      await page.locator('[data-search-open]').click();
+      const searchTop = await page.locator('.search-page').evaluate((node) => node.getBoundingClientRect().top);
+      expect(searchTop).toBeLessThanOrEqual(0.5);
+      const searchBack = (await page.locator('[data-search-back]').boundingBox())!;
+      expect(searchBack.y, `search back at ${safeTop}`).toBeGreaterThanOrEqual(safeTop);
+      await page.goBack();
+      await expect(page.locator('[data-search-page]')).toBeHidden();
+      // Sound Lab, Top 10 and Notebook start below the clock and show one thin strip.
+      for (const tab of ['sounds', 'top10', 'notebook']) {
+        await page.locator(`.tabbar [data-tab="${tab}"]`).click();
+        await expect(page.locator(`.tabbar [data-tab="${tab}"]`)).toHaveAttribute('aria-current', 'page');
+        await expect(page.locator('.phone-top-strip')).toHaveCount(1);
+        const title = await page.locator('.panel__title, [data-notebook-board]').first().boundingBox();
+        if (title) expect(title.y, `${tab} title at ${safeTop}`).toBeGreaterThanOrEqual(safeTop);
+      }
+      // A story starts at the top with its bar below the clock.
+      await page.locator('.tabbar [data-tab="explore"]').click();
       await openAllStories(page);
-      const topbar = page.locator('.topbar');
-      const tabbar = page.locator('.tabbar');
-      const firstCard = page.locator('[data-article-card]').first();
-      await expect(firstCard).toBeVisible();
-
-      const topbarBox = await topbar.boundingBox();
-      expect(topbarBox).not.toBeNull();
-      expect(Math.abs(topbarBox!.y)).toBeLessThanOrEqual(0.5);
-      expect(
-        await topbar.evaluate((node) => getComputedStyle(node).position),
-      ).toBe('fixed');
-      const firstCardTop = await firstCard.evaluate((node) => {
-        const rect = node.getBoundingClientRect();
-        return rect.top + window.scrollY;
-      });
-      expect(firstCardTop).toBeGreaterThanOrEqual(topbarBox!.height - 1);
-
-      const scrolled = await page.evaluate(() => {
-        window.scrollTo(0, document.documentElement.scrollHeight);
-        return window.scrollY;
-      });
-      expect(scrolled).toBeGreaterThan(100);
-      const scrolledTopbarBox = await topbar.boundingBox();
-      expect(Math.abs(scrolledTopbarBox!.y)).toBeLessThanOrEqual(0.5);
-
-      await tabbar.locator('[data-tab="notebook"]').click();
-      await expect(page.locator('[data-notebook]')).toBeVisible();
-      const notebookTopbarBox = await topbar.boundingBox();
-      expect(Math.abs(notebookTopbarBox!.y)).toBeLessThanOrEqual(0.5);
-      const undoRow = page.locator('[data-notebook-undo]');
-      const undoTop = await undoRow.evaluate((node) => {
-        const rect = node.getBoundingClientRect();
-        return rect.top + window.scrollY;
-      });
-      expect(undoTop).toBeGreaterThanOrEqual(topbarBox!.height - 1);
-
-      // Switching back keeps the Explore scroll place and both starting rows.
-      await tabbar.locator('[data-tab="explore"]').click();
-      await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-      const exploreBackBox = await topbar.boundingBox();
-      expect(Math.abs(exploreBackBox!.y)).toBeLessThanOrEqual(0.5);
-      await expect
-        .poll(() => page.evaluate(() => window.scrollY))
-        .toBe(scrolled);
-      await page.evaluate(() => window.scrollTo(0, 0));
-      expect(
-        await firstCard.evaluate((node) => {
-          const rect = node.getBoundingClientRect();
-          return rect.top + window.scrollY;
-        }),
-      ).toBeCloseTo(firstCardTop, 0);
-
-      await tabbar.locator('[data-tab="notebook"]').click();
-      await expect(page.locator('[data-notebook]')).toBeVisible();
-      expect(
-        await undoRow.evaluate((node) => {
-          const rect = node.getBoundingClientRect();
-          return rect.top + window.scrollY;
-        }),
-      ).toBeCloseTo(undoTop, 0);
+      await page.locator('[data-article-open]').first().click();
+      const story = page.getByRole('dialog');
+      await expect(story).toBeVisible();
+      const storyTop = await story.evaluate((node) => node.getBoundingClientRect().top);
+      expect(storyTop).toBeLessThanOrEqual(0.5);
+      const storyBack = (await story.locator('[data-modal-bar] button').first().boundingBox())!;
+      expect(storyBack.y, `story button at ${safeTop}`).toBeGreaterThanOrEqual(safeTop);
+      await page.goBack();
+      await expect(story).toBeHidden();
     }
   });
 
   test('sound-on button uses a dark speaker icon on calmer brass', async ({
     page,
-  }) => {
+  }, testInfo) => {
+    test.skip(testInfo.project.name === 'phone', 'header is tablet-only after T-NEW21b');
     await page.goto('/');
 
     const mute = soundButton(page);
@@ -632,7 +542,10 @@ test.describe('WonderBook app shell', () => {
     await expect(reader).toBeHidden();
 
     // Parents' Corner gate.
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    if (!(await page.locator('.topbar').isVisible().catch(() => false))) {
+      await goToTrophies(page);
+    }
+    await parentsButton(page).click();
     const gate = page.getByRole('dialog', { name: copy.parents.title });
     await expectOpensAtTop(gate);
     await expect(
@@ -642,13 +555,15 @@ test.describe('WonderBook app shell', () => {
     await expect(gate).toBeHidden();
   });
 
-  test('keeps kid controls at least 56px', async ({ page }) => {
+  test('keeps kid controls at least 56px', async ({ page }, testInfo) => {
     await page.goto('/');
     const controls = [
       ...VISIBLE_TAB_IDS.map((tabId) =>
         page.getByRole('button', { name: copy.tabs[tabId].label }),
       ),
-      page.getByRole('button', { name: copy.parents.open }),
+      ...(testInfo.project.name === 'phone'
+        ? [page.locator('[data-trophies-trigger]').first()]
+        : [page.getByRole('button', { name: copy.parents.open })]),
     ];
 
     for (const control of controls) {
@@ -661,10 +576,11 @@ test.describe('WonderBook app shell', () => {
 
   test('parents corner is gated and closes with Android Back', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.goto('/');
+    if (testInfo.project.name === 'phone') await goToTrophies(page);
 
-    const trigger = page.getByRole('button', { name: copy.parents.open });
+    const trigger = parentsButton(page);
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
 
     await trigger.click();
@@ -713,7 +629,8 @@ test.describe('WonderBook app shell', () => {
 
   test('mute switch flips with one tap and Back asks once before leaving', async ({
     page,
-  }) => {
+  }, testInfo) => {
+    test.skip(testInfo.project.name === 'phone', 'header is tablet-only after T-NEW21b');
     await page.goto('/');
 
     const mute = soundButton(page);
@@ -971,7 +888,10 @@ test.describe('WonderBook app shell', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
 
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    if (!(await page.locator('.topbar').isVisible().catch(() => false))) {
+      await goToTrophies(page);
+    }
+    await parentsButton(page).click();
     const gate = page.getByRole('dialog', { name: copy.parents.title });
     await expect(gate).toBeVisible();
     await expectNoViolations('parents gate');

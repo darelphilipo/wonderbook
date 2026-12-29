@@ -60,6 +60,7 @@ import { lazyPart } from '../platform/lazyPart';
 import type { ReaderPicture } from '../content/readers';
 import type { ReadingLevel } from '../storage/preferences';
 import { TrophiesButton } from './TrophiesButton';
+import { refreshStatusBar } from '../platform/systemBars';
 
 const LazyOrrery = lazyPart(() =>
   import('./Orrery').then((module) => ({ default: module.Orrery })),
@@ -153,6 +154,10 @@ export function ExploreShelf({
   } | null>(null);
   const [orreryOpen, setOrreryOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  // T-NEW21b: the phone clock icons follow the color at the top of the page.
+  useEffect(() => {
+    refreshStatusBar();
+  }, [view, category, favoritesOnly]);
   useEffect(() => {
     rememberExploreFilters({
       view,

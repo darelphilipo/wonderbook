@@ -228,10 +228,10 @@ test.describe('WonderBook explore feature', () => {
     await expect(trigger).toHaveAttribute('data-level', '1');
   });
 
-  test('WonderBook name stays whole in the header at 360px with every text size (T-POLISH25)', async ({
+  test('phones hide the header and keep Explore controls whole at 360 with every text size (T-NEW21b)', async ({
     page,
   }, testInfo) => {
-    test.skip(testInfo.project.name !== 'phone', 'phone header width only');
+    test.skip(testInfo.project.name !== 'phone', 'phone width only');
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/');
     for (const textSize of ['regular', 'large', 'xlarge'] as const) {
@@ -251,27 +251,22 @@ test.describe('WonderBook explore feature', () => {
         'data-text-size',
         textSize,
       );
-      const name = page.locator('.wordmark__name');
-      await expect(name).toHaveText(copy.app.name);
-      const measured = await name.evaluate((node) => {
-        const style = getComputedStyle(node);
-        const box = node.getBoundingClientRect();
-        const actions = document
-          .querySelector('.topbar__actions')!
-          .getBoundingClientRect();
+      await expect(page.locator('.topbar')).toHaveCount(0);
+      const measured = await page.evaluate(() => {
+        const search = document.querySelector('[data-search-open]')!.getBoundingClientRect();
+        const trigger = document.querySelector('[data-trophies-trigger]')!.getBoundingClientRect();
         return {
-          fontSize: style.fontSize,
-          scrollWidth: node.scrollWidth,
-          clientWidth: node.clientWidth,
-          gap: actions.left - box.right,
+          searchRight: search.right,
+          searchLeft: search.left,
+          triggerLeft: trigger.left,
+          triggerRight: trigger.right,
         };
       });
-      // Below 390px the app name keeps its Regular 19px logo size.
-      expect(measured.fontSize).toBe('19px');
-      expect(measured.scrollWidth).toBeLessThanOrEqual(
-        measured.clientWidth + 1,
-      );
-      expect(measured.gap).toBeGreaterThanOrEqual(5.5);
+      expect(measured.searchRight).toBeGreaterThanOrEqual(measured.searchLeft);
+      expect(measured.searchRight).toBeLessThanOrEqual(360);
+      expect(measured.triggerLeft).toBeGreaterThanOrEqual(0);
+      expect(measured.triggerRight).toBeLessThanOrEqual(360);
+      expect(measured.searchLeft).toBeGreaterThanOrEqual(measured.triggerRight);
     }
   });
 

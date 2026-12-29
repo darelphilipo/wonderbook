@@ -49,18 +49,55 @@ function readColor(value: string): number[] | null {
   return parts.slice(0, 3).map((part) => part * scale);
 }
 
-function statusBarStyle(): SystemBarsStyle {
-  const panel = coveringPanel;
-  if (!isPageUnderBars() || !panel?.isConnected) return SystemBarsStyle.Dark;
-  const bar = panel.querySelector<HTMLElement>('[data-modal-bar]');
-  const color =
-    (bar && readColor(getComputedStyle(bar).backgroundColor)) ??
-    readColor(getComputedStyle(panel).backgroundColor);
-  if (!color) return SystemBarsStyle.Dark;
+function toneFor(color: number[]): SystemBarsStyle {
   const [red, green, blue] = color;
   return 0.299 * red + 0.587 * green + 0.114 * blue > 140
     ? SystemBarsStyle.Light
     : SystemBarsStyle.Dark;
+}
+
+/** The dark header is still on top on tablets (until T-NEW21c). */
+function headerOnTop(): boolean {
+  const header = document.querySelector<HTMLElement>('.topbar');
+  if (header) return getComputedStyle(header).display !== 'none';
+  return window.matchMedia('(min-width: 900px)').matches;
+}
+
+/** Color of the first solid background under the clock on phones. */
+function topBackgroundColor(): number[] | null {
+  // Before React paints there is no page to read; the boot default is dark.
+  if (
+    !document.querySelector(
+      '.discovery-hero, .shelf-page__top, .search-page, .panel, [data-notebook], [data-modal-variant]',
+    )
+  ) {
+    return null;
+  }
+  let node: Element | null = document.elementFromPoint(
+    Math.round(window.innerWidth / 2),
+    1,
+  );
+  while (node) {
+    const color = readColor(getComputedStyle(node).backgroundColor);
+    if (color) return color;
+    node = node.parentElement;
+  }
+  return readColor(getComputedStyle(document.body).backgroundColor);
+}
+
+function statusBarStyle(): SystemBarsStyle {
+  if (!isPageUnderBars()) return SystemBarsStyle.Dark;
+  const panel = coveringPanel;
+  if (panel?.isConnected) {
+    const bar = panel.querySelector<HTMLElement>('[data-modal-bar]');
+    const color =
+      (bar && readColor(getComputedStyle(bar).backgroundColor)) ??
+      readColor(getComputedStyle(panel).backgroundColor);
+    if (color) return toneFor(color);
+  }
+  if (headerOnTop()) return SystemBarsStyle.Dark;
+  const top = topBackgroundColor();
+  return top ? toneFor(top) : SystemBarsStyle.Dark;
 }
 
 function isSystemBarsAvailable(): boolean {
@@ -131,12 +168,17 @@ export async function matchSystemBars(theme: ThemeId): Promise<void> {
   await applySystemBars(theme);
 }
 
-/** Tell the clock icons which full-screen page is on top. Safe no-op on web. */
-export function setCoveringPanel(panel: HTMLElement | null): void {
-  coveringPanel = panel;
+/** Ask the clock icons to follow the color now at the top of the page. */
+export function refreshStatusBar(): void {
   if (!isSystemBarsAvailable()) return;
   const next = statusBarStyle();
   if (next === statusStyle) return;
   statusStyle = next;
   void setBar(SystemBarType.StatusBar, next);
+}
+
+/** Tell the clock icons which full-screen page is on top. Safe no-op on web. */
+export function setCoveringPanel(panel: HTMLElement | null): void {
+  coveringPanel = panel;
+  refreshStatusBar();
 }

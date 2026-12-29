@@ -182,7 +182,9 @@ export function Modal({
       openModalStack.push({
         id: modalId,
         isPage,
-        coversHeader: variant === 'fullscreen',
+        coversHeader:
+          variant === 'fullscreen' ||
+          (variant === 'page' && window.matchMedia('(max-width: 899px)').matches),
         overlay,
         panel,
       });
@@ -264,7 +266,9 @@ export function Modal({
   // sum is right, so the clock icons must hear about the change.
   useEffect(() => {
     const open = openModalStack.find((modal) => modal.id === modalIdRef.current);
-    const coversHeader = variant === 'fullscreen';
+    const coversHeader =
+      variant === 'fullscreen' ||
+      (variant === 'page' && window.matchMedia('(max-width: 899px)').matches);
     if (!open || open.coversHeader === coversHeader) return;
     open.coversHeader = coversHeader;
     notifyOverlayChange();

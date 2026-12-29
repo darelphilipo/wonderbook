@@ -57,10 +57,12 @@ test.describe('Fixed bars stay painted', () => {
     const scrollPage = () =>
       page.evaluate(() => window.scrollBy(0, window.scrollY > 0 ? -60 : 60));
 
+    const phone = testInfo.project.name === 'phone';
+    const topBar = phone ? '.phone-top-strip' : '.topbar';
     // The Sound Lab list arrives late and makes the page longer.
     await page.locator('.tabbar [data-tab="sounds"]').click();
     await expect(page.locator('[data-sound-lab]')).toBeVisible();
-    await redrawsDuring(page, '.topbar', async () => release());
+    await redrawsDuring(page, topBar, async () => release());
 
     for (const tab of ['sounds', 'top10', 'notebook', 'explore']) {
       await page.locator(`.tabbar [data-tab="${tab}"]`).click();
@@ -73,7 +75,10 @@ test.describe('Fixed bars stay painted', () => {
         () => document.documentElement.scrollHeight > window.innerHeight + 60,
       );
       if (!canScroll) continue;
-      await redrawsDuring(page, '.topbar', scrollPage);
+      // T-NEW21b: Explore has no top bar on phones (the photo owns the top).
+      if (!phone || tab !== 'explore') {
+        await redrawsDuring(page, topBar, scrollPage);
+      }
       await redrawsDuring(page, '.tabbar', scrollPage);
     }
 
@@ -81,7 +86,6 @@ test.describe('Fixed bars stay painted', () => {
     // bar redraw too.
     await page.getByRole('button', { name: copy.discovery.cta }).click();
     await expect(page.locator('[data-modal-body]')).toBeVisible();
-    const phone = testInfo.project.name === 'phone';
     const storyPane = phone ? '[data-modal-body]' : '.reader__sheet';
     const scrollStory = () =>
       page.locator(storyPane).evaluate((pane) => {

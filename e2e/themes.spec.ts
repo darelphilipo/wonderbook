@@ -1618,7 +1618,7 @@ test.describe('WonderBook themes (T10b)', () => {
 
   test('Android clock icons stay readable on full pages in both looks', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await seedSafeTop(page, 36);
     await recordBarStyles(page);
     const expectIcons = (style: 'LIGHT' | 'DARK') =>
@@ -1647,6 +1647,13 @@ test.describe('WonderBook themes (T10b)', () => {
     await page.goBack();
     await expect(parents).toBeHidden();
     await expectIcons('DARK');
+    if (testInfo.project.name === 'phone') {
+      // T-NEW21b: on phones the lock lives in My Trophies, so close it first.
+      await expect(trophies).toBeVisible();
+      await page.goBack();
+      await expect(trophies).toBeHidden();
+      await expectIcons('DARK');
+    }
 
     // A story keeps the header, and the photo viewer is dark.
     await openAllStories(page);

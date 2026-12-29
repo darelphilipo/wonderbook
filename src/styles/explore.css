@@ -87,6 +87,24 @@
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
 }
 
+/* T-NEW21b: on phones the photo starts under the clock, with a soft dark
+   fade behind the white clock icons. */
+@media (max-width: 899px) {
+  .discovery-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: calc(104px + var(--wb-safe-top));
+    background: linear-gradient(
+      to bottom,
+      rgba(8, 16, 36, 0.55),
+      rgba(8, 16, 36, 0)
+    );
+    pointer-events: none;
+  }
+}
+
 .discovery-hero {
   position: relative;
   display: flex;
@@ -135,14 +153,14 @@
 
 .trophies-trigger.discovery-hero__trophies {
   position: absolute;
-  top: 12px;
+  top: calc(12px + var(--wb-safe-top));
   left: calc(20px + var(--wb-safe-left));
   z-index: 3;
 }
 
 .discovery-hero__search {
   position: absolute;
-  top: 16px;
+  top: calc(16px + var(--wb-safe-top));
   right: calc(20px + var(--wb-safe-right));
   z-index: 3;
   display: inline-flex;
@@ -184,7 +202,8 @@
   align-items: flex-start;
   gap: 12px;
   width: 100%;
-  padding: 96px calc(20px + var(--wb-safe-right)) 52px
+  padding: calc(96px + var(--wb-safe-top))
+    calc(20px + var(--wb-safe-right)) 52px
     calc(20px + var(--wb-safe-left));
   pointer-events: none;
 }

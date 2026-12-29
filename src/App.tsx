@@ -70,7 +70,8 @@ import {
   markLevelCelebrated,
 } from './storage/levels';
 import { applyTheme, type ThemeId } from './content/themes';
-import { matchSystemBars } from './platform/systemBars';
+import { matchSystemBars, refreshStatusBar } from './platform/systemBars';
+import { PhoneTopStrip } from './components/PhoneTopStrip';
 import {
   DEFAULT_PREFERENCES,
   applyTextSize,
@@ -589,6 +590,11 @@ export default function App() {
     void matchSystemBars(preferences.theme);
   }, [preferences.theme]);
 
+  // T-NEW21b: phones pick the clock icon color from what is at the top now.
+  useEffect(() => {
+    refreshStatusBar();
+  }, [activeTab, isPhone]);
+
   const changeTheme = useCallback(
     (theme: ThemeId) => {
       if (theme === preferences.theme) return;
@@ -629,14 +635,17 @@ export default function App() {
         {copy.app.skipToContent}
       </a>
 
-      <AppHeader
-        soundMuted={soundMuted}
-        profiles={readerList.profiles}
-        activeReaderId={readerList.active}
-        onOpenReaders={openReaders}
-        onToggleSound={toggleSound}
-        onOpenParents={openParents}
-      />
+      {!isPhone && (
+        <AppHeader
+          soundMuted={soundMuted}
+          profiles={readerList.profiles}
+          activeReaderId={readerList.active}
+          onOpenReaders={openReaders}
+          onToggleSound={toggleSound}
+          onOpenParents={openParents}
+        />
+      )}
+      {isPhone && tabId !== 'explore' && <PhoneTopStrip />}
 
       <main
         id="main"
