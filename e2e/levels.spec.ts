@@ -664,10 +664,9 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await expect(reopened.locator('[data-level-next]')).toHaveText(
       '2 more stories to Level 3',
     );
-    await expect(reopened.locator('[data-ring-photo]')).toHaveAttribute(
-      'data-ring-done',
-      '0.2',
-    );
+    await expect(
+      reopened.locator('[data-level-card] [data-ring-photo]'),
+    ).toHaveAttribute('data-ring-done', '0.2');
 
     await page.goBack();
     await expect(reopened).toBeHidden();
@@ -686,10 +685,9 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await expect(before.locator('[data-level-next]')).toHaveText(
       '2 more stories to Level 3',
     );
-    await expect(before.locator('[data-ring-photo]')).toHaveAttribute(
-      'data-ring-done',
-      '0.2',
-    );
+    await expect(
+      before.locator('[data-level-card] [data-ring-photo]'),
+    ).toHaveAttribute('data-ring-done', '0.2');
     await page.goBack();
     await expect(before).toBeHidden();
 
@@ -711,11 +709,12 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     );
     const fill = after.locator('[data-level-bar]');
     await expect(fill).toHaveAttribute('data-animate', 'true');
-    await expect(after.locator('[data-ring-photo]')).toHaveAttribute(
-      'data-ring-done',
-      '0.6',
-    );
-    const animation = await after.locator('.ring-photo__done').evaluate((node) => {
+    await expect(
+      after.locator('[data-level-card] [data-ring-photo]'),
+    ).toHaveAttribute('data-ring-done', '0.6');
+    const animation = await after
+      .locator('[data-level-card] .ring-photo__done')
+      .evaluate((node) => {
       const style = window.getComputedStyle(node);
       return { name: style.animationName, duration: style.animationDuration };
     });
@@ -741,11 +740,12 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await expect(dialog).toBeVisible();
     const fill = dialog.locator('[data-level-bar]');
     await expect(fill).toHaveAttribute('data-animate', 'false');
-    await expect(dialog.locator('[data-ring-photo]')).toHaveAttribute(
-      'data-ring-done',
-      '0.67',
-    );
-    const motion = await dialog.locator('.ring-photo__done').evaluate((node) => {
+    await expect(
+      dialog.locator('[data-level-card] [data-ring-photo]'),
+    ).toHaveAttribute('data-ring-done', '0.67');
+    const motion = await dialog
+      .locator('[data-level-card] .ring-photo__done')
+      .evaluate((node) => {
       const style = window.getComputedStyle(node);
       return {
         name: style.animationName,

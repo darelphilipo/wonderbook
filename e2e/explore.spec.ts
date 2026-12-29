@@ -16,6 +16,7 @@ import {
   copy,
   injectStories,
   normalizeCssColor,
+  closeLevelPage,
   reloadSettled,
   seedKidMode,
   seedSeenBadges,
@@ -1013,6 +1014,7 @@ test.describe('WonderBook explore feature', () => {
       window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
     }, readIds);
     await reloadSettled(page);
+    await closeLevelPage(page);
     await expect(home.locator('[data-article-card]')).toHaveCount(0);
     await expect(home.locator('[data-shelf-results]')).toHaveCount(0);
     await expect(home.locator('[data-show-more]')).toHaveCount(0);

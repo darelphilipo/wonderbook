@@ -2300,6 +2300,10 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await quiz.locator('[data-quiz-read-it]').click();
     await page.goBack();
     await expect(page.locator('[data-quiz-page]')).toBeHidden();
+    const levelUp = page.locator('[data-level-celebration]');
+    await expect(levelUp).toBeVisible();
+    await levelUp.locator('[data-badge-dismiss]').click();
+    await expect(levelUp).toBeHidden();
     await expect(reader).toBeVisible();
     const readIt = reader.locator('[data-reader-read-it]');
     await expect(readIt).toHaveAttribute('data-story-read', 'true');
