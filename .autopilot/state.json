@@ -5,11 +5,6 @@
   "last_run_at": "2026-12-29T08:22:06.324Z",
   "last_outcome": "main",
   "consecutive_failures": 0,
-  "commits_since_regression": 9,
-  "regression_fix_attempts": 2,
-  "regression_strikes": {
-    "shelf-page.spec.ts :: chips, cards, trail cards and reader badges keep their shelf colors": 1,
-    "story.spec.ts :: reader uses the grown-up level, grows type, then Back closes": 1,
-    "tablet-turn.spec.ts :: the opened photo fits above its caption on short tablet screens": 1
-  }
+  "commits_since_regression": 0,
+  "regression_fix_attempts": 0
 }
