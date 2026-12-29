@@ -1,4 +1,4 @@
-/* ---------- Days Old mini-activity (T17) ---------- */
+/* ---------- Days Old mini-activity (T17, flat look T-NEW19b) ---------- */
 
 .days-old {
   display: flex;
@@ -41,10 +41,10 @@
   align-items: center;
   gap: 6px;
   padding: 10px 6px 12px;
-  border: 2px solid var(--border-card);
+  border: 0;
   border-radius: var(--radius-lg);
-  background: var(--surface-raised);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
+  background: var(--bg-canvas);
+  box-shadow: none;
 }
 
 .days-old__unit-label {
@@ -61,10 +61,19 @@
   min-width: var(--tap);
   min-height: var(--tap);
   padding: 0;
+  border: 0;
   border-radius: 50%;
+  background: var(--surface-card);
+  box-shadow: none;
   touch-action: none;
   user-select: none;
   -webkit-touch-callout: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .days-old__step.wb-btn--ghost:hover {
+    background: var(--surface-card);
+  }
 }
 
 .days-old__step svg {
@@ -84,6 +93,7 @@
   place-items: center;
   min-height: 2.1rem;
   color: var(--ink-primary);
+  font-family: var(--font-head);
   font-size: var(--text-base);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -98,24 +108,21 @@
   gap: 4px;
   margin-top: 4px;
   padding: 16px 14px;
-  border: 2px solid var(--border-card);
+  border: 0;
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255, 199, 46, 0.18), transparent 62%),
-    var(--surface-card);
-  box-shadow:
-    0 var(--edge) 0 var(--lip-card),
-    var(--shadow-card);
+  background: var(--bg-canvas);
+  box-shadow: none;
   text-align: center;
 }
 
 .days-old__days {
   color: var(--brand-ink);
+  font-family: var(--font-head);
   font-size: var(--text-lg);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .days-old__next {
@@ -127,8 +134,7 @@
 .days-old__fact {
   padding: 12px 14px 14px;
   border: 0;
-  border-left: 3px solid var(--accent-brass);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--surface-sunk);
 }
 
@@ -149,7 +155,7 @@
 
 .days-old__future {
   padding: 14px;
-  border: 2px dashed var(--border-card);
+  border: 0;
   border-radius: var(--radius-md);
   background: var(--surface-sunk);
   color: var(--ink-secondary);

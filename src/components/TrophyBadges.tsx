@@ -200,7 +200,7 @@ export function TrophyBadges({
                 data-trophy-medallion={badge.id}
                 aria-hidden="true"
               >
-                <Icon weight="duotone" focusable="false" />
+                <Icon weight="fill" focusable="false" />
               </span>
               <h4 className="trophies__badge-title">{badge.title}</h4>
               {badge.earned ? (

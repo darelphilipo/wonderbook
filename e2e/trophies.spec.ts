@@ -1,7 +1,11 @@
 /* My Trophies. */
 import { expect, test, type Page } from '@playwright/test';
 import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
-import { BADGES_KEY, SHELF_BADGE_GOAL } from '../src/content/progress';
+import {
+  BADGE_IDS,
+  BADGES_KEY,
+  SHELF_BADGE_GOAL,
+} from '../src/content/progress';
 import { SHELVES } from '../src/content/shelves';
 import {
   FULL_STORIES,
@@ -172,9 +176,9 @@ test.describe('My Trophies (T-PROG2)', () => {
       /^\d+ of \d+$/,
     );
 
-    // Phone stacks the numbers and shelves above a 2-across badge grid.
+    // Phone stacks the numbers and shelves above a 3-across badge grid.
     // Tablet puts the numbers and shelf bars in one full-width row above a
-    // 4-across badge grid, so no empty column sits beside the badges.
+    // 5-across badge grid, so no empty column sits beside the badges.
     const statsBox = (await dialog.locator('.trophies__stats').boundingBox())!;
     const gridBox = (await dialog.locator('.trophies__grid').boundingBox())!;
     const gridColumns = await dialog
@@ -184,9 +188,9 @@ test.describe('My Trophies (T-PROG2)', () => {
       );
     expect(gridBox.y).toBeGreaterThanOrEqual(statsBox.y + statsBox.height - 1);
     if (testInfo.project.name === 'phone') {
-      expect(gridColumns).toBe(2);
+      expect(gridColumns).toBe(3);
     } else {
-      expect(gridColumns).toBe(4);
+      expect(gridColumns).toBe(5);
       const shelfListBox = (await dialog
         .locator('.trophies__shelf-list')
         .boundingBox())!;
@@ -277,7 +281,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     // T-KID2: a lone last badge keeps the normal width and centers in its row.
     await expectBalancedLastRow(
       dialog.locator('.trophies__grid'),
-      testInfo.project.name === 'phone' ? 2 : 4,
+      testInfo.project.name === 'phone' ? 3 : 5,
     );
 
     await page.goBack();
@@ -394,7 +398,7 @@ test.describe('My Trophies (T-PROG2)', () => {
       .evaluate(
         (node) => getComputedStyle(node).gridTemplateColumns.split(' ').length,
       );
-    expect(columns).toBe(testInfo.project.name === 'phone' ? 2 : 4);
+    expect(columns).toBe(testInfo.project.name === 'phone' ? 3 : 5);
 
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -984,6 +988,120 @@ test.describe('My Trophies (T-PROG2)', () => {
       () => document.documentElement.scrollWidth - window.innerWidth,
     );
     expect(overflow).toBeLessThanOrEqual(1);
+  });
+
+  test('badge names wrap only between words at 360x740 with Extra large text (T-NEW19b)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
+    await seedSeenBadges(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await goToTrophies(page);
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+
+    const columns = await dialog
+      .locator('.trophies__grid')
+      .evaluate(
+        (node) => getComputedStyle(node).gridTemplateColumns.split(' ').length,
+      );
+    expect(columns).toBe(2);
+
+    const longestTitle = Object.values(copy.progress.badges).sort(
+      (a, b) => b.title.length - a.title.length,
+    )[0].title;
+    await expect(
+      dialog.locator('.trophies__badge-title', { hasText: longestTitle }),
+    ).toBeVisible();
+
+    const titles = await dialog
+      .locator('.trophies__badge-title')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const style = getComputedStyle(node);
+          const box = node.getBoundingClientRect();
+          return {
+            text: (node.textContent ?? '').trim(),
+            wordBreak: style.wordBreak,
+            overflowWrap: style.overflowWrap,
+            hyphens: style.hyphens,
+            left: box.left,
+            right: box.right,
+            scrollWidth: node.scrollWidth,
+            clientWidth: node.clientWidth,
+          };
+        }),
+      );
+    for (const title of titles) {
+      expect(title.wordBreak, title.text).toBe('normal');
+      expect(title.overflowWrap, title.text).toBe('normal');
+      expect(title.hyphens, title.text).toBe('none');
+      expect(title.scrollWidth, title.text).toBeLessThanOrEqual(
+        title.clientWidth + 1,
+      );
+      expect(title.left, title.text).toBeGreaterThanOrEqual(-1);
+      expect(title.right, title.text).toBeLessThanOrEqual(361);
+    }
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+
+  test('a kid with every badge sees all earned and no next badge left (T-NEW19b)', async ({
+    page,
+  }, testInfo) => {
+    await seedKidMode(page);
+    await page.addInitScript((ids) => {
+      const earned = Object.fromEntries(
+        ids.map((id) => [id, '2026-12-20']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({ version: 1, earned, celebrated: ids }),
+      );
+    }, [...BADGE_IDS]);
+    await page.goto('/');
+
+    await goToTrophies(page);
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    const badges = dialog.locator('[data-trophy-badge]');
+    await expect(badges).toHaveCount(BADGE_IDS.length);
+    await expect(
+      dialog.locator('[data-trophy-badge][data-earned="true"]'),
+    ).toHaveCount(BADGE_IDS.length);
+    await expect(dialog.locator('[data-trophy-earned-count]')).toHaveText(
+      `${BADGE_IDS.length} of ${BADGE_IDS.length}`,
+    );
+    await expect(dialog.locator('[data-trophy-next]')).toHaveCount(0);
+    await expect(dialog.locator('[data-trophy-open]')).toHaveCount(0);
+    await expect(dialog.locator('[data-trophy-arrow]')).toHaveCount(0);
+    await expectBalancedLastRow(
+      dialog.locator('.trophies__grid'),
+      testInfo.project.name === 'phone' ? 3 : 5,
+    );
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
   });
 
   test('every stamp opens its story, earned or not, and closes My Trophies', async ({
