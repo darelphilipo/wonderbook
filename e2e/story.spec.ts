@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import sharp from 'sharp';
 import { relatedStories, todaysDiscovery } from '../src/content/explore';
 import { factsWithoutSizeRepeats } from '../src/content/articleText';
+import { shelfById } from '../src/content/shelves';
 import { loadStory, peekStory, preloadStory } from '../src/content/storyLoader';
 import blueWhaleStoryFile from '../public/packs/starter/stories/blue-whale.json' with { type: 'json' };
 import {
@@ -22,6 +23,7 @@ import {
   soundButton,
   parentsButton,
   searchBox,
+  searchFor,
 } from './helpers';
 
 /** Real-pixel contrast for one text element: hides text, samples its box. */
@@ -208,6 +210,7 @@ test.describe('WonderBook explore feature: story', () => {
         src: img.currentSrc,
         width: box.width,
         height: box.height,
+        x: box.x,
         center: box.x + box.width / 2,
         frameCenter: frame.x + frame.width / 2,
         frameWidth: frame.width,
@@ -219,18 +222,28 @@ test.describe('WonderBook explore feature: story', () => {
     });
     expect(heroInfo.loaded).toBe(true);
     expect(heroInfo.src).toContain('media/articles/blue-whale.webp');
-    expect(heroInfo.fitted).toBe('contain');
-    expect(
-      Math.abs(heroInfo.shownRatio - heroInfo.naturalRatio) /
-        heroInfo.naturalRatio,
-    ).toBeLessThanOrEqual(0.02);
-    expect(heroInfo.height).toBeLessThanOrEqual(
-      heroInfo.viewportHeight * 0.45 + 1,
-    );
-    expect(heroInfo.width).toBeLessThanOrEqual(sheetBox!.width - 2);
-    expect(heroInfo.width).toBeLessThanOrEqual(
-      heroInfo.viewportHeight * 0.45 * 1.5 + 2,
-    );
+    if (testInfo.project.name === 'phone') {
+      // T-NEW12a: the photo fills the phone width edge to edge, about 330px
+      // tall, cropped around its focus point.
+      expect(heroInfo.fitted).toBe('cover');
+      expect(Math.abs(heroInfo.x)).toBeLessThanOrEqual(1);
+      expect(heroInfo.width).toBeGreaterThanOrEqual(PHONE.width - 1);
+      expect(heroInfo.height).toBeGreaterThanOrEqual(300);
+      expect(heroInfo.height).toBeLessThanOrEqual(340);
+    } else {
+      expect(heroInfo.fitted).toBe('contain');
+      expect(
+        Math.abs(heroInfo.shownRatio - heroInfo.naturalRatio) /
+          heroInfo.naturalRatio,
+      ).toBeLessThanOrEqual(0.02);
+      expect(heroInfo.height).toBeLessThanOrEqual(
+        heroInfo.viewportHeight * 0.45 + 1,
+      );
+      expect(heroInfo.width).toBeLessThanOrEqual(sheetBox!.width - 2);
+      expect(heroInfo.width).toBeLessThanOrEqual(
+        heroInfo.viewportHeight * 0.45 * 1.5 + 2,
+      );
+    }
     expect(Math.abs(heroInfo.center - heroInfo.frameCenter)).toBeLessThanOrEqual(
       1,
     );
@@ -298,26 +311,37 @@ test.describe('WonderBook explore feature: story', () => {
       sizeToggleBox!.x + 1,
     );
 
-    // No tool row between the hook and the story: the text starts right after.
+    // No tool row between the hook and the story: on tablets the text starts
+    // right after, and on phones the white sheet rises 32px over the head.
     const hookBox = await dialog.locator('.reader__hook').boundingBox();
     const bodyBox = await dialog.locator('[data-reader-body]').boundingBox();
     expect(hookBox).not.toBeNull();
     expect(bodyBox).not.toBeNull();
-    expect(bodyBox!.y - (hookBox!.y + hookBox!.height)).toBeLessThan(24);
     expect(dialog.locator('.reader__tools')).toHaveCount(0);
+    if (testInfo.project.name === 'phone') {
+      const headBox = await dialog.locator('.reader__head').boundingBox();
+      const whiteSheetBox = await dialog.locator('.reader__sheet').boundingBox();
+      expect(headBox).not.toBeNull();
+      expect(whiteSheetBox).not.toBeNull();
+      expect(
+        Math.abs(whiteSheetBox!.y - (headBox!.y + headBox!.height - 32)),
+      ).toBeLessThanOrEqual(1.5);
+      expect(bodyBox!.y).toBeGreaterThan(hookBox!.y + hookBox!.height);
+    } else {
+      expect(bodyBox!.y - (hookBox!.y + hookBox!.height)).toBeLessThan(24);
+    }
 
-    // On a 390x844 phone the whole 3:2 photo is taller than the old strip, so
-    // the story title stays in the first half and the body in the first
-    // two-thirds of the page.
+    // On a 390x844 phone the title stays in the first screen and the story
+    // starts below the shelf-color title block on the white sheet.
     if (testInfo.project.name === 'phone') {
       const panelBox = await dialog.boundingBox();
       expect(panelBox).not.toBeNull();
-      expect(bodyBox!.y - panelBox!.y).toBeLessThan(panelBox!.height * 0.65);
       const titleBox = await dialog
         .locator('#article-reader-title')
         .boundingBox();
       expect(titleBox).not.toBeNull();
-      expect(titleBox!.y - panelBox!.y).toBeLessThan(panelBox!.height * 0.55);
+      expect(titleBox!.y - panelBox!.y).toBeLessThan(panelBox!.height * 0.65);
+      expect(bodyBox!.y).toBeLessThan(panelBox!.y + panelBox!.height);
     }
 
     // No per-story Explorer / Scholar row: the grown-up's level decides, so
@@ -2281,7 +2305,7 @@ test.describe('WonderBook explore feature: story', () => {
 
   test('reader title and hook step with the text size under a flat eyebrow', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.goto('/');
     await openAllStories(page);
 
@@ -2296,9 +2320,11 @@ test.describe('WonderBook explore feature: story', () => {
 
     const dialog = page.getByRole('dialog', { name: whale.title });
     await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-reader-body]')).toBeVisible();
+    const phone = testInfo.project.name === 'phone';
 
-    // The category label left the photo: it is a flat uppercase eyebrow
-    // between the hero plate and the title.
+    // The category label is a flat uppercase eyebrow on tablets. On phones it
+    // leaves the screen but stays in the tree for screen readers.
     const eyebrow = dialog.locator('[data-reader-eyebrow]');
     await expect(eyebrow).toHaveText(copy.explore.categories.animals);
     const eyebrowStyle = await eyebrow.evaluate((node) => {
@@ -2309,6 +2335,10 @@ test.describe('WonderBook explore feature: story', () => {
         radius: style.borderTopLeftRadius,
         borderWidth: style.borderTopWidth,
         color: style.color,
+        position: style.position,
+        clipPath: style.clipPath,
+        width: style.width,
+        height: style.height,
         surface: getComputedStyle(
           node.closest('[data-modal-body]') ?? document.body,
         ).backgroundColor,
@@ -2318,9 +2348,16 @@ test.describe('WonderBook explore feature: story', () => {
     expect(eyebrowStyle.background).toBe('rgba(0, 0, 0, 0)');
     expect(parseFloat(eyebrowStyle.radius)).toBe(0);
     expect(parseFloat(eyebrowStyle.borderWidth)).toBe(0);
-    expect(
-      contrastRatio(eyebrowStyle.color, eyebrowStyle.surface),
-    ).toBeGreaterThanOrEqual(4.5);
+    if (phone) {
+      expect(eyebrowStyle.position).toBe('absolute');
+      expect(eyebrowStyle.clipPath).toBe('inset(50%)');
+      expect(eyebrowStyle.width).toBe('1px');
+      expect(eyebrowStyle.height).toBe('1px');
+    } else {
+      expect(
+        contrastRatio(eyebrowStyle.color, eyebrowStyle.surface),
+      ).toBeGreaterThanOrEqual(4.5);
+    }
 
     const heroBox = await dialog
       .locator('[data-reader-photo="blue-whale"]')
@@ -2332,15 +2369,18 @@ test.describe('WonderBook explore feature: story', () => {
     expect(heroBox).not.toBeNull();
     expect(eyebrowBox).not.toBeNull();
     expect(titleBox).not.toBeNull();
-    expect(heroBox!.y + heroBox!.height).toBeLessThanOrEqual(
-      eyebrowBox!.y + 1,
-    );
-    expect(eyebrowBox!.y + eyebrowBox!.height).toBeLessThanOrEqual(
-      titleBox!.y + 1,
-    );
+    expect(heroBox!.y + heroBox!.height).toBeLessThanOrEqual(titleBox!.y + 1);
+    if (!phone) {
+      expect(heroBox!.y + heroBox!.height).toBeLessThanOrEqual(
+        eyebrowBox!.y + 1,
+      );
+      expect(eyebrowBox!.y + eyebrowBox!.height).toBeLessThanOrEqual(
+        titleBox!.y + 1,
+      );
+    }
 
     // Title, hook and body use the shared type scale: a 32px title, a 24px
-    // line box (1.15 ratio) and a bold 19px hook over the 19px Explorer body.
+    // line box (1.15 ratio) and a 19px hook over the 19px Explorer body.
     const metrics = () =>
       dialog.evaluate((node) => {
         const size = (selector: string) =>
@@ -2349,11 +2389,14 @@ test.describe('WonderBook explore feature: story', () => {
           );
         const title = node.querySelector('#article-reader-title')!;
         const titleSize = parseFloat(getComputedStyle(title).fontSize);
+        const hook = node.querySelector('.reader__hook')!;
         return {
           body: size('[data-reader-body]'),
           title: titleSize,
           titleLine: parseFloat(getComputedStyle(title).lineHeight),
+          titleColor: getComputedStyle(title).color,
           hook: size('.reader__hook'),
+          hookColor: getComputedStyle(hook).color,
         };
       });
 
@@ -2363,6 +2406,11 @@ test.describe('WonderBook explore feature: story', () => {
     expect(base.title / base.body).toBeCloseTo(32 / 19, 2);
     expect(base.titleLine / base.title).toBeCloseTo(1.15, 1);
     expect(base.hook).toBeCloseTo(19, 0);
+    if (phone) {
+      const white = await computedToken(page, '--ink-on-jewel');
+      expect(normalizeCssColor(base.titleColor)).toBe(normalizeCssColor(white));
+      expect(normalizeCssColor(base.hookColor)).toBe(normalizeCssColor(white));
+    }
 
     // A+ grows the whole hierarchy, so the page keeps the same rhythm.
     await dialog.locator('[data-reader-size-toggle]').click();
@@ -2383,6 +2431,272 @@ test.describe('WonderBook explore feature: story', () => {
     await page.goBack();
     await expect(dialog).toBeHidden();
   });
+
+  const storyTopSizes = [
+    { width: 390, height: 844, xlarge: false },
+    { width: 360, height: 740, xlarge: true },
+    { width: 750, height: 1130, xlarge: false },
+  ] as const;
+
+  for (const size of storyTopSizes) {
+    test(`T-NEW12a: story top at ${size.width}x${size.height}${size.xlarge ? ' with Extra large text' : ''}`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(
+        testInfo.project.name !== 'phone',
+        'Phone and upright tablet sizes only',
+      );
+      if (size.xlarge) {
+        await page.addInitScript(() => {
+          window.localStorage.setItem(
+            'wonderbook.preferences.v1',
+            JSON.stringify({
+              readingLevel: 'explorer',
+              textSize: 'xlarge',
+              setupComplete: true,
+            }),
+          );
+        });
+      }
+      await page.setViewportSize({ width: size.width, height: size.height });
+      // The suite defaults to reduced motion; the 390 test opts in to check
+      // the one quiet slide up, and the other sizes keep it off.
+      if (size.width === 390) {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+      }
+      await page.goto('/');
+      const longest = [...FULL_STORIES].sort(
+        (a, b) => b.title.length - a.title.length,
+      )[0];
+      const article = size.xlarge
+        ? longest
+        : FULL_STORIES.find((entry) => entry.id === 'blue-whale')!;
+      if (size.xlarge) {
+        await searchFor(page, 'Philippines');
+      } else {
+        await openAllStories(page);
+      }
+      await page.locator(`[data-article-open="${article.id}"]`).click();
+      const reader = page.getByRole('dialog', { name: article.title });
+      await expect(reader).toBeVisible();
+      await expect(reader.locator('[data-reader-body]')).toBeVisible();
+
+      // T-NEW12a: the photo runs edge to edge, about 330px high at 390px
+      // wide, with no border, no round corners and no caption line.
+      const photoButton = reader.locator('[data-reader-photo-open]');
+      const photoBox = await photoButton.boundingBox();
+      expect(photoBox).not.toBeNull();
+      expect(Math.abs(photoBox!.x)).toBeLessThanOrEqual(1);
+      expect(photoBox!.x + photoBox!.width).toBeGreaterThanOrEqual(
+        size.width - 1,
+      );
+      expect(
+        Math.abs(photoBox!.height - Math.min(330, size.width * 0.85)),
+      ).toBeLessThanOrEqual(2);
+      const heroStyle = await photoButton.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return {
+          border: parseFloat(style.borderTopWidth),
+          radius: parseFloat(style.borderTopLeftRadius),
+          shadow: style.boxShadow,
+        };
+      });
+      expect(heroStyle.border).toBe(0);
+      expect(heroStyle.radius).toBe(0);
+      expect(heroStyle.shadow).toBe('none');
+      await expect(reader.locator('[data-reader-photo-caption]')).toBeHidden();
+      expect(
+        await reader
+          .locator('[data-reader-photo]')
+          .evaluate((node) => getComputedStyle(node).objectFit),
+      ).toBe('cover');
+
+      // Under the photo, the shelf-color block holds the title and hook in
+      // white, and the shelf name stays only for screen readers.
+      const head = reader.locator('.reader__head');
+      const sheet = reader.locator('.reader__sheet');
+      const darkToken = `--${shelfById(article.category)!.colorToken}-dark`;
+      expect(
+        normalizeCssColor(
+          await head.evaluate((node) => getComputedStyle(node).backgroundColor),
+        ),
+      ).toBe(normalizeCssColor(await computedToken(page, darkToken)));
+      const title = reader.locator('#article-reader-title');
+      const hook = reader.locator('.reader__hook');
+      await expect(title).toHaveText(article.title);
+      const textStyles = await reader.evaluate((node) => {
+        const titleEl = node.querySelector('#article-reader-title')!;
+        const hookEl = node.querySelector('.reader__hook')!;
+        const sizeToken = (token: string) => {
+          const probe = document.createElement('span');
+          probe.style.fontSize = `var(${token})`;
+          node.append(probe);
+          const value = parseFloat(getComputedStyle(probe).fontSize);
+          probe.remove();
+          return value;
+        };
+        return {
+          titleColor: getComputedStyle(titleEl).color,
+          hookColor: getComputedStyle(hookEl).color,
+          titleSize: parseFloat(getComputedStyle(titleEl).fontSize),
+          hookSize: parseFloat(getComputedStyle(hookEl).fontSize),
+          xl: sizeToken('--text-xl'),
+          md: sizeToken('--text-md'),
+        };
+      });
+      const white = await computedToken(page, '--ink-on-jewel');
+      expect(normalizeCssColor(textStyles.titleColor)).toBe(
+        normalizeCssColor(white),
+      );
+      expect(normalizeCssColor(textStyles.hookColor)).toBe(
+        normalizeCssColor(white),
+      );
+      expect(textStyles.titleSize).toBeGreaterThanOrEqual(textStyles.xl - 0.1);
+      expect(textStyles.titleSize).toBeGreaterThanOrEqual(32);
+      expect(textStyles.hookSize).toBeCloseTo(textStyles.md, 1);
+      for (const [label, target] of [
+        ['title', title],
+        ['hook', hook],
+      ] as const) {
+        const ratio = await pixelTextContrast(page, target);
+        expect(
+          ratio,
+          `${label} white contrast at ${size.width}`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+
+      const eyebrow = reader.locator('[data-reader-eyebrow]');
+      await expect(eyebrow).toHaveText(
+        copy.explore.categories[article.category],
+      );
+      const eyebrowStyle = await eyebrow.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return {
+          clip: style.clipPath,
+          width: style.width,
+          height: style.height,
+        };
+      });
+      expect(eyebrowStyle.clip).toBe('inset(50%)');
+      expect(eyebrowStyle.width).toBe('1px');
+      expect(eyebrowStyle.height).toBe('1px');
+
+      // The longest title breaks only between words and never overflows.
+      const titleFit = await title.evaluate((node) => {
+        const style = getComputedStyle(node);
+        const box = node.getBoundingClientRect();
+        return {
+          overflow: node.scrollWidth - node.clientWidth,
+          overflowWrap: style.overflowWrap,
+          wordBreak: style.wordBreak,
+          left: box.left,
+          right: box.right,
+          pageOverflow:
+            document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+      expect(titleFit.overflow).toBeLessThanOrEqual(1);
+      expect(titleFit.overflowWrap).toBe('normal');
+      expect(titleFit.wordBreak).toBe('normal');
+      expect(titleFit.left).toBeGreaterThanOrEqual(0);
+      expect(titleFit.right).toBeLessThanOrEqual(size.width + 1);
+      expect(titleFit.pageOverflow).toBeLessThanOrEqual(1);
+
+      // The white sheet rises 32px over the dark block and keeps the page
+      // color token, with the one quiet slide up.
+      const sheetInfo = await sheet.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return {
+          background: style.backgroundColor,
+          radius: style.borderTopLeftRadius,
+          animation: style.animationName,
+          duration: style.animationDuration,
+        };
+      });
+      expect(normalizeCssColor(sheetInfo.background)).toBe(
+        normalizeCssColor(await computedToken(page, '--surface-card')),
+      );
+      const sheetRadius = await page.evaluate(() => {
+        const probe = document.createElement('span');
+        probe.style.borderTopLeftRadius = 'var(--radius-sheet)';
+        document.body.append(probe);
+        const radius = getComputedStyle(probe).borderTopLeftRadius;
+        probe.remove();
+        return radius;
+      });
+      expect(sheetInfo.radius).toBe(sheetRadius);
+      if (size.width === 390) {
+        expect(sheetInfo.animation).toBe('reader-sheet-rise');
+        expect(sheetInfo.duration).toBe('0.2s');
+      } else {
+        expect(sheetInfo.animation).toBe('none');
+      }
+      await expect
+        .poll(() => sheet.evaluate((node) => getComputedStyle(node).transform))
+        .toBe('none');
+      const headBox = await head.boundingBox();
+      const sheetBox = await sheet.boundingBox();
+      expect(headBox).not.toBeNull();
+      expect(sheetBox).not.toBeNull();
+      expect(
+        Math.abs(sheetBox!.y - (headBox!.y + headBox!.height - 32)),
+      ).toBeLessThanOrEqual(1.5);
+
+      // Space keeps the same shelf head and token sheet.
+      if (size.width === 390) {
+        await page.evaluate(() =>
+          document.documentElement.setAttribute('data-theme', 'space'),
+        );
+        await expect(page.locator('html')).toHaveAttribute(
+          'data-theme',
+          'space',
+        );
+        expect(
+          normalizeCssColor(
+            await head.evaluate(
+              (node) => getComputedStyle(node).backgroundColor,
+            ),
+          ),
+        ).toBe(normalizeCssColor(await computedToken(page, darkToken)));
+        expect(
+          normalizeCssColor(
+            await sheet.evaluate(
+              (node) => getComputedStyle(node).backgroundColor,
+            ),
+          ),
+        ).toBe(normalizeCssColor(await computedToken(page, '--surface-card')));
+        expect(await pixelTextContrast(page, title)).toBeGreaterThanOrEqual(
+          4.5,
+        );
+      }
+
+      await page.goBack();
+      await expect(reader).toBeHidden();
+
+      // The longest single story word also fits at 360x740 Extra large.
+      if (size.xlarge) {
+        await searchFor(page, 'Therizinosaurus');
+        await page.locator('[data-article-open="therizinosaurus"]').click();
+        const dino = page.getByRole('dialog', { name: 'Therizinosaurus' });
+        await expect(dino).toBeVisible();
+        const dinoFit = await dino
+          .locator('#article-reader-title')
+          .evaluate((node) => ({
+            overflow: node.scrollWidth - node.clientWidth,
+            left: node.getBoundingClientRect().left,
+            right: node.getBoundingClientRect().right,
+            pageOverflow:
+              document.documentElement.scrollWidth - window.innerWidth,
+          }));
+        expect(dinoFit.overflow).toBeLessThanOrEqual(1);
+        expect(dinoFit.left).toBeGreaterThanOrEqual(0);
+        expect(dinoFit.right).toBeLessThanOrEqual(size.width + 1);
+        expect(dinoFit.pageOverflow).toBeLessThanOrEqual(1);
+        await page.goBack();
+        await expect(dino).toBeHidden();
+      }
+    });
+  }
 
   test('reader caps line length, matches facts weight, focuses Blue Whale and keeps meanings readable', async ({
     page,

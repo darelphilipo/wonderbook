@@ -98,7 +98,7 @@ The app is moving to a new look, one small task at a time. The plan, the order a
 - **Back Says Back:** A button that leaves a screen says `Back`, not `Back to stories` or `Back to Explore`, so it is never wrong when a screen opens from a new place.
 - **Zero Em Dashes:** Never use `—` anywhere in UI copy.
 - **Dialogs Always Open at Top:** Focus the dialog panel (`tabIndex={-1}`, `preventScroll: true`) and reset `scrollTop = 0` on mount; never `.focus()` a bottom button. Full screens do too: when one screen replaces another (Setup to Explore, reset to Setup), the page starts at the top. A title beside a pinned X keeps the X width plus 12px free, at every text size.
-- **Hero Photo on Every Story:** Every Explore card shows a real thumbnail photo and every Article Reader opens with a hero photo banner at the top.
+- **Hero Photo on Every Story:** Every Explore card shows a real thumbnail photo and every Article Reader opens with a hero photo at the top. Under 900px the photo runs edge to edge about 330px high at 390px, with no border, round corners or caption line, above a shelf-dark block with white title and hook and a white story sheet with round top corners that rises 32px over it; wider screens keep the framed uncropped photo and quiet caption line until T-NEW16.
 
 ## 6. Type Scale & Reading Comfort
 - **Two Fonts:** Titles, buttons, labels and tab labels use `--font-head` (`Lexend` 700); story text and everything a kid reads as a sentence stays in `--font-body` (`Atkinson Hyperlegible` with the plain 0). The drawing page keeps `--radius-sm` corners so stamps near a corner are not cut off.

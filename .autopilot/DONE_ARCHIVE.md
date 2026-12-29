@@ -368,3 +368,4 @@
 - [x] **T-NEW9a (New Look: Picked for You Cards):** Gave Picked for you a Pick a shelf heading and 250x300 sideways photo cards that grow with text; tests pass on both viewports.
 - [x] **T-NEW9b (New Look: The Cannot Pick Card and the Order):** Added yellow `SurpriseCard` with Rex peeking, full-width search, home order with equal gaps; build, typecheck and both-viewport tests pass.
 - [x] **T-NEW10a (New Look: The Search Page):** Added round Search stories button on Discovery opening its own search page with focused box, yellow card, Back and kept words, Show more and place.
+- [x] **T-NEW10b (New Look: Search Results):** Search results are tall rows with photo, shelf ink, match line and no heart, two across on tablets; empty search ends in the yellow card; tests pass.

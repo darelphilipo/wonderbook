@@ -280,6 +280,7 @@ export function ArticleReader({
         labelledBy="article-reader-title"
         onClose={onClose}
         resetKey={article.id}
+        panelClassName="reader-page"
         barClassName="reader__bar"
         topBar={
           <StoryTools
@@ -306,79 +307,85 @@ export function ArticleReader({
         data-reader-scholar={scholarPreview ? 'true' : 'false'}
         style={{ '--reader-scale': scale } as CSSProperties}
       >
-        <button
-          type="button"
-          className="reader__hero reader__hero--zoom"
-          data-reader-photo-open
-          aria-haspopup="dialog"
-          aria-label={format(copy.explore.openPhoto, {
-            title: article.title,
-          })}
-          onClick={() => {
-            playSound('tap');
-            void hapticTap();
-            setPhotoIndex(0);
-          }}
-        >
-          <img
-            className="reader__photo"
-            src={articlePhotoSrc(article)}
-            alt={articlePhotoAlt(article)}
-            width="800"
-            height="533"
-            decoding="async"
-            style={photoFocusStyle(article)}
-            data-reader-photo={article.id}
-          />
-          <span className="reader__zoom-hint" aria-hidden="true">
-            <MagnifyingGlassPlus weight="bold" focusable="false" />
-          </span>
-        </button>
-        {/* T-READER5: one quiet line under the photo; screen readers already
-            hear the same words from the photo's alt text. */}
-        <p
-          className="reader__photo-caption"
-          data-reader-photo-caption
-          aria-hidden="true"
-        >
-          {articlePhotoAlt(article)}
-        </p>
-        <div className="story-column">
+        {/* T-NEW12a: on phones the photo runs edge to edge above a shelf-color
+            title block, and the story sits on a white sheet that rises 32px
+            over it. Wider screens keep the framed 3:2 top until T-NEW16. */}
+        <div className="reader__head" style={shelfColorStyle(article.category)}>
+          <button
+            type="button"
+            className="reader__hero reader__hero--zoom"
+            data-reader-photo-open
+            aria-haspopup="dialog"
+            aria-label={format(copy.explore.openPhoto, {
+              title: article.title,
+            })}
+            onClick={() => {
+              playSound('tap');
+              void hapticTap();
+              setPhotoIndex(0);
+            }}
+          >
+            <img
+              className="reader__photo"
+              src={articlePhotoSrc(article)}
+              alt={articlePhotoAlt(article)}
+              width="800"
+              height="533"
+              decoding="async"
+              style={photoFocusStyle(article)}
+              data-reader-photo={article.id}
+            />
+            <span className="reader__zoom-hint" aria-hidden="true">
+              <MagnifyingGlassPlus weight="bold" focusable="false" />
+            </span>
+          </button>
+          {/* T-READER5: one quiet line under the photo; screen readers already
+              hear the same words from the photo's alt text. */}
           <p
-            className="overlay__eyebrow reader__eyebrow"
-            style={shelfColorStyle(article.category)}
-            data-reader-eyebrow
-            data-category={article.category}
+            className="reader__photo-caption"
+            data-reader-photo-caption
+            aria-hidden="true"
           >
-            {copy.explore.categories[article.category]}
+            {articlePhotoAlt(article)}
           </p>
-          <h2
-            className="overlay__title reader__title"
-            id="article-reader-title"
-          >
-            {wrapping ? (
-              <span
-                className={
-                  titleActive
-                    ? 'reader__sentence reader__sentence--active'
-                    : 'reader__sentence'
-                }
-                data-reader-sentence={0}
-                data-reader-sentence-active={titleActive ? 'true' : undefined}
-              >
-                {article.title}
-              </span>
-            ) : (
-              article.title
-            )}
-          </h2>
-          <p className="reader__hook">{article.hook}</p>
-          {trailReason && (
-            <p className="reader__reason" data-reader-reason>
-              {trailReason}
+          <div className="reader__head-copy">
+            <p
+              className="overlay__eyebrow reader__eyebrow"
+              data-reader-eyebrow
+              data-category={article.category}
+            >
+              {copy.explore.categories[article.category]}
             </p>
-          )}
-
+            <h2
+              className="overlay__title reader__title"
+              id="article-reader-title"
+            >
+              {wrapping ? (
+                <span
+                  className={
+                    titleActive
+                      ? 'reader__sentence reader__sentence--active'
+                      : 'reader__sentence'
+                  }
+                  data-reader-sentence={0}
+                  data-reader-sentence-active={titleActive ? 'true' : undefined}
+                >
+                  {article.title}
+                </span>
+              ) : (
+                article.title
+              )}
+            </h2>
+            <p className="reader__hook">{article.hook}</p>
+            {trailReason && (
+              <p className="reader__reason" data-reader-reason>
+                {trailReason}
+              </p>
+            )}
+          </div>
+        </div>
+        <div className="reader__sheet">
+          <div className="story-column">
           {!story ? (
             <div
               className="reader__loading"
@@ -643,6 +650,7 @@ export function ArticleReader({
         />
             </>
           )}
+          </div>
         </div>
       </div>
       </Modal>

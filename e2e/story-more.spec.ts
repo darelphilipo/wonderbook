@@ -257,7 +257,7 @@ test.describe('WonderBook explore feature: story more', () => {
 
   test('T-READER5: Keep exploring cards show loaded thumbnails and the reader photo has a quiet caption line', async ({
     page,
-  }) => {
+  }, testInfo) => {
     const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
     const next = relatedStories(whale);
 
@@ -272,7 +272,7 @@ test.describe('WonderBook explore feature: story more', () => {
 
     // The quiet line sits directly under the hero photo, matches the photo's
     // checked alt text, and stays hidden from screen readers so it is not
-    // spoken twice. It is 14px at the default reading size.
+    // spoken twice. On phones the caption leaves the screen (T-NEW12a).
     const heroButton = dialog.locator('[data-reader-photo-open]');
     const hero = dialog.locator('[data-reader-photo="blue-whale"]');
     const expectedAlt = articlePhotoAlt(whale);
@@ -281,16 +281,24 @@ test.describe('WonderBook explore feature: story more', () => {
     await expect(caption).toHaveText(expectedAlt);
     await expect(caption).toHaveAttribute('aria-hidden', 'true');
     const heroBox = await heroButton.boundingBox();
-    const captionBox = await caption.boundingBox();
     expect(heroBox).not.toBeNull();
-    expect(captionBox).not.toBeNull();
-    expect(captionBox!.y).toBeGreaterThanOrEqual(
-      heroBox!.y + heroBox!.height - 1,
-    );
-    const captionFontSize = await caption.evaluate(
-      (node) => getComputedStyle(node).fontSize,
-    );
-    expect(captionFontSize).toBe('14px');
+    if (testInfo.project.name === 'phone') {
+      await expect(caption).toBeHidden();
+      const captionDisplay = await caption.evaluate(
+        (node) => getComputedStyle(node).display,
+      );
+      expect(captionDisplay).toBe('none');
+    } else {
+      const captionBox = await caption.boundingBox();
+      expect(captionBox).not.toBeNull();
+      expect(captionBox!.y).toBeGreaterThanOrEqual(
+        heroBox!.y + heroBox!.height - 1,
+      );
+      const captionFontSize = await caption.evaluate(
+        (node) => getComputedStyle(node).fontSize,
+      );
+      expect(captionFontSize).toBe('14px');
+    }
 
     // Both next-read cards carry their story's small thumbnail, with empty
     // alt text because the title sits beside it, using the shelf photo shape

@@ -4,6 +4,19 @@
    body all step together with A−/A+ via the type tokens scaled on .reader
    in tokens.css, so the page never looks mismatched. */
 
+/* T-NEW12a: the story top wrappers disappear into the old column on wide
+   screens; on phones they become the photo, shelf-color head and white sheet. */
+.reader__head,
+.reader__sheet {
+  display: contents;
+}
+
+.reader__head-copy {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
 /* Reader hero plate: the article opens on a real photo, then its title.
    T-POLISH12: the frame hugs a 3:2 shape and caps at 45% of the viewport
    height (centered), so whole heads and building tops stay in frame. */
@@ -1060,5 +1073,158 @@
 
   .reader__next-list > li:first-child {
     grid-column: auto;
+  }
+}
+
+/* ---------- T-NEW12a: phone story top ---------- */
+
+@media (max-width: 899px) {
+  /* The story page loses its body padding so the photo runs to both edges. */
+  .overlay__panel--page.reader-page > .modal__body {
+    padding: 0 0 calc(88px + var(--wb-safe-bottom));
+    background: var(--surface-card);
+  }
+
+  .reader {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  .reader__head {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--cat-dark);
+    color: var(--ink-on-jewel);
+  }
+
+  .reader__head .reader__hero {
+    width: 100%;
+    max-width: none;
+    height: min(330px, 85vw);
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--surface-sunk);
+    box-shadow: none;
+  }
+
+  .reader__head .reader__photo {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+  }
+
+  .reader__head .reader__zoom-hint {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .reader__head .reader__photo-caption {
+    display: none;
+  }
+
+  .reader .reader__head-copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 26px calc(20px + var(--wb-safe-right)) 60px
+      calc(20px + var(--wb-safe-left));
+  }
+
+  /* The shelf name stays for screen readers but leaves the phone screen. */
+  .reader .reader__head .reader__eyebrow {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .reader .reader__head-copy .reader__title,
+  .reader .reader__head-copy .reader__hook,
+  .reader .reader__head-copy .reader__reason {
+    margin: 0;
+  }
+
+  .reader .reader__head-copy .reader__title {
+    max-width: 100%;
+    color: var(--ink-on-jewel);
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .reader .reader__head-copy .reader__hook {
+    max-width: 100%;
+    color: var(--ink-on-jewel);
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  .reader .reader__head-copy .reader__reason {
+    border-color: color-mix(
+      in srgb,
+      var(--ink-on-jewel) 55%,
+      transparent
+    );
+    background: transparent;
+    color: var(--ink-on-jewel);
+  }
+
+  /* Read Aloud keeps the title white until its active sentence lights up. */
+  .reader__head .reader__title .reader__sentence {
+    color: var(--ink-on-jewel);
+  }
+
+  .reader__head .reader__title .reader__sentence--active,
+  .reader__head
+    .reader__title
+    .reader__sentence[data-reader-sentence-active='true'] {
+    background: color-mix(
+      in srgb,
+      var(--accent-gold) 26%,
+      var(--surface-card)
+    );
+    color: var(--ink-primary);
+  }
+
+  .reader__sheet {
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin-top: -32px;
+    padding: 28px calc(20px + var(--wb-safe-right)) 28px
+      calc(20px + var(--wb-safe-left));
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    background: var(--surface-card);
+    animation: reader-sheet-rise var(--move) ease-out;
+  }
+}
+
+@keyframes reader-sheet-rise {
+  from {
+    transform: translateY(24px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .reader__sheet {
+    animation: none;
   }
 }
