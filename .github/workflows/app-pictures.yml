@@ -1,0 +1,162 @@
+name: App Pictures (Phone + Tablet)
+
+# After every new APK: opens it in Android emulators and saves pictures of the
+# main screens to the `app-pictures` release. It never changes the code or the
+# task list, and the autopilot never waits for it.
+on:
+  workflow_run:
+    workflows: ["OpenCode Autopilot v2", "Build Rolling Dev APK"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-pictures
+  cancel-in-progress: false
+
+jobs:
+  # Most autopilot runs make no APK, so this looks for a newer one first.
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.apk.outputs.go }}
+    steps:
+      - name: Look for an APK Newer Than the Last Pictures
+        id: apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BY_HAND: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          apk=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/dev-latest" --jq '[.assets[]|select(.name=="app-debug.apk")|.updated_at][0] // ""')
+          seen=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/app-pictures" --jq '.body' 2>/dev/null | sed -n 's/^APK time: //p' | tr -d '\r' || true)
+          echo "Newest APK: $apk. Last pictures: ${seen:-none}."
+          if [ -n "$apk" ] && { [ "$BY_HAND" = "true" ] || [ "$apk" != "$seen" ]; }; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  pictures:
+    needs: look
+    if: needs.look.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kind: phone
+            profile: pixel_7
+          - kind: tablet
+            profile: pixel_tablet
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download the Newest APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/pictures
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/dev-latest" --jq '[.assets[]|select(.name=="app-debug.apk")|.updated_at][0]' > /tmp/pictures/apk-time.txt
+          gh release download dev-latest --repo "$GITHUB_REPOSITORY" -p app-debug.apk -D /tmp/apk --clobber
+
+      - name: Let the Emulator Use the Fast Mode of This Machine
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Take the Pictures
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          cores: 4
+          ram-size: 4096M
+          script: |
+            adb install -r /tmp/apk/app-debug.apk
+            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures-${{ matrix.kind }}
+          path: /tmp/pictures
+          if-no-files-found: warn
+          retention-days: 7
+
+  save:
+    needs: pictures
+    if: always() && (needs.pictures.result == 'success' || needs.pictures.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pictures-*
+          path: /tmp/pictures
+
+      - name: Save the Pictures to the Release Page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! find /tmp/pictures -name '*.png' 2>/dev/null | grep -q .; then
+            # Written down, so the same APK is not tried again after every run.
+            {
+              echo "No pictures were taken this time. Any pictures below are from an older APK."
+              echo "APK time: $(find /tmp/pictures -name apk-time.txt -exec cat {} + 2>/dev/null | sort | head -n 1)"
+            } > /tmp/notes.md
+            cat /tmp/notes.md >> "$GITHUB_STEP_SUMMARY"
+            gh release edit app-pictures --notes-file /tmp/notes.md 2>/dev/null ||
+              gh release create app-pictures --target main --prerelease --latest=false \
+                --title "WonderBook App Pictures" --notes-file /tmp/notes.md
+            exit 1
+          fi
+          python3 -m venv /tmp/py && /tmp/py/bin/pip -q install pillow
+          /tmp/py/bin/python .github/scripts/picture-sheets.py /tmp/pictures /tmp/sheets
+          (cd /tmp/pictures && zip -qr /tmp/sheets/all-pictures-full-size.zip .)
+          {
+            echo "Taken $(date -u '+%B %d, %Y at %H:%M') UTC in Android emulators."
+            echo ""
+            gh release view dev-latest --json body --jq .body | grep -o 'commit [0-9a-f]*' | sed 's/^/App built from /' || true
+            echo "APK time: $(find /tmp/pictures -name apk-time.txt -exec cat {} + | sort | head -n 1)"
+            echo ""
+            echo "**buttons** has the three Android buttons, **swipe** has swipe navigation."
+            find /tmp/pictures -name 'missing-*.txt' -exec cat {} + > /tmp/missing.txt
+            if [ -s /tmp/missing.txt ]; then
+              echo ""
+              echo "Missing pictures:"
+              echo '```text'
+              cut -c1-200 /tmp/missing.txt
+              echo '```'
+            fi
+            find /tmp/pictures -name 'look-at-*.txt' -exec cat {} + > /tmp/look.txt
+            if [ -s /tmp/look.txt ]; then
+              echo ""
+              echo "Look at these, something may be cut off or covered:"
+              echo '```text'
+              cut -c1-200 /tmp/look.txt | head -n 60
+              echo '```'
+            fi
+          } > /tmp/notes.md
+          cat /tmp/notes.md >> "$GITHUB_STEP_SUMMARY"
+          gh release delete app-pictures --cleanup-tag --yes 2>/dev/null || true
+          gh release create app-pictures /tmp/sheets/* --target main --prerelease --latest=false \
+            --title "WonderBook App Pictures" --notes-file /tmp/notes.md

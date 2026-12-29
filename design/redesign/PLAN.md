@@ -4,7 +4,7 @@ Every feature, story, saved key and word stays. Only how it looks and where it s
 
 ## Rules for every T-NEW and T-PREP task
 1. **One task per run, and only that task.** The app works and looks tidy after every task, even with half the screens moved. Never start the next task early.
-2. **The owner moves the groups.** Tasks in `## New Look, Later Steps (Do Not Pick)` wait until the owner has looked at the app and moved the next group to `## Queue`.
+2. **No stops between the groups.** All tasks are in `## Queue`, in order. The app is checked on the way by the tests, the full check and pictures of the real app (`Checks in place of stops`).
 3. **Move, never rebuild.** Keep the components, hooks, props, saved keys, ids and `data-` attributes. Change the markup only where the mockup needs it. Never touch `src/storage/`, story files or drawing code unless the task names them.
 4. **Tests keep guarding.** A test that checks an old color, shadow or place is changed to check the new one in the same run. A test that checks size, overlap, Back, sound, saving or contrast is never made weaker. If one fails, the new layout is wrong.
 5. **Both looks, all sizes.** Check Day and Space at 390x844, 360x740 with Extra large text, 1024x768 and 750x1130. Take a picture of each and open it with the Read tool next to the mockup.
@@ -49,10 +49,10 @@ We paid for these on real phones and tablets. A new layout never drops one.
 
 | Lesson | How it is kept | Checked by |
 | --- | --- | --- |
-| Bars can go blank on real Android phones after a long page | Every bar that stays on screen, the new story bar too, takes `data-repaint` from `useBarTint()`, and `useBarRepaint` stays as it is. Screens loaded late still call `requestRepaint` | `e2e/bars.spec.ts`, and a real phone at every STOP |
+| Bars can go blank on real Android phones after a long page | Every bar that stays on screen, the new story bar too, takes `data-repaint` from `useBarTint()`, and `useBarRepaint` stays as it is. Screens loaded late still call `requestRepaint` | `e2e/bars.spec.ts`, and the pictures of the real app |
 | Bars jump or vanish with `sticky` | On phones every bar is `position: fixed` | `e2e/bars.spec.ts` |
 | The Android buttons and gesture line cover things | Bars, sheets and page ends add `--wb-safe-*`. The last card or button always scrolls clear above the bottom bar | design rules tests |
-| The clock and battery icons sit on top of our page | A photo may run under them, but text and buttons start below `--wb-safe-top`, with a soft dark fade on the photo behind the icons | STOP 2, 3 and 4, both looks |
+| The clock and battery icons sit on top of our page | A photo may run under them, but text and buttons start below `--wb-safe-top`, with a soft dark fade on the photo behind the icons | the pictures of the real app |
 | Back must close one thing at a time | A shelf page, search and every pop-up use `useOverlayHistory`. Test 3 levels deep with a badge card waiting | `page.goBack()` tests |
 | A kid must not lose their place | Shelf, search words, Show more, scroll and quiz question stay after Back or a tab change | Explore and quiz tests |
 | Cards that float die under an open story | Badge cards and toasts stay in their portal outside `main` | badge tests |
@@ -75,7 +75,7 @@ From Google's pages on system bars, edge to edge, app quality and large screens 
 - **Contrast:** 4.5 to 1 for text, 3 to 1 for large text and for icons that mean something.
 - **Tablets:** lines of 45 to 75 letters, no button or text stretched across the page, and the side bar on wide screens. An upright tablet keeps the bottom bar as today.
 - **Any size, any time:** turning, folding or split screen never loses the place, the typed words or the drawing.
-- **Big text in the phone's own settings** can add to our Extra large text. The owner tries the phone's largest text size at STOP 1 and STOP 4.
+- **Big text in the phone's own settings** can add to our Extra large text. The owner tries the phone's largest text size before closed testing.
 
 ## Movement
 Small moves that answer a tap or show something earned. Plain CSS, no new library, and each one is built inside the task named here.
@@ -137,15 +137,19 @@ Only these lines of DESIGN_SYSTEM.md change, each in the task named here. Every 
 - **Tests change in the same run as the screen** (rule 7), so the full check only looks for surprises.
 - **Shared helpers:** tests reach My Trophies, Parents' Corner, the sound button and a shelf through `e2e/helpers.ts`. When one moves, change the helper first.
 - **When it fails**, the next run fixes it before any new task, as now. First ask what the test guards. If it looks for the old place, color or shadow, change the test. If it guards size, overlap, contrast, Back, sound or saving, fix the app. Never skip a test, and never raise a limit or a wait to get past it.
-- **Each STOP needs a green full check** made after the last task of that group. If the last one is older, the owner starts one:
-  `gh workflow run regression.yml --repo darelphilipo/wonderbook`
+
+## Checks in place of stops
+On December 29, 2026 the owner took the phone checks between the groups out, so the work never waits.
+- **After every 5 good runs:** the full check, a new APK, then pictures of that APK on an Android phone and tablet, with the three Android buttons and with swipe navigation (`.github/workflows/app-pictures.yml`). They are on the `app-pictures` release page, with a list of anything cut off or covered.
+- **Nothing waits for the pictures.** The owner looks when they like, and what is wrong comes back as a task.
+- **Pictures cannot show** blank bars after a long scroll, sound, drawing with a finger or how fast it feels. Those rules stay strict in every task, and the owner tries them on a real phone and tablet once, before closed testing.
 
 ## Why the T-PREP tasks
 A screen is split into parts right before it is redrawn, not all at once at the start. That way each split is used at once, and a T-NEW task edits one small file in place of an 850 line one.
 Not planned, because they add risk and no help: new state or styling libraries, new names for color tokens or saved ids, one set of screen width breakpoints, and any change to `src/storage/`.
 
 ## The steps
-The owner checks the app on a real phone at each STOP before the next group moves to the Queue.
+The groups follow each other with no stop. The pictures of the real app come after every 5 good runs.
 
 | Task | What changes | Mockup |
 | --- | --- | --- |
@@ -160,8 +164,7 @@ The owner checks the app on a real phone at each STOP before the next group move
 | T-NEW4 | Bottom bar and tablet side bar | explore, explore-tablet |
 | T-NEW5 | Story cards become photo cards | shelf-page |
 | T-SFX1 | The new tap and win sounds | |
-| T-PREP3 to T-PREP5 | Done early, before STOP 1, each in two parts (a and b), as they change nothing a kid sees. Group B still waits for the owner | |
-| STOP 1 | Phone check, above all the bars, and listen to the sounds | |
+| T-PREP3 to T-PREP5 | Done early, each in two parts (a and b), as they change nothing a kid sees | |
 | **B. Explore** | **The old header stays for now** | |
 | T-PREP3 | Split `ExploreShelf.tsx`: the list rules (filters, search, matching lines, Show more) move to `useExploreList`, the grid to `StoryGrid`. The pop-up styles leave `shell.css` for `modal.css` | |
 | T-NEW6 | Today's Discovery becomes the big top photo with the white sheet | explore |
@@ -174,35 +177,31 @@ The owner checks the app on a real phone at each STOP before the next group move
 | T-NEW9b | The yellow Surprise me card and the order of the parts | explore |
 | T-NEW10 | Search opens as its own page (a), then results as rows (b) | search |
 | T-NEW11 | Explore on tablets | explore-tablet |
-| STOP 2 | Phone and tablet check | |
 | **C. Stories** | | |
 | T-PREP4 | Split `ArticleReader.tsx`: read aloud and finish rules move to hooks, then the top, the tools and the facts become their own parts | |
 | T-NEW12 | Story top photo, title and white sheet (a), headings and a green `I read it!` (b) | story |
 | T-NEW13 | The bottom story bar with Listen and Text (a), Card and Longer (b) | story |
-| T-NEW14 | Done early, before STOP 2: color boxes (a), Size it up, facts and photos (b), Keep exploring (c) | story |
-| T-NEW15 | Done early, before STOP 2: the quiz opens as its own page (a), then its new look (b) | story, quiz |
+| T-NEW14 | Done early: color boxes (a), Size it up, facts and photos (b), Keep exploring (c) | story |
+| T-NEW15 | Done early: the quiz opens as its own page (a), then its new look (b) | story, quiz |
 | T-NEW16 | Story on tablets | story-tablet |
 | T-NEW17 | A new badge keeps its small card, in the new look (a). A new level gets the full page (b) | new-badge |
-| STOP 3 | Phone check, with Listen on | |
 | **D. My Trophies and the header** | | |
 | T-PREP5 | Split `MyTrophies.tsx` into the level part, the look picker and the badge grid. Stamps and Days Old styles leave `trophies.css` | |
-| T-NEW18 | Top part with the level ring, and Pick a look | my-trophies |
-| T-NEW19 | Stamps, badges, Days Old | my-trophies |
+| T-NEW18 | Top part with the level ring (a), Pick a look (b) | my-trophies |
+| T-NEW19 | Stamps and shelf bars (a), badges and Days Old (b) | my-trophies |
 | T-NEW20 | Sound, lock and reader picker also live in My Trophies | my-trophies |
-| T-NEW21 | The old header goes away, on every screen at once | all |
-| STOP 4 | Phone check, above all the status bar and Back | |
+| T-NEW21 | The reader's picture on Explore (a), the old header goes away on phones (b), then on tablets (c) | all |
 | **E. The other tabs** | | |
-| T-NEW22 | Sound Lab and Guess the Sound, with a `Read story` link for sounds that have one | sound-lab |
-| T-NEW23 | Top 10 | top-10 |
-| T-NEW24 | Solar System | solar-system |
-| T-NEW25 | Notebook on phones: tools only, drawing code stays | notebook |
-| T-NEW26 | Notebook on tablets, fact card form, My saves | notebook |
-| STOP 5 | Phone and tablet check, drawing with a finger | |
+| T-NEW22 | Sound Lab: the player with a `Read story` button (a), Now playing (b), round sounds (c), Guess the Sound (d) | sound-lab |
+| T-NEW23 | Top 10 on phones (a), on tablets (b) | top-10 |
+| T-NEW24 | Solar System (a), planet cards (b) | solar-system |
+| T-NEW25 | Notebook on phones, drawing code stays: places (a), tools and their choices (b) | notebook |
+| T-NEW26 | Notebook on tablets (a), fact card form and My saves (b) | notebook |
 | **F. Grown-ups and the end** | | |
-| T-NEW27 | Parents' Corner | parents-corner |
-| T-NEW28 | First setup, Parent Gate, Time's Up, reader picker, photo viewer | |
-| T-NEW29 | Cleaning: old tokens, old rules, CSS limit back to 24 KB, store pictures list | |
-| STOP 6 | Full check on phone and tablet, then closed testing | |
+| T-NEW27 | Parents' Corner: top (a), rows (b and c) | parents-corner |
+| T-NEW28 | First setup and Parent Gate (a), Time's Up and reader picker (b), photo viewer (c) | |
+| T-NEW29 | Cleaning: old styles and the CSS limit (a), old rules (b) | |
+| Last | The owner tries the app on a real phone and tablet, then closed testing. No task waits for it | |
 
 ## Going back
 Before T-PREP1 changes anything it writes the current commit here. The app as it was is that commit.

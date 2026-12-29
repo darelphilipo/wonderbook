@@ -33,13 +33,34 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      # The free plan allows only a few tests a day, so the app is checked once in
+      # each half day (from 08:00 and 20:00 UTC). A check started by hand always runs.
+      - name: Work out this half day
+        id: half
+        run: echo "key=app-check-$(( ($(date +%s) - 28800) / 43200 ))" >> "$GITHUB_OUTPUT"
+
+      - name: Look for a finished check in this half day
+        id: done
+        if: github.event_name != 'workflow_dispatch' || github.workflow != 'Firebase Device Lab (Phone + Tablet Robo)'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/app-check-done
+          key: ${{ steps.half.outputs.key }}
+          lookup-only: true
+
       - name: Verify Firebase secrets are configured
         id: check_secrets
         env:
           PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
           SA_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DONE: ${{ steps.done.outputs.cache-hit }}
         run: |
-          if [ -z "$PROJECT_ID" ] || [ -z "$SA_KEY" ]; then
+          if [ "$DONE" = "true" ]; then
+            echo "::notice title=App check skipped::The app already passed a check in this half day."
+            echo "**Skipped:** the app already passed a check in this half day." >> "$GITHUB_STEP_SUMMARY"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$PROJECT_ID" ] || [ -z "$SA_KEY" ]; then
             echo "FIREBASE_PROJECT_ID or FIREBASE_SERVICE_ACCOUNT secret is missing — skipping." >> "$GITHUB_STEP_SUMMARY"
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
@@ -167,7 +188,20 @@ jobs:
         if: steps.check_secrets.outputs.ready == 'true' && steps.testlab.outputs.exit_code != '0' && steps.testlab.outputs.exit_code != '10'
         run: |
           if grep -q "TEST_QUOTA_EXCEEDED" /tmp/testlab.log; then
-            echo "Spark daily quota reached — skipping until reset." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning title=App NOT tested::The free Firebase tests for today are used up. Nothing was checked."
+            echo "**The app was NOT tested.** The free Firebase tests for today are used up." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           exit ${{ steps.testlab.outputs.exit_code }}
+
+      - name: Note the finished check
+        if: steps.check_secrets.outputs.ready == 'true' && steps.testlab.outputs.exit_code == '0'
+        run: date -u > /tmp/app-check-done
+
+      - name: Save the note
+        if: steps.check_secrets.outputs.ready == 'true' && steps.testlab.outputs.exit_code == '0'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/app-check-done
+          key: ${{ steps.half.outputs.key }}
