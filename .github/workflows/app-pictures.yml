@@ -135,8 +135,46 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-  save:
+  # The model of the runs looks at the pictures too. What it sees is a guess and
+  # goes on the same list. If it fails or finds nothing, the rest goes on.
+  see:
     needs: pictures
+    if: always() && (needs.pictures.result == 'success' || needs.pictures.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pictures-*
+          path: /tmp/pictures
+
+      - name: Look at the Pictures
+        env:
+          OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
+        run: |
+          npm install -g @opencode/cli@latest
+          python3 -m venv /tmp/py && /tmp/py/bin/pip -q install pillow
+          /tmp/py/bin/python .github/scripts/picture-look.py /tmp/pictures /tmp/seen/look-at-seen.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pictures-seen
+          path: /tmp/seen
+          if-no-files-found: ignore
+          retention-days: 7
+
+  save:
+    needs: [pictures, see]
     if: always() && (needs.pictures.result == 'success' || needs.pictures.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 10

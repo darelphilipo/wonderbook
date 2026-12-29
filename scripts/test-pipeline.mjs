@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { countStrike, failingTests, readHalves, updateFailures } from '../.github/scripts/failures.mjs';
+import { apkTime, findProblems } from '../.github/scripts/picture-problems.mjs';
 
 const script = path.resolve('.github/scripts/ci-push.sh');
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-pipeline-'));
@@ -127,5 +128,24 @@ const shaky = '- **a.spec.ts :: one** (phone) [flaky: passed on retry, check onl
 assert.equal(check(shaky, shaky, shaky).paused, false, 'a test that passed on retry is no strike');
 assert.equal(check('- Playwright failed; see stderr:', '- Playwright failed; see stderr:', '- Playwright failed; see stderr:').paused, true);
 assert.equal(check(...['a', 'b', 'c', 'd', 'e', 'f'].map((name) => failed(name))).paused, true, 'six bad checks in a row stop it');
+
+// The app pictures: only real layout problems reach the next run.
+const notes = [
+  'APK time: 2026-12-29T10:54:54Z',
+  'phone-upright-swipe-parents: [data-parents-trigger] did not come',
+  'tablet-upright-swipe-trophies: [data-trophies-panel] did not come',
+  'tablet-sideways-swipe-story: the app page did not come',
+  'phone-upright-buttons-explore: a photo did not come: whale.webp after 25 seconds',
+  'phone-upright-buttons-story: "Listen" is under the Android buttons',
+  'phone-upright-buttons-story: "Listen" is under the Android buttons',
+  'tablet-sideways-buttons-top10: the page is 12px too wide',
+  'phone-upright-swipe-quiz: the clock icons are hard to see (1.4 to 1)',
+  'phone-upright-buttons-shelf: DeepSeek sees: the title is cut off',
+].join('\n');
+assert.equal(apkTime(notes), '2026-12-29T10:54:54Z');
+assert.deepEqual(
+  findProblems(notes).map((line) => line.split(':')[0]),
+  ['phone-upright-swipe-parents', 'phone-upright-buttons-story', 'tablet-sideways-buttons-top10', 'phone-upright-swipe-quiz', 'phone-upright-buttons-shelf'],
+);
 
 console.log('pipeline: saving and failure list tests passed.');

@@ -165,6 +165,8 @@ const SCREENS = {
   top10: tab('top10'),
   notebook: tab('notebook'),
   parents: async (app) => {
+    // The lock lives in My Trophies (T-NEW21c).
+    await tap(app, '[data-trophies-trigger]', '[data-trophies-panel]');
     await tap(app, '[data-parents-trigger]', 'form.gate input');
     await app.run(`(() => {
       const form = document.querySelector('form.gate');
@@ -197,7 +199,7 @@ const CHECK = `(() => {
     const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
     return Boolean(hit && (node === hit || node.contains(hit)));
   };
-  for (const node of document.querySelectorAll('header button, nav button, [role="dialog"] .reader__bar button')) {
+  for (const node of document.querySelectorAll('nav button, .discovery-hero button, [data-modal-bar] button, [role="dialog"] .reader__bar button')) {
     const box = node.getBoundingClientRect();
     if (!box.width || !box.height || !onTop(node)) continue;
     if (box.top < top - 1) found.push('"' + name(node) + '" is under the clock');
@@ -319,7 +321,7 @@ async function takeSet(nav, way, names) {
 // The tablet emulator died six times on December 29, each time on My Trophies,
 // once with an old frame still on the screen. The page itself had loaded, so its
 // drawing is too much for the emulator. It comes last, when the rest is safe.
-const LAST = ['trophies'];
+const LAST = ['trophies', 'parents'];
 const first = Object.keys(SCREENS).filter((name) => !LAST.includes(name));
 for (const names of [first, LAST]) {
   for (const nav of Object.keys(NAV)) {
