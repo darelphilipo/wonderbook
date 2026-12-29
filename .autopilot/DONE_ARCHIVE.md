@@ -386,3 +386,4 @@
 - [x] **T-NEW17b (New Look: The New Level Page):** New level opens as a full `Modal` page with filling yellow ring, white title, praise, one yellow `Got it`; badge cards come first, Back returns to story; tests pass both views.
 - [x] **T-NEW18b (New Look: Pick a Look):** Pick a look moved under the three counts as two flat picture cards with a 3px dark edge and check; All about me heading gone, Days Old at page end.
 - [x] **T-NEW19a (New Look: Stamps and Shelf Bars):** My stamps and full stamps page use flat RingPhoto rings, heading count beside title, white page and flat shelf headings; shelf bars flat in shelf color on pale track.
+- [x] **T-NEW19b (New Look: Badges and Days Old):** Flat round badges (3 phone, 2 xlarge, 5 tablet), pale Days Old cards, and wrap, all-earned and layout tests.

@@ -6,8 +6,15 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type CSSProperties,
 } from 'react';
-import { ArrowLeft, Check, SpeakerHigh, X } from '@phosphor-icons/react';
+import {
+  ArrowRight,
+  CheckCircle,
+  CursorClick,
+  SpeakerHigh,
+  X,
+} from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
 import {
   createGuessPicker,
@@ -26,6 +33,7 @@ import {
   toggleSoundLab,
 } from '../platform/soundLab';
 import { Modal } from './Modal';
+import { RexMascot } from './RexMascot';
 
 type GuessSoundProps = {
   sounds: SoundCard[];
@@ -177,7 +185,9 @@ export function GuessSound({
 
   useEffect(() => {
     if (!hasFeedback) return;
-    feedbackRef.current?.scrollIntoView({ block: 'nearest' });
+    feedbackRef.current?.scrollIntoView({
+      block: state.solved ? 'end' : 'nearest',
+    });
   }, [hasFeedback, state.solved, state.wrongIds.length]);
 
   if (!round || !answer || choiceSounds.length < GUESS_CHOICE_COUNT) {
@@ -221,19 +231,25 @@ export function GuessSound({
       variant="fullscreen"
       labelledBy="guess-sound-title"
       onClose={onClose}
-      barClassName="reader__bar"
-      panelClassName="overlay__panel--reader"
+      barClassName="quiz-page__bar"
+      panelClassName="quiz-page__panel"
+      style={{ '--cat-dark': 'var(--jewel-sounds-dark)' } as CSSProperties}
       topBar={
-        <div className="reader__nav">
+        <div className="guess-page__top">
           <button
             type="button"
-            className="wb-btn wb-btn--ghost reader__back"
+            className="overlay__close"
             data-guess-back
+            aria-label={copy.soundsGame.back}
             onClick={close}
           >
-            <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
-            <span>{copy.soundsGame.back}</span>
+            <X weight="bold" aria-hidden="true" focusable="false" />
+            <span className="sr-only">{copy.soundsGame.back}</span>
           </button>
+          <p className="guess-page__timer guess-sound__timer" data-guess-timer>
+            <span>{copy.soundsGame.timeLabel}</span>
+            <span data-guess-time>{formatElapsed(elapsedSeconds)}</span>
+          </p>
         </div>
       }
     >
@@ -244,19 +260,13 @@ export function GuessSound({
         data-guess-solved={state.solved ? 'true' : 'false'}
       >
         <div className="guess-sound__head">
-          <div className="guess-sound__heading">
-            <h2
-              className="overlay__title guess-sound__title"
-              id="guess-sound-title"
-            >
-              {copy.soundsGame.title}
-            </h2>
-            <p className="guess-sound__intro">{copy.soundsGame.intro}</p>
-          </div>
-          <p className="guess-sound__timer" data-guess-timer>
-            <span>{copy.soundsGame.timeLabel}</span>
-            <span data-guess-time>{formatElapsed(elapsedSeconds)}</span>
-          </p>
+          <h2
+            className="overlay__title guess-sound__title"
+            id="guess-sound-title"
+          >
+            {copy.soundsGame.title}
+          </h2>
+          <p className="guess-sound__intro">{copy.soundsGame.intro}</p>
         </div>
 
         {soundMuted && (
@@ -266,27 +276,34 @@ export function GuessSound({
         )}
 
         <div className="guess-sound__round">
-          <div className="guess-sound__listen-wrap">
-            <button
-              ref={listenRef}
-              type="button"
-              className="wb-btn wb-btn--gold guess-sound__listen"
-              data-guess-listen
-              data-guess-playing={isPlaying ? 'true' : 'false'}
-              disabled={soundMuted}
-              aria-label={copy.soundsGame.listenLabel}
-              onClick={listen}
-            >
-              <SpeakerHigh weight="fill" aria-hidden="true" focusable="false" />
-              <span>{copy.soundsGame.listen}</span>
-            </button>
-            {isPlaying && (
-              <span
-                className="guess-sound__wave"
-                data-guess-wave
-                aria-hidden="true"
-              />
-            )}
+          <div className="guess-sound__listen-col">
+            <div className="guess-sound__listen-wrap">
+              <button
+                ref={listenRef}
+                type="button"
+                className="wb-btn wb-btn--gold guess-sound__listen"
+                data-guess-listen
+                data-guess-playing={isPlaying ? 'true' : 'false'}
+                disabled={soundMuted}
+                aria-label={copy.soundsGame.listenLabel}
+                onClick={listen}
+              >
+                <SpeakerHigh
+                  weight="fill"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+                <span>{copy.soundsGame.listen}</span>
+              </button>
+              {isPlaying && (
+                <span
+                  className="guess-sound__wave"
+                  data-guess-wave
+                  aria-hidden="true"
+                />
+              )}
+            </div>
+            <RexMascot pose="listening" className="guess-sound__rex" />
           </div>
 
           <ul
@@ -321,20 +338,29 @@ export function GuessSound({
                         loading="eager"
                         decoding="async"
                       />
-                      {isCorrect && (
-                        <span
-                          className="guess-choice__mark guess-choice__mark--correct"
-                          aria-hidden="true"
-                        >
-                          <Check weight="bold" focusable="false" />
+                    </span>
+                    <span className="guess-choice__body">
+                      <span className="guess-choice__name-row">
+                        <span className="guess-choice__name">
+                          {sound.name}
                         </span>
-                      )}
+                        {isCorrect && (
+                          <CheckCircle
+                            className="guess-choice__chevron"
+                            weight="fill"
+                            aria-hidden="true"
+                            focusable="false"
+                          />
+                        )}
+                      </span>
                       {isWrong && (
-                        <span
-                          className="guess-choice__mark guess-choice__mark--wrong"
-                          aria-hidden="true"
-                        >
-                          <X weight="bold" focusable="false" />
+                        <span className="reader__quiz-pick guess-choice__pick">
+                          <CursorClick
+                            weight="duotone"
+                            aria-hidden="true"
+                            focusable="false"
+                          />
+                          <span>{copy.explore.quizYourPick}</span>
                         </span>
                       )}
                     </span>
@@ -362,23 +388,52 @@ export function GuessSound({
           >
             {state.solved ? (
               <>
-                <p className="guess-sound__correct" data-guess-correct>
-                  {format(copy.soundsGame.correct, { name: answer.name })}
+                <div className="guess-sound__result-row">
+                  <CheckCircle
+                    className="guess-sound__result-icon guess-sound__result-icon--right"
+                    weight="fill"
+                    aria-hidden="true"
+                    focusable="false"
+                  />
+                  <p
+                    className="reader__quiz-result guess-sound__correct"
+                    data-guess-correct
+                  >
+                    {format(copy.soundsGame.correct, { name: answer.name })}
+                  </p>
+                </div>
+                <p className="reader__quiz-why guess-sound__fact">
+                  {answer.fact}
                 </p>
-                <p className="guess-sound__fact">{answer.fact}</p>
                 <button
                   type="button"
-                  className="wb-btn wb-btn--gold guess-sound__next"
+                  className="wb-btn wb-btn--gold reader__quiz-next guess-sound__next"
                   data-guess-next
                   onClick={nextRound}
                 >
-                  {copy.soundsGame.next}
+                  <span>{copy.soundsGame.next}</span>
+                  <ArrowRight
+                    weight="bold"
+                    aria-hidden="true"
+                    focusable="false"
+                  />
                 </button>
               </>
             ) : (
-              <p className="guess-sound__wrong" data-guess-wrong>
-                {copy.soundsGame.wrong}
-              </p>
+              <div className="guess-sound__result-row">
+                <CursorClick
+                  className="guess-sound__result-icon guess-sound__result-icon--wrong"
+                  weight="duotone"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+                <p
+                  className="reader__quiz-result guess-sound__wrong"
+                  data-guess-wrong
+                >
+                  {copy.soundsGame.wrong}
+                </p>
+              </div>
             )}
           </div>
         )}

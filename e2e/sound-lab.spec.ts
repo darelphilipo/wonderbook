@@ -1832,6 +1832,10 @@ test.describe('Guess the Sound game (T7c)', () => {
       return found;
     });
     expect(gameIssues).toEqual([]);
+    const tiles = page.locator('[data-guess-choice]');
+    for (let index = 0; index < 3; index += 1) {
+      await expect(tiles.nth(index)).toBeInViewport();
+    }
     const overflow = await page.evaluate(() => ({
       scroll: document.documentElement.scrollWidth,
       width: window.innerWidth,
@@ -1870,6 +1874,9 @@ test.describe('Guess the Sound game (T7c)', () => {
     await page.locator(`[data-guess-choice="${answerId}"]`).click();
     await expect(page.locator('[data-guess-next]')).toBeVisible();
     await expect(page.locator('[data-guess-next]')).toBeInViewport();
+    for (let index = 0; index < 3; index += 1) {
+      await expect(page.locator('[data-guess-choice]').nth(index)).toBeInViewport();
+    }
     const solvedIssues = await page.evaluate(() => {
       const found: string[] = [];
       for (const selector of [
@@ -1910,4 +1917,51 @@ test.describe('Guess the Sound game (T7c)', () => {
     expect(solvedFit.right).toBeLessThanOrEqual(solvedFit.width + 1);
     expect(solvedFit.overflow).toBeLessThanOrEqual(1);
   });
+
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 1200, height: 640 },
+  ]) {
+    test(`game keeps all answers and next in view at ${size.width}x${size.height} and Back closes only the game`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(
+        testInfo.project.name !== 'phone',
+        'custom size check runs on phone project only',
+      );
+      await installAudioProbe(page);
+      await page.setViewportSize({ width: size.width, height: size.height });
+      await page.goto('/');
+      await page
+        .getByRole('navigation', { name: copy.tabs.label })
+        .getByRole('button', { name: copy.tabs.sounds.label })
+        .click();
+      await expect(page.locator('[data-sound-game-open]')).toBeVisible();
+      await page.locator('[data-sound-game-open]').click();
+      const game = page.locator('[data-guess-sound]');
+      await expect(game).toBeVisible();
+      const choices = page.locator('[data-guess-choice]');
+      await expect(choices).toHaveCount(3);
+      for (let index = 0; index < 3; index += 1) {
+        await expect(choices.nth(index)).toBeInViewport();
+      }
+      const plays = await labAudio(page);
+      const answerId = soundIdFromSrc(plays.plays[plays.plays.length - 1])!;
+      const choiceIds = await choices.evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-guess-choice') ?? ''),
+      );
+      const wrongId = choiceIds.find((id) => id !== answerId)!;
+      await page.locator(`[data-guess-choice="${wrongId}"]`).click();
+      await expect(page.locator('[data-guess-wrong]')).toBeInViewport();
+      await page.locator(`[data-guess-choice="${answerId}"]`).click();
+      await expect(page.locator('[data-guess-correct]')).toBeVisible();
+      await expect(page.locator('[data-guess-next]')).toBeInViewport();
+      for (let index = 0; index < 3; index += 1) {
+        await expect(choices.nth(index)).toBeInViewport();
+      }
+      await page.goBack();
+      await expect(game).toBeHidden();
+      await expect(page.locator('[data-sound-lab]')).toBeVisible();
+    });
+  }
 });
