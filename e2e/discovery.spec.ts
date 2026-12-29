@@ -13,6 +13,7 @@ import {
   copy,
   normalizeCssColor,
   seedKidMode,
+  openAllStories,
 } from './helpers';
 
 /** Checks a reader body against story text, with or without chunk headings. */
@@ -268,6 +269,33 @@ test.describe('WonderBook explore feature: discovery', () => {
     await expect(page.locator('[data-search-open]')).toHaveCount(1);
     await expect(page.locator('[data-surprise-me]')).toHaveCount(1);
     await expect(page.locator('.shelf__fav-filter')).toHaveCount(1);
+  });
+
+  test('no photo fade has its top edge in view, where some tablets paint a thin dark line', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-discovery-hero]')).toBeVisible();
+    // How far the top of each fade sits above the top of its photo card.
+    const heroGap = await page
+      .locator('.discovery-hero__fade')
+      .evaluate(
+        (node) =>
+          node.closest('[data-discovery-hero]')!.getBoundingClientRect().top -
+          node.getBoundingClientRect().top,
+      );
+    expect(heroGap).toBeGreaterThan(20);
+    await openAllStories(page);
+    const cardGaps = await page.locator('.shelf-card__text').evaluateAll((nodes) =>
+      nodes.map(
+        (node) =>
+          node.closest('.shelf-card')!.getBoundingClientRect().top -
+          (node.getBoundingClientRect().top +
+            parseFloat(getComputedStyle(node, '::before').top)),
+      ),
+    );
+    expect(cardGaps.length).toBeGreaterThan(0);
+    expect(Math.min(...cardGaps)).toBeGreaterThan(20);
   });
 
   test('Discovery text never overlaps the Read story button or the sheet on small phones', async ({

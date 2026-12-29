@@ -259,63 +259,77 @@ const missing = [];
 const lookAt = [];
 let taken = 0;
 let notOpened = 0;
-for (const [nav, overlay] of Object.entries(NAV)) {
+const pictureFile = (label) => path.join(folder, `${label}.png`);
+
+/** The Android buttons and the turn of the device, then the screens to take. */
+async function takeSet(nav, way, names) {
+  const label = (name) => `${kind}-${way}-${nav}-${name}`;
+  // A second try, after an emulator that died, takes only what is not there yet.
+  const todo = names.filter((name) => !fs.existsSync(pictureFile(label(name))));
+  if (!todo.length) return;
   try {
     shell(
       'cmd', 'overlay', 'enable-exclusive', '--category',
-      `com.android.internal.systemui.navbar.${overlay}`,
+      `com.android.internal.systemui.navbar.${NAV[nav]}`,
     );
     await wait(5000);
   } catch (error) {
-    missing.push(`${nav}: could not set the Android buttons (${error.message.split('\n')[0]})`);
-    continue;
+    missing.push(`${label(todo.join(', '))}: could not set the Android buttons (${error.message.split('\n')[0]})`);
+    return;
   }
-  for (const way of TURNS) {
-    if (notOpened >= 2) break;
-    let app = null;
-    for (const [name, open] of Object.entries(SCREENS)) {
-      const label = `${kind}-${way}-${nav}-${name}`;
-      try {
-        if (!app) {
-          notOpened += 1;
-          app = await openApp();
-          notOpened = 0;
-          if (kind === 'tablet') await turn(way);
-          const engine = await app.run(`(navigator.userAgent.match(/Chrome\\/(\\d+)/) || [])[1] || 'unknown'`);
-          fs.writeFileSync(path.join(folder, 'engine.txt'), `${kind}: ${engine}\n`);
-        }
-        await home(app);
-        await open(app);
-        let slow = await settle(app);
-        if (name === 'explore-end') {
-          // Photos that came late can move the end, or the app its own place.
-          await open(app);
-          slow = await settle(app);
-          await open(app);
-          await wait(800);
-        }
-        fs.writeFileSync(path.join(folder, `${label}.png`), picture());
-        taken += 1;
-        for (const problem of [...slow, ...(await app.run(CHECK))]) lookAt.push(`${label}: ${problem}`);
-        console.log(`${label} done`);
-      } catch (error) {
-        const why = String(error.message).split('\n')[0];
-        missing.push(`${label}: ${why}`);
-        console.log(`${label} MISSING: ${why}`);
-        app?.close();
-        app = null;
+  let app = null;
+  for (const name of todo) {
+    const open = SCREENS[name];
+    try {
+      if (!app) {
         // An app that does not open twice in a row will not open the next time.
-        if (notOpened >= 2) break;
+        if (notOpened >= 2) throw new Error('the app did not open anymore');
+        notOpened += 1;
+        app = await openApp();
+        notOpened = 0;
+        if (kind === 'tablet') await turn(way);
+        const engine = await app.run(`(navigator.userAgent.match(/Chrome\\/(\\d+)/) || [])[1] || 'unknown'`);
+        fs.writeFileSync(path.join(folder, 'engine.txt'), `${kind}: ${engine}\n`);
       }
+      await home(app);
+      await open(app);
+      let slow = await settle(app);
+      if (name === 'explore-end') {
+        // Photos that came late can move the end, or the app its own place.
+        await open(app);
+        slow = await settle(app);
+        await open(app);
+        await wait(800);
+      }
+      fs.writeFileSync(pictureFile(label(name)), picture());
+      taken += 1;
+      for (const problem of [...slow, ...(await app.run(CHECK))]) lookAt.push(`${label(name)}: ${problem}`);
+      console.log(`${label(name)} done`);
+    } catch (error) {
+      const why = String(error.message).split('\n')[0];
+      missing.push(`${label(name)}: ${why}`);
+      console.log(`${label(name)} MISSING: ${why}`);
+      app?.close();
+      app = null;
     }
-    app?.close();
+  }
+  app?.close();
+}
+
+// The tablet emulator died four times on December 29, each time right after the
+// quiz. So the quiz comes last, when all other pictures are safe.
+const LAST = ['quiz'];
+const first = Object.keys(SCREENS).filter((name) => !LAST.includes(name));
+for (const names of [first, LAST]) {
+  for (const nav of Object.keys(NAV)) {
+    for (const way of TURNS) await takeSet(nav, way, names);
   }
 }
 if (missing.length) {
   fs.writeFileSync(path.join(folder, `missing-${kind}.txt`), `${missing.join('\n')}\n`);
 }
 if (lookAt.length) {
-  fs.writeFileSync(path.join(folder, `look-at-${kind}.txt`), `${lookAt.join('\n')}\n`);
+  fs.appendFileSync(path.join(folder, `look-at-${kind}.txt`), `${lookAt.join('\n')}\n`);
   console.log(lookAt.join('\n'));
 }
 console.log(`${taken} pictures taken, ${missing.length} missing.`);
