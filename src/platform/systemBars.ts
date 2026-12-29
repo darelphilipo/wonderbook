@@ -9,8 +9,10 @@
  * icons in Space.
  *
  * Before Android 15 our page stops short of the bars and Android paints both
- * strips black itself. The safe area at the top is then 0, and both bars always
- * need light icons, whatever page is open.
+ * strips black itself. On newer Android with an older WebView it stops short too
+ * and the strips show `windowBackground` from `styles.xml`, which is dark blue
+ * for this reason. The safe area at the top is then 0, and both bars always need
+ * light icons, whatever page is open.
  *
  * Built like `haptics.ts`: nothing happens on the web, the plugin is checked
  * first and every call swallows its own errors so boot and theme changes are

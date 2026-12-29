@@ -153,6 +153,17 @@ if (!rootGradle) {
 
 // ------------------------------------------------------------- reporting
 const icon = { pass: '\u2714', fail: '\u2716', warn: '\u26a0' };
+// ---------------------------------------------------------- Clock strip color
+// White clock icons sit on this color when an older WebView keeps our page out
+// of the strips. The light default made them invisible.
+{
+  const styles = read('android/app/src/main/res/values/styles.xml') ?? '';
+  const color = styles.match(/name="AppTheme\.NoActionBar"[\s\S]*?android:windowBackground">#([0-9a-fA-F]{6})</)?.[1];
+  const parts = (color ?? 'ffffff').match(/../g).map((part) => parseInt(part, 16));
+  const isDark = Math.max(...parts) < 100;
+  check('Dark clock strip', isDark ? 'pass' : 'fail', color ? `windowBackground #${color}` : 'windowBackground is not set');
+}
+
 console.log('WonderBook — Android compliance check\n');
 for (const { name, status, detail } of results) {
   console.log(`  ${icon[status]} ${name}: ${detail}`);

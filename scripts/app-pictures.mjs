@@ -207,6 +207,35 @@ const CHECK = `(() => {
   return found;
 })()`;
 
+/** What the page is still busy with: words that say so, photos in view, moves. */
+const BUSY = `(() => {
+  const inView = (node) => {
+    const box = node.getBoundingClientRect();
+    return box.width > 0 && box.height > 0 && box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
+  };
+  const words = [...document.querySelectorAll('p, span, div, h1, h2, h3')].find(
+    (node) => !node.children.length && /^(Loading|Opening)\\b/.test(node.textContent.trim()) && inView(node));
+  if (words) return 'it still says "' + words.textContent.trim().slice(0, 40) + '"';
+  const photo = [...document.images].find((image) => inView(image) && !(image.complete && image.naturalWidth));
+  if (photo) return 'a photo did not come: ' + photo.src.split('/').pop();
+  const moving = document.getAnimations().some((move) =>
+    move.playState === 'running' && Number.isFinite(move.effect?.getComputedTiming().endTime));
+  return moving ? 'something still moves' : '';
+})()`;
+
+/** Waits until a screen is ready for its picture. Says what never got ready. */
+async function settle(app) {
+  let calm = 0;
+  let busy = '';
+  for (const end = Date.now() + 25_000; Date.now() < end && calm < 3; ) {
+    busy = await app.run(BUSY);
+    calm = busy ? 0 : calm + 1;
+    await wait(400);
+  }
+  await wait(1000);
+  return busy ? [`${busy} after 25 seconds`] : [];
+}
+
 const picture = () => adb('exec-out', 'screencap', '-p');
 const size = (png) => [png.readUInt32BE(16), png.readUInt32BE(20)];
 
@@ -252,13 +281,22 @@ for (const [nav, overlay] of Object.entries(NAV)) {
           app = await openApp();
           notOpened = 0;
           if (kind === 'tablet') await turn(way);
+          const engine = await app.run(`(navigator.userAgent.match(/Chrome\\/(\\d+)/) || [])[1] || 'unknown'`);
+          fs.writeFileSync(path.join(folder, 'engine.txt'), `${kind}: ${engine}\n`);
         }
         await home(app);
         await open(app);
-        await wait(1800);
+        let slow = await settle(app);
+        if (name === 'explore-end') {
+          // Photos that came late can move the end, or the app its own place.
+          await open(app);
+          slow = await settle(app);
+          await open(app);
+          await wait(800);
+        }
         fs.writeFileSync(path.join(folder, `${label}.png`), picture());
         taken += 1;
-        for (const problem of await app.run(CHECK)) lookAt.push(`${label}: ${problem}`);
+        for (const problem of [...slow, ...(await app.run(CHECK))]) lookAt.push(`${label}: ${problem}`);
         console.log(`${label} done`);
       } catch (error) {
         const why = String(error.message).split('\n')[0];

@@ -11,6 +11,24 @@ from PIL import Image, ImageDraw, ImageFont
 ORDER = ['explore', 'explore-end', 'shelf', 'story', 'quiz', 'trophies',
          'sounds', 'top10', 'notebook', 'parents']
 source, target = sys.argv[1:3]
+
+
+def clock_contrast(image, kind):
+    """How well the clock and battery icons stand out, from 1 (not at all)."""
+    top, bottom = (30, 105) if kind == 'phone' else (8, 40)
+    strip = image.crop((0, top, image.width, bottom))
+    def light(pixel):
+        parts = [v / 255 for v in pixel[:3]]
+        parts = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in parts]
+        return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
+    raw = strip.tobytes()
+    values = sorted(light(raw[i:i + 3]) for i in range(0, len(raw), 3))
+    few = max(1, len(values) // 500)
+    middle = values[len(values) // 2]
+    return max((values[-few] + 0.05) / (middle + 0.05), (middle + 0.05) / (values[few] + 0.05))
+
+
+hard_to_see = []
 os.makedirs(target, exist_ok=True)
 groups = {}
 for file in glob.glob(os.path.join(source, '**', '*.png'), recursive=True):
@@ -23,6 +41,9 @@ for (kind, way, nav), files in sorted(groups.items()):
     images = []
     for name in names:
         image = Image.open(files[name]).convert('RGB')
+        contrast = clock_contrast(image, kind)
+        if contrast < 3:
+            hard_to_see.append(f'{kind}-{way}-{nav}-{name}: the clock icons are hard to see ({contrast:.1f} to 1)')
         images.append(image.resize((width, round(image.height * width / image.width))))
     height = max(image.height for image in images)
     rows = -(-len(images) // columns)
@@ -35,4 +56,7 @@ for (kind, way, nav), files in sorted(groups.items()):
         draw.text((x, y), name, fill='white', font=font)
         sheet.paste(image, (x, y + 40))
     sheet.save(os.path.join(target, f'{kind}-{way}-{nav}.jpg'), quality=88)
-print(f'{len(groups)} sheets made')
+if hard_to_see:
+    with open(os.path.join(source, 'look-at-clock.txt'), 'w') as out:
+        out.write('\n'.join(hard_to_see) + '\n')
+print(f'{len(groups)} sheets made, {len(hard_to_see)} with clock icons that are hard to see')

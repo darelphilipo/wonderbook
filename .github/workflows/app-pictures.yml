@@ -8,6 +8,10 @@ on:
     workflows: ["OpenCode Autopilot v2", "Build Rolling Dev APK"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      android:
+        description: "Android version of the emulator"
+        default: "36"
 
 permissions:
   contents: read
@@ -75,10 +79,17 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: List the Newer Android Versions We Could Use
+        continue-on-error: true
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list 2>/dev/null |
+            grep -oE 'system-images;android-(3[6-9]|4[0-9])[^; ]*;google_apis[^; ]*;x86_64' | sort -u
+
       - name: Take the Pictures
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
+          system-image-api-level: ${{ inputs.android || '36' }}
           target: google_apis
           arch: x86_64
           profile: ${{ matrix.profile }}
@@ -137,6 +148,8 @@ jobs:
             echo ""
             gh release view dev-latest --json body --jq .body | grep -o 'commit [0-9a-f]*' | sed 's/^/App built from /' || true
             echo "APK time: $(find /tmp/pictures -name apk-time.txt -exec cat {} + | sort | head -n 1)"
+            echo ""
+            echo "Web engine (WebView) version, $(find /tmp/pictures -name engine.txt -exec cat {} + | sort | paste -sd, | sed 's/,/, /g'). Below 140 the page stops short of the clock and the Android buttons. On most real phones it runs under them."
             echo ""
             echo "**buttons** has the three Android buttons, **swipe** has swipe navigation."
             find /tmp/pictures -name 'missing-*.txt' -exec cat {} + > /tmp/missing.txt

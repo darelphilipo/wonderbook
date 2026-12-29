@@ -13,6 +13,10 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- With an older Android WebView our page stops short of the clock and
+             the phone's buttons, and this color fills both strips. The icons
+             there are always white then (systemBars.ts), so it stays dark. -->
+        <item name="android:windowBackground">#10203F</item>
     </style>
 
 
