@@ -141,7 +141,7 @@ Only these lines of DESIGN_SYSTEM.md change, each in the task named here. Every 
 ## Checks in place of stops
 On December 29, 2026 the owner took the phone checks between the groups out, so the work never waits.
 - **After every 5 good runs:** the full check, a new APK, then pictures of that APK on an Android phone and tablet, with the three Android buttons and with swipe navigation (`.github/workflows/app-pictures.yml`). They are on the `app-pictures` release page, with a list of anything cut off or covered.
-- **Nothing waits for the pictures.** The owner looks when they like, and what is wrong comes back as a task. A button under the clock or the Android buttons, a page too wide or a part that was not found goes to the next run by itself (`.github/scripts/picture-problems.mjs`). DeepSeek also looks at the pictures of one phone and one tablet (`picture-look.py`), and what it sees is checked before anything changes.
+- **Nothing waits for the pictures.** The owner looks when they like, and what is wrong comes back as a task. A button under the clock or the Android buttons, a page too wide or a part that was not found goes to the next run by itself (`.github/scripts/picture-problems.mjs`). Once a day DeepSeek also looks at the pictures of one phone and one tablet (`picture-look.py`), not more often because it shares the free limit of the runs, and what it sees is checked before anything changes.
 - **Pictures cannot show** blank bars after a long scroll, sound, drawing with a finger or how fast it feels. Those rules stay strict in every task, and the owner tries them on a real phone and tablet once, before closed testing.
 
 ## Why the T-PREP tasks

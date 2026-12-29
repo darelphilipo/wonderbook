@@ -136,37 +136,64 @@ jobs:
           retention-days: 7
 
   # The model of the runs looks at the pictures too. What it sees is a guess and
-  # goes on the same list. If it fails or finds nothing, the rest goes on.
+  # goes on the same list. If it fails or finds nothing, the rest goes on. It has the
+  # same free limit as the runs, so it looks once a day, or when started by hand.
   see:
     needs: pictures
     if: always() && (needs.pictures.result == 'success' || needs.pictures.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     continue-on-error: true
+    permissions:
+      contents: read
+      actions: read
     steps:
-      - uses: actions/checkout@v4
+      - name: Did It Look Today Already?
+        id: day
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BY_HAND: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=pictures-seen&per_page=100" --jq '[.artifacts[].created_at]|max // ""' 2>/dev/null | grep -E '^20[0-9-]+T[0-9:]+Z$' || true)
+          echo "Last look: ${last:-none}."
+          if [ "$BY_HAND" != "true" ] && [[ "$last" > "$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)" ]]; then
+            echo "It looked less than 20 hours ago, so not now."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.day.outputs.go == 'true'
+        uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - if: steps.day.outputs.go == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - uses: actions/download-artifact@v4
+      - if: steps.day.outputs.go == 'true'
+        uses: actions/download-artifact@v4
         with:
           pattern: pictures-*
           path: /tmp/pictures
 
       - name: Look at the Pictures
+        if: steps.day.outputs.go == 'true'
         env:
           OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
         run: |
+          mkdir -p /tmp/seen
+          echo "DeepSeek looked at this set." > /tmp/seen/looked.txt
           npm install -g @opencode/cli@latest
           python3 -m venv /tmp/py && /tmp/py/bin/pip -q install pillow
           /tmp/py/bin/python .github/scripts/picture-look.py /tmp/pictures /tmp/seen/look-at-seen.txt
 
-      - uses: actions/upload-artifact@v4
+      # Saved even when nothing was found: its time says when the last look was.
+      - if: always() && steps.day.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
         with:
           name: pictures-seen
           path: /tmp/seen
@@ -218,6 +245,7 @@ jobs:
             echo "Web engine (WebView) version, $(find /tmp/pictures -name engine.txt -exec cat {} + | sort | paste -sd, | sed 's/,/, /g'). Below 140 the page stops short of the clock and the Android buttons. On most real phones it runs under them."
             echo ""
             echo "**buttons** has the three Android buttons, **swipe** has swipe navigation."
+            find /tmp/pictures -name looked.txt -exec sh -c 'echo ""; cat "$1"' _ {} \;
             find /tmp/pictures -name 'missing-*.txt' -exec cat {} + > /tmp/missing.txt
             if [ -s /tmp/missing.txt ]; then
               echo ""
