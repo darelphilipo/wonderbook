@@ -813,13 +813,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     // Swap back to the shorter story: still on question 2, answer kept.
     await page.goBack();
     await expect(page.locator('[data-quiz-page]')).toBeHidden();
-    await reader
-      .locator(
-        (page.viewportSize()?.width ?? 0) < 900
-          ? '[data-read-shorter="bar"]'
-          : '[data-read-shorter="top"]',
-      )
-      .click();
+    await reader.locator('.story-bar [data-read-shorter="bar"]').click();
     await expect(reader.locator('[data-reader-tier]')).toHaveAttribute(
       'data-reader-tier',
       'explorer',

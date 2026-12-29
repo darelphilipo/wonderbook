@@ -2,7 +2,14 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
-import { copy, openAllStories, pickShelf, seedKidMode } from './helpers';
+import {
+  computedToken,
+  copy,
+  normalizeCssColor,
+  openAllStories,
+  pickShelf,
+  seedKidMode,
+} from './helpers';
 
 /** 1280x800 landscape Android tablet, run only by the `tablet-wide` project. */
 const WIDE = { width: 1280, height: 800 };
@@ -159,7 +166,7 @@ test.describe('WonderBook wide tablet layout', () => {
     expect(await outside('[data-shelf-page]')).toEqual([]);
   });
 
-  test('opens a wide full-page story with uncropped heads and Back closes it', async ({
+  test('T-NEW16: opens a two-pane story on wide screens and Back closes it', async ({
     page,
   }) => {
     await page.goto('/');
@@ -190,45 +197,74 @@ test.describe('WonderBook wide tablet layout', () => {
     );
     expect(sheet.y).toBeLessThanOrEqual(topbarBox.y + topbarBox.height + 1);
     expect(sheet.y + sheet.height).toBeGreaterThanOrEqual(WIDE.height - 1);
-    // T-POLISH12: the hero hugs a 3:2 shape capped at 45% of the screen
-    // height and shows the whole photo (no crop) instead of stretching wide.
-    const heroInfo = await page
-      .locator('[data-reader-photo="blue-whale"]')
-      .evaluate((node) => {
-        const img = node as HTMLImageElement;
-        const box = img.getBoundingClientRect();
-        const frame = img.closest('.reader__hero')!.getBoundingClientRect();
-        return {
-          width: box.width,
-          height: box.height,
-          center: box.x + box.width / 2,
-          frameCenter: frame.x + frame.width / 2,
-          naturalRatio: img.naturalWidth / img.naturalHeight,
-          shownRatio: box.width / box.height,
-          fitted: getComputedStyle(img).objectFit,
-          viewportHeight: window.innerHeight,
-        };
-      });
-    expect(heroInfo.fitted).toBe('contain');
-    expect(
-      Math.abs(heroInfo.shownRatio - heroInfo.naturalRatio) /
-        heroInfo.naturalRatio,
-    ).toBeLessThanOrEqual(0.02);
-    expect(heroInfo.height).toBeLessThanOrEqual(
-      heroInfo.viewportHeight * 0.45 + 1,
-    );
-    expect(heroInfo.width).toBeLessThanOrEqual(
-      heroInfo.viewportHeight * 0.45 * 1.5 + 2,
-    );
-    expect(Math.abs(heroInfo.center - heroInfo.frameCenter)).toBeLessThanOrEqual(
-      1,
-    );
-
+    // T-NEW16: the left pane has Today's Discovery width, stays put, and holds
+    // the cropped photo with Back and the heart on it, then the title/hook.
+    const head = dialog.locator('.reader__head');
+    const headBox = (await head.boundingBox())!;
+    const contentWidth = WIDE.width - 148;
+    const expectedLeftWidth = Math.min(392, Math.max(320, contentWidth * 0.36));
+    expect(Math.abs(headBox.width - expectedLeftWidth)).toBeLessThanOrEqual(2);
+    expect(headBox.x).toBeGreaterThanOrEqual(railBox.x + railBox.width - 1);
+    expect(headBox.height).toBeGreaterThanOrEqual(WIDE.height - topbarBox.height - 1);
+    const hero = dialog.locator('[data-reader-photo="blue-whale"]');
+    const heroInfo = await hero.evaluate((node) => {
+      const img = node as HTMLImageElement;
+      const box = img.getBoundingClientRect();
+      return {
+        width: box.width,
+        height: box.height,
+        x: box.x,
+        y: box.y,
+        fitted: getComputedStyle(img).objectFit,
+        position: getComputedStyle(img).objectPosition,
+      };
+    });
+    expect(heroInfo.fitted).toBe('cover');
+    expect(Math.abs(heroInfo.width - headBox.width)).toBeLessThanOrEqual(1);
+    expect(heroInfo.height).toBeGreaterThan(120);
     // Hero photo keeps animal heads in frame instead of cropping at the eyes.
-    const position = await page
-      .locator('[data-reader-photo="blue-whale"]')
-      .evaluate((node) => getComputedStyle(node).objectPosition);
-    expect(position.startsWith('65% 60%')).toBe(true);
+    expect(heroInfo.position.startsWith('65% 60%')).toBe(true);
+    const backBox = (await dialog.locator('[data-reader-back]').boundingBox())!;
+    const heartBox = (await dialog
+      .locator('[data-reader-favorite]')
+      .boundingBox())!;
+    expect(backBox.width).toBeGreaterThanOrEqual(56);
+    expect(heartBox.width).toBeGreaterThanOrEqual(56);
+    expect(backBox.y).toBeGreaterThanOrEqual(headBox.y - 1);
+    expect(backBox.y + backBox.height).toBeLessThanOrEqual(
+      heroInfo.y + heroInfo.height + 1,
+    );
+    expect(heartBox.y).toBeGreaterThanOrEqual(headBox.y - 1);
+    expect(heartBox.y + heartBox.height).toBeLessThanOrEqual(
+      heroInfo.y + heroInfo.height + 1,
+    );
+    const titleColor = await dialog
+      .locator('#article-reader-title')
+      .evaluate((node) => getComputedStyle(node).color);
+    expect(normalizeCssColor(titleColor)).toBe(
+      normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
+    );
+    await expect(dialog.locator('[data-modal-bar]')).toBeHidden();
+    // Only the right pane scrolls, and the story bar sits at its bottom.
+    const sheetPane = dialog.locator('.reader__sheet');
+    const paneBox = (await sheetPane.boundingBox())!;
+    expect(paneBox.x).toBeGreaterThanOrEqual(headBox.x + headBox.width - 1);
+    const bodyScroll = await sheetPane.evaluate((node) => {
+      const before = node.scrollTop;
+      node.scrollTop = 300;
+      const after = node.scrollTop;
+      const body = node.closest('[data-modal-body]') as HTMLElement;
+      const bodyScroll = body.scrollTop;
+      node.scrollTop = 0;
+      return { before, after, bodyScroll };
+    });
+    expect(bodyScroll.after).toBeGreaterThan(bodyScroll.before);
+    expect(bodyScroll.bodyScroll).toBe(0);
+    const storyBarBox = (await dialog.locator('.story-bar').boundingBox())!;
+    expect(storyBarBox.x).toBeGreaterThan(headBox.x + headBox.width);
+    expect(storyBarBox.y + storyBarBox.height).toBeLessThanOrEqual(
+      WIDE.height - 1,
+    );
 
     await page.goBack();
     await expect(dialog).toHaveCount(0);

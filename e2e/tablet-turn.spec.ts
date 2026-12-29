@@ -1,5 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { copy, openAllStories, pickShelf } from './helpers';
+import {
+  FULL_STORIES,
+  copy,
+  openAllStories,
+  pickShelf,
+  searchFor,
+} from './helpers';
 
 /** T-FIX66: a real tablet is shorter than 1024x768 and has a status bar. */
 const SIDEWAYS = { width: 1200, height: 680 };
@@ -454,4 +460,173 @@ test('turning the tablet keeps the open shelf, typed words and place (T-NEW11)',
   await expect
     .poll(() => page.evaluate(() => window.scrollY))
     .toBe(searchPlace);
+});
+
+const STORY_FIT_SIZES = [
+  { width: 1024, height: 768, xlarge: false },
+  { width: 1200, height: 640, xlarge: true },
+  { width: 1280, height: 800, xlarge: false },
+  { width: 750, height: 1130, xlarge: false },
+] as const;
+
+for (const size of STORY_FIT_SIZES) {
+  test(`T-NEW16: longest story title and hook fit at ${size.width}x${size.height}${size.xlarge ? ' with Extra large text' : ''}`, async ({
+    page,
+  }) => {
+    if (size.xlarge) {
+      await page.addInitScript(() => {
+        window.localStorage.setItem(
+          'wonderbook.preferences.v1',
+          JSON.stringify({
+            readingLevel: 'explorer',
+            textSize: 'xlarge',
+            setupComplete: true,
+          }),
+        );
+      });
+    }
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await page.goto('/');
+    const article = [...FULL_STORIES].sort(
+      (a, b) =>
+        b.title.length + b.hook.length - (a.title.length + a.hook.length),
+    )[0]!;
+    await searchFor(page, article.title);
+    await page.locator(`[data-article-open="${article.id}"]`).click();
+    const dialog = page.getByRole('dialog', { name: article.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-reader-body]')).toBeVisible();
+
+    const fit = await dialog.evaluate((node) => {
+      const head = node.querySelector('.reader__head')!.getBoundingClientRect();
+      const hero = node.querySelector('.reader__hero')!.getBoundingClientRect();
+      const title = node.querySelector('#article-reader-title')!;
+      const hook = node.querySelector('.reader__hook')!;
+      const titleBox = title.getBoundingClientRect();
+      const hookBox = hook.getBoundingClientRect();
+      const wordsInside = (el: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return [...range.getClientRects()]
+          .filter((rect) => rect.width > 0 && rect.height > 0)
+          .every(
+            (rect) =>
+              rect.left >= head.left - 1 && rect.right <= head.right + 1,
+          );
+      };
+      return {
+        headBottom: head.bottom,
+        heroHeight: hero.height,
+        heroWidth: hero.width,
+        headWidth: head.width,
+        titleInside:
+          titleBox.top >= head.top - 1 && titleBox.bottom <= head.bottom + 1,
+        hookInside:
+          hookBox.top >= head.top - 1 && hookBox.bottom <= head.bottom + 1,
+        titleWordsInside: wordsInside(title),
+        hookWordsInside: wordsInside(hook),
+      };
+    });
+    expect(fit.titleInside).toBe(true);
+    expect(fit.hookInside).toBe(true);
+    expect(fit.titleWordsInside).toBe(true);
+    expect(fit.hookWordsInside).toBe(true);
+    if (size.width >= 900) {
+      expect(fit.heroHeight).toBeGreaterThan(40);
+      expect(Math.abs(fit.heroWidth - fit.headWidth)).toBeLessThanOrEqual(1);
+    }
+
+    await dialog.locator('[data-reader-photo-open]').click();
+    const lightbox = page.locator('[data-photo-lightbox]');
+    await expect(lightbox).toBeVisible();
+    await page.goBack();
+    await expect(lightbox).toBeHidden();
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+}
+
+test('T-NEW16: only the right story pane scrolls and the badge card clears the bar', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/');
+  await openAllStories(page);
+  await page.locator('[data-article-open="blue-whale"]').click();
+  const dialog = page.getByRole('dialog', { name: 'Blue Whale' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('[data-reader-body]')).toBeVisible();
+
+  const head = (await dialog.locator('.reader__head').boundingBox())!;
+  const sheet = dialog.locator('.reader__sheet');
+  const pane = (await sheet.boundingBox())!;
+  const bar = (await dialog.locator('.story-bar').boundingBox())!;
+  expect(pane.x).toBeGreaterThanOrEqual(head.x + head.width - 1);
+  expect(bar.x).toBeGreaterThanOrEqual(pane.x - 1);
+  const scrolled = await sheet.evaluate((node) => {
+    node.scrollTop = 300;
+    return node.scrollTop;
+  });
+  expect(scrolled).toBeGreaterThan(100);
+  const body = dialog.locator('[data-modal-body]');
+  expect(await body.evaluate((node) => node.scrollTop)).toBe(0);
+  expect((await dialog.locator('.reader__head').boundingBox())!.y).toBeCloseTo(
+    head.y,
+    0,
+  );
+  expect((await dialog.locator('.story-bar').boundingBox())!.y).toBeCloseTo(
+    bar.y,
+    0,
+  );
+
+  await dialog.locator('[data-read-it]').scrollIntoViewIfNeeded();
+  await dialog.locator('[data-read-it]').click();
+  const badge = page.locator('[data-badge-celebration="first-story"]');
+  await expect(badge).toBeVisible();
+  const badgeBox = (await badge.boundingBox())!;
+  expect(badgeBox.y + badgeBox.height).toBeLessThanOrEqual(bar.y + 1);
+  await badge.locator('[data-badge-dismiss]').click();
+  await expect(badge).toHaveCount(0);
+  await page.goBack();
+  await expect(dialog).toBeHidden();
+});
+
+test('T-NEW16: turning the tablet keeps the place in the story', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/');
+  await openAllStories(page);
+  await page.locator('[data-article-open="blue-whale"]').click();
+  const dialog = page.getByRole('dialog', { name: 'Blue Whale' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('[data-reader-body]')).toBeVisible();
+  const sheet = dialog.locator('.reader__sheet');
+  const place = await sheet.evaluate((node) => {
+    node.scrollTop = 320;
+    return node.scrollTop;
+  });
+  expect(place).toBeGreaterThan(100);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }),
+  );
+
+  await page.setViewportSize(UPRIGHT);
+  await expect(dialog).toBeVisible();
+  const body = dialog.locator('[data-modal-body]');
+  await expect
+    .poll(() => body.evaluate((node) => node.scrollTop))
+    .toBeGreaterThan(100);
+  // The phone layout may be shorter, so the place clamps to its own end.
+  const uprightPlace = await body.evaluate((node) => node.scrollTop);
+
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await expect(dialog).toBeVisible();
+  await expect
+    .poll(() => sheet.evaluate((node) => node.scrollTop))
+    .toBe(uprightPlace);
 });

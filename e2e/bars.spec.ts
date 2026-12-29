@@ -43,7 +43,7 @@ test.describe('Fixed bars stay painted', () => {
 
   test('bars redraw after scrolling on every tab, after a late list and inside a story', async ({
     page,
-  }) => {
+  }, testInfo) => {
     test.setTimeout(60_000);
     let release = () => {};
     const held = new Promise<void>((resolve) => {
@@ -81,11 +81,15 @@ test.describe('Fixed bars stay painted', () => {
     // bar redraw too.
     await page.getByRole('button', { name: copy.discovery.cta }).click();
     await expect(page.locator('[data-modal-body]')).toBeVisible();
+    const phone = testInfo.project.name === 'phone';
+    const storyPane = phone ? '[data-modal-body]' : '.reader__sheet';
     const scrollStory = () =>
-      page.locator('[data-modal-body]').evaluate((body) => {
-        body.scrollTop = body.scrollTop > 0 ? 0 : 200;
+      page.locator(storyPane).evaluate((pane) => {
+        pane.scrollTop = pane.scrollTop > 0 ? 0 : 200;
       });
-    await redrawsDuring(page, '[data-modal-bar]', scrollStory);
+    if (phone) {
+      await redrawsDuring(page, '[data-modal-bar]', scrollStory);
+    }
     await redrawsDuring(page, '.story-bar', scrollStory);
     await expect(page.locator('.story-bar')).toHaveAttribute('data-repaint');
   });

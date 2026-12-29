@@ -29,22 +29,16 @@ test.describe('WonderBook explore feature: fact card', () => {
     const reader = page.getByRole('dialog', { name: story.title });
     await expect(reader).toBeVisible();
 
-    // T9c-3a: the end of every story offers a 56px Make a fact card button.
-    // T-NEW13b: on phones it moves into the bottom story bar as Card.
-    const phone = (page.viewportSize()?.width ?? 0) < 900;
+    // T-NEW13b/T-NEW16: the shared story bar holds the one Card button.
     const makeCard = reader.locator('[data-make-fact-card]');
     await expect(makeCard).toBeVisible();
     await expect(makeCard).toHaveCount(1);
-    if (phone) {
-      await expect(makeCard).toContainText(copy.explore.storyBarCard);
-      await expect(makeCard).toHaveAttribute(
-        'aria-label',
-        copy.explore.factCardButton,
-      );
-      await expect(reader.locator('.story-bar [data-make-fact-card]')).toHaveCount(1);
-    } else {
-      await expect(makeCard).toContainText(copy.explore.factCardButton);
-    }
+    await expect(makeCard).toContainText(copy.explore.storyBarCard);
+    await expect(makeCard).toHaveAttribute(
+      'aria-label',
+      copy.explore.factCardButton,
+    );
+    await expect(reader.locator('.story-bar [data-make-fact-card]')).toHaveCount(1);
     const makeCardBox = await makeCard.boundingBox();
     expect(makeCardBox!.height).toBeGreaterThanOrEqual(56);
 
@@ -119,15 +113,13 @@ test.describe('WonderBook explore feature: fact card', () => {
     const savedStatus = reader.locator('[data-story-fact-card-saved]');
     await expect(savedStatus).toBeVisible();
     await expect(savedStatus).toHaveText(copy.explore.factCardSaved);
-    if (phone) {
-      // The saved line sits in view above the story bar.
-      const barBox = await reader.locator('.story-bar').boundingBox();
-      const savedBox = await savedStatus.boundingBox();
-      expect(barBox).not.toBeNull();
-      expect(savedBox).not.toBeNull();
-      expect(savedBox!.y).toBeGreaterThanOrEqual(0);
-      expect(savedBox!.y + savedBox!.height).toBeLessThanOrEqual(barBox!.y + 1);
-    }
+    // The saved line sits in view above the story bar.
+    const barBox = await reader.locator('.story-bar').boundingBox();
+    const savedBox = await savedStatus.boundingBox();
+    expect(barBox).not.toBeNull();
+    expect(savedBox).not.toBeNull();
+    expect(savedBox!.y).toBeGreaterThanOrEqual(0);
+    expect(savedBox!.y + savedBox!.height).toBeLessThanOrEqual(barBox!.y + 1);
 
     // T-FIX54a: the First Card badge shows over the story after the form closes.
     const firstCardBadge = page.locator(

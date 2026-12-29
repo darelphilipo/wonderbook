@@ -14,6 +14,7 @@ import './styles/explore.css';
 import './styles/ring-photo.css';
 import './styles/shelf-page.css';
 import './styles/reader.css';
+import './styles/reader-tablet.css';
 import './styles/quiz.css';
 import './styles/lightbox.css';
 import './styles/notebook.css';

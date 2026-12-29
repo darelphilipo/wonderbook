@@ -1378,27 +1378,24 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(readerHeart.svgWidth).toBe(cardHeart.svgWidth);
     expect(readerHeart.radius).toBe(cardHeart.radius);
 
-    // Story buttons (I read it! and Make a fact card) share 16px text and a
-    // 22px icon instead of the old 19px. On phones T-NEW13b moves the fact
-    // card job into the bottom story bar with its white 14px+ label.
-    const phone = (page.viewportSize()?.width ?? 0) < 900;
+    // Story buttons (I read it! and the bar's Card job) share the new look:
+    // 16px text on I read it!, 26px icon and 14px+ label on the story bar.
     const readItButton = await styles('.reader__read-it-btn');
     expect(readItButton.fontSize).toBe(16);
     expect(readItButton.svgWidth).toBe(22);
-    if (phone) {
-      const barCard = await styles('.story-bar [data-make-fact-card]');
-      expect(barCard.fontSize).toBeGreaterThanOrEqual(14);
-      expect(barCard.svgWidth).toBe(26);
-    } else {
-      const factCardButton = await styles('.reader__fact-card-btn');
-      expect(factCardButton.fontSize).toBe(16);
-      expect(factCardButton.svgWidth).toBe(22);
-    }
+    const barCard = await styles('.story-bar [data-make-fact-card]');
+    expect(barCard.fontSize).toBeGreaterThanOrEqual(14);
+    expect(barCard.svgWidth).toBe(26);
 
-    // Back is a pill in the reader and the fact card sheet keeps its round
-    // single exit.
+    // Back is a pill on phones and a round white circle on tablets (T-NEW16);
+    // the fact card sheet keeps its round single exit.
     const readerBack = await styles('[data-reader-back]');
-    expect(parseFloat(readerBack.radius)).toBeGreaterThanOrEqual(999);
+    const readerPhone = (page.viewportSize()?.width ?? 0) < 900;
+    if (readerPhone) {
+      expect(parseFloat(readerBack.radius)).toBeGreaterThanOrEqual(999);
+    } else {
+      expect(readerBack.radius).toBe('50%');
+    }
     await page.locator('[data-make-fact-card]').click();
     const sheet = page.locator('.overlay__panel--sheet');
     await expect(sheet).toBeVisible();
@@ -2067,9 +2064,11 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await page.locator('[data-article-open]').first().click();
     const reader = page.getByRole('dialog');
     await expect(reader).toBeVisible();
-    expect(await lowestAtEnd('[role="dialog"] .modal__body')).toBeLessThan(
-      limit,
-    );
+    const readerRoot =
+      (await page.evaluate(() => window.innerWidth)) < 900
+        ? '[role="dialog"] .modal__body'
+        : '[role="dialog"] .reader__sheet';
+    expect(await lowestAtEnd(readerRoot)).toBeLessThan(limit);
     await openQuiz(page);
     expect(await lowestAtEnd('[data-quiz-page]')).toBeLessThan(limit);
     await page.goBack();

@@ -156,8 +156,13 @@ export function useStorySpeech({
     }
     if (manualSpeechSectionRef.current === playingSpeechSection) return;
     const reader = readerRef.current;
-    const body = reader?.closest<HTMLElement>('[data-modal-body]');
-    if (!reader || !body) return;
+    if (!reader) return;
+    const sheet = reader.querySelector<HTMLElement>('.reader__sheet');
+    const body =
+      sheet && sheet.scrollHeight > sheet.clientHeight + 1
+        ? sheet
+        : reader.closest<HTMLElement>('[data-modal-body]');
+    if (!body) return;
     const sentence = reader.querySelector<HTMLElement>(
       '[data-reader-sentence-active="true"]',
     );
@@ -195,7 +200,13 @@ export function useStorySpeech({
 
   // A kid scrolling away by hand is not pulled back until the next section.
   useEffect(() => {
-    const body = readerRef.current?.closest<HTMLElement>('[data-modal-body]');
+    const reader = readerRef.current;
+    if (!reader) return;
+    const sheet = reader.querySelector<HTMLElement>('.reader__sheet');
+    const body =
+      sheet && sheet.scrollHeight > sheet.clientHeight + 1
+        ? sheet
+        : reader.closest<HTMLElement>('[data-modal-body]');
     if (!body) return;
     const markManual = () => {
       if (getReadAloudState().status === 'idle') return;

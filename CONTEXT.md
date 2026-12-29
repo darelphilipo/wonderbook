@@ -1,25 +1,25 @@
 # WonderBook: Architecture & Context
 
 ## Product Lock
-- **Target:** ages 6 to 12 (Play Families), phones and tablets. Store name `Ad-Free Offline Kids Encyclopedia`.
+- **Target:** ages 6 to 12 (Play Families), phones and tablets. Store: `Ad-Free Offline Kids Encyclopedia`.
 - **4 tabs (`src/tabs.ts`):** Explore, Sound Lab, Top 10, Notebook, plus Parents' Corner behind the lock.
 - **Money:** free Starter, bundled Packs and Pass (Billing `>= 8.0`); buy, restore and rate only behind the Parent Gate.
 - **Copy and media:** US kid English, no em dashes; CC0/PD/CC BY/CC BY-SA only, no NC/ND/AI.
 
 ## New Look (rebuild in progress)
-- **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM section 0.
-- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards, story top under 900px, story headings + green `I read it!`, story boxes, Quick facts boxes, More photos heading, Keep exploring photo cards, yellow Quick quiz card, quiz page, bottom story bar (Listen, Text, Card, Longer/Shorter; in-story jobs hidden on phones).
+- **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM 0.
+- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards, story top under 900px, story headings + green `I read it!`, story boxes, Quick facts boxes, More photos heading, Keep exploring photo cards, Quick quiz card + page, story bar on every size (Listen, Text, Card, Longer/Shorter), tablet two-pane story.
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf column with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
-- **Still old:** top header, story page from 900px, My Trophies, other tabs, Parents' Corner.
+- **Still old:** top header, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
-- **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--move`, `--wb-safe-*`.
+- **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--wb-safe-*`.
 - **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
-- **Shelf photos:** each shelf in `shelves.ts` names a real `photoStory`; `scripts/test-shelves.mjs` checks it.
+- **Shelf photos:** each shelf names a real `photoStory`; `scripts/test-shelves.mjs` checks it.
 - **Sizes:** phone layout below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 Extra large, 750x1130, 1024.
 - **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on phones. Phones: `position: fixed`, `[data-repaint]`.
 - **Clock icons:** `platform/systemBars.ts` reads the color at the top of a full page; the header itself always gets white icons.
-- **CSS order:** `main.tsx` imports shell, setup, explore, reader, quiz, lightbox, notebook, trophies, days-old, stamps, parents, readers.
-- **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places (`goToTrophies`, `pickShelf`, `openAllStories`, `openQuiz`, `tapInView`, `searchBox`/`searchFor`, `computedToken`); end with `affected-tests.mjs`.
+- **CSS order:** `main.tsx` imports shell, setup, explore, reader, reader-tablet, quiz, lightbox, notebook, trophies, days-old, stamps, parents, readers.
+- **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places (shelf, story, quiz, tap, search, tokens); end with `affected-tests.mjs`.
 
 ## Tech Stack & Gates
 - **Web:** Vite 7, React 19, TS (`base: './'`, no StrictMode), Phosphor icons. Body font Atkinson with a plain 0.
@@ -40,7 +40,7 @@
 - **Explore (`ExploreShelf`, `SearchPage`, `useExploreList`):** `view` is `home`, `shelf` or `search`; full list + Show more only on shelf pages or the search page; 24 cards + Show more; 8 shelves (hidden below 10 stories).
 - **Picks (`recommend.ts`):** Picked for you needs a read or a heart; Surprise me takes unread first; reasons are true.
 - **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; tall result rows with shelf ink, matched sentence as a third line.
-- **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two reading levels, photos with `photoFocus`, `I read it!`, stamp, 3 next photo cards.
+- **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two levels, `photoFocus` photos, `I read it!`, stamp, 3 next cards; from 900px fixed left photo/title pane + scrolling right text, turn keeps place.
 - **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
 - **Quiz:** yellow card opens shelf-dark quiz page (top bars, photo ring, rising answer sheet); keeps place; 3 questions, star, `I read it!`, `Play again`.
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.

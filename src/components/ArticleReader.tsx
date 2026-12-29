@@ -13,7 +13,6 @@ import {
 import {
   CheckCircle,
   MagnifyingGlassPlus,
-  NotePencil,
   Star,
 } from '@phosphor-icons/react';
 import {
@@ -129,6 +128,10 @@ export function ArticleReader({
   const isPhone = usePhoneLayout();
   const readRef = useRef(isRead);
   const readerRef = useRef<HTMLDivElement>(null);
+  // T-NEW16: remember the story scroll place when a tablet turns between the
+  // two-pane layout and the phone sheet.
+  const scrollPosRef = useRef(0);
+  const turningRef = useRef(false);
   const readerTier: ReadingLevel = scholarPreview ? 'scholar' : readingLevel;
   const showScholarOffer =
     readingLevel === 'explorer' && storyRead && !scholarPreview;
@@ -167,6 +170,11 @@ export function ArticleReader({
     setFactCardOpen(false);
     setFactCardSaved(false);
     setQuizOpen(false);
+    scrollPosRef.current = 0;
+    const sheet = readerRef.current?.querySelector<HTMLElement>(
+      '.reader__sheet',
+    );
+    if (sheet) sheet.scrollTop = 0;
     setQuizState({
       questionIndex: 0,
       picked: null,
@@ -175,6 +183,70 @@ export function ArticleReader({
       starSaved: hasEarnedStar(article.id),
     });
   }, [article.id]);
+
+  // T-NEW16: only the right part scrolls on tablets, and turning keeps place.
+  // A resize makes the browser clamp and scroll the old pane before React
+  // re-renders, so ignore scroll events until the place is put back.
+  useEffect(() => {
+    let timer = 0;
+    const onResize = () => {
+      turningRef.current = true;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        turningRef.current = false;
+      }, 150);
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    const reader = readerRef.current;
+    if (!reader) return;
+    const sheet = reader.querySelector<HTMLElement>('.reader__sheet');
+    const body = reader.closest<HTMLElement>('[data-modal-body]');
+    const onScroll = (event: Event) => {
+      if (turningRef.current) return;
+      const target = event.currentTarget as HTMLElement;
+      const sheetScrolls =
+        sheet !== null && getComputedStyle(sheet).overflowY !== 'visible';
+      if (target === sheet && !sheetScrolls) return;
+      if (target === body && sheetScrolls) return;
+      scrollPosRef.current = target.scrollTop;
+    };
+    const panes = [sheet, body].filter(Boolean) as HTMLElement[];
+    for (const pane of panes) {
+      pane.addEventListener('scroll', onScroll, { passive: true });
+    }
+    return () => {
+      for (const pane of panes) {
+        pane.removeEventListener('scroll', onScroll);
+      }
+    };
+  }, [isPhone, article.id]);
+
+  useEffect(() => {
+    const reader = readerRef.current;
+    if (!reader) return;
+    const sheet = reader.querySelector<HTMLElement>('.reader__sheet');
+    const body = reader.closest<HTMLElement>('[data-modal-body]');
+    const sheetScrolls =
+      sheet !== null && getComputedStyle(sheet).overflowY !== 'visible';
+    const pane = sheetScrolls ? sheet : body;
+    const pos = scrollPosRef.current;
+    if (!pane || pos <= 0) {
+      turningRef.current = false;
+      return;
+    }
+    const frame = window.requestAnimationFrame(() => {
+      pane.scrollTop = pos;
+      turningRef.current = false;
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [isPhone, article.id]);
 
   const {
     canReadAloud,
@@ -219,9 +291,13 @@ export function ArticleReader({
   // T-SCHOLAR1a: let an Explorer kid peek at the richer version in the same
   // reader, then jump back to the top without changing the saved level.
   const scrollReaderToTop = () => {
-    const body = readerRef.current?.closest<HTMLElement>('[data-modal-body]');
+    const reader = readerRef.current;
+    const sheet = reader?.querySelector<HTMLElement>('.reader__sheet');
+    const body = reader?.closest<HTMLElement>('[data-modal-body]');
+    const pane =
+      sheet && sheet.scrollHeight > sheet.clientHeight + 1 ? sheet : body;
     window.requestAnimationFrame(() => {
-      body?.scrollTo({ top: 0 });
+      pane?.scrollTo({ top: 0 });
     });
   };
 
@@ -292,16 +368,20 @@ export function ArticleReader({
         panelClassName="reader-page"
         barClassName="reader__bar"
         topBar={
-          <StoryTools
-            title={article.title}
-            isFavorite={isFavorite}
-            onToggleFavorite={onToggleFavorite}
-            onBack={() => {
-              playSound('back');
-              onClose();
-            }}
-          />
-      }
+          isPhone ? (
+            <StoryTools
+              title={article.title}
+              isFavorite={isFavorite}
+              onToggleFavorite={onToggleFavorite}
+              onBack={() => {
+                playSound('back');
+                onClose();
+              }}
+            />
+          ) : (
+            <span />
+          )
+        }
     >
       <div
         ref={readerRef}
@@ -313,6 +393,17 @@ export function ArticleReader({
             title block, and the story sits on a white sheet that rises 32px
             over it. Wider screens keep the framed 3:2 top until T-NEW16. */}
         <div className="reader__head" style={shelfColorStyle(article.category)}>
+          {!isPhone && (
+            <StoryTools
+              title={article.title}
+              isFavorite={isFavorite}
+              onToggleFavorite={onToggleFavorite}
+              onBack={() => {
+                playSound('back');
+                onClose();
+              }}
+            />
+          )}
           <button
             type="button"
             className="reader__hero reader__hero--zoom"
@@ -402,21 +493,6 @@ export function ArticleReader({
             data-reader-tier={readerTier}
             style={shelfColorStyle(article.category)}
           >
-            {scholarPreview && !isPhone && (
-              <div
-                className="reader__scholar reader__scholar--top"
-                data-reader-shorter-top
-              >
-                <button
-                  type="button"
-                  className="wb-btn wb-btn--ghost reader__scholar-btn"
-                  data-read-shorter="top"
-                  onClick={tryShorterVersion}
-                >
-                  <span>{copy.explore.readShorter}</span>
-                </button>
-              </div>
-            )}
             {parts && (
               <ReaderBody
                 articleId={article.id}
@@ -472,21 +548,6 @@ export function ArticleReader({
           <ReaderWeird fact={story.weird_but_true} />
 
           <StoryFacts story={story} category={article.category} />
-            {scholarPreview && !isPhone && (
-              <div
-                className="reader__scholar reader__scholar--bottom"
-                data-reader-shorter-bottom
-              >
-                <button
-                  type="button"
-                  className="wb-btn wb-btn--ghost reader__scholar-btn"
-                  data-read-shorter="bottom"
-                  onClick={tryShorterVersion}
-                >
-                  <span>{copy.explore.readShorter}</span>
-                </button>
-              </div>
-            )}
         </div>
 
         <ReaderExtras key={article.id} story={story} />
@@ -605,50 +666,7 @@ export function ArticleReader({
           )}
         </section>
 
-        {/* T9c-3a: the story hands a ready-made card to the Field Notebook.
-            T-NEW13b: on phones this lives in the story bar instead. */}
-        {!isPhone && (
-          <section className="reader__fact-card" data-reader-fact-card>
-            <button
-              type="button"
-              className="wb-btn wb-btn--ghost reader__fact-card-btn"
-              data-make-fact-card
-              aria-haspopup="dialog"
-              onClick={openFactCard}
-            >
-              <NotePencil weight="bold" aria-hidden="true" focusable="false" />
-              <span>{copy.explore.factCardButton}</span>
-            </button>
-            {factCardSaved && (
-              <p
-                className="reader__fact-card-saved"
-                role="status"
-                data-story-fact-card-saved
-              >
-                <CheckCircle
-                  weight="fill"
-                  aria-hidden="true"
-                  focusable="false"
-                />
-                <span>{copy.explore.factCardSaved}</span>
-              </p>
-            )}
-          </section>
-        )}
-
-        {showScholarOffer && !isPhone && (
-          <section className="reader__scholar" data-reader-scholar-offer>
-            <button
-              type="button"
-              className="wb-btn wb-btn--ghost reader__scholar-btn"
-              data-try-scholar
-              onClick={tryScholarVersion}
-            >
-              <span>{copy.explore.tryScholar}</span>
-            </button>
-          </section>
-        )}
-
+        {/* T-NEW16: Card and Longer moved into the shared story bar. */}
         <ReaderNextReads
           article={article}
           related={related}
@@ -667,7 +685,6 @@ export function ArticleReader({
         onToggleReadAloud={toggleReadAloud}
         scaleIndex={scaleIndex}
         onScaleChange={changeScale}
-        isPhone={isPhone}
         factCardSaved={factCardSaved}
         onMakeFactCard={openFactCard}
         canShowLonger={showScholarOffer}

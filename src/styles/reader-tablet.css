@@ -1,0 +1,177 @@
+/* ---------- T-NEW16: story on tablets and wide screens ---------- */
+
+@media (min-width: 900px) {
+  .overlay__panel--page.reader-page {
+    overflow: hidden;
+  }
+
+  .overlay__panel--page.reader-page > .modal__bar {
+    display: none;
+  }
+
+  .overlay__panel--page.reader-page > .modal__body {
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(320px, 36%, 392px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .reader-page .reader {
+    display: contents;
+  }
+
+  .reader-page .reader__head {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--cat-dark);
+    color: var(--ink-on-jewel);
+  }
+
+  .reader-page .reader__head .reader__hero {
+    position: relative;
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--surface-sunk);
+    box-shadow: none;
+  }
+
+  .reader-page .reader__head .reader__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+  }
+
+  .reader-page .reader__head .reader__zoom-hint,
+  .reader-page .reader__head .reader__photo-caption {
+    display: none;
+  }
+
+  /* The shelf name stays for screen readers but leaves the screen. */
+  .reader-page .reader__head .reader__eyebrow {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .reader-page .reader__head-copy {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 24px 24px 28px;
+  }
+
+  .reader-page .reader__head-copy .reader__title,
+  .reader-page .reader__head-copy .reader__hook,
+  .reader-page .reader__head-copy .reader__reason {
+    margin: 0;
+    max-width: 100%;
+    color: var(--ink-on-jewel);
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .reader-page .reader__head-copy .reader__hook {
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  .reader-page .reader__head-copy .reader__reason {
+    align-self: flex-start;
+    border-color: color-mix(
+      in srgb,
+      var(--ink-on-jewel) 55%,
+      transparent
+    );
+    background: transparent;
+  }
+
+  .reader-page .reader__head .reader__nav {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    left: 20px;
+    z-index: 2;
+    flex: none;
+  }
+
+  .reader-page .reader__head .reader__back,
+  .reader-page .reader__head .reader__tool {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    min-height: 60px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--surface-card);
+    box-shadow: none;
+    color: var(--ink-primary);
+  }
+
+  .reader-page .reader__head .reader__back span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .reader-page .reader__head .reader__tool[aria-pressed='true'] {
+    color: var(--accent-gold-ink);
+  }
+
+  .reader-page .reader__sheet {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: 40px calc(40px + var(--wb-safe-right))
+      calc(130px + var(--wb-safe-bottom))
+      calc(40px + var(--wb-safe-left));
+    background: var(--surface-card);
+  }
+
+  .reader-page .story-bar {
+    position: absolute;
+    right: 24px;
+    bottom: calc(20px + var(--wb-safe-bottom));
+    left: calc(clamp(320px, 36%, 392px) + 24px);
+    z-index: 30;
+  }
+
+  body:has(.story-bar) .badge-card {
+    bottom: calc(112px + var(--wb-safe-bottom));
+  }
+}

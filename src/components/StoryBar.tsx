@@ -1,8 +1,8 @@
 /**
  * T-NEW13a: the story's bottom tool bar (Listen and Text) that sits above the
  * phone tab bar and stays put while a story scrolls.
- * T-NEW13b: on phones it also holds Card and Longer (or Shorter), so each job
- * has one button there. Wider screens keep the in-story buttons until T-NEW16.
+ * T-NEW13b: it also holds Card and Longer (or Shorter), so each job
+ * has one button on every screen from T-NEW16.
  */
 import { BookOpenText, Cards, CheckCircle } from '@phosphor-icons/react';
 import { useBarTint } from '../hooks/barTint';
@@ -19,7 +19,6 @@ type StoryBarProps = {
   onToggleReadAloud: () => void;
   scaleIndex: number;
   onScaleChange: (next: number) => void;
-  isPhone: boolean;
   factCardSaved: boolean;
   onMakeFactCard: () => void;
   canShowLonger: boolean;
@@ -36,7 +35,6 @@ export function StoryBar({
   onToggleReadAloud,
   scaleIndex,
   onScaleChange,
-  isPhone,
   factCardSaved,
   onMakeFactCard,
   canShowLonger,
@@ -55,7 +53,7 @@ export function StoryBar({
       data-story-bar
       data-repaint={tint}
     >
-      {isPhone && factCardSaved && (
+      {factCardSaved && (
         <p
           className="story-bar__saved"
           role="status"
@@ -78,20 +76,18 @@ export function StoryBar({
         scaleIndex={scaleIndex}
         onScaleChange={onScaleChange}
       />
-      {isPhone && (
-        <button
-          type="button"
-          className="reader__tool story-bar__tool"
-          data-make-fact-card
-          aria-haspopup="dialog"
-          aria-label={copy.explore.factCardButton}
-          onClick={onMakeFactCard}
-        >
-          <Cards weight="bold" aria-hidden="true" focusable="false" />
-          <span>{copy.explore.storyBarCard}</span>
-        </button>
-      )}
-      {isPhone && showSwap && (
+      <button
+        type="button"
+        className="reader__tool story-bar__tool"
+        data-make-fact-card
+        aria-haspopup="dialog"
+        aria-label={copy.explore.factCardButton}
+        onClick={onMakeFactCard}
+      >
+        <Cards weight="bold" aria-hidden="true" focusable="false" />
+        <span>{copy.explore.storyBarCard}</span>
+      </button>
+      {showSwap && (
         <button
           type="button"
           className="reader__tool story-bar__tool"

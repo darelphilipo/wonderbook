@@ -372,3 +372,4 @@
 - [x] **T-NEW11 (New Look: Explore on Tablets):** Added tablet two-sided sticky Explore with 3 round actions, 2-across tiles/picks and 3-across shelf pages; tests pass.
 - [x] **T-SOUND3 (The Train Sound Matches Its Picture):** Renamed Train to Steam Train with a public-domain steam locomotive photo, removed its Maglev story link; clip tests pass on both viewports.
 - [x] **T-NEW14a (New Look: Color Boxes in a Story):** Made Weird but true, Still a mystery and Word to know flat 22px color boxes with heading labels, no icons; pixel contrast, equal gaps and long-text tests pass on both viewports.
+- [x] **T-NEW14b (New Look: Quick Facts and Photos in a Story):** Size it up is a shelf-dark box, Quick facts are soft boxes two across on tablets, More photos has a sentence-case heading and rounded corners; tests pass both views.

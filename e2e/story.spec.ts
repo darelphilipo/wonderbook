@@ -174,28 +174,33 @@ test.describe('WonderBook explore feature: story', () => {
     }
     const modalBar = dialog.locator('[data-modal-bar]');
     const modalBody = dialog.locator('[data-modal-body]');
-    const barChrome = await modalBar.evaluate((node) => {
-      const style = getComputedStyle(node);
-      return {
-        background: style.backgroundColor,
-        borderBottomWidth: style.borderBottomWidth,
-        borderBottomStyle: style.borderBottomStyle,
-      };
-    });
-    // Polls, because a bar redraw tints it for a moment.
-    await expect(modalBar).toHaveCSS(
-      'background-color',
-      await computedToken(page, '--surface-card'),
-    );
-    expect(barChrome.borderBottomWidth).toBe('1px');
-    expect(barChrome.borderBottomStyle).toBe('solid');
-    const modalBarBox = await modalBar.boundingBox();
-    const modalBodyBox = await modalBody.boundingBox();
-    expect(modalBarBox).not.toBeNull();
-    expect(modalBodyBox).not.toBeNull();
-    expect(modalBarBox!.y + modalBarBox!.height).toBeLessThanOrEqual(
-      modalBodyBox!.y + 1,
-    );
+    if (testInfo.project.name === 'phone') {
+      const barChrome = await modalBar.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return {
+          background: style.backgroundColor,
+          borderBottomWidth: style.borderBottomWidth,
+          borderBottomStyle: style.borderBottomStyle,
+        };
+      });
+      // Polls, because a bar redraw tints it for a moment.
+      await expect(modalBar).toHaveCSS(
+        'background-color',
+        await computedToken(page, '--surface-card'),
+      );
+      expect(barChrome.borderBottomWidth).toBe('1px');
+      expect(barChrome.borderBottomStyle).toBe('solid');
+      const modalBarBox = await modalBar.boundingBox();
+      const modalBodyBox = await modalBody.boundingBox();
+      expect(modalBarBox).not.toBeNull();
+      expect(modalBodyBox).not.toBeNull();
+      expect(modalBarBox!.y + modalBarBox!.height).toBeLessThanOrEqual(
+        modalBodyBox!.y + 1,
+      );
+    } else {
+      // T-NEW16: the reader top bar is gone; Back and the heart sit on the photo.
+      await expect(modalBar).toBeHidden();
+    }
 
     // T-POLISH12: the reader opens on the story's whole photo in its own 3:2
     // shape (no crop), capped at 45% of the screen height and centered.
@@ -231,18 +236,12 @@ test.describe('WonderBook explore feature: story', () => {
       expect(heroInfo.height).toBeGreaterThanOrEqual(300);
       expect(heroInfo.height).toBeLessThanOrEqual(340);
     } else {
-      expect(heroInfo.fitted).toBe('contain');
-      expect(
-        Math.abs(heroInfo.shownRatio - heroInfo.naturalRatio) /
-          heroInfo.naturalRatio,
-      ).toBeLessThanOrEqual(0.02);
-      expect(heroInfo.height).toBeLessThanOrEqual(
-        heroInfo.viewportHeight * 0.45 + 1,
-      );
-      expect(heroInfo.width).toBeLessThanOrEqual(sheetBox!.width - 2);
-      expect(heroInfo.width).toBeLessThanOrEqual(
-        heroInfo.viewportHeight * 0.45 * 1.5 + 2,
-      );
+      // T-NEW16: the tall left photo crops around its focus point and fills the
+      // same left pane width as Today's Discovery.
+      expect(heroInfo.fitted).toBe('cover');
+      expect(Math.abs(heroInfo.x - sheetBox!.x)).toBeLessThanOrEqual(1);
+      expect(heroInfo.width).toBeGreaterThanOrEqual(320 - 1);
+      expect(heroInfo.width).toBeLessThanOrEqual(392 + 1);
     }
     expect(Math.abs(heroInfo.center - heroInfo.frameCenter)).toBeLessThanOrEqual(
       1,
@@ -267,7 +266,10 @@ test.describe('WonderBook explore feature: story', () => {
 
     // The top bar keeps only Back on the left and the favorite heart on the
     // right; Listen and Text sit in the dark bottom story bar.
-    const bar = dialog.locator('.reader__bar');
+    const phoneLayout = testInfo.project.name === 'phone';
+    const bar = phoneLayout
+      ? dialog.locator('.reader__bar')
+      : dialog.locator('.reader__head .reader__nav');
     const storyBar = dialog.locator('.story-bar');
     await expect(bar).toBeVisible();
     await expect(storyBar).toBeVisible();
@@ -294,7 +296,11 @@ test.describe('WonderBook explore feature: story', () => {
 
     const barBox = await bar.boundingBox();
     expect(barBox).not.toBeNull();
-    expect(barBox!.y).toBeLessThan(heroBox!.y);
+    if (phoneLayout) {
+      expect(barBox!.y).toBeLessThan(heroBox!.y);
+    } else {
+      expect(barBox!.y).toBeGreaterThanOrEqual(heroBox!.y - 1);
+    }
 
     // Back and heart are 56px kid targets on one row.
     const backBox = await back.boundingBox();
@@ -305,13 +311,17 @@ test.describe('WonderBook explore feature: story', () => {
     for (const box of [backBox!, heartBox!]) {
       expect(box.width).toBeGreaterThanOrEqual(56);
       expect(box.height).toBeGreaterThanOrEqual(56);
-      expect(box.y + box.height).toBeLessThanOrEqual(barBox!.y + barBox!.height + 1);
+      if (phoneLayout) {
+        expect(box.y + box.height).toBeLessThanOrEqual(
+          barBox!.y + barBox!.height + 1,
+        );
+      }
     }
     expect(backBox!.x + backBox!.width).toBeLessThanOrEqual(heartBox!.x + 1);
     expect(await storyBar.getAttribute('data-repaint')).toMatch(/^[ab]$/);
     expect(
       await storyBar.evaluate((node) => getComputedStyle(node).position),
-    ).toBe('fixed');
+    ).toBe(phoneLayout ? 'fixed' : 'absolute');
 
     // No tool row between the hook and the story: on tablets the text starts
     // right after, and on phones the white sheet rises 32px over the head.
@@ -320,7 +330,7 @@ test.describe('WonderBook explore feature: story', () => {
     expect(hookBox).not.toBeNull();
     expect(bodyBox).not.toBeNull();
     expect(dialog.locator('.reader__tools')).toHaveCount(0);
-    if (testInfo.project.name === 'phone') {
+    if (phoneLayout) {
       const headBox = await dialog.locator('.reader__head').boundingBox();
       const whiteSheetBox = await dialog.locator('.reader__sheet').boundingBox();
       expect(headBox).not.toBeNull();
@@ -330,7 +340,14 @@ test.describe('WonderBook explore feature: story', () => {
       ).toBeLessThanOrEqual(1.5);
       expect(bodyBox!.y).toBeGreaterThan(hookBox!.y + hookBox!.height);
     } else {
-      expect(bodyBox!.y - (hookBox!.y + hookBox!.height)).toBeLessThan(24);
+      // T-NEW16: the title and hook stay in the left pane while the story
+      // sits in the scrolling right pane.
+      expect(bodyBox!.x).toBeGreaterThan(hookBox!.x);
+      const sheetBoxRight = await dialog
+        .locator('.reader__sheet')
+        .boundingBox();
+      expect(sheetBoxRight).not.toBeNull();
+      expect(bodyBox!.y).toBeGreaterThanOrEqual(sheetBoxRight!.y - 1);
     }
 
     // On a 390x844 phone the title stays in the first screen and the story
@@ -382,8 +399,8 @@ test.describe('WonderBook explore feature: story', () => {
       expect(box!.height).toBeGreaterThanOrEqual(56);
     }
 
-    // Escape closes only the popover, not the story.
-    await dialog.locator('[data-modal-bar]').click({ position: { x: 1, y: 1 } });
+    // Tapping outside closes only the popover, not the story.
+    await dialog.locator('.reader__hook').click();
     await expect(pop).toHaveCount(0);
     await sizeToggle.click();
     await expect(pop).toBeVisible();
@@ -606,46 +623,24 @@ test.describe('WonderBook explore feature: story', () => {
     const phone = (page.viewportSize()?.width ?? 0) < 900;
     const bar = dialog.locator('.story-bar');
 
-    // Finishing the story reveals the Scholar offer under I read it!. On
-    // phones T-NEW13b moves that job into the bottom story bar.
-    const offer = dialog.locator('[data-try-scholar]');
+    // Finishing the story reveals the Longer job in the shared story bar on
+    // phones and tablets, with no second button inside the story.
+    const offer = bar.locator('[data-try-scholar]');
     await expect(offer).toBeVisible();
-    await expect(offer).toHaveText(
-      phone ? copy.explore.storyBarLonger : copy.explore.tryScholar,
-    );
+    await expect(offer).toHaveText(copy.explore.storyBarLonger);
     expect(copy.explore.tryScholar).not.toContain('—');
-
-    if (phone) {
-      await expect(bar.locator('[data-try-scholar]')).toHaveCount(1);
-      await expect(dialog.locator('[data-reader-scholar-offer]')).toHaveCount(
-        0,
-      );
-      const box = await offer.boundingBox();
-      expect(box).not.toBeNull();
-      expect(box!.width).toBeGreaterThanOrEqual(56);
-      expect(box!.height).toBeGreaterThanOrEqual(56);
-    } else {
-      const readBox = await dialog
-        .locator('[data-reader-read-it]')
-        .boundingBox();
-      const offerBox = await offer.boundingBox();
-      const nextBox = await dialog.locator('[data-reader-next]').boundingBox();
-      expect(readBox).not.toBeNull();
-      expect(offerBox).not.toBeNull();
-      expect(nextBox).not.toBeNull();
-      expect(offerBox!.width).toBeGreaterThanOrEqual(56);
-      expect(offerBox!.height).toBeGreaterThanOrEqual(56);
-      expect(offerBox!.y).toBeGreaterThanOrEqual(
-        readBox!.y + readBox!.height - 1,
-      );
-      expect(nextBox!.y).toBeGreaterThanOrEqual(
-        offerBox!.y + offerBox!.height - 1,
-      );
-    }
+    await expect(dialog.locator('[data-try-scholar]')).toHaveCount(1);
+    await expect(dialog.locator('.reader__scholar')).toHaveCount(0);
+    const offerBox = await offer.boundingBox();
+    expect(offerBox).not.toBeNull();
+    expect(offerBox!.width).toBeGreaterThanOrEqual(56);
+    expect(offerBox!.height).toBeGreaterThanOrEqual(56);
 
     // Tapping it swaps the same reader to Scholar text, jumps to the top and
     // hides the offer, while the saved Explorer level stays untouched.
-    const bodyScroll = dialog.locator('[data-modal-body]');
+    const bodyScroll = phone
+      ? dialog.locator('[data-modal-body]')
+      : dialog.locator('.reader__sheet');
     await bodyScroll.evaluate((node) => {
       node.scrollTop = node.scrollHeight;
     });
@@ -667,81 +662,47 @@ test.describe('WonderBook explore feature: story', () => {
       .poll(() => bodyScroll.evaluate((node) => node.scrollTop))
       .toBe(0);
 
-    // T-FIX51: the shorter-story button sits at the top of the text and again
-    // after the facts, so the kid is never stuck in the longer story. On
-    // phones T-NEW13b keeps that one job in the story bar.
-    const shorterTop = dialog.locator('[data-read-shorter="top"]');
-    const shorterBottom = dialog.locator('[data-read-shorter="bottom"]');
+    // T-NEW13b/T-NEW16: one Shorter job in the shared story bar, no buttons
+    // inside the story on either viewport.
     const barShorter = bar.locator('[data-read-shorter="bar"]');
-    if (phone) {
-      await expect(shorterTop).toHaveCount(0);
-      await expect(shorterBottom).toHaveCount(0);
-      await expect(barShorter).toBeVisible();
-      await expect(barShorter).toHaveText(copy.explore.storyBarShorter);
-      const box = await barShorter.boundingBox();
-      expect(box).not.toBeNull();
-      expect(box!.width).toBeGreaterThanOrEqual(56);
-      expect(box!.height).toBeGreaterThanOrEqual(56);
-    } else {
-      await expect(shorterTop).toBeVisible();
-      await expect(shorterBottom).toBeVisible();
-      await expect(shorterTop).toHaveText(copy.explore.readShorter);
-      await expect(shorterBottom).toHaveText(copy.explore.readShorter);
-      expect(copy.explore.readShorter).not.toContain('—');
-      for (const button of [shorterTop, shorterBottom]) {
-        const box = await button.boundingBox();
-        expect(box).not.toBeNull();
-        expect(box!.width).toBeGreaterThanOrEqual(56);
-        expect(box!.height).toBeGreaterThanOrEqual(56);
-      }
-      const topBox = await shorterTop.boundingBox();
-      const bottomBox = await shorterBottom.boundingBox();
-      const longerBodyBox = await dialog
-        .locator('[data-reader-body]')
-        .boundingBox();
-      const factsBox = await dialog.locator('[data-reader-facts]').boundingBox();
-      expect(topBox).not.toBeNull();
-      expect(bottomBox).not.toBeNull();
-      expect(longerBodyBox).not.toBeNull();
-      expect(factsBox).not.toBeNull();
-      expect(topBox!.y + topBox!.height).toBeLessThanOrEqual(
-        longerBodyBox!.y + 1,
-      );
-      expect(bottomBox!.y).toBeGreaterThanOrEqual(
-        factsBox!.y + factsBox!.height - 1,
-      );
-    }
+    await expect(dialog.locator('[data-read-shorter]')).toHaveCount(1);
+    await expect(barShorter).toBeVisible();
+    await expect(barShorter).toHaveText(copy.explore.storyBarShorter);
+    expect(copy.explore.readShorter).not.toContain('—');
+    const shorterBox = await barShorter.boundingBox();
+    expect(shorterBox).not.toBeNull();
+    expect(shorterBox!.width).toBeGreaterThanOrEqual(56);
+    expect(shorterBox!.height).toBeGreaterThanOrEqual(56);
 
-    // The bottom button swaps back to the shorter text and jumps to the top.
+    // Shorter swaps back to the shorter text and jumps to the top.
     await bodyScroll.evaluate((node) => {
       node.scrollTop = node.scrollHeight;
     });
-    await (phone ? barShorter : shorterBottom).click();
+    await barShorter.click();
     await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
       'data-reader-tier',
       'explorer',
     );
     await expectReaderBody(dialog, whale.body);
     await expect(dialog.locator('[data-read-shorter]')).toHaveCount(0);
-    await expect(dialog.locator('[data-try-scholar]')).toBeVisible();
+    await expect(bar.locator('[data-try-scholar]')).toBeVisible();
     await expect
       .poll(() => bodyScroll.evaluate((node) => node.scrollTop))
       .toBe(0);
 
-    // Going longer again and tapping the top button brings the shorter story
-    // back too.
-    await dialog.locator('[data-try-scholar]').click();
+    // Going longer again and tapping Shorter brings the shorter story back too.
+    await bar.locator('[data-try-scholar]').click();
     await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
       'data-reader-tier',
       'scholar',
     );
-    await (phone ? barShorter : shorterTop).click();
+    await barShorter.click();
     await expect(dialog.locator('[data-reader-tier]')).toHaveAttribute(
       'data-reader-tier',
       'explorer',
     );
     await expectReaderBody(dialog, whale.body);
-    await expect(dialog.locator('[data-try-scholar]')).toBeVisible();
+    await expect(bar.locator('[data-try-scholar]')).toBeVisible();
     await expect
       .poll(() => bodyScroll.evaluate((node) => node.scrollTop))
       .toBe(0);
@@ -814,10 +775,10 @@ test.describe('WonderBook explore feature: story', () => {
       'aria-label',
       copy.explore.factCardButton,
     );
-    // The old in-story jobs are gone on phones, so each job has one button.
+    // The old in-story jobs are gone, so each job has one button.
     await expect(reader.locator('[data-make-fact-card]')).toHaveCount(1);
-    await expect(reader.locator('[data-reader-fact-card]')).toHaveCount(0);
-    await expect(reader.locator('[data-reader-scholar-offer]')).toHaveCount(0);
+    await expect(reader.locator('.reader__fact-card')).toHaveCount(0);
+    await expect(reader.locator('.reader__scholar')).toHaveCount(0);
     await expect(bar.locator('[data-try-scholar]')).toHaveCount(0);
     await expect(reader.locator('[data-read-shorter]')).toHaveCount(0);
 
@@ -903,8 +864,6 @@ test.describe('WonderBook explore feature: story', () => {
     await expect(shorter).toBeVisible();
     await expect(shorter).toHaveText(copy.explore.storyBarShorter);
     await expect(reader.locator('[data-read-shorter]')).toHaveCount(1);
-    await expect(reader.locator('[data-reader-shorter-top]')).toHaveCount(0);
-    await expect(reader.locator('[data-reader-shorter-bottom]')).toHaveCount(0);
     await expect.poll(() => bodyScroll.evaluate((node) => node.scrollTop)).toBe(0);
     await bodyScroll.evaluate((node) => {
       node.scrollTop = node.scrollHeight;
@@ -958,7 +917,10 @@ test.describe('WonderBook explore feature: story', () => {
     await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
     const dialog = page.getByRole('dialog', { name: whale.title });
-    const bodyScroll = dialog.locator('[data-modal-body]');
+    const bodyScroll =
+      (page.viewportSize()?.width ?? 0) < 900
+        ? dialog.locator('[data-modal-body]')
+        : dialog.locator('.reader__sheet');
 
     // Finish the shorter story, close First Story, then open the longer one.
     await dialog.locator('[data-read-it]').click();
@@ -2566,7 +2528,7 @@ test.describe('WonderBook explore feature: story', () => {
 
   test('reader title and hook step with the text size under a flat eyebrow', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.goto('/');
     await openAllStories(page);
 
@@ -2582,10 +2544,9 @@ test.describe('WonderBook explore feature: story', () => {
     const dialog = page.getByRole('dialog', { name: whale.title });
     await expect(dialog).toBeVisible();
     await expect(dialog.locator('[data-reader-body]')).toBeVisible();
-    const phone = testInfo.project.name === 'phone';
 
-    // The category label is a flat uppercase eyebrow on tablets. On phones it
-    // leaves the screen but stays in the tree for screen readers.
+    // The shelf name leaves the screen on every size (T-NEW12a/T-NEW16) and
+    // stays in the tree for screen readers.
     const eyebrow = dialog.locator('[data-reader-eyebrow]');
     await expect(eyebrow).toHaveText(copy.explore.categories.animals);
     const eyebrowStyle = await eyebrow.evaluate((node) => {
@@ -2595,50 +2556,30 @@ test.describe('WonderBook explore feature: story', () => {
         background: style.backgroundColor,
         radius: style.borderTopLeftRadius,
         borderWidth: style.borderTopWidth,
-        color: style.color,
         position: style.position,
         clipPath: style.clipPath,
         width: style.width,
         height: style.height,
-        surface: getComputedStyle(
-          node.closest('[data-modal-body]') ?? document.body,
-        ).backgroundColor,
       };
     });
     expect(eyebrowStyle.transform).toBe('uppercase');
     expect(eyebrowStyle.background).toBe('rgba(0, 0, 0, 0)');
     expect(parseFloat(eyebrowStyle.radius)).toBe(0);
     expect(parseFloat(eyebrowStyle.borderWidth)).toBe(0);
-    if (phone) {
-      expect(eyebrowStyle.position).toBe('absolute');
-      expect(eyebrowStyle.clipPath).toBe('inset(50%)');
-      expect(eyebrowStyle.width).toBe('1px');
-      expect(eyebrowStyle.height).toBe('1px');
-    } else {
-      expect(
-        contrastRatio(eyebrowStyle.color, eyebrowStyle.surface),
-      ).toBeGreaterThanOrEqual(4.5);
-    }
+    expect(eyebrowStyle.position).toBe('absolute');
+    expect(eyebrowStyle.clipPath).toBe('inset(50%)');
+    expect(eyebrowStyle.width).toBe('1px');
+    expect(eyebrowStyle.height).toBe('1px');
 
     const heroBox = await dialog
       .locator('[data-reader-photo="blue-whale"]')
       .boundingBox();
-    const eyebrowBox = await eyebrow.boundingBox();
     const titleBox = await dialog
       .locator('#article-reader-title')
       .boundingBox();
     expect(heroBox).not.toBeNull();
-    expect(eyebrowBox).not.toBeNull();
     expect(titleBox).not.toBeNull();
     expect(heroBox!.y + heroBox!.height).toBeLessThanOrEqual(titleBox!.y + 1);
-    if (!phone) {
-      expect(heroBox!.y + heroBox!.height).toBeLessThanOrEqual(
-        eyebrowBox!.y + 1,
-      );
-      expect(eyebrowBox!.y + eyebrowBox!.height).toBeLessThanOrEqual(
-        titleBox!.y + 1,
-      );
-    }
 
     // Title, hook and body use the shared type scale: a 32px title, a 24px
     // line box (1.15 ratio) and a 19px hook over the 19px Explorer body.
@@ -2667,11 +2608,9 @@ test.describe('WonderBook explore feature: story', () => {
     expect(base.title / base.body).toBeCloseTo(32 / 19, 2);
     expect(base.titleLine / base.title).toBeCloseTo(1.15, 1);
     expect(base.hook).toBeCloseTo(19, 0);
-    if (phone) {
-      const white = await computedToken(page, '--ink-on-jewel');
-      expect(normalizeCssColor(base.titleColor)).toBe(normalizeCssColor(white));
-      expect(normalizeCssColor(base.hookColor)).toBe(normalizeCssColor(white));
-    }
+    const white = await computedToken(page, '--ink-on-jewel');
+    expect(normalizeCssColor(base.titleColor)).toBe(normalizeCssColor(white));
+    expect(normalizeCssColor(base.hookColor)).toBe(normalizeCssColor(white));
 
     // A+ grows the whole hierarchy, so the page keeps the same rhythm.
     await dialog.locator('[data-reader-size-toggle]').click();
@@ -2990,24 +2929,39 @@ test.describe('WonderBook explore feature: story', () => {
       await otherCard.evaluate((node) => getComputedStyle(node).objectPosition),
     ).not.toBe('65% 60%');
 
-    // Story prose and Word to know cap at 640px, centered in the sheet.
+    // Story prose and Word to know cap at 640px and center in the pane that
+    // holds them: the modal body on phones, the right sheet on tablets.
     const textBox = await dialog
       .locator('[data-reader-text]')
       .boundingBox();
     const glossaryBox = await dialog
       .locator('[data-reader-glossary]')
       .boundingBox();
-    const sheetBox = await dialog.locator('.modal__body').boundingBox();
+    const phoneLayout = testInfo.project.name === 'phone';
+    const pane = dialog.locator(phoneLayout ? '.modal__body' : '.reader__sheet');
+    const paneBox = await pane.boundingBox();
+    const inner = await pane.evaluate((node) => {
+      const style = getComputedStyle(node);
+      const box = node.getBoundingClientRect();
+      return {
+        left: box.left + parseFloat(style.paddingLeft),
+        width:
+          box.width -
+          parseFloat(style.paddingLeft) -
+          parseFloat(style.paddingRight),
+      };
+    });
     expect(textBox).not.toBeNull();
     expect(glossaryBox).not.toBeNull();
-    expect(sheetBox).not.toBeNull();
+    expect(paneBox).not.toBeNull();
     expect(textBox!.width).toBeLessThanOrEqual(640.5);
     expect(glossaryBox!.width).toBeLessThanOrEqual(640.5);
-    if (testInfo.project.name === 'tablet') {
-      expect(textBox!.width).toBeGreaterThanOrEqual(639);
-      expect(glossaryBox!.width).toBeGreaterThanOrEqual(639);
+    if (!phoneLayout) {
+      const expected = Math.min(640, inner.width);
+      expect(Math.abs(textBox!.width - expected)).toBeLessThanOrEqual(2);
+      expect(Math.abs(glossaryBox!.width - expected)).toBeLessThanOrEqual(2);
     }
-    const sheetCenter = sheetBox!.x + sheetBox!.width / 2;
+    const sheetCenter = inner.left + inner.width / 2;
     expect(
       Math.abs(textBox!.x + textBox!.width / 2 - sheetCenter),
     ).toBeLessThanOrEqual(2);
@@ -3098,28 +3052,49 @@ test.describe('WonderBook explore feature: story', () => {
 
     const blocks = await reader.evaluate((node) => {
       const selectors = {
-        eyebrow: '[data-reader-eyebrow]',
-        title: '#article-reader-title',
-        hook: '.reader__hook',
         prose: '[data-reader-body]',
         facts: '[data-reader-facts]',
         quiz: '[data-quiz-card]',
         next: '[data-reader-next]',
       };
-      return Object.fromEntries(
-        Object.entries(selectors).map(([name, selector]) => {
-          const box = node.querySelector(selector)!.getBoundingClientRect();
-          return [name, { x: box.x, width: box.width }];
-        }),
-      ) as Record<string, { x: number; width: number }>;
+      const copy = node.querySelector('.reader__head-copy')!.getBoundingClientRect();
+      const sheet = node.querySelector('.reader__sheet') as HTMLElement;
+      const sheetStyle = getComputedStyle(sheet);
+      const innerWidth =
+        sheet.getBoundingClientRect().width -
+        parseFloat(sheetStyle.paddingLeft) -
+        parseFloat(sheetStyle.paddingRight);
+      return {
+        head: { x: copy.x, width: copy.width },
+        innerWidth,
+        blocks: Object.fromEntries(
+          Object.entries(selectors).map(([name, selector]) => {
+            const box = node.querySelector(selector)!.getBoundingClientRect();
+            return [name, { x: box.x, width: box.width }];
+          }),
+        ) as Record<string, { x: number; width: number }>,
+      };
     });
-    for (const [name, box] of Object.entries(blocks)) {
-      expect(Math.abs(box.x - blocks.title.x), name).toBeLessThanOrEqual(2);
+    const expectedLineWidth = Math.min(640, blocks.innerWidth);
+    for (const [name, box] of Object.entries(blocks.blocks)) {
+      expect(
+        Math.abs(box.x - blocks.blocks.prose.x),
+        name,
+      ).toBeLessThanOrEqual(2);
       expect(box.width, name).toBeLessThanOrEqual(640.5);
+      expect(box.width, name).toBeLessThanOrEqual(blocks.innerWidth + 1);
+      expect(Math.abs(box.width - expectedLineWidth), name).toBeLessThanOrEqual(
+        2,
+      );
     }
-    expect(Math.abs(blocks.prose.width - 640)).toBeLessThanOrEqual(2);
-    expect(Math.abs(blocks.quiz.width - 640)).toBeLessThanOrEqual(2);
-    expect(Math.abs(blocks.next.width - 640)).toBeLessThanOrEqual(2);
+    const leftPane = await reader
+      .locator('.reader__head')
+      .boundingBox();
+    expect(leftPane).not.toBeNull();
+    expect(blocks.head.x).toBeGreaterThanOrEqual(leftPane!.x);
+    expect(blocks.head.x + blocks.head.width).toBeLessThanOrEqual(
+      leftPane!.x + leftPane!.width + 1,
+    );
 
     await page.goBack();
     await expect(reader).toBeHidden();
@@ -3133,25 +3108,36 @@ test.describe('WonderBook explore feature: story', () => {
     await expect(discovery).toBeVisible();
     const discoveryBlocks = await discovery.evaluate((node) => {
       const selectors = {
-        eyebrow: '[data-reader-eyebrow]',
-        title: '#article-reader-title',
         prose: '[data-reader-body]',
         facts: '[data-reader-facts]',
       };
-      return Object.fromEntries(
-        Object.entries(selectors).map(([name, selector]) => {
-          const box = node.querySelector(selector)!.getBoundingClientRect();
-          return [name, { x: box.x, width: box.width }];
-        }),
-      ) as Record<string, { x: number; width: number }>;
+      const sheet = node.querySelector('.reader__sheet') as HTMLElement;
+      const sheetStyle = getComputedStyle(sheet);
+      const innerWidth =
+        sheet.getBoundingClientRect().width -
+        parseFloat(sheetStyle.paddingLeft) -
+        parseFloat(sheetStyle.paddingRight);
+      return {
+        innerWidth,
+        blocks: Object.fromEntries(
+          Object.entries(selectors).map(([name, selector]) => {
+            const box = node.querySelector(selector)!.getBoundingClientRect();
+            return [name, { x: box.x, width: box.width }];
+          }),
+        ) as Record<string, { x: number; width: number }>,
+      };
     });
-    for (const [name, box] of Object.entries(discoveryBlocks)) {
-      expect(
-        Math.abs(box.x - discoveryBlocks.title.x),
-        name,
-      ).toBeLessThanOrEqual(2);
-    }
-    expect(Math.abs(discoveryBlocks.prose.width - 640)).toBeLessThanOrEqual(2);
+    expect(
+      Math.abs(
+        discoveryBlocks.blocks.facts.x - discoveryBlocks.blocks.prose.x,
+      ),
+    ).toBeLessThanOrEqual(2);
+    expect(
+      Math.abs(
+        discoveryBlocks.blocks.prose.width -
+          Math.min(640, discoveryBlocks.innerWidth),
+      ),
+    ).toBeLessThanOrEqual(2);
     await page.goBack();
     await expect(discovery).toBeHidden();
   });
@@ -3314,7 +3300,16 @@ test.describe('WonderBook explore feature: story', () => {
     // stays on the page and Android/browser Back closes it in one step.
     await trigger.click();
     await expect(story).toBeVisible();
-    await page.locator('.overlay').click({ position: { x: 4, y: 4 } });
+    if (testInfo.project.name === 'phone') {
+      await page.locator('.overlay').click({ position: { x: 4, y: 4 } });
+    } else {
+      // T-NEW16 fills the tablet top corner with the photo, so tap the blank
+      // padding of the scrolling right pane instead.
+      const headBox = (await story.locator('.reader__head').boundingBox())!;
+      await page.locator('.overlay').click({
+        position: { x: headBox.width + 10, y: 10 },
+      });
+    }
     await expect(story).toBeVisible();
     await page.goBack();
     await expect(story).toBeHidden();
@@ -3332,33 +3327,56 @@ test.describe('WonderBook explore feature: story', () => {
     await expect(reader).toBeVisible();
     await expect(reader.locator('[data-overlay-close]')).toHaveCount(0);
 
-    const readerBody = reader.locator('[data-modal-body]');
-    const scrolled = await readerBody.evaluate((body) => {
-      (body as HTMLElement).style.maxHeight = '300px';
-      body.scrollTop = body.scrollHeight;
-      return body.scrollTop;
-    });
-    expect(scrolled).toBeGreaterThan(0);
+    const phoneLayout = testInfo.project.name === 'phone';
+    if (phoneLayout) {
+      const readerBody = reader.locator('[data-modal-body]');
+      const scrolled = await readerBody.evaluate((body) => {
+        (body as HTMLElement).style.maxHeight = '300px';
+        body.scrollTop = body.scrollHeight;
+        return body.scrollTop;
+      });
+      expect(scrolled).toBeGreaterThan(0);
 
-    const readerPanel = await reader.boundingBox();
-    const readerBar = await reader.locator('[data-modal-bar]').boundingBox();
-    const readerBodyBox = await readerBody.boundingBox();
-    const readerBack = await reader
-      .locator('[data-reader-back]')
-      .boundingBox();
-    expect(readerPanel).not.toBeNull();
-    expect(readerBar).not.toBeNull();
-    expect(readerBodyBox).not.toBeNull();
-    expect(readerBack).not.toBeNull();
-    expect(readerBack!.y).toBeLessThan(readerPanel!.y + 64);
-    // The pinned bar ends before the scrollable body begins, so scrolled body
-    // text can never slide under the top controls.
-    expect(readerBar!.y + readerBar!.height).toBeLessThanOrEqual(
-      readerBodyBox!.y + 1,
-    );
-    expect(readerBack!.y + readerBack!.height).toBeLessThanOrEqual(
-      readerBodyBox!.y + 1,
-    );
+      const readerPanel = await reader.boundingBox();
+      const readerBar = await reader.locator('[data-modal-bar]').boundingBox();
+      const readerBodyBox = await readerBody.boundingBox();
+      const readerBack = await reader
+        .locator('[data-reader-back]')
+        .boundingBox();
+      expect(readerPanel).not.toBeNull();
+      expect(readerBar).not.toBeNull();
+      expect(readerBodyBox).not.toBeNull();
+      expect(readerBack).not.toBeNull();
+      expect(readerBack!.y).toBeLessThan(readerPanel!.y + 64);
+      // The pinned bar ends before the scrollable body begins, so scrolled
+      // body text can never slide under the top controls.
+      expect(readerBar!.y + readerBar!.height).toBeLessThanOrEqual(
+        readerBodyBox!.y + 1,
+      );
+      expect(readerBack!.y + readerBack!.height).toBeLessThanOrEqual(
+        readerBodyBox!.y + 1,
+      );
+    } else {
+      // T-NEW16: the left pane with Back stays put while the right pane scrolls.
+      const sheet = reader.locator('.reader__sheet');
+      const scrolled = await sheet.evaluate((pane) => {
+        pane.scrollTop = pane.scrollHeight;
+        return pane.scrollTop;
+      });
+      expect(scrolled).toBeGreaterThan(0);
+      const readerPanel = await reader.boundingBox();
+      const readerBack = await reader
+        .locator('[data-reader-back]')
+        .boundingBox();
+      const sheetBox = await sheet.boundingBox();
+      expect(readerPanel).not.toBeNull();
+      expect(readerBack).not.toBeNull();
+      expect(sheetBox).not.toBeNull();
+      expect(readerBack!.y).toBeLessThan(readerPanel!.y + 80);
+      expect(readerBack!.x + readerBack!.width).toBeLessThanOrEqual(
+        sheetBox!.x + 1,
+      );
+    }
 
     await reader.locator('[data-reader-back]').click();
     await expect(reader).toBeHidden();
@@ -3732,7 +3750,7 @@ test.describe('Story reader loads its own text', () => {
     await expect(reader.locator('#article-reader-title')).toHaveText(
       whale.title,
     );
-    await expect(reader.locator('[data-reader-eyebrow]')).toBeVisible();
+    await expect(reader.locator('[data-reader-eyebrow]')).toHaveCount(1);
     await expect(reader.locator('.reader__hook')).toHaveText(whale.hook);
 
     // One plain parchment block, no words, spinner or taps below it.
@@ -3756,8 +3774,6 @@ test.describe('Story reader loads its own text', () => {
       '[data-reader-mystery]',
       '[data-quiz-card]',
       '[data-reader-read-it]',
-      '[data-reader-fact-card]',
-      '[data-reader-scholar-offer]',
       '[data-reader-next]',
       '[data-read-it]',
     ]) {

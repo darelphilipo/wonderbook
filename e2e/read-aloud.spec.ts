@@ -554,9 +554,9 @@ test.describe('Read Aloud button', () => {
     await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
     const cancelBefore = await fake(page).cancelCount();
 
+    await expect(page.locator('.story-bar')).toBeVisible();
     if (phone) {
       // The bottom story bar takes the tab bar's place; Back brings tabs back.
-      await expect(page.locator('.story-bar')).toBeVisible();
       await expect(page.locator('.tabbar')).toBeHidden();
       await page.goBack();
     } else {
