@@ -492,6 +492,18 @@
   }
 }
 
+/* One column: photo, question and answers come first, then Rex. He never
+   pushes an answer off the first screen. */
+@media (max-width: 899px) {
+  .reader__quiz-visual {
+    display: contents;
+  }
+
+  .reader__quiz-rex {
+    order: 1;
+  }
+}
+
 @media (max-height: 720px) {
   .reader__quiz-rex {
     display: none;
@@ -534,6 +546,24 @@
   .reader__quiz-sheet {
     width: min(100%, 760px);
     padding: 24px 32px 28px;
+  }
+
+  /* Two buttons side by side keep the last sheet low on short tablets, so the
+     kid's own answer stays clear of the top bar. */
+  .reader__quiz-done {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .reader__quiz-celebrate,
+  .reader__quiz-celebrate + .reader__quiz-retry {
+    grid-column: 1 / -1;
+  }
+
+  .reader__quiz-read-it,
+  .reader__quiz-retry {
+    margin-top: 0;
   }
 
   .reader__quiz-celebrate .rex--quiz {

@@ -1114,9 +1114,14 @@
 /* ---------- Tablet: two-sided Explore home (T-NEW11) ---------- */
 
 @media (min-width: 900px) {
-  .shelf,
+  /* The rows inside the shelf take no side room of their own, so tiles, picks
+     and All stories share one left and one right edge. */
   .shelf-trail,
   .shelf-rows {
+    gap: 16px;
+  }
+
+  .shelf {
     gap: 16px;
     padding-right: calc(36px + var(--wb-safe-right));
     padding-left: calc(36px + var(--wb-safe-left));
@@ -1196,6 +1201,11 @@
 
   .shelf-trail-card {
     min-width: 0;
+  }
+
+  /* An odd number of picks: the first one is wide, so no hole is left. */
+  .shelf-trail-card:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .shelf-trail-card,

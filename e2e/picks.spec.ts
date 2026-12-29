@@ -1086,21 +1086,37 @@ test.describe('Wonder Trail in the app', () => {
       trail.locator('button[aria-pressed]:not([data-trail-favorite])'),
     ).toHaveCount(0);
 
-    // Phone scrolls horizontally; T-NEW11 puts two picks across on tablets,
-    // with the third pick wrapping under the first.
+    // Phone scrolls horizontally; on tablets the first pick is wide and
+    // the next two sit side by side under it, so no hole is left.
     const list = trail.locator('.shelf-trail__list');
     const boxes = await Promise.all(
       (await cards.all()).map((card) => card.boundingBox()),
     );
     for (const box of boxes) expect(box).not.toBeNull();
-    expect(Math.abs(boxes[1]!.y - boxes[0]!.y)).toBeLessThanOrEqual(2);
-    expect(boxes[1]!.x).toBeGreaterThan(boxes[0]!.x);
     if (testInfo.project.name === 'phone') {
+      expect(Math.abs(boxes[1]!.y - boxes[0]!.y)).toBeLessThanOrEqual(2);
+      expect(boxes[1]!.x).toBeGreaterThan(boxes[0]!.x);
       expect(Math.abs(boxes[2]!.y - boxes[0]!.y)).toBeLessThanOrEqual(2);
       expect(boxes[2]!.x).toBeGreaterThan(boxes[1]!.x);
     } else {
-      expect(boxes[2]!.y).toBeGreaterThanOrEqual(boxes[0]!.y + boxes[0]!.height);
-      expect(boxes[2]!.x).toBeCloseTo(boxes[0]!.x, 0);
+      expect(boxes[1]!.y).toBeGreaterThanOrEqual(boxes[0]!.y + boxes[0]!.height);
+      expect(Math.abs(boxes[2]!.y - boxes[1]!.y)).toBeLessThanOrEqual(2);
+      expect(boxes[1]!.x).toBeCloseTo(boxes[0]!.x, 0);
+      expect(boxes[2]!.x + boxes[2]!.width).toBeCloseTo(
+        boxes[0]!.x + boxes[0]!.width,
+        0,
+      );
+      // Tiles, picks and All stories share one left and one right edge.
+      const edges = await shelf.evaluate((root) =>
+        ['.shelf-tiles', '.shelf-trail__list', '.shelf-rows [data-category="all"]'].map(
+          (selector) => {
+            const box = root.querySelector(selector)!.getBoundingClientRect();
+            return [Math.round(box.left), Math.round(box.right)];
+          },
+        ),
+      );
+      expect(edges[1]).toEqual(edges[0]);
+      expect(edges[2]).toEqual(edges[0]);
     }
     const metrics = await list.evaluate((node) => {
       const style = getComputedStyle(node);

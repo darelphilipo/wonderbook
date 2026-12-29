@@ -466,9 +466,17 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     expect(quizReadBox).not.toBeNull();
     expect(retryBox).not.toBeNull();
     expect(quizReadBox!.height).toBeGreaterThanOrEqual(56);
-    expect(quizReadBox!.y + quizReadBox!.height).toBeLessThanOrEqual(
-      retryBox!.y + 1,
-    );
+    // First on phones, on the left on tablets. Never on top of Play again.
+    if ((page.viewportSize()?.width ?? 0) >= 900) {
+      expect(Math.abs(quizReadBox!.y - retryBox!.y)).toBeLessThanOrEqual(1);
+      expect(quizReadBox!.x + quizReadBox!.width).toBeLessThanOrEqual(
+        retryBox!.x + 1,
+      );
+    } else {
+      expect(quizReadBox!.y + quizReadBox!.height).toBeLessThanOrEqual(
+        retryBox!.y + 1,
+      );
+    }
 
     // It sits fully in view without scrolling on the quiz page.
     const viewport = page.viewportSize()!;
@@ -1128,6 +1136,62 @@ for (const size of [
   { label: '360x740', width: 360, height: 740 },
   { label: '1200x640', width: 1200, height: 640 },
 ]) {
+  test(`every answer shows at first and the kid's own pick stays clear of the top bar at ${size.label}`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'custom viewport runs once');
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await page.addInitScript((key) => {
+      window.localStorage.setItem(
+        key,
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    }, SETUP_KEY);
+    await page.goto('/');
+    await searchFor(page, 'Blue Whale');
+    await page.locator('[data-article-open="blue-whale"]').first().click();
+    const quiz = await openQuiz(page);
+    const questions = FULL_STORIES.find((item) => item.id === 'blue-whale')!
+      .quiz!;
+    // Nothing pushes an answer under the edge before the kid has tapped.
+    const lastAnswer = (await quiz
+      .locator('[data-quiz-choice]')
+      .last()
+      .boundingBox())!;
+    expect(lastAnswer.y + lastAnswer.height).toBeLessThanOrEqual(size.height);
+
+    for (const [index, question] of questions.entries()) {
+      // The top answer is the first to slide under the bar.
+      await quiz.locator('[data-quiz-choice]').first().click();
+      const sheet = quiz.locator('[data-quiz-sheet]');
+      await expect(sheet).toContainText(question.because);
+      await expect
+        .poll(async () => {
+          const bar = (await page.locator('.quiz-page__bar').boundingBox())!;
+          const box = (await quiz
+            .locator('[data-quiz-choice]')
+            .first()
+            .boundingBox())!;
+          const last = (await quiz
+            .locator('[data-quiz-choice]')
+            .last()
+            .boundingBox())!;
+          const cover = (await sheet.boundingBox())!;
+          return (
+            box.y >= bar.y + bar.height && last.y + last.height <= cover.y + 1
+          );
+        })
+        .toBe(true);
+      if (index < questions.length - 1) {
+        await quiz.locator('[data-quiz-next]').click();
+      }
+    }
+  });
+
   test(`the longest quiz question and answers can all be reached at ${size.label} with Extra large text`, async ({
     page,
   }, testInfo) => {
