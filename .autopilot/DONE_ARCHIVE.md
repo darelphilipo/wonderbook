@@ -390,3 +390,4 @@
 - [x] **T-NEW20 (New Look: Sound, Lock and Readers in My Trophies):** My Trophies gained sound, lock and Who is reading? buttons using the header handlers, with Back-aware layers; tests pass both views.
 - [x] **T-NEW21a (New Look: The Reader's Picture on Explore):** Added the 64px reader-picture trigger with ring and level on phone Discovery and tablet rail; tests pass both views.
 - [x] **T-NEW21b (New Look: No Header on Phones):** Header removed under 900px; photos, pages and stories start at the top with safe-area padding, top strip, lock in My Trophies and safe-area tests.
+- [x] **T-NEW21c (New Look: No Header on Tablets):** Tablets lost the header too; photos start at the top, lock and sound sit in My Trophies, `Turn sound on` beside each sound hint.

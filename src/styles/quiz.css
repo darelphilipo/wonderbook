@@ -511,9 +511,21 @@
 }
 
 @media (min-width: 900px) {
+  /* Center the question in the whole tablet page so sideways screens with
+     Android buttons do not leave a blank shelf-colored lower half. Once a
+     sheet rises, keep the stage at the top so it scrolls clear as before. */
   .quiz-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 100%;
     padding: 24px calc(32px + var(--wb-safe-right)) 32px
       calc(32px + var(--wb-safe-left));
+  }
+
+  .quiz-page:has(.reader__quiz-sheet) {
+    justify-content: flex-start;
   }
 
   .reader__quiz-stage {

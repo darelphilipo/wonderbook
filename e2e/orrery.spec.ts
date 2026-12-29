@@ -5,7 +5,9 @@ import {
   orbitPosition,
 } from '../src/content/orrery';
 import {
+  computedToken,
   copy,
+  normalizeCssColor,
   relativeLuminance,
   seedKidMode,
   SETUP_KEY,
@@ -406,6 +408,40 @@ test.describe('Solar System Orrery', () => {
         )
         .toBeGreaterThan(0);
 
+      const look = await card.evaluate((node) => {
+        const head = node.querySelector<HTMLElement>('.reader__head')!;
+        const hero = node.querySelector<HTMLElement>('.reader__hero')!;
+        const photoNode = node.querySelector<HTMLElement>('.reader__photo')!;
+        const title = node.querySelector<HTMLElement>('.reader__title')!;
+        const sheet = node.querySelector<HTMLElement>('.reader__sheet')!;
+        const headRect = head.getBoundingClientRect();
+        const heroRect = hero.getBoundingClientRect();
+        return {
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          headBg: getComputedStyle(head).backgroundColor,
+          titleColor: getComputedStyle(title).color,
+          sheetBg: getComputedStyle(sheet).backgroundColor,
+          headWidth: headRect.width,
+          headLeft: headRect.left,
+          heroWidth: heroRect.width,
+          heroLeft: heroRect.left,
+          photoWidth: photoNode.getBoundingClientRect().width,
+        };
+      });
+      expect(look.overflow).toBeLessThanOrEqual(1);
+      expect(normalizeCssColor(look.headBg)).toBe(
+        normalizeCssColor(await computedToken(page, '--jewel-notebook-dark')),
+      );
+      expect(normalizeCssColor(look.titleColor)).toBe(
+        normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
+      );
+      expect(normalizeCssColor(look.sheetBg)).toBe(
+        normalizeCssColor(await computedToken(page, '--surface-card')),
+      );
+      expect(Math.abs(look.heroWidth - look.headWidth)).toBeLessThanOrEqual(1);
+      expect(Math.abs(look.heroLeft - look.headLeft)).toBeLessThanOrEqual(1);
+      expect(Math.abs(look.photoWidth - look.headWidth)).toBeLessThanOrEqual(1);
+
       await expect(card.locator('[data-orrery-stat]')).toHaveCount(3);
       await expect(card.locator('[data-orrery-stat="size"]')).toContainText(
         planet.stats.size,
@@ -472,6 +508,134 @@ test.describe('Solar System Orrery', () => {
       await expect(page.locator(`[data-orrery-card="${id}"]`)).toBeVisible();
       await page.goBack();
       await expect(page.locator('[data-orrery-card]')).toHaveCount(0);
+    }
+  });
+
+  test('Back from a planet card returns to the moving planets with the speed kept', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+    await openOrrery(page);
+    const stage = page.locator('[data-orrery-stage]');
+    await page.locator('[data-speed-step="3"]').click();
+    await expect(page.locator('[data-speed-step="3"]')).toHaveAttribute(
+      'data-active',
+      'true',
+    );
+    await expect(stage).toHaveAttribute('data-orrery-speed', '3');
+    await expect(page.locator('[data-orrery-play]')).toContainText(
+      copy.orrery.pause,
+    );
+    await expect
+      .poll(async () => Number(await stage.getAttribute('data-orrery-elapsed')))
+      .toBeGreaterThan(0.08);
+
+    await page.locator('[data-orrery-name="jupiter"]').click();
+    const card = page.locator('[data-orrery-card="jupiter"]');
+    await expect(card).toBeVisible();
+    await page.locator('[data-orrery-card-back]').click();
+    await expect(card).toHaveCount(0);
+    await expect(stage).toHaveAttribute('data-orrery-speed', '3');
+    await expect(page.locator('[data-speed-step="3"]')).toHaveAttribute(
+      'data-active',
+      'true',
+    );
+    await expect(page.locator('[data-orrery-play]')).toContainText(
+      copy.orrery.pause,
+    );
+    const before = Number(await stage.getAttribute('data-orrery-elapsed'));
+    await expect
+      .poll(async () => Number(await stage.getAttribute('data-orrery-elapsed')))
+      .toBeGreaterThan(before + 0.08);
+  });
+
+  test('every planet card fits at 360x740 with Extra large text and the longest value is never cut', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone text size check');
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.addInitScript((key) => {
+      window.localStorage.setItem(
+        key,
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    }, SETUP_KEY);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await openOrrery(page);
+
+    const longestValue = ORRERY_PLANETS.flatMap((planet) =>
+      Object.values(planet.stats),
+    ).sort((a, b) => b.length - a.length)[0];
+    expect(longestValue).toBe('No year. It is the center.');
+
+    for (const planet of ORRERY_PLANETS) {
+      await page.locator(`[data-orrery-name="${planet.id}"]`).click();
+      const card = page.locator(`[data-orrery-card="${planet.id}"]`);
+      await expect(card).toBeVisible();
+      const layout = await card.evaluate((node) => {
+        const body = node.closest<HTMLElement>('.modal__body')!;
+        const stats = [
+          ...node.querySelectorAll<HTMLElement>('[data-orrery-stat]'),
+        ];
+        const texts = [
+          ...node.querySelectorAll<HTMLElement>(
+            '.reader__hook, [data-orrery-stat], .orrery-card__story p, .orrery-card__credit',
+          ),
+        ];
+        return {
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          bodyOverflow: body.scrollWidth - body.clientWidth,
+          textsFit: texts.every((el) => el.scrollWidth <= el.clientWidth + 1),
+          minFont: Math.min(
+            ...texts.map((el) => parseFloat(getComputedStyle(el).fontSize)),
+          ),
+          stats: stats.map((el) => {
+            const box = el.getBoundingClientRect();
+            return {
+              text: el.textContent ?? '',
+              scrollWidth: el.scrollWidth,
+              clientWidth: el.clientWidth,
+              scrollHeight: el.scrollHeight,
+              clientHeight: el.clientHeight,
+              left: box.left,
+              right: box.right,
+            };
+          }),
+        };
+      });
+      expect(layout.overflow, planet.name).toBeLessThanOrEqual(1);
+      expect(layout.bodyOverflow, planet.name).toBeLessThanOrEqual(1);
+      expect(layout.textsFit, planet.name).toBe(true);
+      expect(layout.minFont, planet.name).toBeGreaterThanOrEqual(14);
+      expect(layout.stats, planet.name).toHaveLength(3);
+      for (const stat of layout.stats) {
+        expect(stat.scrollWidth, planet.name).toBeLessThanOrEqual(
+          stat.clientWidth + 1,
+        );
+        expect(stat.scrollHeight, planet.name).toBeLessThanOrEqual(
+          stat.clientHeight + 1,
+        );
+        expect(stat.left, planet.name).toBeGreaterThanOrEqual(-1);
+        expect(stat.right, planet.name).toBeLessThanOrEqual(361);
+      }
+      if (planet.id === 'sun') {
+        expect(
+          layout.stats.map((stat) => stat.text).join(' '),
+          planet.name,
+        ).toContain(longestValue);
+      }
+      await page.locator('[data-orrery-card-back]').click();
+      await expect(card).toHaveCount(0);
     }
   });
 

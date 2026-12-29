@@ -359,3 +359,26 @@
   font-size: var(--text-sm);
   line-height: 1.35;
 }
+
+/* T-NEW24b: the planet card reuses the story page over the full-screen orrery. */
+.overlay.overlay--page:has(.orrery-card-page) {
+  left: 0;
+  z-index: 60;
+}
+
+@media (max-width: 899px) {
+  .overlay__panel--page.reader-page.orrery-card-page > .modal__body {
+    padding-bottom: var(--wb-safe-bottom);
+    scroll-padding-bottom: var(--wb-safe-bottom);
+  }
+}
+
+.orrery-card .reader__facts {
+  margin-top: 0;
+}
+
+@media (min-width: 900px) {
+  .reader__facts .story__facts.orrery-card__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

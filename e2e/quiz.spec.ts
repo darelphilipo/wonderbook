@@ -1146,6 +1146,48 @@ test('reduced motion turns off the right answer pop and the sheet rise', async (
   ).toBe('none');
 });
 
+test('quiz stage centers on a sideways tablet with Android safe areas, leaving no blank lower half', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.addStyleTag({
+    content:
+      ':root { --safe-area-inset-top: 24px; --safe-area-inset-bottom: 48px; }',
+  });
+  await searchFor(page, 'Blue Whale');
+  await page.locator('[data-article-open="blue-whale"]').first().click();
+  const quiz = await openQuiz(page);
+  const geometry = await page.evaluate(() => {
+    const body = document
+      .querySelector('.quiz-page__panel [data-modal-body]')
+      ?.getBoundingClientRect();
+    const stage = document
+      .querySelector('[data-quiz-page] .reader__quiz-stage')
+      ?.getBoundingClientRect();
+    if (!body || !stage) return null;
+    return {
+      body: { top: body.top, bottom: body.bottom, height: body.height },
+      stage: { top: stage.top, bottom: stage.bottom },
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      width: window.innerWidth,
+    };
+  });
+  expect(geometry).not.toBeNull();
+  expect(geometry!.overflow).toBeLessThanOrEqual(1);
+  if (geometry!.width >= 900) {
+    expect(geometry!.stage.top).toBeGreaterThanOrEqual(geometry!.body.top - 1);
+    expect(geometry!.stage.bottom).toBeLessThanOrEqual(
+      geometry!.body.bottom + 1,
+    );
+    const stageCenter = (geometry!.stage.top + geometry!.stage.bottom) / 2;
+    const bodyCenter = (geometry!.body.top + geometry!.body.bottom) / 2;
+    expect(Math.abs(stageCenter - bodyCenter)).toBeLessThanOrEqual(4);
+    const blankBelow = geometry!.body.bottom - geometry!.stage.bottom;
+    expect(blankBelow).toBeLessThanOrEqual(geometry!.body.height * 0.35);
+  }
+  await expect(quiz.locator('[data-quiz-choice]')).toHaveCount(3);
+});
+
 async function checkQuizFit(
   page: Page,
   quiz: Locator,

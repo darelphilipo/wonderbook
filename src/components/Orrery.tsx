@@ -28,8 +28,9 @@ import { shelfColorStyle } from '../content/shelves';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound, stopSpaceOpen } from '../platform/sound';
-import { Modal } from './Modal';
+import { usePhoneLayout } from '../hooks/usePhoneLayout';
 import { useScrollFade } from '../hooks/useScrollFade';
+import { Modal } from './Modal';
 
 type OrreryProps = {
   onClose: () => void;
@@ -72,6 +73,7 @@ export function Orrery({ onClose }: OrreryProps) {
   const planetRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const elapsedRef = useRef(0);
   const { wrapRef, rowRef } = useScrollFade<HTMLDivElement>(true, []);
+  const isPhone = usePhoneLayout();
 
   const cardPlanet = cardId ? planetById(cardId) : undefined;
 
@@ -187,6 +189,22 @@ export function Orrery({ onClose }: OrreryProps) {
     void hapticTap();
     onClose();
   };
+
+  const cardBackButton = (
+    <button
+      type="button"
+      className="wb-btn wb-btn--ghost reader__back"
+      data-orrery-card-back
+      onClick={() => {
+        playSound('back');
+        void hapticTap();
+        closeCard();
+      }}
+    >
+      <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
+      <span>{copy.explore.readerBack}</span>
+    </button>
+  );
 
   return (
     <>
@@ -353,96 +371,96 @@ export function Orrery({ onClose }: OrreryProps) {
 
       {cardPlanet && (
         <Modal
-          variant="fullscreen"
+          variant="page"
           labelledBy="orrery-planet-title"
           resetKey={cardPlanet.id}
           onClose={closeCard}
+          panelClassName="reader-page orrery-card-page"
           barClassName="reader__bar"
           topBar={
-            <div className="reader__nav">
-              <button
-                type="button"
-                className="wb-btn wb-btn--ghost reader__back"
-                data-orrery-card-back
-                onClick={() => {
-                  playSound('back');
-                  void hapticTap();
-                  closeCard();
-                }}
-              >
-                <ArrowLeft
-                  weight="bold"
-                  aria-hidden="true"
-                  focusable="false"
-                />
-                <span>{copy.explore.readerBack}</span>
-              </button>
-            </div>
+            isPhone ? (
+              <div className="reader__nav">{cardBackButton}</div>
+            ) : (
+              <span />
+            )
           }
         >
           <div
             className="reader orrery-card"
             data-orrery-card={cardPlanet.id}
           >
-            <div className="reader__hero">
-              <img
-                className="reader__photo"
-                src={storyPhotoSrc(cardPlanet.photo)}
-                alt={cardPlanet.photoAlt}
-                width="800"
-                height="533"
-                decoding="async"
-                data-orrery-photo={cardPlanet.id}
-              />
-            </div>
-            <p className="reader__photo-caption" aria-hidden="true">
-              {cardPlanet.photoAlt}
-            </p>
-            <div className="story-column">
-              <p
-                className="overlay__eyebrow reader__eyebrow"
-                data-orrery-kind={cardPlanet.kind}
-                style={shelfColorStyle('space')}
-              >
-                {kindLabel(cardPlanet.kind)}
+            <div
+              className="reader__head"
+              style={shelfColorStyle('space')}
+            >
+              {!isPhone && <div className="reader__nav">{cardBackButton}</div>}
+              <div className="reader__hero">
+                <img
+                  className="reader__photo"
+                  src={storyPhotoSrc(cardPlanet.photo)}
+                  alt={cardPlanet.photoAlt}
+                  width="800"
+                  height="533"
+                  decoding="async"
+                  data-orrery-photo={cardPlanet.id}
+                />
+              </div>
+              <p className="reader__photo-caption" aria-hidden="true">
+                {cardPlanet.photoAlt}
               </p>
-              <h2
-                className="overlay__title reader__title"
-                id="orrery-planet-title"
-              >
-                {cardPlanet.name}
-              </h2>
-              <p className="reader__hook">{cardPlanet.hook}</p>
-              <div className="reader__text">
-                <p className="story__facts-label">{copy.orrery.statsLabel}</p>
-                <ul className="story__facts">
-                  <li className="story__fact" data-orrery-stat="size">
-                    <strong>{copy.orrery.statSize}:</strong>{' '}
-                    {cardPlanet.stats.size}
-                  </li>
-                  <li className="story__fact" data-orrery-stat="day">
-                    <strong>{copy.orrery.statDay}:</strong>{' '}
-                    {cardPlanet.stats.day}
-                  </li>
-                  <li className="story__fact" data-orrery-stat="year">
-                    <strong>{copy.orrery.statYear}:</strong>{' '}
-                    {cardPlanet.stats.year}
-                  </li>
-                </ul>
-                <div
-                  className="overlay__body reader__body reader__chunks orrery-card__story"
-                  data-orrery-story
+              <div className="reader__head-copy">
+                <p
+                  className="overlay__eyebrow reader__eyebrow"
+                  data-orrery-kind={cardPlanet.kind}
                 >
-                  {cardPlanet.story.map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                  ))}
-                </div>
-                <p className="orrery-card__credit" data-orrery-credit>
-                  {format(copy.explore.photoCredit, {
-                    author: cardPlanet.photoAuthor,
-                    license: cardPlanet.photoLicense,
-                  })}
+                  {kindLabel(cardPlanet.kind)}
                 </p>
+                <h2
+                  className="overlay__title reader__title"
+                  id="orrery-planet-title"
+                >
+                  {cardPlanet.name}
+                </h2>
+                <p className="reader__hook">{cardPlanet.hook}</p>
+              </div>
+            </div>
+            <div className="reader__sheet">
+              <div className="story-column">
+                <div className="reader__text">
+                  <div className="reader__facts">
+                    <p className="story__facts-label">
+                      {copy.orrery.statsLabel}
+                    </p>
+                    <ul className="story__facts orrery-card__stats">
+                      <li className="story__fact" data-orrery-stat="size">
+                        <strong>{copy.orrery.statSize}:</strong>{' '}
+                        {cardPlanet.stats.size}
+                      </li>
+                      <li className="story__fact" data-orrery-stat="day">
+                        <strong>{copy.orrery.statDay}:</strong>{' '}
+                        {cardPlanet.stats.day}
+                      </li>
+                      <li className="story__fact" data-orrery-stat="year">
+                        <strong>{copy.orrery.statYear}:</strong>{' '}
+                        {cardPlanet.stats.year}
+                      </li>
+                    </ul>
+                  </div>
+                  <div
+                    className="overlay__body reader__body reader__chunks orrery-card__story"
+                    data-orrery-story
+                  >
+                    {cardPlanet.story.map((paragraph, index) => (
+                      <p key={index}>{paragraph}</p>
+                    ))}
+                  </div>
+                  <p className="orrery-card__credit" data-orrery-credit>
+                    {format(copy.explore.photoCredit, {
+                      author: cardPlanet.photoAuthor,
+                      license: cardPlanet.photoLicense,
+                    })}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
