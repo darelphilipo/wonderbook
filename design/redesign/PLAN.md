@@ -177,12 +177,12 @@ The owner checks the app on a real phone at each STOP before the next group move
 | STOP 2 | Phone and tablet check | |
 | **C. Stories** | | |
 | T-PREP4 | Split `ArticleReader.tsx`: read aloud and finish rules move to hooks, then the top, the tools and the facts become their own parts | |
-| T-NEW12 | Story top photo, title and white sheet | story |
-| T-NEW13 | The bottom story bar | story |
+| T-NEW12 | Story top photo, title and white sheet (a), headings and a green `I read it!` (b) | story |
+| T-NEW13 | The bottom story bar with Listen and Text (a), Card and Longer (b) | story |
 | T-NEW14 | Done early, before STOP 2: color boxes (a), Size it up, facts and photos (b), Keep exploring (c) | story |
 | T-NEW15 | Done early, before STOP 2: the quiz opens as its own page (a), then its new look (b) | story, quiz |
 | T-NEW16 | Story on tablets | story-tablet |
-| T-NEW17 | New badge and level cards | new-badge |
+| T-NEW17 | New badge and level cards. Waits for the owner to pick a full page or a small card | new-badge |
 | STOP 3 | Phone check, with Listen on | |
 | **D. My Trophies and the header** | | |
 | T-PREP5 | Split `MyTrophies.tsx` into the level part, the look picker and the badge grid. Stamps and Days Old styles leave `trophies.css` | |
