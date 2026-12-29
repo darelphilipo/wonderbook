@@ -290,7 +290,19 @@ async function expectExitClear(
   const overlaps = await page.evaluate(
     ({ exitSelector, scrollSelector, nearbySelector }) => {
       const exit = document.querySelector(exitSelector);
-      const scroller = document.querySelector(scrollSelector);
+      let scroller = document.querySelector(scrollSelector);
+      const sheetScroller = document.querySelector(
+        '[role="dialog"] .reader__sheet',
+      );
+      if (sheetScroller) {
+        const sheetStyle = getComputedStyle(sheetScroller);
+        if (
+          /(auto|scroll)/.test(sheetStyle.overflowY) &&
+          sheetScroller.scrollHeight > sheetScroller.clientHeight + 1
+        ) {
+          scroller = sheetScroller;
+        }
+      }
       if (!exit) return [`missing exit ${exitSelector}`];
       if (!scroller) return [`missing scroller ${scrollSelector}`];
       const dialog = exit.closest('[role="dialog"]');

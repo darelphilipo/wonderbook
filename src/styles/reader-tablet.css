@@ -62,6 +62,11 @@
     display: none;
   }
 
+  /* Keep the photo zoom tap area clear of the round Back and heart buttons. */
+  .reader-page .reader__head .reader__photo-zoom {
+    top: 88px;
+  }
+
   /* The shelf name stays for screen readers but leaves the screen. */
   .reader-page .reader__head .reader__eyebrow {
     position: absolute;
@@ -72,6 +77,7 @@
     overflow: hidden;
     clip-path: inset(50%);
     border: 0;
+    color: var(--ink-on-jewel);
     white-space: nowrap;
   }
 
@@ -164,10 +170,12 @@
   }
 
   .reader-page .story-bar {
-    position: absolute;
+    position: fixed;
     right: 24px;
     bottom: calc(20px + var(--wb-safe-bottom));
-    left: calc(clamp(320px, 36%, 392px) + 24px);
+    left: calc(
+      172px + clamp(320px, calc(36vw - 53.28px), 392px)
+    );
     z-index: 30;
   }
 

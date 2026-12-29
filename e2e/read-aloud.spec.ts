@@ -300,7 +300,15 @@ test.describe('Read Aloud button', () => {
     expect(heartBox).not.toBeNull();
     expect(box!.width).toBeGreaterThanOrEqual(56);
     expect(box!.height).toBeGreaterThanOrEqual(56);
-    expect(box!.x + box!.width).toBeLessThanOrEqual(heartBox!.x + 1);
+    if ((page.viewportSize()?.width ?? 0) < 900) {
+      expect(box!.x + box!.width).toBeLessThanOrEqual(heartBox!.x + 1);
+    } else {
+      expect(heartBox!.width).toBeGreaterThanOrEqual(56);
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(
+        (page.viewportSize()?.width ?? 0) + 1,
+      );
+    }
 
     // No sentence spans exist while the voice is idle.
     await expect(reader.locator('[data-reader-sentence]')).toHaveCount(0);

@@ -236,6 +236,10 @@ export function ExploreShelf({
     if (view !== 'home' || restoredScrollRef.current) return;
     restoredScrollRef.current = true;
     restoreExploreScroll('home');
+    const frame = window.requestAnimationFrame(() => {
+      restoreExploreScroll('home');
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [view]);
 
   useEffect(() => {

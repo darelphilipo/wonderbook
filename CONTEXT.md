@@ -40,7 +40,7 @@
 - **Explore (`ExploreShelf`, `SearchPage`, `useExploreList`):** `view` is `home`, `shelf` or `search`; full list + Show more only on shelf pages or the search page; 24 cards + Show more; 8 shelves (hidden below 10 stories).
 - **Picks (`recommend.ts`):** Picked for you needs a read or a heart; Surprise me takes unread first; reasons are true.
 - **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; tall result rows with shelf ink, matched sentence as a third line.
-- **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two levels, `photoFocus` photos, `I read it!`, stamp, 3 next cards; from 900px fixed left photo/title pane + scrolling right text, turn keeps place.
+- **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two levels, `photoFocus` photos, `I read it!`, stamp, 3 next cards; from 900px fixed left photo/title pane, right sheet scrolls, fixed story bar, zoom tap clears round nav, turn keeps place.
 - **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
 - **Quiz:** yellow card opens shelf-dark quiz page (top bars, photo ring, rising answer sheet); keeps place; 3 questions, star, `I read it!`, `Play again`.
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.

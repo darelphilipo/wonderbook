@@ -1,11 +1,11 @@
 {
   "paused": false,
   "pause_reason": "",
-  "cooldown_until": "2026-12-29T07:28:16.049Z",
-  "last_run_at": "2026-12-29T07:23:16.049Z",
+  "cooldown_until": "2026-12-29T07:59:24.697Z",
+  "last_run_at": "2026-12-29T07:54:24.697Z",
   "last_outcome": "main",
   "consecutive_failures": 0,
-  "commits_since_regression": 7,
+  "commits_since_regression": 8,
   "regression_fix_attempts": 1,
   "regression_strikes": {
     "design-rules.spec.ts :: story reader follows the rules, with one exit and a short line length": 1,

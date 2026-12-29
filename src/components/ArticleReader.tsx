@@ -404,20 +404,7 @@ export function ArticleReader({
               }}
             />
           )}
-          <button
-            type="button"
-            className="reader__hero reader__hero--zoom"
-            data-reader-photo-open
-            aria-haspopup="dialog"
-            aria-label={format(copy.explore.openPhoto, {
-              title: article.title,
-            })}
-            onClick={() => {
-              playSound('tap');
-              void hapticTap();
-              setPhotoIndex(0);
-            }}
-          >
+          <div className="reader__hero">
             <img
               className="reader__photo"
               src={articlePhotoSrc(article)}
@@ -431,7 +418,21 @@ export function ArticleReader({
             <span className="reader__zoom-hint" aria-hidden="true">
               <MagnifyingGlassPlus weight="bold" focusable="false" />
             </span>
-          </button>
+            <button
+              type="button"
+              className="reader__photo-zoom"
+              data-reader-photo-open
+              aria-haspopup="dialog"
+              aria-label={format(copy.explore.openPhoto, {
+                title: article.title,
+              })}
+              onClick={() => {
+                playSound('tap');
+                void hapticTap();
+                setPhotoIndex(0);
+              }}
+            />
+          </div>
           {/* T-READER5: one quiet line under the photo; screen readers already
               hear the same words from the photo's alt text. */}
           <p

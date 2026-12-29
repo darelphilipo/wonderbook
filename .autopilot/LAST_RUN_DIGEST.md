@@ -1,29 +1,21 @@
-# WonderBook Last Run Digest — Run #563
-- **Timestamp (UTC):** 2026-12-29T07:23:16.097Z
-- **Outcome:** `main` | **Duration:** 1208s | **Exit:** 0
-- **Timeout:** no | **Rate Limited:** no | **Tokens:** n/a
+# WonderBook Last Run Digest — Run #564
+- **Timestamp (UTC):** 2026-12-29T07:54:24.745Z
+- **Outcome:** `main` | **Duration:** 405s | **Exit:** 0
+- **Timeout:** no | **Rate Limited:** no | **Tokens:** 161 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
-M .autopilot/DONE_ARCHIVE.md
+D .autopilot/regression-failures.md
  M .autopilot/state.json
  M CONTEXT.md
- M DESIGN_SYSTEM.md
- M README.md
- M TASKS.md
- M e2e/bars.spec.ts
  M e2e/design-rules.spec.ts
- M e2e/fact-card.spec.ts
- M e2e/quiz.spec.ts
  M e2e/read-aloud.spec.ts
  M e2e/story-more.spec.ts
  M e2e/story.spec.ts
- M e2e/tablet-turn.spec.ts
- M e2e/tablet-wide.spec.ts
  M src/components/ArticleReader.tsx
- M src/components/StoryBar.tsx
- M src/hooks/useStorySpeech.ts
- M src/main.tsx
-?? src/styles/reader-tablet.css
+ M src/components/ExploreShelf.tsx
+ M src/components/explorePlace.ts
+ M src/styles/reader-tablet.css
+ M src/styles/reader.css
 ```

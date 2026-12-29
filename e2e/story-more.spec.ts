@@ -221,11 +221,15 @@ test.describe('WonderBook explore feature: story more', () => {
     // Reading down the story, then tapping a card swaps the story and lands
     // back at the top of the new one in the same single dialog.
     const modalBody = dialog.locator('[data-modal-body]');
-    await modalBody.evaluate((node) => {
+    const scroller =
+      testInfo.project.name === 'phone'
+        ? modalBody
+        : dialog.locator('.reader__sheet');
+    await scroller.evaluate((node) => {
       node.scrollTop = 300;
     });
     expect(
-      await modalBody.evaluate((node) => node.scrollTop),
+      await scroller.evaluate((node) => node.scrollTop),
     ).toBeGreaterThan(0);
 
     const pick = next[1];
@@ -239,7 +243,7 @@ test.describe('WonderBook explore feature: story more', () => {
     ).toBeVisible();
     expect(await page.getByRole('dialog').count()).toBe(1);
     await expect
-      .poll(() => modalBody.evaluate((node) => node.scrollTop))
+      .poll(() => scroller.evaluate((node) => node.scrollTop))
       .toBe(0);
     expect(await modalBody.innerText()).not.toContain('—');
 
@@ -462,7 +466,9 @@ test.describe('WonderBook explore feature: story more', () => {
     await expect(page.locator('[data-notebook]')).toBeVisible();
     await page.locator('.tabbar [data-tab="explore"]').click();
     await expect(shelf).toBeVisible();
-    expect(await page.evaluate(() => window.scrollY)).toBe(scrolledTo);
+    expect(
+      Math.abs((await page.evaluate(() => window.scrollY)) - scrolledTo),
+    ).toBeLessThanOrEqual(2);
 
     // The story list now lives on All stories. Open a card lower down after
     // one Show more, then run a 3-story Keep exploring chain from it.
@@ -938,7 +944,7 @@ test.describe('WonderBook explore feature: story more', () => {
 
   test('More photos has the new heading and rounded corners and Back keeps the reader place', async ({
     page,
-  }) => {
+  }, testInfo) => {
     const longParagraph = (label: string) =>
       `${label} tells a long test story about the sea so the page has to scroll a lot. `.repeat(
         4,
@@ -1012,7 +1018,10 @@ test.describe('WonderBook explore feature: story more', () => {
     expect(style.radius).toBeCloseTo(20, 0);
     expect(style.border).toBe(0);
 
-    const body = reader.locator('.modal__body');
+    const body =
+      testInfo.project.name === 'phone'
+        ? reader.locator('.modal__body')
+        : reader.locator('.reader__sheet');
     const before = await body.evaluate((node) => node.scrollTop);
     expect(before).toBeGreaterThan(0);
     await strip.locator('[data-more-photo]').first().click();

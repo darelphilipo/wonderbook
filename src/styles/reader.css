@@ -44,20 +44,25 @@
   object-position: center 25%;
 }
 
-/* Reader hero is a tappable photo button (T5b-2): tapping opens the photo
-   zoom lightbox. Keep the same framed plate look, with a small zoom badge. */
-.reader__hero--zoom {
+/* Reader hero has a transparent photo zoom tap layer (T5b-2): tapping opens
+   the photo zoom lightbox. Keep the same framed plate look, with a small zoom
+   badge; on tablets the layer stops below the round Back and heart buttons. */
+.reader__photo-zoom {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
   padding: 0;
+  border: 0;
+  background: transparent;
   color: inherit;
   font: inherit;
-  text-align: left;
   cursor: zoom-in;
 }
 
-.reader__hero--zoom:focus-visible {
+.reader__photo-zoom:focus-visible {
   outline: 3px solid var(--accent-brass);
-  outline-offset: 3px;
+  outline-offset: -3px;
 }
 
 .reader__zoom-hint {

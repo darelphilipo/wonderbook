@@ -1307,7 +1307,9 @@ test.describe('WonderBook explore feature: story', () => {
         expect(chunk.pageOverflow).toBeLessThanOrEqual(1);
       });
       if ((page.viewportSize()?.width ?? 0) >= 900) {
-        expect(chunks[0].bodyWidth).toBeGreaterThanOrEqual(639);
+        // T-NEW16: the two-pane tablet reader keeps a full reading column in
+        // the right pane beside the sticky photo.
+        expect(chunks[0].bodyWidth).toBeGreaterThanOrEqual(440);
         expect(chunks[0].bodyLeft).toBeCloseTo(chunks[0].textLeft, 0);
       }
     };
@@ -2476,14 +2478,13 @@ test.describe('WonderBook explore feature: story', () => {
         .evaluate((node) => getComputedStyle(node).color),
     ).toBe(inkPrimary);
 
-    // At Extra large text the single 56px Back button stays aligned in the top bar.
+    // At Extra large text the single 56px Back button stays inside the top bar
+    // on phones, and inside the photo head on the two-pane tablet reader.
     await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
     const back = dialog.locator('[data-reader-back]');
     const backBox = await back.boundingBox();
-    const barBox = await dialog.locator('[data-modal-bar]').boundingBox();
     const panelBox = await dialog.boundingBox();
     expect(backBox).not.toBeNull();
-    expect(barBox).not.toBeNull();
     expect(panelBox).not.toBeNull();
     expect(backBox!.width).toBeGreaterThanOrEqual(56);
     expect(backBox!.height).toBeGreaterThanOrEqual(56);
@@ -2491,17 +2492,29 @@ test.describe('WonderBook explore feature: story', () => {
     expect(backBox!.x + backBox!.width).toBeLessThanOrEqual(
       panelBox!.x + panelBox!.width + 1,
     );
-    expect(backBox!.y).toBeGreaterThanOrEqual(barBox!.y - 1);
-    expect(backBox!.y + backBox!.height).toBeLessThanOrEqual(
-      barBox!.y + barBox!.height + 1,
-    );
-    expect(
-      Math.abs(
-        backBox!.y +
-          backBox!.height / 2 -
-          (barBox!.y + barBox!.height / 2),
-      ),
-    ).toBeLessThanOrEqual(2);
+    if ((page.viewportSize()?.width ?? 0) < 900) {
+      const barBox = await dialog.locator('[data-modal-bar]').boundingBox();
+      expect(barBox).not.toBeNull();
+      expect(backBox!.y).toBeGreaterThanOrEqual(barBox!.y - 1);
+      expect(backBox!.y + backBox!.height).toBeLessThanOrEqual(
+        barBox!.y + barBox!.height + 1,
+      );
+      expect(
+        Math.abs(
+          backBox!.y +
+            backBox!.height / 2 -
+            (barBox!.y + barBox!.height / 2),
+        ),
+      ).toBeLessThanOrEqual(2);
+    } else {
+      const headBox = await dialog.locator('.reader__head').boundingBox();
+      expect(headBox).not.toBeNull();
+      expect(backBox!.y).toBeGreaterThanOrEqual(headBox!.y - 1);
+      expect(backBox!.y + backBox!.height).toBeLessThanOrEqual(
+        headBox!.y + headBox!.height + 1,
+      );
+      await expect(dialog.locator('[data-modal-bar]')).toBeHidden();
+    }
 
     // Escape closes the portal, lifts inert, and returns focus to the opener.
     await page.keyboard.press('Escape');

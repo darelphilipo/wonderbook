@@ -152,11 +152,12 @@ export function rememberStoryAnchor(
 export function restoreExploreScroll(view: ExploreView = activeView): void {
   const place = placeFor(view);
   if (place.scrollY === null) return;
+  const wanted = place.scrollY;
   const maxScroll = Math.max(
     0,
     document.documentElement.scrollHeight - window.innerHeight,
   );
-  const base = Math.min(Math.max(0, place.scrollY), maxScroll);
+  const base = Math.min(Math.max(0, wanted), maxScroll);
   window.scrollTo(0, base);
   let target = base;
   if (place.anchor) {
@@ -175,7 +176,11 @@ export function restoreExploreScroll(view: ExploreView = activeView): void {
       }
     }
   }
-  place.scrollY = target;
+  // If the page was briefly shorter while it mounted, keep the wanted scroll
+  // so a later restore can still reach it once the full list has painted.
+  if (maxScroll + 0.5 >= wanted || place.anchor) {
+    place.scrollY = target;
+  }
 }
 
 /** Drop the story anchor once the return to a list has settled. */
