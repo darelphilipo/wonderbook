@@ -15,6 +15,7 @@ export const REX_POSES = [
   'peeking',
   'magnifying',
   'celebrating',
+  'thinking',
 ] as const;
 
 export type RexPose = (typeof REX_POSES)[number];

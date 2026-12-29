@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { useBarTint } from '../hooks/barTint';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
@@ -22,6 +28,8 @@ type ModalProps = {
   topBar?: ReactNode;
   panelClassName?: string;
   barClassName?: string;
+  /** Extra CSS variables or colors for one screen, for example shelf ink. */
+  style?: CSSProperties;
   /** Resets the body scroll and focuses the panel when this value changes. */
   resetKey?: string | number | boolean;
 };
@@ -136,6 +144,7 @@ export function Modal({
   topBar,
   panelClassName,
   barClassName,
+  style,
   resetKey,
 }: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -301,6 +310,7 @@ export function Modal({
         ref={panelRef}
         tabIndex={-1}
         className={panelClass}
+        style={style}
         data-modal-variant={variant}
         role="dialog"
         aria-modal={isPage ? undefined : 'true'}

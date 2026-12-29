@@ -42,6 +42,7 @@ import type { ReadingLevel } from '../storage/preferences';
 import { photoFocusStyle } from '../content/articleText';
 import { crashIfRequested } from './ErrorBoundary';
 import { Modal } from './Modal';
+import { OverlayCloseButton } from './OverlayChrome';
 import { PhotoLightbox } from './PhotoLightbox';
 import { QuickQuiz, type QuizState } from './QuickQuiz';
 import { useOfflineVoiceAvailable } from './ReadAloudButton';
@@ -653,10 +654,55 @@ export function ArticleReader({
           onClose={() => setQuizOpen(false)}
           panelClassName="quiz-page__panel"
           barClassName="quiz-page__bar"
+          style={shelfColorStyle(article.category)}
+          topBar={
+            <div className="quiz-page__top">
+              <OverlayCloseButton
+                onClose={() => {
+                  playSound('back');
+                  setQuizOpen(false);
+                }}
+              />
+              <div
+                className="quiz-page__bars"
+                role="img"
+                aria-label={format(copy.explore.quizProgress, {
+                  current:
+                    Math.min(
+                      Math.max(quizState.questionIndex, 0),
+                      quizQuestions.length - 1,
+                    ) + 1,
+                  total: quizQuestions.length,
+                })}
+              >
+                {quizQuestions.map((_, index) => (
+                  <span
+                    key={index}
+                    className="quiz-page__bar-step"
+                    data-quiz-bar
+                    data-reached={
+                      index <= quizState.questionIndex ? 'true' : undefined
+                    }
+                  />
+                ))}
+              </div>
+              <Star
+                className="quiz-page__star"
+                weight="fill"
+                aria-hidden="true"
+                focusable="false"
+              />
+            </div>
+          }
         >
-          <div className="quiz-page" data-quiz-page>
+          <div
+            className="reader quiz-page"
+            data-quiz-page
+            style={{ '--reader-scale': scale } as CSSProperties}
+          >
             <QuickQuiz
               articleId={article.id}
+              article={article}
               questions={quizQuestions}
               readDone={scholarPreview ? scholarRead : storyRead}
               state={quizState}

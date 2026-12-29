@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-NEW15b (New Look: The Quiz Page):** After T-NEW15a. Mockup `quiz.html`. The page takes the dark color of the shelf. At the top: the round white close button, one bar for each question (yellow when reached) and a star. Below: the story photo in a circle, the question in white, centered, then the answers as white boxes at least 72px high and `--radius-lg`, with Rex thinking (`RexMascot`) below when there is room. After an answer a white sheet with a round top comes up from the bottom with the answer, the reason and `Next`. It never covers the right answer or the kid's pick: the page scrolls them clear of it. The right answer pops once (`--move`), a wrong one never shakes, and reduced motion means neither. Never show right or wrong by color alone, keep the marks used today. At 1200x640 and at 360x740 with Extra large text everything can be reached, with no words cut. On tablets the answers and the photo sit side by side. The last sheet has the star, `I read it!` when the story is not read yet, and `Play again`. Tests on both viewports: right, wrong, last answer, Play again, the longest question and answers, both looks with contrast 4.5 to 1 on the pixels.
 
 ## New Look, Later Steps (Do Not Pick)
 > The owner looks at the app on a real phone at each STOP in `design/redesign/PLAN.md`, then moves the next group to `## Queue` with its full task text.
@@ -27,6 +26,7 @@
 
 ## Done
 
+- [x] **T-NEW15b (New Look: The Quiz Page):** Quiz page: shelf dark color, top bars/star, photo ring, Rex thinking, white answers, rising sheet; tests pass both views and looks.
 - [x] **T-NEW15a (New Look: The Quiz Opens as Its Own Page):** Story Quick quiz is a yellow card opening a fullscreen quiz page; quiz place lives in ArticleReader, Back closes quiz then story, tests pass both views.
 - [x] **T-NEW14c:** Keep exploring uses 3 heart-free shelf photo cards, sentence-case heading, phone wide + 2 beside, large text 1 per row, tablet 3 across; tests pass.
 - [x] **T-NEW14b (New Look: Quick Facts and Photos in a Story):** Size it up is a shelf-dark box, Quick facts are soft boxes two across on tablets, More photos has a sentence-case heading and rounded corners; tests pass both views.
@@ -34,7 +34,6 @@
 - [x] **T-SOUND3 (The Train Sound Matches Its Picture):** Renamed Train to Steam Train with a public-domain steam locomotive photo, removed its Maglev story link; clip tests pass on both viewports.
 - [x] **T-NEW11 (New Look: Explore on Tablets):** Added tablet two-sided sticky Explore with 3 round actions, 2-across tiles/picks and 3-across shelf pages; tests pass.
 - [x] **T-NEW10b (New Look: Search Results):** Search results are tall rows with photo, shelf ink, match line and no heart, two across on tablets; empty search ends in the yellow card; tests pass.
-- [x] **T-NEW10a (New Look: The Search Page):** Added round Search stories button on Discovery opening its own search page with focused box, yellow card, Back and kept words, Show more and place.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)

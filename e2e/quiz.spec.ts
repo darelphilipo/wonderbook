@@ -1,7 +1,9 @@
 /* Quick quiz. */
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import sharp from 'sharp';
 import {
   FULL_STORIES,
+  SETUP_KEY,
   computedToken,
   contrastRatio,
   copy,
@@ -12,6 +14,7 @@ import {
   trophiesButton,
   openAllStories,
   openQuiz,
+  searchFor,
 } from './helpers';
 
 const STARS_KEY = 'wonderbook.stars.v1';
@@ -20,6 +23,37 @@ function quizProgress(current: number): string {
   return copy.explore.quizProgress
     .replace('{current}', String(current))
     .replace('{total}', '3');
+}
+
+/** Real-pixel contrast for one text element: hides text, samples its box. */
+async function pixelTextContrast(page: Page, target: Locator): Promise<number> {
+  await target.scrollIntoViewIfNeeded();
+  const color = await target.evaluate((node) => getComputedStyle(node).color);
+  await page.evaluate(() => {
+    const style = document.createElement('style');
+    style.id = 't-new15b-hide-text';
+    style.textContent = `
+      *, *::before, *::after {
+        color: transparent !important;
+        -webkit-text-fill-color: transparent !important;
+        text-shadow: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+  });
+  try {
+    const shot = await target.screenshot({ type: 'png' });
+    const stats = await sharp(shot).stats();
+    const background = `rgb(${stats.channels
+      .slice(0, 3)
+      .map((channel) => Math.round(channel.mean))
+      .join(', ')})`;
+    return contrastRatio(color, background);
+  } finally {
+    await page.evaluate(() => {
+      document.getElementById('t-new15b-hide-text')?.remove();
+    });
+  }
 }
 
 test.describe('WonderBook Quick Quiz (T6a)', () => {
@@ -119,7 +153,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     for (const choice of await choices.all()) {
       const box = await choice.boundingBox();
       expect(box).not.toBeNull();
-      expect(box!.height).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(72);
       expect(box!.x).toBeGreaterThanOrEqual(quizBox!.x - 1);
       expect(box!.x + box!.width).toBeLessThanOrEqual(
         quizBox!.x + quizBox!.width + 1,
@@ -204,9 +238,38 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     );
     expect(
       normalizeCssColor(
-        await wrongButton.evaluate((node) => getComputedStyle(node).color),
+        await wrongButton.evaluate(
+          (node) => getComputedStyle(node).borderTopColor,
+        ),
       ),
-    ).toBe(normalizeCssColor(await computedToken(page, '--jewel-wonders-lip')));
+    ).toBe(
+      normalizeCssColor(await computedToken(page, '--jewel-wonders-ink')),
+    );
+    expect(
+      normalizeCssColor(
+        await choose(correctText).evaluate(
+          (node) => getComputedStyle(node).borderTopColor,
+        ),
+      ),
+    ).toBe(
+      normalizeCssColor(await computedToken(page, '--jewel-explore-ink')),
+    );
+    // T-NEW15b: the sheet rises from the bottom and the choices scroll clear.
+    const sheet = quiz.locator('[data-quiz-sheet]');
+    await expect(sheet).toBeVisible();
+    await expect
+      .poll(async () => {
+        const sheetBox = await sheet.boundingBox();
+        if (!sheetBox) return false;
+        const choiceBoxes = await Promise.all(
+          (await choices.all()).map((choice) => choice.boundingBox()),
+        );
+        if (choiceBoxes.some((box) => !box)) return false;
+        return choiceBoxes.every(
+          (box) => box!.y + box!.height <= sheetBox.y + 1,
+        );
+      })
+      .toBe(true);
     for (const button of await choices.all()) {
       await expect(button).toBeDisabled();
     }
@@ -730,7 +793,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(reader).toBeHidden();
   });
 
-  test('Play again shuffles answers, resets progress, keeps the star, and uses one row of 3 on tablet', async ({
+  test('Play again shuffles answers, resets progress, keeps the star, and keeps the photo beside the answers on tablet', async ({
     page,
   }, testInfo) => {
     const whale = FULL_STORIES.find(
@@ -790,7 +853,7 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
       await page.evaluate((key) => localStorage.getItem(key), STARS_KEY),
     ).not.toBeNull();
 
-    // Choice layout: single full-width column on phone, 3 across on tablet.
+    // Choice layout: one full-width stack on phone, beside the photo on tablet.
     const buttons = quiz.locator('[data-quiz-choice]');
     await expect(buttons).toHaveCount(3);
     const boxes = await Promise.all(
@@ -798,29 +861,33 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     );
     for (const box of boxes) {
       expect(box).not.toBeNull();
-      expect(box!.height).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeGreaterThanOrEqual(72);
     }
     const container = await quiz
       .locator('.reader__quiz-choices')
       .boundingBox();
     expect(container).not.toBeNull();
+    const photoBox = await quiz.locator('[data-quiz-photo]').boundingBox();
+    expect(photoBox).not.toBeNull();
+    for (const box of boxes) {
+      expect(box!.width).toBeGreaterThanOrEqual(container!.width - 2);
+    }
+    expect(boxes[1]!.y).toBeGreaterThanOrEqual(
+      boxes[0]!.y + boxes[0]!.height - 1,
+    );
+    expect(boxes[2]!.y).toBeGreaterThanOrEqual(
+      boxes[1]!.y + boxes[1]!.height - 1,
+    );
     if (testInfo.project.name === 'phone') {
-      for (const box of boxes) {
-        expect(box!.width).toBeGreaterThanOrEqual(container!.width - 2);
-      }
-      expect(boxes[1]!.y).toBeGreaterThanOrEqual(
-        boxes[0]!.y + boxes[0]!.height - 1,
+      expect(boxes[0]!.y).toBeGreaterThanOrEqual(
+        photoBox!.y + photoBox!.height - 1,
       );
     } else {
       for (const box of boxes) {
-        expect(Math.abs(box!.y - boxes[0]!.y)).toBeLessThan(2);
+        expect(box!.x).toBeGreaterThanOrEqual(
+          photoBox!.x + photoBox!.width - 1,
+        );
       }
-      expect(boxes[1]!.x).toBeGreaterThanOrEqual(
-        boxes[0]!.x + boxes[0]!.width - 1,
-      );
-      expect(boxes[2]!.x).toBeGreaterThanOrEqual(
-        boxes[1]!.x + boxes[1]!.width - 1,
-      );
     }
     const overflow = await quiz.evaluate(
       (node) => node.scrollWidth - node.clientWidth,
@@ -839,4 +906,392 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
   });
+
+test('quiz page uses the shelf dark color, top bars, photo ring and rising answer sheet', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+  await page.goto('/');
+  await openAllStories(page);
+  await page.locator('[data-article-open="blue-whale"]').click();
+  const reader = page.getByRole('dialog', { name: whale.title });
+  await expect(reader).toBeVisible();
+  const quiz = await openQuiz(page);
+
+  const shelfDark = normalizeCssColor(
+    await computedToken(page, '--jewel-explore-dark'),
+  );
+  const panel = page.locator('.quiz-page__panel');
+  expect(
+    normalizeCssColor(
+      await panel.evaluate((node) => getComputedStyle(node).backgroundColor),
+    ),
+  ).toBe(shelfDark);
+  const topBar = page.locator('.quiz-page__bar');
+  expect(
+    normalizeCssColor(
+      await topBar.evaluate((node) => getComputedStyle(node).backgroundColor),
+    ),
+  ).toBe(shelfDark);
+
+  const close = topBar.locator('[data-overlay-close]');
+  const closeBox = await close.boundingBox();
+  expect(closeBox).not.toBeNull();
+  expect(closeBox!.width).toBeGreaterThanOrEqual(56);
+  expect(closeBox!.height).toBeGreaterThanOrEqual(56);
+  expect(
+    normalizeCssColor(
+      await close.evaluate((node) => getComputedStyle(node).backgroundColor),
+    ),
+  ).toBe(normalizeCssColor(await computedToken(page, '--ink-on-header')));
+  expect(
+    normalizeCssColor(
+      await close.evaluate((node) => getComputedStyle(node).color),
+    ),
+  ).toBe(normalizeCssColor(await computedToken(page, '--bg-header')));
+
+  const bars = topBar.locator('[data-quiz-bar]');
+  await expect(bars).toHaveCount(3);
+  await expect(topBar.locator('[data-quiz-bar][data-reached="true"]')).toHaveCount(1);
+  expect(
+    normalizeCssColor(
+      await bars.first().evaluate((node) => getComputedStyle(node).backgroundColor),
+    ),
+  ).toBe(normalizeCssColor(await computedToken(page, '--accent-gold')));
+  await expect(topBar.locator('.quiz-page__star')).toHaveCount(1);
+
+  await expect(quiz.locator('[data-quiz-photo] img')).toHaveAttribute(
+    'src',
+    /blue-whale/,
+  );
+  const photoBox = await quiz.locator('[data-quiz-photo]').boundingBox();
+  expect(photoBox).not.toBeNull();
+  expect(photoBox!.width).toBe(176);
+  expect(photoBox!.height).toBe(176);
+  await expect(quiz.locator('[data-rex-pose="thinking"]')).toBeVisible();
+
+  const question = quiz.locator('[data-quiz-question]');
+  expect(
+    normalizeCssColor(
+      await question.evaluate((node) => getComputedStyle(node).color),
+    ),
+  ).toBe(normalizeCssColor(await computedToken(page, '--ink-on-header')));
+  expect(
+    await question.evaluate((node) => getComputedStyle(node).textAlign),
+  ).toBe('center');
+
+  const choice = quiz.locator('[data-quiz-choice]').first();
+  expect(
+    normalizeCssColor(
+      await choice.evaluate((node) => getComputedStyle(node).backgroundColor),
+    ),
+  ).toBe(normalizeCssColor(await computedToken(page, '--surface-card')));
+  const radiusLg = await page.evaluate(() =>
+    getComputedStyle(document.documentElement)
+      .getPropertyValue('--radius-lg')
+      .trim(),
+  );
+  expect(
+    await choice.evaluate((node) => getComputedStyle(node).borderRadius),
+  ).toBe(radiusLg);
+
+  const first = whale.quiz![0];
+  const wrong = first.choices[(first.answer + 1) % 3];
+  await quiz.getByRole('button', { name: wrong, exact: true }).click();
+  const sheet = quiz.locator('[data-quiz-sheet]');
+  await expect(sheet).toBeVisible();
+  const radiusSheet = await page.evaluate(() =>
+    getComputedStyle(document.documentElement)
+      .getPropertyValue('--radius-sheet')
+      .trim(),
+  );
+  const sheetLook = await sheet.evaluate((node) => {
+    const style = getComputedStyle(node);
+    return {
+      background: style.backgroundColor,
+      radius: style.borderTopLeftRadius,
+      animation: style.animationName,
+    };
+  });
+  expect(normalizeCssColor(sheetLook.background)).toBe(
+    normalizeCssColor(await computedToken(page, '--surface-card')),
+  );
+  expect(sheetLook.radius).toBe(radiusSheet);
+  expect(sheetLook.animation).toBe('quiz-sheet-up');
+  expect(
+    await quiz
+      .locator('[data-choice-state="correct"]')
+      .evaluate((node) => getComputedStyle(node).animationName),
+  ).toBe('quiz-answer-pop');
+  expect(
+    await quiz
+      .locator('[data-choice-state="wrong"]')
+      .evaluate((node) => getComputedStyle(node).animationName),
+  ).toBe('none');
+
+  await sheet.locator('[data-quiz-next]').click();
+  await expect(quiz.locator('[data-quiz-progress]')).toHaveText(quizProgress(2));
+  await expect(topBar.locator('[data-quiz-bar][data-reached="true"]')).toHaveCount(2);
+});
+
+test('reduced motion turns off the right answer pop and the sheet rise', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+  await page.goto('/');
+  await openAllStories(page);
+  await page.locator('[data-article-open="blue-whale"]').click();
+  const reader = page.getByRole('dialog', { name: whale.title });
+  await expect(reader).toBeVisible();
+  const quiz = await openQuiz(page);
+  const first = whale.quiz![0];
+  await quiz
+    .getByRole('button', {
+      name: first.choices[(first.answer + 1) % 3],
+      exact: true,
+    })
+    .click();
+  await expect(quiz.locator('[data-quiz-sheet]')).toBeVisible();
+  expect(
+    await quiz
+      .locator('[data-choice-state="correct"]')
+      .evaluate((node) => getComputedStyle(node).animationName),
+  ).toBe('none');
+  expect(
+    await quiz
+      .locator('[data-quiz-sheet]')
+      .evaluate((node) => getComputedStyle(node).animationName),
+  ).toBe('none');
+});
+
+async function checkQuizFit(
+  page: Page,
+  quiz: Locator,
+  width: number,
+): Promise<void> {
+  const question = quiz.locator('[data-quiz-question]');
+  await expect(question).toBeVisible();
+  const questionFit = await question.evaluate((node) => ({
+    overflow: node.scrollWidth - node.clientWidth,
+    wrap: getComputedStyle(node).overflowWrap,
+    size: parseFloat(getComputedStyle(node).fontSize),
+  }));
+  expect(questionFit.overflow).toBeLessThanOrEqual(1);
+  expect(questionFit.wrap).not.toBe('anywhere');
+  expect(questionFit.size).toBeGreaterThanOrEqual(14);
+
+  for (const choice of await quiz.locator('[data-quiz-choice]').all()) {
+    await choice.scrollIntoViewIfNeeded();
+    const box = await choice.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(-1);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);
+    const fit = await choice.evaluate((node) => ({
+      overflow: node.scrollWidth - node.clientWidth,
+      height: node.getBoundingClientRect().height,
+      wrap: getComputedStyle(node).overflowWrap,
+    }));
+    expect(fit.overflow).toBeLessThanOrEqual(1);
+    expect(fit.height).toBeGreaterThanOrEqual(72);
+    expect(fit.wrap).not.toBe('anywhere');
+  }
+
+  const pageOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(pageOverflow).toBeLessThanOrEqual(1);
+  const scrollerOverflow = await quiz.evaluate((node) => {
+    const scroller = node.closest('[data-modal-body]');
+    return scroller ? scroller.scrollWidth - scroller.clientWidth : 0;
+  });
+  expect(scrollerOverflow).toBeLessThanOrEqual(1);
+}
+
+async function expectControlInView(
+  page: Page,
+  control: Locator,
+  width: number,
+): Promise<void> {
+  await control.scrollIntoViewIfNeeded();
+  const box = await control.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.x).toBeGreaterThanOrEqual(-1);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);
+  const height = await page.evaluate(() => window.innerHeight);
+  expect(box!.y).toBeGreaterThanOrEqual(-1);
+  expect(box!.y + box!.height).toBeLessThanOrEqual(height + 1);
+}
+
+for (const size of [
+  { label: '360x740', width: 360, height: 740 },
+  { label: '1200x640', width: 1200, height: 640 },
+]) {
+  test(`the longest quiz question and answers can all be reached at ${size.label} with Extra large text`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'custom viewport runs once');
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await page.addInitScript((key) => {
+      window.localStorage.setItem(
+        key,
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+          theme: 'storybook',
+        }),
+      );
+    }, SETUP_KEY);
+
+    const longestQuestion = FULL_STORIES.flatMap((article) =>
+      (article.quiz ?? []).map((question) => ({ article, question })),
+    ).sort((a, b) => b.question.prompt.length - a.question.prompt.length)[0];
+    const longestAnswer = FULL_STORIES.flatMap((article) =>
+      (article.quiz ?? []).flatMap((question) =>
+        question.choices.map((text) => ({ article, text })),
+      ),
+    ).sort((a, b) => b.text.length - a.text.length)[0];
+
+    const openStoryQuiz = async (articleId: string) => {
+      const story = FULL_STORIES.find((item) => item.id === articleId)!;
+      await searchFor(page, story.title);
+      const card = page.locator(`[data-article-open="${articleId}"]`).first();
+      await expect(card).toBeVisible();
+      await card.click();
+      await expect(
+        page.getByRole('dialog', { name: story.title }),
+      ).toBeVisible();
+      return openQuiz(page);
+    };
+
+    await page.goto('/');
+    const questionQuiz = await openStoryQuiz(longestQuestion.article.id);
+    const questions = longestQuestion.article.quiz!;
+    for (let index = 0; index < questions.length; index += 1) {
+      await checkQuizFit(page, questionQuiz, size.width);
+      const question = questions[index];
+      await questionQuiz
+        .getByRole('button', {
+          name: question.choices[question.answer],
+          exact: true,
+        })
+        .click();
+      const sheet = questionQuiz.locator('[data-quiz-sheet]');
+      await expect(sheet).toBeVisible();
+      await expect
+        .poll(async () => {
+          const sheetBox = await sheet.boundingBox();
+          if (!sheetBox) return false;
+          const boxes = await Promise.all(
+            (
+              await questionQuiz.locator('[data-quiz-choice]').all()
+            ).map((choice) => choice.boundingBox()),
+          );
+          return boxes.every(
+            (box) => box && box.y + box.height <= sheetBox.y + 1,
+          );
+        })
+        .toBe(true);
+      if (index < questions.length - 1) {
+        const next = questionQuiz.locator('[data-quiz-next]');
+        await expectControlInView(page, next, size.width);
+        await next.click();
+      } else {
+        const done = questionQuiz.locator('[data-quiz-done]');
+        await expect(done).toBeVisible();
+        await expectControlInView(
+          page,
+          done.locator('[data-quiz-read-it]'),
+          size.width,
+        );
+        await expectControlInView(
+          page,
+          done.locator('[data-quiz-retry]'),
+          size.width,
+        );
+      }
+    }
+
+    await page.goto('/');
+    const answerQuiz = await openStoryQuiz(longestAnswer.article.id);
+    const answerQuestions = longestAnswer.article.quiz!;
+    const answerQuestionIndex = answerQuestions.findIndex((question) =>
+      question.choices.includes(longestAnswer.text),
+    );
+    expect(answerQuestionIndex).toBeGreaterThanOrEqual(0);
+    for (let index = 0; index < answerQuestions.length; index += 1) {
+      await checkQuizFit(page, answerQuiz, size.width);
+      const question = answerQuestions[index];
+      const hasLongest = question.choices.includes(longestAnswer.text);
+      if (hasLongest) {
+        const choice = answerQuiz.getByRole('button', {
+          name: longestAnswer.text,
+          exact: true,
+        });
+        await choice.scrollIntoViewIfNeeded();
+        const box = await choice.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.x).toBeGreaterThanOrEqual(-1);
+        expect(box!.x + box!.width).toBeLessThanOrEqual(size.width + 1);
+      }
+      if (index >= answerQuestionIndex) break;
+      await answerQuiz
+        .getByRole('button', {
+          name: question.choices[question.answer],
+          exact: true,
+        })
+        .click();
+      await answerQuiz.locator('[data-quiz-next]').click();
+    }
+  });
+}
+
+for (const look of ['day', 'space'] as const) {
+  test(`${look === 'day' ? 'Day' : 'Space'} quiz page text keeps 4.5 to 1 pixel contrast`, async ({
+    page,
+  }) => {
+    const whale = FULL_STORIES.find((article) => article.id === 'blue-whale')!;
+    await page.goto('/');
+    if (look === 'space') {
+      await page.evaluate(() =>
+        document.documentElement.setAttribute('data-theme', 'space'),
+      );
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+    }
+    await openAllStories(page);
+    await page.locator('[data-article-open="blue-whale"]').click();
+    const reader = page.getByRole('dialog', { name: whale.title });
+    await expect(reader).toBeVisible();
+    const quiz = await openQuiz(page);
+
+    expect(
+      await pixelTextContrast(page, quiz.locator('[data-quiz-question]')),
+    ).toBeGreaterThanOrEqual(4.5);
+    expect(
+      await pixelTextContrast(
+        page,
+        quiz.locator('[data-quiz-choice]').first(),
+      ),
+    ).toBeGreaterThanOrEqual(4.5);
+
+    const first = whale.quiz![0];
+    await quiz
+      .getByRole('button', {
+        name: first.choices[(first.answer + 1) % 3],
+        exact: true,
+      })
+      .click();
+    await expect(quiz.locator('[data-quiz-sheet]')).toBeVisible();
+    for (const target of [
+      quiz.locator('[data-quiz-result]'),
+      quiz.locator('.reader__quiz-why'),
+      quiz.locator('[data-quiz-next]'),
+    ]) {
+      expect(await pixelTextContrast(page, target)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}
+
 });

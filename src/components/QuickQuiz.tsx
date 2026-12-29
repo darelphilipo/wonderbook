@@ -3,6 +3,8 @@
  * without changing copy, markup or behavior.
  * T-NEW15a: the quiz now opens in its own full page; its place is kept above
  * the page so closing it, Back or switching reading levels keeps progress.
+ * T-NEW15b: the quiz page takes the shelf dark color, shows the story photo in
+ * a ring, and reads answers on a white sheet rising from the bottom.
  */
 import { useEffect, useRef, type Dispatch, type SetStateAction } from 'react';
 import {
@@ -13,9 +15,13 @@ import {
   Star,
 } from '@phosphor-icons/react';
 import {
+  articlePhotoAlt,
+  articleThumbSrc,
   earnStar,
   type QuizQuestion,
+  type StoryIndexEntry,
 } from '../content/explore';
+import { photoFocusStyle } from '../content/articleText';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -47,12 +53,13 @@ export function shuffleChoices(previous: number[]): number[] {
 }
 
 /**
- * Quick Quiz page (T6a / T-NEW15a). Three calm questions, no timer and
- * no lost stars: a wrong pick shows the right answer plus a line from the
+ * Quick Quiz page (T6a / T-NEW15a / T-NEW15b). Three calm questions, no timer
+ * and no lost stars: a wrong pick shows the right answer plus a line from the
  * story, and the story star is saved the moment the last answer is picked.
  */
 export function QuickQuiz({
   articleId,
+  article,
   questions,
   readDone = false,
   state,
@@ -62,6 +69,7 @@ export function QuickQuiz({
   onQuizFinished,
 }: {
   articleId: string;
+  article: StoryIndexEntry;
   questions: QuizQuestion[];
   /** T-POLISH27a: hide the read button once the story already has its stamp. */
   readDone?: boolean;
@@ -73,8 +81,8 @@ export function QuickQuiz({
   /** T-FIX54a: check for earned badges right after the last answer. */
   onQuizFinished?: () => void;
 }) {
-  const nextRef = useRef<HTMLButtonElement>(null);
-  const doneRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
 
   const total = questions.length;
   const safeIndex = Math.min(Math.max(state.questionIndex, 0), total - 1);
@@ -116,23 +124,42 @@ export function QuickQuiz({
     }));
   };
 
-  // T-POLISH19: after an answer, the note and Next button can land behind the
-  // bottom bar. Keep Next above it, scrolling calmly unless the kid asked for
-  // reduced motion.
-  // T-POLISH27a: on the last answer keep the quiz end panel (with I read it!)
-  // clear of the bottom bar too.
+  // T-NEW15b: after an answer the sheet rises from the bottom. Keep the right
+  // answer and the kid's pick scrolled clear of it, and start each new question
+  // at the top with the photo in view.
   useEffect(() => {
-    if (!answered) return;
     const frame = window.requestAnimationFrame(() => {
+      const root = rootRef.current;
+      const scroller = root?.closest<HTMLElement>('[data-modal-body]');
+      if (!root || !scroller) return;
+      if (!answered) {
+        root.style.paddingBottom = '';
+        scroller.scrollTop = 0;
+        return;
+      }
+      const sheet = sheetRef.current;
+      if (!sheet) return;
+      // Leave enough scroll room below the choices for the full sheet.
+      root.style.paddingBottom = `${sheet.offsetHeight + 16}px`;
       const reduced = window.matchMedia(
         '(prefers-reduced-motion: reduce)',
       ).matches;
-      const target = isLast ? doneRef.current : nextRef.current;
-      target?.scrollIntoView({
-        block: 'nearest',
-        inline: 'nearest',
-        behavior: reduced ? 'auto' : 'smooth',
-      });
+      const sheetBottom = parseFloat(getComputedStyle(sheet).bottom) || 0;
+      const sheetTop = window.innerHeight - sheetBottom - sheet.offsetHeight;
+      const targets = root.querySelectorAll<HTMLElement>(
+        '[data-quiz-choice]',
+      );
+      if (targets.length === 0) return;
+      const lowest = Math.max(
+        ...Array.from(targets, (node) => node.getBoundingClientRect().bottom),
+      );
+      const limit = sheetTop - 12;
+      if (lowest > limit) {
+        scroller.scrollTo({
+          top: scroller.scrollTop + (lowest - limit),
+          behavior: reduced ? 'auto' : 'smooth',
+        });
+      }
     });
     return () => window.cancelAnimationFrame(frame);
   }, [answered, isLast, questionIndex]);
@@ -166,21 +193,20 @@ export function QuickQuiz({
 
   return (
     <section
+      ref={rootRef}
       className="reader__quiz"
       data-reader-quiz
       aria-labelledby="reader-quiz-title"
     >
-      <div className="reader__quiz-head">
-        <h3 className="reader__quiz-title" id="reader-quiz-title">
-          {copy.explore.quizTitle}
-        </h3>
-        <p className="reader__quiz-progress" data-quiz-progress>
-          {format(copy.explore.quizProgress, {
-            current: questionIndex + 1,
-            total,
-          })}
-        </p>
-      </div>
+      <h3 className="sr-only" id="reader-quiz-title">
+        {copy.explore.quizTitle}
+      </h3>
+      <p className="sr-only reader__quiz-progress" data-quiz-progress>
+        {format(copy.explore.quizProgress, {
+          current: questionIndex + 1,
+          total,
+        })}
+      </p>
 
       {starSaved && !earnedNow && (
         <p className="reader__quiz-saved" data-quiz-saved>
@@ -189,134 +215,161 @@ export function QuickQuiz({
         </p>
       )}
 
-      <p
-        className="reader__quiz-question"
-        id="reader-quiz-question"
-        data-quiz-question
-      >
-        {question.prompt}
-      </p>
+      <div className="reader__quiz-stage">
+        <div className="reader__quiz-visual">
+          <div className="reader__quiz-photo-ring" data-quiz-photo>
+            <img
+              className="reader__quiz-photo"
+              src={articleThumbSrc(article)}
+              alt={articlePhotoAlt(article)}
+              style={photoFocusStyle(article)}
+              draggable={false}
+              decoding="async"
+            />
+          </div>
+          <RexMascot pose="thinking" className="reader__quiz-rex" />
+        </div>
 
-      <div
-        className="reader__quiz-choices"
-        role="group"
-        aria-labelledby="reader-quiz-question"
-      >
-        {order.map((originalIndex) => {
-          const isCorrect = originalIndex === correctOriginal;
-          const stateName = !answered
-            ? 'idle'
-            : isCorrect
-              ? 'correct'
-              : originalIndex === picked
-                ? 'wrong'
-                : 'idle';
-          const faded = answered && !isCorrect && originalIndex !== picked;
-          return (
-            <button
-              key={question.choices[originalIndex]}
-              type="button"
-              className="reader__quiz-choice"
-              data-quiz-choice
-              data-choice-state={stateName}
-              data-choice-faded={faded ? 'true' : undefined}
-              disabled={answered}
-              onClick={() => choose(originalIndex)}
-            >
-              <span>{question.choices[originalIndex]}</span>
-              {answered && isCorrect && (
-                <CheckCircle weight="fill" aria-hidden="true" focusable="false" />
-              )}
-              {stateName === 'wrong' && (
-                <span className="reader__quiz-pick" data-quiz-pick>
-                  <CursorClick
-                    weight="duotone"
-                    aria-hidden="true"
-                    focusable="false"
-                  />
-                  <span>{copy.explore.quizYourPick}</span>
-                </span>
-              )}
-            </button>
-          );
-        })}
+        <div className="reader__quiz-main">
+          <p
+            className="reader__quiz-question"
+            id="reader-quiz-question"
+            data-quiz-question
+          >
+            {question.prompt}
+          </p>
+
+          <div
+            className="reader__quiz-choices"
+            role="group"
+            aria-labelledby="reader-quiz-question"
+          >
+            {order.map((originalIndex) => {
+              const isCorrect = originalIndex === correctOriginal;
+              const stateName = !answered
+                ? 'idle'
+                : isCorrect
+                  ? 'correct'
+                  : originalIndex === picked
+                    ? 'wrong'
+                    : 'idle';
+              const faded = answered && !isCorrect && originalIndex !== picked;
+              return (
+                <button
+                  key={question.choices[originalIndex]}
+                  type="button"
+                  className="reader__quiz-choice"
+                  data-quiz-choice
+                  data-choice-state={stateName}
+                  data-choice-faded={faded ? 'true' : undefined}
+                  disabled={answered}
+                  onClick={() => choose(originalIndex)}
+                >
+                  <span>{question.choices[originalIndex]}</span>
+                  {answered && isCorrect && (
+                    <CheckCircle
+                      weight="fill"
+                      aria-hidden="true"
+                      focusable="false"
+                    />
+                  )}
+                  {stateName === 'wrong' && (
+                    <span className="reader__quiz-pick" data-quiz-pick>
+                      <CursorClick
+                        weight="duotone"
+                        aria-hidden="true"
+                        focusable="false"
+                      />
+                      <span>{copy.explore.quizYourPick}</span>
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       {answered && (
-        <div
-          className="reader__quiz-feedback"
-          data-quiz-feedback
-          role="status"
-          aria-live="polite"
-        >
-          <p
-            className="reader__quiz-result"
-            data-quiz-result={pickedCorrect ? 'correct' : 'wrong'}
+        <div className="reader__quiz-sheet" data-quiz-sheet ref={sheetRef}>
+          <div
+            className="reader__quiz-feedback"
+            data-quiz-feedback
+            role="status"
+            aria-live="polite"
           >
-            {pickedCorrect
-              ? copy.explore.quizCorrect
-              : format(copy.explore.quizWrong, { answer: correctText })}
-          </p>
-          <p className="reader__quiz-why">
-            <strong>{copy.explore.quizWhy}</strong> {question.because}
-          </p>
-        </div>
-      )}
-
-      {answered && !isLast && (
-        <button
-          ref={nextRef}
-          type="button"
-          className="wb-btn wb-btn--gold reader__quiz-next"
-          data-quiz-next
-          onClick={nextQuestion}
-        >
-          <span>{copy.explore.quizNext}</span>
-          <ArrowRight weight="bold" aria-hidden="true" focusable="false" />
-        </button>
-      )}
-
-      {answered && isLast && (
-        <div className="reader__quiz-done" data-quiz-done ref={doneRef}>
-          <div className="reader__quiz-celebrate" data-quiz-celebrate>
-            <div className="reader__quiz-celebrate-body">
-              <p className="reader__quiz-earned" data-quiz-earned>
-                <Star weight="fill" aria-hidden="true" focusable="false" />
-                <span>{copy.explore.quizEarned}</span>
-              </p>
-            </div>
-            {/* T-MASCOT1c: Rex celebrates only when the star just unlocked. */}
-            {earnedNow && (
-              <RexMascot pose="celebrating" className="rex--quiz" />
-            )}
+            <p
+              className="reader__quiz-result"
+              data-quiz-result={pickedCorrect ? 'correct' : 'wrong'}
+            >
+              {pickedCorrect
+                ? copy.explore.quizCorrect
+                : format(copy.explore.quizWrong, { answer: correctText })}
+            </p>
+            <p className="reader__quiz-why">
+              <strong>{copy.explore.quizWhy}</strong> {question.because}
+            </p>
           </div>
-          {/* T-POLISH27a: stamp the story right where the quiz ends, using the
-              same gold button and handler as the one below the quiz. */}
-          {!readDone && onReadIt && (
+
+          {!isLast && (
             <button
               type="button"
-              className="wb-btn wb-btn--gold reader__read-it-btn reader__quiz-read-it"
-              data-quiz-read-it
-              onClick={onReadIt}
+              className="wb-btn wb-btn--gold reader__quiz-next"
+              data-quiz-next
+              onClick={nextQuestion}
             >
-              <CheckCircle
-                className="reader__read-it-check"
-                weight="bold"
-                aria-hidden="true"
-                focusable="false"
-              />
-              <span>{copy.explore.readItButton}</span>
+              <span>{copy.explore.quizNext}</span>
+              <ArrowRight weight="bold" aria-hidden="true" focusable="false" />
             </button>
           )}
-          <button
-            type="button"
-            className="wb-btn wb-btn--ghost reader__quiz-retry"
-            data-quiz-retry
-            onClick={tryAgain}
-          >
-            <ArrowClockwise weight="bold" aria-hidden="true" focusable="false" />
-            <span>{copy.explore.quizTryAgain}</span>
-          </button>
+
+          {isLast && (
+            <div className="reader__quiz-done" data-quiz-done>
+              <div className="reader__quiz-celebrate" data-quiz-celebrate>
+                <div className="reader__quiz-celebrate-body">
+                  <p className="reader__quiz-earned" data-quiz-earned>
+                    <Star weight="fill" aria-hidden="true" focusable="false" />
+                    <span>{copy.explore.quizEarned}</span>
+                  </p>
+                </div>
+                {/* T-MASCOT1c: Rex celebrates only when the star just unlocked. */}
+                {earnedNow && (
+                  <RexMascot pose="celebrating" className="rex--quiz" />
+                )}
+              </div>
+              {/* T-POLISH27a: stamp the story right where the quiz ends, using
+                  the same gold button and handler as the one below the quiz. */}
+              {!readDone && onReadIt && (
+                <button
+                  type="button"
+                  className="wb-btn wb-btn--gold reader__read-it-btn reader__quiz-read-it"
+                  data-quiz-read-it
+                  onClick={onReadIt}
+                >
+                  <CheckCircle
+                    className="reader__read-it-check"
+                    weight="bold"
+                    aria-hidden="true"
+                    focusable="false"
+                  />
+                  <span>{copy.explore.readItButton}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                className="wb-btn wb-btn--ghost reader__quiz-retry"
+                data-quiz-retry
+                onClick={tryAgain}
+              >
+                <ArrowClockwise
+                  weight="bold"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+                <span>{copy.explore.quizTryAgain}</span>
+              </button>
+            </div>
+          )}
         </div>
       )}
     </section>

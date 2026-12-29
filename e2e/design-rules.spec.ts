@@ -1573,22 +1573,24 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await choice.scrollIntoViewIfNeeded();
     await choice.click();
 
-    // T-ARCH6: the Quick quiz rules moved to quiz.css unchanged.
+    // T-NEW15b: the quiz page is flat on the shelf dark with stacked answers.
     const quizLook = await quiz.evaluate((node) => {
       const choices = node.querySelector('.reader__quiz-choices')!;
+      const sheet = document.querySelector('[data-quiz-sheet]')!;
       return {
         padding: getComputedStyle(node).paddingTop,
         columns: getComputedStyle(choices).gridTemplateColumns
           .split(' ')
           .filter(Boolean).length,
         gap: getComputedStyle(choices).gap,
+        sheetRadius: getComputedStyle(sheet).borderTopLeftRadius,
       };
     });
-    const tablet = (page.viewportSize()?.width ?? 0) >= 900;
     expect(quizLook).toEqual({
-      padding: tablet ? '18px' : '14px',
-      columns: tablet ? 3 : 1,
-      gap: tablet ? '12px' : '10px',
+      padding: '0px',
+      columns: 1,
+      gap: '12px',
+      sheetRadius: '32px',
     });
     const quizResult = await scan(page, '[role="dialog"][aria-modal="true"]');
     expectCleanScreen(quizResult);
