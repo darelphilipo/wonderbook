@@ -706,7 +706,14 @@ test.describe('WonderBook explore feature: discovery', () => {
       '[data-discovery-title]',
       '[data-discovery-hook]',
     ]) {
-      await hero.locator(selector).click();
+      // A long title can cover the middle of the photo, so tap its clear corner.
+      await hero
+        .locator(selector)
+        .click(
+          selector === '[data-discovery-photo]'
+            ? { position: { x: 24, y: 24 } }
+            : undefined,
+        );
       const dialog = page.getByRole('dialog', { name: discovery.title });
       await expect(dialog).toBeVisible();
       await expect(page.getByRole('dialog')).toHaveCount(1);
