@@ -49,6 +49,7 @@ import { useOfflineVoiceAvailable } from './ReadAloudButton';
 import { ReaderBody, storyBodyParts } from './ReaderBody';
 import { ReaderExtras, ReaderWeird } from './ReaderExtras';
 import { ReaderNextReads } from './ReaderNextReads';
+import { StoryBar } from './StoryBar';
 import { StoryFactCard } from './StoryFactCard';
 import { StoryFacts } from './StoryFacts';
 import { StoryTools } from './StoryTools';
@@ -284,16 +285,9 @@ export function ArticleReader({
         barClassName="reader__bar"
         topBar={
           <StoryTools
-            articleId={article.id}
             title={article.title}
             isFavorite={isFavorite}
-            canReadAloud={canReadAloud}
-            speechStatus={speechStatus}
-            soundMuted={soundMuted}
-            onToggleReadAloud={toggleReadAloud}
             onToggleFavorite={onToggleFavorite}
-            scaleIndex={scaleIndex}
-            onScaleChange={changeScale}
             onBack={() => {
               playSound('back');
               onClose();
@@ -658,6 +652,15 @@ export function ArticleReader({
           </div>
         </div>
       </div>
+      <StoryBar
+        articleId={article.id}
+        canReadAloud={canReadAloud}
+        speechStatus={speechStatus}
+        soundMuted={soundMuted}
+        onToggleReadAloud={toggleReadAloud}
+        scaleIndex={scaleIndex}
+        onScaleChange={changeScale}
+      />
       </Modal>
 
       {quizOpen && quizQuestions.length > 0 && story && (

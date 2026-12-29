@@ -538,11 +538,14 @@ test.describe('Read Aloud button', () => {
     await expect(shelf).toBeVisible();
   });
 
-  test('a tab tap closes the story and stops the voice', async ({ page }) => {
+  test('a tab tap closes the story and stops the voice', async ({
+    page,
+  }, testInfo) => {
     await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
     await seedKidMode(page);
     const { shelf, story } = await openWhale(page);
     const button = story.locator('[data-read-aloud]');
+    const phone = testInfo.project.name === 'phone';
 
     await button.click();
     await expect
@@ -551,13 +554,21 @@ test.describe('Read Aloud button', () => {
     await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
     const cancelBefore = await fake(page).cancelCount();
 
-    // Tapping the active Explore tab closes the open story.
-    await page.locator('.tabbar [data-tab="explore"]').click();
+    if (phone) {
+      // The bottom story bar takes the tab bar's place; Back brings tabs back.
+      await expect(page.locator('.story-bar')).toBeVisible();
+      await expect(page.locator('.tabbar')).toBeHidden();
+      await page.goBack();
+    } else {
+      // Tapping the active Explore tab closes the open story.
+      await page.locator('.tabbar [data-tab="explore"]').click();
+    }
     await expect(story).toBeHidden();
     await expect(shelf).toBeVisible();
     expect(await fake(page).cancelCount()).toBeGreaterThan(cancelBefore);
     await page.waitForTimeout(60);
     expect((await fake(page).log()).length).toBe(1);
+    if (phone) await expect(page.locator('.tabbar')).toBeVisible();
 
     // Reopening the same story starts from a quiet speaker, never mid-voice.
     await openAllStories(page);
@@ -671,14 +682,12 @@ test.describe('Read Aloud button', () => {
       'data-text-size',
       'xlarge',
     );
-    const button = reader.locator('[data-read-aloud]');
+    const button = reader.locator('.story-bar [data-read-aloud]');
     await expect(button).toBeVisible();
-    const bar = reader.locator('.reader__bar');
+    const bar = reader.locator('.story-bar');
     const items = [
-      reader.locator('[data-reader-back]'),
       button,
-      reader.locator('[data-reader-favorite]'),
-      reader.locator('[data-reader-size-toggle]'),
+      reader.locator('.story-bar [data-reader-size-toggle]'),
     ];
     const boxes = await Promise.all(items.map((item) => item.boundingBox()));
     const barBox = await bar.boundingBox();
@@ -693,11 +702,18 @@ test.describe('Read Aloud button', () => {
       );
       expect(box!.x + box!.width).toBeLessThanOrEqual(360);
     }
-    for (let index = 1; index < boxes.length; index += 1) {
-      expect(boxes[index - 1]!.x + boxes[index - 1]!.width).toBeLessThanOrEqual(
-        boxes[index]!.x + 1,
-      );
-    }
+    expect(boxes[0]!.x + boxes[0]!.width).toBeLessThanOrEqual(boxes[1]!.x + 1);
+    // The top bar keeps only Back and the heart.
+    const topBar = reader.locator('.reader__bar');
+    await expect(topBar.locator('[data-reader-back]')).toBeVisible();
+    await expect(topBar.locator('[data-reader-favorite]')).toBeVisible();
+    await expect(topBar.locator('[data-read-aloud]')).toHaveCount(0);
+    await expect(topBar.locator('[data-reader-size-toggle]')).toHaveCount(0);
+    const buttonText = await button.evaluate((node) => ({
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth,
+    }));
+    expect(buttonText.scrollWidth).toBeLessThanOrEqual(buttonText.clientWidth + 1);
     const overflow = await bar.evaluate((node) => ({
       scrollWidth: node.scrollWidth,
       clientWidth: node.clientWidth,

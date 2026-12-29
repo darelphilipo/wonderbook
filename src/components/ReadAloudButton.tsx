@@ -6,7 +6,7 @@
  * while a kid reads. It plays and pauses on the same control.
  */
 import { useEffect, useState } from 'react';
-import { Pause, SpeakerHigh } from '@phosphor-icons/react';
+import { Pause, Play, SpeakerHigh } from '@phosphor-icons/react';
 import { copy } from '../i18n';
 import { loadOfflineVoices, type ReadAloudStatus } from '../platform/readAloud';
 
@@ -60,6 +60,8 @@ type ReadAloudButtonProps = {
   onPress: () => void;
   /** Idle label for a section button; playing/paused reuse shared labels. */
   idleLabel?: string;
+  /** Show the word and yellow pill look of the bottom story bar. */
+  showLabel?: boolean;
 };
 
 export function ReadAloudButton({
@@ -67,6 +69,7 @@ export function ReadAloudButton({
   muted,
   onPress,
   idleLabel,
+  showLabel = false,
 }: ReadAloudButtonProps) {
   const label =
     status === 'playing'
@@ -87,9 +90,12 @@ export function ReadAloudButton({
     >
       {status === 'playing' ? (
         <Pause weight="fill" aria-hidden="true" focusable="false" />
+      ) : showLabel ? (
+        <Play weight="fill" aria-hidden="true" focusable="false" />
       ) : (
         <SpeakerHigh weight="duotone" aria-hidden="true" focusable="false" />
       )}
+      {showLabel && <span className="reader__read-aloud-label">{label}</span>}
     </button>
   );
 }

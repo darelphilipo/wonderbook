@@ -370,3 +370,4 @@
 - [x] **T-NEW10a (New Look: The Search Page):** Added round Search stories button on Discovery opening its own search page with focused box, yellow card, Back and kept words, Show more and place.
 - [x] **T-NEW10b (New Look: Search Results):** Search results are tall rows with photo, shelf ink, match line and no heart, two across on tablets; empty search ends in the yellow card; tests pass.
 - [x] **T-NEW11 (New Look: Explore on Tablets):** Added tablet two-sided sticky Explore with 3 round actions, 2-across tiles/picks and 3-across shelf pages; tests pass.
+- [x] **T-SOUND3 (The Train Sound Matches Its Picture):** Renamed Train to Steam Train with a public-domain steam locomotive photo, removed its Maglev story link; clip tests pass on both viewports.

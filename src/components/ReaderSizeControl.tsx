@@ -3,6 +3,7 @@
  * changing copy, markup or behavior.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { TextAa } from '@phosphor-icons/react';
 import { READER_FONT_SCALES } from '../content/explore';
 import { copy, format } from '../i18n';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
@@ -77,7 +78,10 @@ export function ReaderSizeControl({
           setSizeOpen((open) => !open);
         }}
       >
-        <span aria-hidden="true">Aa</span>
+        <TextAa weight="bold" aria-hidden="true" focusable="false" />
+        <span className="reader__size-label" aria-hidden="true">
+          {copy.explore.readerTextBar}
+        </span>
       </button>
 
       {sizeOpen && (

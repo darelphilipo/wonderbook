@@ -77,14 +77,17 @@ test.describe('Fixed bars stay painted', () => {
       await redrawsDuring(page, '.tabbar', scrollPage);
     }
 
-    // A story scrolls in its own box, and its Back bar redraws too.
+    // A story scrolls in its own box; both the Back bar and the bottom story
+    // bar redraw too.
     await page.getByRole('button', { name: copy.discovery.cta }).click();
     await expect(page.locator('[data-modal-body]')).toBeVisible();
-    await redrawsDuring(page, '[data-modal-bar]', () =>
+    const scrollStory = () =>
       page.locator('[data-modal-body]').evaluate((body) => {
-        body.scrollTop = 200;
-      }),
-    );
+        body.scrollTop = body.scrollTop > 0 ? 0 : 200;
+      });
+    await redrawsDuring(page, '[data-modal-bar]', scrollStory);
+    await redrawsDuring(page, '.story-bar', scrollStory);
+    await expect(page.locator('.story-bar')).toHaveAttribute('data-repaint');
   });
 
   test('picked tab sits on a yellow pill in the flat card bar on both sizes', async ({

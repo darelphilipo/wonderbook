@@ -4,35 +4,18 @@
  */
 import { ArrowLeft, Heart } from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
-import type { ReadAloudStatus } from '../platform/readAloud';
-import { ReadAloudButton } from './ReadAloudButton';
-import { ReaderSizeControl } from './ReaderSizeControl';
 
 type StoryToolsProps = {
-  articleId: string;
   title: string;
   isFavorite: boolean;
-  canReadAloud: boolean;
-  speechStatus: ReadAloudStatus;
-  soundMuted: boolean;
-  onToggleReadAloud: () => void;
   onToggleFavorite: () => void;
-  scaleIndex: number;
-  onScaleChange: (next: number) => void;
   onBack: () => void;
 };
 
 export function StoryTools({
-  articleId,
   title,
   isFavorite,
-  canReadAloud,
-  speechStatus,
-  soundMuted,
-  onToggleReadAloud,
   onToggleFavorite,
-  scaleIndex,
-  onScaleChange,
   onBack,
 }: StoryToolsProps) {
   const favoriteLabel = isFavorite
@@ -52,13 +35,6 @@ export function StoryTools({
       </button>
 
       <div className="reader__bar-tools">
-        {canReadAloud && (
-          <ReadAloudButton
-            status={speechStatus}
-            muted={soundMuted}
-            onPress={onToggleReadAloud}
-          />
-        )}
         <button
           type="button"
           className="reader__tool"
@@ -73,12 +49,6 @@ export function StoryTools({
             focusable="false"
           />
         </button>
-
-        <ReaderSizeControl
-          key={articleId}
-          scaleIndex={scaleIndex}
-          onScaleChange={onScaleChange}
-        />
       </div>
     </div>
   );

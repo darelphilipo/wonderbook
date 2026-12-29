@@ -265,17 +265,21 @@ test.describe('WonderBook explore feature: story', () => {
     expect(titleBox).not.toBeNull();
     expect(heroBox!.y).toBeLessThan(titleBox!.y);
 
-    // The reader bar leads with one Back button on the left and keeps a
-    // favorite heart plus a compact Aa size toggle on the right, above the photo.
+    // The top bar keeps only Back on the left and the favorite heart on the
+    // right; Listen and Text sit in the dark bottom story bar.
     const bar = dialog.locator('.reader__bar');
+    const storyBar = dialog.locator('.story-bar');
     await expect(bar).toBeVisible();
+    await expect(storyBar).toBeVisible();
     const back = bar.locator('[data-reader-back]');
     const heart = bar.locator('[data-reader-favorite]');
-    const sizeToggle = bar.locator('[data-reader-size-toggle]');
+    const sizeToggle = storyBar.locator('[data-reader-size-toggle]');
     await expect(back).toBeVisible();
     await expect(back).toHaveText(copy.explore.readerBack);
     await expect(heart).toBeVisible();
     await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await expect(bar.locator('[data-read-aloud]')).toHaveCount(0);
+    await expect(bar.locator('[data-reader-size-toggle]')).toHaveCount(0);
     await expect(sizeToggle).toBeVisible();
     await expect(sizeToggle).toHaveAttribute('aria-expanded', 'false');
     // The old 3-button A-/Size/A+ bar is gone until the Aa toggle is tapped.
@@ -292,24 +296,22 @@ test.describe('WonderBook explore feature: story', () => {
     expect(barBox).not.toBeNull();
     expect(barBox!.y).toBeLessThan(heroBox!.y);
 
-    // Back on the left, then heart and Aa: all 56px kid targets on one row.
+    // Back and heart are 56px kid targets on one row.
     const backBox = await back.boundingBox();
     const heartBox = await heart.boundingBox();
-    const sizeToggleBox = await sizeToggle.boundingBox();
     expect(backBox).not.toBeNull();
     expect(heartBox).not.toBeNull();
-    expect(sizeToggleBox).not.toBeNull();
     expect(backBox!.x).toBeLessThan(heartBox!.x);
-    expect(heartBox!.x).toBeLessThan(sizeToggleBox!.x);
-    for (const box of [backBox!, heartBox!, sizeToggleBox!]) {
+    for (const box of [backBox!, heartBox!]) {
       expect(box.width).toBeGreaterThanOrEqual(56);
       expect(box.height).toBeGreaterThanOrEqual(56);
       expect(box.y + box.height).toBeLessThanOrEqual(barBox!.y + barBox!.height + 1);
     }
     expect(backBox!.x + backBox!.width).toBeLessThanOrEqual(heartBox!.x + 1);
-    expect(heartBox!.x + heartBox!.width).toBeLessThanOrEqual(
-      sizeToggleBox!.x + 1,
-    );
+    expect(await storyBar.getAttribute('data-repaint')).toMatch(/^[ab]$/);
+    expect(
+      await storyBar.evaluate((node) => getComputedStyle(node).position),
+    ).toBe('fixed');
 
     // No tool row between the hook and the story: on tablets the text starts
     // right after, and on phones the white sheet rises 32px over the head.
@@ -2172,7 +2174,7 @@ test.describe('WonderBook explore feature: story', () => {
 
   test('story page keeps the header controls and tabs live while Back returns to the story', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.goto('/');
     await openAllStories(page);
     const shelf = page.locator('[data-explore-shelf]');
@@ -2222,6 +2224,17 @@ test.describe('WonderBook explore feature: story', () => {
     await page.goBack();
     await expect(gate).toBeHidden();
     await expect(reader).toBeVisible();
+
+    if (testInfo.project.name === 'phone') {
+      // The bottom story bar takes the tab bar's place until Back returns.
+      await expect(page.locator('.story-bar')).toBeVisible();
+      await expect(page.locator('.tabbar')).toBeHidden();
+      await page.goBack();
+      await expect(reader).toBeHidden();
+      await expect(page.locator('.tabbar')).toBeVisible();
+      await expect(shelf).toBeVisible();
+      return;
+    }
 
     // Tapping Notebook closes the story page through the overlay history and
     // shows the notebook, so Back never reopens the hidden story.
