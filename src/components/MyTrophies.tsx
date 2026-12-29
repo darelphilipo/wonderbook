@@ -102,7 +102,7 @@ export function MyTrophies({
       variant="fullscreen"
       labelledBy="trophies-title"
       onClose={close}
-      barClassName="trophies__bar"
+      barClassName="trophies__top-bar"
       panelClassName="trophies-page"
       topBar={
         <button

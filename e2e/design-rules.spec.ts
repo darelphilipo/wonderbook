@@ -233,6 +233,17 @@ async function expectTapsClear(page: Page, screen: string): Promise<void> {
       const box = el.getBoundingClientRect();
       if (box.width <= 2 || box.height <= 2) continue;
       const visible = clipRect(el);
+      // A pinned page bar never scrolls, so a button cut off there stays cut
+      // off (the Back button of My Trophies was, and nothing noticed).
+      if (
+        el.closest('[data-modal-bar]') &&
+        (!visible ||
+          visible.width < box.width - 1 ||
+          visible.height < box.height - 1)
+      ) {
+        blocked.add(`"${label(el)}" is cut off in the top bar`);
+        continue;
+      }
       if (!visible) continue;
       const cx = box.left + box.width / 2;
       const cy = box.top + box.height / 2;
@@ -1961,9 +1972,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await markBadgesSeen(page, ['first-story', 'first-drawing', 'first-card']);
     await reloadSettled(page);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-    if (await page.locator('[data-level-celebration]').isVisible()) {
-      await closeLevelPage(page);
-    }
+    // Two stories always reach Level 2. The page can come a moment late.
+    await closeLevelPage(page);
 
     await checkNotebookRules(page);
     await page.locator('[data-notebook-stamps]').click();

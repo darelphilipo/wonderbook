@@ -195,8 +195,8 @@ body {
   background: var(--jewel-notebook-dark);
 }
 
-.modal__bar.trophies__bar,
-.modal__bar.trophies__bar[data-repaint] {
+.modal__bar.trophies__top-bar,
+.modal__bar.trophies__top-bar[data-repaint] {
   min-height: 0;
   padding: calc(12px + var(--wb-safe-top)) calc(16px + var(--wb-safe-right)) 8px
     calc(16px + var(--wb-safe-left));
