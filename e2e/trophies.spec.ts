@@ -1,6 +1,11 @@
 /* My Trophies. */
 import { expect, test, type Page } from '@playwright/test';
-import { EXPLORE_CATEGORIES, STARTER_ARTICLES } from '../src/content/explore';
+import sharp from 'sharp';
+import {
+  EXPLORE_CATEGORIES,
+  STARTER_ARTICLES,
+  todaysDiscovery,
+} from '../src/content/explore';
 import {
   BADGE_IDS,
   BADGES_KEY,
@@ -15,7 +20,6 @@ import {
   seedSeenBadges,
   trophiesButton,
   goToTrophies,
-  parentsButton,
   openAllStories,
   reloadSettled,
   soundButton,
@@ -94,7 +98,221 @@ async function addReader(page: Page, name: string, avatar: string) {
   await reloadSettled(page);
 }
 
+function relativeLuminance(rgb: readonly number[]): number {
+  const [r, g, b] = rgb.map((value) => {
+    const channel = value / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function rgbContrast(a: readonly number[], b: readonly number[]): number {
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
 test.describe('My Trophies (T-PROG2)', () => {
+  test('T-NEW21a: the reader picture button sits on Explore or the rail and opens My Trophies', async ({
+    page,
+  }, testInfo) => {
+    await seedSeenBadges(page);
+    await seedKidMode(page);
+    await seedTrophies(page);
+    await page.goto('/');
+
+    const trigger = trophiesButton(page);
+    await expect(trigger).toBeVisible();
+    await expect(trigger).toHaveCount(1);
+    await expect(trigger.locator('.trophies-trigger__picture')).toHaveClass(
+      /reader-picture--paw/,
+    );
+    await expect(trigger.locator('[data-ring-photo]')).toHaveCount(1);
+    await expect(trigger.locator('.ring-photo__done')).toHaveCount(1);
+
+    const box = (await trigger.boundingBox())!;
+    expect(Math.round(box.width)).toBe(64);
+    expect(Math.round(box.height)).toBe(64);
+    if (testInfo.project.name === 'phone') {
+      const hero = (await page.locator('[data-discovery-hero]').boundingBox())!;
+      const search = (await page.locator('[data-search-open]').boundingBox())!;
+      expect(box.x).toBeLessThan(hero.x + hero.width / 2);
+      expect(Math.abs(box.y - search.y)).toBeLessThanOrEqual(6);
+      // Never covers the longest Discovery title.
+      const title = (await page.locator('[data-discovery-title]').boundingBox())!;
+      expect(box.y + box.height).toBeLessThan(title.y + 1);
+    } else {
+      const rail = (await page.locator('.tabbar').boundingBox())!;
+      await expect(
+        page.locator('.tabbar [data-trophies-trigger]'),
+      ).toBeVisible();
+      expect(box.x).toBeGreaterThanOrEqual(rail.x);
+      expect(box.x + box.width).toBeLessThanOrEqual(rail.x + rail.width);
+      expect(box.y).toBeLessThan(rail.y + 60);
+    }
+
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  });
+
+  test('T-NEW21a: the level number changes on the button when a level is reached', async ({
+    page,
+  }) => {
+    await seedSeenBadges(page);
+    await seedKidMode(page);
+    const discovery = todaysDiscovery();
+    const seededRead =
+      animals[0].id === discovery.id ? animals[1].id : animals[0].id;
+    await page.addInitScript((id) => {
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify([id]));
+    }, seededRead);
+    await page.goto('/');
+
+    const trigger = trophiesButton(page);
+    await expect(trigger).toHaveAttribute('data-level', '1');
+    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('1');
+
+    // Opening Today's Discovery keeps the button in the page underneath, so
+    // both phone and tablet see the new number as soon as the read is saved.
+    await page.locator('[data-discovery-trigger]').click();
+    const reader = page.getByRole('dialog', { name: discovery.title });
+    await expect(reader).toBeVisible();
+    await reader.locator('[data-read-it]').click();
+
+    await expect(trigger).toHaveAttribute('data-level', '2');
+    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('2');
+    await expect(trigger).toHaveAttribute('aria-label', 'Level 2');
+  });
+
+  for (const size of [
+    { width: 390, height: 844, text: 'regular' },
+    { width: 360, height: 740, text: 'xlarge' },
+  ] as const) {
+    test(`T-NEW21a: the button never covers the longest Discovery title at ${size.width}x${size.height}`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'phone', 'phone hero only');
+      let longest = '';
+      let longestDate = new Date(2026, 0, 1, 12);
+      for (let day = 0; day < 800; day += 1) {
+        const date = new Date(2026, 0, 1 + day, 12);
+        const pick = todaysDiscovery(date);
+        if (pick.title.length > longest.length) {
+          longest = pick.title;
+          longestDate = date;
+        }
+      }
+      await seedKidMode(page);
+      if (size.text === 'xlarge') {
+        await page.addInitScript(() => {
+          window.localStorage.setItem(
+            'wonderbook.preferences.v1',
+            JSON.stringify({
+              readingLevel: 'explorer',
+              textSize: 'xlarge',
+              setupComplete: true,
+            }),
+          );
+        });
+      }
+      await page.setViewportSize({ width: size.width, height: size.height });
+      await page.clock.setFixedTime(longestDate);
+      await page.goto('/');
+
+      await expect(page.locator('[data-discovery-title]')).toHaveText(longest);
+      const button = (await trophiesButton(page).boundingBox())!;
+      const badge = (await page
+        .locator('.trophies-trigger__count')
+        .boundingBox())!;
+      const title = (await page.locator('[data-discovery-title]').boundingBox())!;
+      expect(button.y + button.height).toBeLessThan(title.y + 1);
+      expect(badge.y + badge.height).toBeLessThan(title.y + 1);
+      const search = (await page.locator('[data-search-open]').boundingBox())!;
+      expect(Math.abs(button.y - search.y)).toBeLessThanOrEqual(6);
+    });
+  }
+
+  test('T-NEW21a: the button keeps the reader picture with 1 and 4 readers', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const trigger = trophiesButton(page);
+    await expect(trigger.locator('.trophies-trigger__picture')).toHaveClass(
+      /reader-picture--paw/,
+    );
+
+    await addReader(page, 'Mia', 'fish');
+    await addReader(page, 'Leo', 'rocket');
+    await addReader(page, 'Zoe', 'bird');
+    const switched = await page.evaluate(async () => {
+      const path = '/src/storage/profiles.ts';
+      const api = (await import(/* @vite-ignore */ path)) as {
+        loadProfiles: () => { profiles: { id: string; name: string }[] };
+        chooseProfile: (id: string) => boolean;
+      };
+      const mia = api
+        .loadProfiles()
+        .profiles.find((kid) => kid.name === 'Mia');
+      return Boolean(mia && api.chooseProfile(mia.id));
+    });
+    expect(switched).toBe(true);
+    await reloadSettled(page);
+
+    await expect(trophiesButton(page)).toHaveAttribute('data-level', '1');
+    await expect(trophiesButton(page).locator('.trophies-trigger__picture'))
+      .toHaveClass(/reader-picture--fish/);
+  });
+
+  test('T-NEW21a: the button stays easy to see on a light and a dark photo', async ({
+    page,
+  }, testInfo) => {
+    await seedKidMode(page);
+    await seedTrophies(page);
+    await page.goto('/');
+    const trigger = trophiesButton(page);
+    await expect(trigger).toBeVisible();
+
+    const surface = testInfo.project.name === 'phone' ? '.discovery-hero' : '.tabbar';
+    await page.addStyleTag({
+      content: `
+        .discovery-hero__photo { visibility: hidden !important; }
+        .discovery-hero__fade { display: none !important; }
+        ${surface} { background: transparent !important; }
+      `,
+    });
+    for (const bg of [
+      { label: 'light', rgb: [244, 241, 232] },
+      { label: 'dark', rgb: [8, 16, 36] },
+    ] as const) {
+      await page.evaluate(
+        ({ selector, rgb }) => {
+          const node = document.querySelector(selector) as HTMLElement;
+          node.style.background = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+        },
+        { selector: surface, rgb: bg.rgb },
+      );
+      const png = await trigger.screenshot();
+      const { data, info } = await sharp(png).raw().toBuffer({
+        resolveWithObject: true,
+      });
+      let visible = 0;
+      for (let at = 0; at + 2 < data.length; at += info.channels) {
+        const ratio = rgbContrast([data[at], data[at + 1], data[at + 2]], bg.rgb);
+        if (ratio >= 3) visible += 1;
+      }
+      expect(visible, bg.label).toBeGreaterThan(120);
+    }
+  });
+
   test('header star button opens My Trophies with stats, shelves and badges', async ({
     page,
   }, testInfo) => {
@@ -107,15 +325,24 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(trigger).toHaveAttribute('data-level', '3');
     await expect(trigger).toHaveAttribute('aria-label', 'Level 3');
 
-    // The gold star button is a chunky 56px target beside sound and lock.
+    // T-NEW21a: a 64px round picture button on Today's Discovery on phones
+    // and at the top of the rail on tablets. It never leaves the screen.
     const triggerBox = (await trigger.boundingBox())!;
-    expect(triggerBox.width).toBeGreaterThanOrEqual(56);
-    expect(triggerBox.height).toBeGreaterThanOrEqual(56);
-    const lockBox = (await parentsButton(page).boundingBox())!;
-    expect(Math.abs(lockBox.y - triggerBox.y)).toBeLessThan(4);
+    expect(Math.round(triggerBox.width)).toBe(64);
+    expect(Math.round(triggerBox.height)).toBe(64);
+    expect(triggerBox.x).toBeGreaterThanOrEqual(0);
     expect(triggerBox.x + triggerBox.width).toBeLessThanOrEqual(
       page.viewportSize()!.width,
     );
+    if (testInfo.project.name === 'phone') {
+      const searchBox = (await page.locator('[data-search-open]').boundingBox())!;
+      expect(Math.abs(triggerBox.y - searchBox.y)).toBeLessThanOrEqual(6);
+      expect(triggerBox.x).toBeLessThan(searchBox.x);
+    } else {
+      const rail = (await page.locator('.tabbar').boundingBox())!;
+      expect(triggerBox.x).toBeGreaterThanOrEqual(rail.x);
+      expect(triggerBox.y).toBeLessThan(rail.y + 60);
+    }
 
     await trigger.click();
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
@@ -486,7 +713,7 @@ test.describe('My Trophies (T-PROG2)', () => {
 
   test('Back steps out of Days Old, My Trophies and a story one level at a time while a new badge waits (T-FIX38c)', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.addInitScript((ids) => {
       if (window.localStorage.getItem('wonderbook.read.v1')) return;
       window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
@@ -503,6 +730,38 @@ test.describe('My Trophies (T-PROG2)', () => {
     // A covered page is aria-hidden, so keep the reader by its stable class.
     const reader = page.locator('.reader');
     await expect(reader).toBeVisible();
+
+    if (testInfo.project.name === 'phone') {
+      // T-NEW21a: the phone button lives on Explore home, so the story closes
+      // before My Trophies opens. Each Back still closes one layer only and
+      // the new badge waits until the kid dismisses it.
+      await page.goBack();
+      await expect(reader).toBeHidden();
+      await expect(badge).toBeVisible();
+      await page.locator('[data-shelf-back]').click();
+      await expect(page.locator('[data-explore-home]')).toBeVisible();
+      await goToTrophies(page);
+      const trophies = page.locator('[data-trophies-panel]');
+      await expect(trophies).toBeVisible();
+      await trophies.locator('[data-days-old-open]').click();
+      const days = page.locator('[data-days-old]');
+      await expect(days).toBeVisible();
+
+      await page.goBack();
+      await expect(days).toBeHidden();
+      await expect(trophies).toBeVisible();
+      await expect(badge).toBeVisible();
+
+      await page.goBack();
+      await expect(trophies).toBeHidden();
+      await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+      await expect(badge).toBeVisible();
+      await expect(page.locator('html')).not.toHaveAttribute(
+        'data-exit-requested',
+        'true',
+      );
+      return;
+    }
 
     await goToTrophies(page);
     const trophies = page.locator('[data-trophies-panel]');

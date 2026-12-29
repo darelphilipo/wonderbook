@@ -133,6 +133,13 @@
   pointer-events: none;
 }
 
+.trophies-trigger.discovery-hero__trophies {
+  position: absolute;
+  top: 12px;
+  left: calc(20px + var(--wb-safe-left));
+  z-index: 3;
+}
+
 .discovery-hero__search {
   position: absolute;
   top: 16px;

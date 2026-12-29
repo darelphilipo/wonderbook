@@ -291,6 +291,22 @@ export function trophiesButton(page: Page): Locator {
 }
 
 export async function goToTrophies(page: Page): Promise<void> {
+  // T-NEW21a: on phones the button is on Explore home only, so leave another
+  // tab or close a shelf/search page first and tap the real button.
+  if (!(await trophiesButton(page).isVisible().catch(() => false))) {
+    const shelfBack = page.locator('[data-shelf-back]');
+    if (await shelfBack.isVisible().catch(() => false)) await shelfBack.click();
+    const searchBack = page.locator('[data-search-back]');
+    if (await searchBack.isVisible().catch(() => false)) await searchBack.click();
+    const current = page.locator('.tabbar [data-tab][aria-current="page"]');
+    const currentTab = (await current.count())
+      ? await current.getAttribute('data-tab')
+      : null;
+    if (currentTab !== 'explore') {
+      const explore = page.locator('.tabbar [data-tab="explore"]');
+      if (await explore.isVisible().catch(() => false)) await explore.click();
+    }
+  }
   await trophiesButton(page).click();
 }
 

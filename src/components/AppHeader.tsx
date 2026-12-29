@@ -1,7 +1,6 @@
 import {
   BookOpen,
   LockKey,
-  Medal,
   SpeakerHigh,
   SpeakerSlash,
 } from '@phosphor-icons/react';
@@ -15,26 +14,22 @@ import { copy, format } from '../i18n';
 import { ReaderPictureMark } from './ReaderSwitcher';
 
 /**
- * Slim 64px Storybook header: 44px brand medallion, the Medal level button,
- * the sound switch and the tucked-away Parents' Corner lock. With 2 or more
- * readers the brass book becomes this reader's picture button (T10a-2).
+ * Slim 64px Storybook header: 44px brand medallion, the sound switch and
+ * the tucked-away Parents' Corner lock. With 2 or more readers the brass
+ * book becomes this reader's picture button (T10a-2).
  */
 export function AppHeader({
-  levelNumber,
   soundMuted,
   profiles,
   activeReaderId,
   onOpenReaders,
-  onOpenTrophies,
   onToggleSound,
   onOpenParents,
 }: {
-  levelNumber: number;
   soundMuted: boolean;
   profiles: Profile[];
   activeReaderId: string;
   onOpenReaders: () => void;
-  onOpenTrophies: () => void;
   onToggleSound: () => void;
   onOpenParents: () => void;
 }) {
@@ -83,32 +78,6 @@ export function AppHeader({
       </div>
 
       <div className="topbar__actions">
-        <button
-          type="button"
-          className="trophies-trigger wb-btn"
-          data-trophies-trigger
-          data-level={levelNumber}
-          aria-haspopup="dialog"
-          aria-label={format(copy.levels.card.levelLabel, {
-            level: levelNumber,
-          })}
-          onClick={onOpenTrophies}
-        >
-          <Medal
-            weight="fill"
-            data-icon="medal"
-            aria-hidden="true"
-            focusable="false"
-          />
-          <span
-            className="trophies-trigger__count"
-            aria-hidden="true"
-            data-header-level
-          >
-            {levelNumber}
-          </span>
-        </button>
-
         <button
           type="button"
           className="sound-toggle wb-btn wb-btn--ghost"

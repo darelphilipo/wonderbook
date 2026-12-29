@@ -256,14 +256,14 @@ test.describe('WonderBook explore feature', () => {
       const measured = await name.evaluate((node) => {
         const style = getComputedStyle(node);
         const box = node.getBoundingClientRect();
-        const star = document
-          .querySelector('[data-trophies-trigger]')!
+        const actions = document
+          .querySelector('.topbar__actions')!
           .getBoundingClientRect();
         return {
           fontSize: style.fontSize,
           scrollWidth: node.scrollWidth,
           clientWidth: node.clientWidth,
-          gap: star.left - box.right,
+          gap: actions.left - box.right,
         };
       });
       // Below 390px the app name keeps its Regular 19px logo size.

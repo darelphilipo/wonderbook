@@ -94,6 +94,19 @@ export function levelForXp(xp: number): number {
   return level;
 }
 
+/** How full the level ring is, from 0 to 100. Full at the top level or done. */
+export function levelPercent(progress: LevelProgress): number {
+  const maxed = progress.level >= MAX_LEVEL;
+  const finished = progress.nextGoal === 'finished';
+  if (maxed || finished) return 100;
+  const start = xpForLevel(progress.level);
+  const span = Math.max(1, progress.xpForNextLevel - start);
+  return Math.max(
+    0,
+    Math.min(100, Math.round((progress.xpIntoLevel / span) * 100)),
+  );
+}
+
 /** One of ten kid titles, one for every ten levels. */
 export function levelTitle(level: number): string {
   const titles = copy.levels.titles;

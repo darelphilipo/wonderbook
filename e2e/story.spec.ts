@@ -2356,12 +2356,17 @@ test.describe('WonderBook explore feature: story', () => {
     await expect(sound).not.toHaveAttribute('data-sound-state', soundBefore!);
     await expect(reader).toBeVisible();
 
-    // The star opens My Trophies on top of the story; Back returns to it.
-    await goToTrophies(page);
-    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
-    await page.goBack();
-    await expect(page.locator('[data-trophies-panel]')).toBeHidden();
-    await expect(reader).toBeVisible();
+    if (testInfo.project.name === 'tablet') {
+      // The rail's reader picture opens My Trophies on top of the story; Back
+      // returns to it. T-NEW21a: on phones it lives on Explore home only.
+      await goToTrophies(page);
+      await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+      await page.goBack();
+      await expect(page.locator('[data-trophies-panel]')).toBeHidden();
+      await expect(reader).toBeVisible();
+    } else {
+      await expect(page.locator('[data-trophies-trigger]')).toHaveCount(0);
+    }
 
     // The lock opens the parent gate on top; Back returns to the story.
     await parentsButton(page).click();

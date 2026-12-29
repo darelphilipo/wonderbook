@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   MAX_LEVEL,
+  levelPercent,
   xpForLevel,
   type LevelProgress,
 } from '../content/levels';
@@ -33,13 +34,8 @@ export function LevelCard({
   const maxed = progress.level >= MAX_LEVEL;
   const finished = progress.nextGoal === 'finished';
   const full = maxed || finished;
-  const levelStartXp = xpForLevel(progress.level);
-  const levelSpan = full
-    ? 1
-    : Math.max(1, progress.xpForNextLevel - levelStartXp);
-  const percent = full
-    ? 100
-    : Math.max(0, Math.min(100, Math.round((progress.xpIntoLevel / levelSpan) * 100)));
+  const levelSpan = full ? 1 : Math.max(1, progress.xpForNextLevel - xpForLevel(progress.level));
+  const percent = levelPercent(progress);
   const nextText = maxed
     ? format(copy.levels.card.maxLevel, { level: progress.level })
     : finished

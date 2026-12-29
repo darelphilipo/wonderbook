@@ -1201,7 +1201,7 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
   });
 
-  test('header shows a Medal icon and Star Collector has its own unique badge icon', async ({
+  test('reader picture button shows the level and Star Collector has its own unique badge icon', async ({
     page,
   }) => {
     await seedLevelPage(page, {
@@ -1210,15 +1210,17 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     });
     await page.goto('/');
 
-    // The header level button uses a Medal icon, not a quiz Star.
+    // T-NEW21a: the level button is the reader's picture inside the level
+    // ring, not the old Medal header button.
     const trigger = trophiesButton(page);
     await expect(trigger).toHaveAttribute('aria-label', 'Level 3');
     await expect(trigger.locator('.trophies-trigger__count')).toHaveText('3');
-    const headerIcon = trigger.locator('svg');
-    await expect(headerIcon).toHaveAttribute('data-icon', 'medal');
-    const headerIconBox = (await headerIcon.boundingBox())!;
-    expect(Math.round(headerIconBox.width)).toBe(26);
-    expect(Math.round(headerIconBox.height)).toBe(26);
+    await expect(trigger.locator('.trophies-trigger__picture')).toBeVisible();
+    const triggerIconBox = (await trigger
+      .locator('.trophies-trigger__picture svg')
+      .boundingBox())!;
+    expect(Math.round(triggerIconBox.width)).toBe(26);
+    expect(Math.round(triggerIconBox.height)).toBe(26);
 
     await trigger.click();
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
@@ -1253,7 +1255,7 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
 
   test('a level up and a new badge show one after the other, and Back closes only the level page', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await seedKidMode(page);
     await page.addInitScript(() => {
       if (window.localStorage.getItem('wonderbook.badges.v1')) return;
@@ -1338,8 +1340,10 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
       levelCard.locator('[data-badge-dismiss]'),
     ).toHaveText(copy.progress.celebration.dismiss);
     await expect(page.locator('[data-overlay-close]')).toHaveCount(0);
-    await expect(trigger).toHaveAttribute('data-level', '2');
-    await expect(trigger).toHaveAttribute('aria-label', 'Level 2');
+    if (testInfo.project.name !== 'phone') {
+      await expect(trigger).toHaveAttribute('data-level', '2');
+      await expect(trigger).toHaveAttribute('aria-label', 'Level 2');
+    }
 
     // The level is only saved as celebrated when its page is dismissed.
     await expect.poll(savedLevel).toMatchObject({
@@ -1360,6 +1364,11 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
     await reloadSettled(page);
+    if (testInfo.project.name === 'phone') {
+      const shelfBack = page.locator('[data-shelf-back]');
+      if (await shelfBack.isVisible()) await shelfBack.click();
+      await expect(page.locator('[data-explore-home]')).toBeVisible();
+    }
     await expect(trigger).toHaveAttribute('data-level', '2');
     await expect(trigger).toHaveAttribute('aria-label', 'Level 2');
     await expect(page.locator('[data-level-celebration]')).toHaveCount(0);

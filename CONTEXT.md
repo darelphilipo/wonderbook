@@ -8,12 +8,12 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM 0.
-- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards, story top under 900px, story headings + green `I read it!`, story boxes, More photos heading, Keep exploring cards, Quick quiz card + page, story bar, tablet two-pane story, badge card, `LevelPage`, My Trophies top + look + stamps + sound/lock/reader buttons, shelf bars, badges + Days Old.
+- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards/top under 900px/boxes/headings/quick quiz/bar, tablet two-pane story, badge card, `LevelPage`, My Trophies top + look + stamps + buttons, Explore reader trigger, shelf bars, badges + Days Old.
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf column with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
 - **Still old:** top header, rest of My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Tokens only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--wb-safe-*`.
-- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `useCelebrationConfetti`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
+- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `useCelebrationConfetti`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
 - **Shelf photos:** each shelf names a real `photoStory`; `scripts/test-shelves.mjs` checks it.
 - **Sizes:** phone layout below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 Extra large, 750x1130, 1024.
 - **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on phones. Phones: `position: fixed`, `[data-repaint]`.

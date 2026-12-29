@@ -882,6 +882,10 @@
     box-shadow: none;
   }
 
+  .tabbar > .trophies-trigger {
+    margin: 0 auto 14px;
+  }
+
   .tabbar__button {
     width: 100%;
     min-height: 96px;

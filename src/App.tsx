@@ -46,7 +46,9 @@ import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
 import { ReaderSwitcher, REOPEN_TROPHIES_KEY } from './components/ReaderSwitcher';
 import { TabBar } from './components/TabBar';
 import { TimeUp } from './components/TimeUp';
+import { TrophiesButton } from './components/TrophiesButton';
 import { useBarRepaint } from './hooks/useBarRepaint';
+import { usePhoneLayout } from './hooks/usePhoneLayout';
 import { useBackExitGuard } from './hooks/useOverlayHistory';
 import { useReadingTime } from './hooks/useReadingTime';
 import { copy } from './i18n';
@@ -128,6 +130,7 @@ export default function App() {
   const [preferences, setPreferences] =
     useState<Preferences>(loadPreferences);
   const [activeTab, setActiveTab] = useState<TabId>('explore');
+  const isPhone = usePhoneLayout();
   const { requestRepaint } = useBarRepaint(activeTab);
   const [parentsOpen, setParentsOpen] = useState(false);
   const [readerList, setReaderList] = useState<ProfileState>(() =>
@@ -627,12 +630,10 @@ export default function App() {
       </a>
 
       <AppHeader
-        levelNumber={levelNumber}
         soundMuted={soundMuted}
         profiles={readerList.profiles}
         activeReaderId={readerList.active}
         onOpenReaders={openReaders}
-        onOpenTrophies={openTrophies}
         onToggleSound={toggleSound}
         onOpenParents={openParents}
       />
@@ -692,6 +693,9 @@ export default function App() {
               discovery={discovery}
               onOpenDiscovery={openDiscovery}
               storyCloseRequest={storyCloseRequest}
+              levelNumber={levelNumber}
+              readerPicture={readerPicture}
+              onOpenTrophies={openTrophies}
             />
           ) : tabId === 'notebook' ? (
             <ErrorBoundary variant="part">
@@ -729,7 +733,19 @@ export default function App() {
         </section>
       </main>
 
-      <TabBar activeTab={tabId} onChange={changeTab} />
+      <TabBar
+        activeTab={tabId}
+        onChange={changeTab}
+        topAction={
+          isPhone ? null : (
+            <TrophiesButton
+              level={levelNumber}
+              readerPicture={readerPicture}
+              onOpen={openTrophies}
+            />
+          )
+        }
+      />
 
       {trophiesOpen && (
         <ErrorBoundary variant="sheet" onBack={closeTrophies}>

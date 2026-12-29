@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ArrowRight, MagnifyingGlass } from '@phosphor-icons/react';
 import { photoFocusStyle } from '../content/articleText';
 import type { DiscoveryPick } from '../content/explore';
@@ -16,6 +17,8 @@ type DiscoveryHeroProps = {
   onOpenSearch: () => void;
   /** T-NEW11: tablets put the round Search button beside Pick a shelf. */
   showSearch?: boolean;
+  /** T-NEW21a: the reader's picture with the level ring, top left on phones. */
+  trophiesButton?: ReactNode;
 };
 
 /**
@@ -29,6 +32,7 @@ export function DiscoveryHero({
   onToggleFavorite,
   onOpenSearch,
   showSearch = true,
+  trophiesButton,
 }: DiscoveryHeroProps) {
   return (
     <section
@@ -50,6 +54,7 @@ export function DiscoveryHero({
         data-discovery-photo
         onClick={onOpen}
       />
+      {trophiesButton}
       {showSearch && (
         <button
           type="button"

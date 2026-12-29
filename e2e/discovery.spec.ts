@@ -98,7 +98,7 @@ test.describe('WonderBook explore feature: discovery', () => {
     expect(Math.round(heartBox.height)).toBe(56);
 
     const nav = page.getByRole('navigation', { name: copy.tabs.label });
-    await expect(nav.locator('.wb-medallion')).toHaveCount(
+    await expect(nav.locator('.tabbar__button .wb-medallion')).toHaveCount(
       VISIBLE_TAB_IDS.length,
     );
     for (const phrase of [

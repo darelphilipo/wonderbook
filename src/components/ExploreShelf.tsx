@@ -57,7 +57,9 @@ import {
   type ExploreView,
 } from './explorePlace';
 import { lazyPart } from '../platform/lazyPart';
+import type { ReaderPicture } from '../content/readers';
 import type { ReadingLevel } from '../storage/preferences';
+import { TrophiesButton } from './TrophiesButton';
 
 const LazyOrrery = lazyPart(() =>
   import('./Orrery').then((module) => ({ default: module.Orrery })),
@@ -87,6 +89,10 @@ type ExploreShelfProps = {
   onOpenDiscovery: () => void;
   /** Bumped when the kid taps a tab while a story is open (T-FIX20). */
   storyCloseRequest?: number;
+  /** T-NEW21a: the reader's picture button on Today's Discovery on phones. */
+  levelNumber: number;
+  readerPicture: ReaderPicture;
+  onOpenTrophies: () => void;
 };
 
 export function ExploreShelf({
@@ -102,6 +108,9 @@ export function ExploreShelf({
   discovery,
   onOpenDiscovery,
   storyCloseRequest = 0,
+  levelNumber,
+  readerPicture,
+  onOpenTrophies,
 }: ExploreShelfProps) {
   const isPhone = usePhoneLayout();
   // T-FIX49: come back from another tab on the same page, shelf, My favorites
@@ -524,6 +533,16 @@ export function ExploreShelf({
             onToggleFavorite={() => toggleFavorite(discovery.id)}
             onOpenSearch={openSearchPage}
             showSearch={isPhone}
+            trophiesButton={
+              isPhone ? (
+                <TrophiesButton
+                  level={levelNumber}
+                  readerPicture={readerPicture}
+                  onOpen={onOpenTrophies}
+                  className="discovery-hero__trophies"
+                />
+              ) : null
+            }
           />
           <div className="shelf" data-explore-shelf>
             <ExploreControls

@@ -913,13 +913,15 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(nameBox.height).toBeLessThanOrEqual(28);
     expect(await page.locator('.wordmark__tagline').count()).toBe(0);
     expect(await page.getByText('A guide for curious kids').count()).toBe(0);
-    const star = trophiesButton(page);
-    const starBox = (await star.boundingBox())!;
-    expect(starBox.x - (nameBox.x + nameBox.width)).toBeGreaterThanOrEqual(6);
+    const actionsBox = (await topbar.locator('.topbar__actions').boundingBox())!;
+    expect(actionsBox.x - (nameBox.x + nameBox.width)).toBeGreaterThanOrEqual(6);
 
-    // Star, sound and lock stay 56px controls on one row.
+    // T-NEW21a: the level button left the header. Sound and lock stay 56px
+    // controls on one row, and the reader's picture button opens My Trophies.
+    await expect(
+      topbar.locator('[data-trophies-trigger]'),
+    ).toHaveCount(0);
     const controls = [
-      trophiesButton(page),
       soundButton(page),
       page.getByRole('button', { name: copy.parents.open }),
     ];
@@ -929,6 +931,10 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       expect(Math.round(box.height)).toBe(56);
       expect(Math.abs(box.y - bar.y - (bar.height - 56) / 2)).toBeLessThanOrEqual(8);
     }
+    const trigger = trophiesButton(page);
+    const triggerBox = (await trigger.boundingBox())!;
+    expect(Math.round(triggerBox.width)).toBe(64);
+    expect(Math.round(triggerBox.height)).toBe(64);
   });
 
   test('Explore Discovery and controls start on the first phone screen at 390 and 360 (T-NEW6)', async ({
@@ -1183,7 +1189,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
             nameBox.width > 0 &&
             nameBox.height > 0,
           nameRight: nameBox.right,
-          starLeft: rect(document.querySelector('[data-trophies-trigger]')!).left,
+          actionsLeft: rect(document.querySelector('.topbar__actions')!).left,
           card: {
             left: cardBox.left,
             right: cardBox.right,
@@ -1263,7 +1269,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
         expect(view.nameVisible, label).toBe(false);
       } else {
         expect(view.nameVisible, label).toBe(true);
-        expect(view.starLeft - view.nameRight, label).toBeGreaterThanOrEqual(6);
+        expect(view.actionsLeft - view.nameRight, label).toBeGreaterThanOrEqual(6);
       }
     }
   });
@@ -1420,11 +1426,12 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           return { width: Math.round(box.width), height: Math.round(box.height) };
         });
 
-    // Header: star, sound and lock share one 26px icon.
+    // Header sound and lock share one 26px icon; the reader's picture button
+    // keeps the same 26px icon inside its level ring.
     for (const selector of [
-      '.trophies-trigger svg',
       '.sound-toggle svg',
       '.parents-trigger svg',
+      '.trophies-trigger__picture svg',
     ]) {
       expect(await svgSize(selector), selector).toEqual({ width: 26, height: 26 });
     }

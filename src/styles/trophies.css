@@ -1,54 +1,85 @@
-/* ---------- My Trophies header trigger + page (T-PROG2) ---------- */
+/* ---------- My Trophies trigger + page (T-PROG2 / T-NEW21a) ---------- */
 
-/* Gold star count in the header: 56px target showing the kid's quiz stars. */
+/* T-NEW21a: the reader's picture with the level ring and small number.
+   It sits on Today's Discovery on phones and on top of the tablet rail. */
 .trophies-trigger {
+  position: relative;
   display: inline-flex;
   flex: none;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0;
-  width: var(--tap);
-  height: var(--tap);
-  min-width: var(--tap);
-  min-height: var(--tap);
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  min-height: 64px;
   padding: 0;
-  border-color: var(--jewel-brass-lip);
-  border-radius: var(--radius-md);
-  background: linear-gradient(
-    180deg,
-    var(--gold-btn-light),
-    var(--gold-btn-dark)
-  );
-  color: var(--ink-on-gold);
-  box-shadow:
-    0 var(--edge) 0 var(--jewel-brass-lip),
-    0 6px 12px rgba(16, 32, 63, 0.25);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .trophies-trigger:hover {
-    filter: brightness(1.07);
-  }
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-card);
+  box-shadow: none;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: transform var(--move-fast) ease;
 }
 
 .trophies-trigger:active {
-  transform: var(--press);
-  box-shadow:
-    0 var(--edge-pressed) 0 var(--jewel-brass-lip),
-    0 2px 4px rgba(16, 32, 63, 0.2);
+  transform: var(--press-small);
 }
 
-.trophies-trigger svg {
-  flex: none;
-  width: var(--icon-lg);
-  height: var(--icon-lg);
+.trophies-trigger:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.trophies-trigger .ring-photo__track,
+.trophies-trigger .ring-photo__done {
+  stroke-width: 5;
+}
+
+.trophies-trigger .ring-photo__track {
+  stroke: var(--border-card);
+  stroke-opacity: 1;
+}
+
+.trophies-trigger .ring-photo__child {
+  inset: 13%;
+  width: 74%;
+  height: 74%;
+}
+
+.trophies-trigger .trophies-trigger__picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: var(--medallion-dark);
+  color: var(--ink-on-jewel);
+}
+
+.trophies-trigger .trophies-trigger__picture svg {
+  width: 26px;
+  height: 26px;
 }
 
 .trophies-trigger__count {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold);
+  color: var(--ink-on-gold);
+  font-family: var(--font-head);
   font-size: var(--text-sm);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1;
+  pointer-events: none;
 }
 
 /* Three 56px header targets share one row on narrow phones, so the header

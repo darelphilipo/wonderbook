@@ -3406,7 +3406,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
   test('saved data from an earlier version still shows for the kid (T-QA3)', async ({
     page,
-  }) => {
+  }, testInfo) => {
     const fixtureStorage = savedData.localStorage as Record<string, string>;
     const fixturePages = savedData.notebookPages;
     const readIds = JSON.parse(
@@ -3545,6 +3545,11 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       shelf.locator('[data-article-card="axolotl"] [data-favorite-toggle]'),
     ).toHaveAttribute('aria-pressed', 'false');
 
+    // T-NEW21a: on phones the reader picture button sits on Explore home.
+    if (testInfo.project.name === 'phone') {
+      await page.locator('[data-shelf-back]').click();
+      await expect(page.locator('[data-explore-home]')).toBeVisible();
+    }
     const trigger = trophiesButton(page);
     await expect(trigger).toHaveAttribute('data-level', String(level));
     await expect(trigger).toHaveAttribute(

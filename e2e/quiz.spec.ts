@@ -596,7 +596,9 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(again.locator('[data-read-it-done]')).toBeVisible();
   });
 
-  test('header level updates while the story is open', async ({ page }) => {
+  test('header level updates while the story is open', async ({
+    page,
+  }, testInfo) => {
     await seedKidMode(page);
     await page.addInitScript(() => {
       if (window.localStorage.getItem('wonderbook.read.v1')) return;
@@ -642,10 +644,26 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await expect(quiz.locator('[data-quiz-done]')).toBeVisible();
 
     // One read + one star = 15 XP reaches Level 2 while the story stays open.
-    await expect(trigger).toHaveAttribute('data-level', '2');
-    await expect(trigger.locator('.trophies-trigger__count')).toHaveText('2');
-    await expect(trigger).toHaveAttribute('aria-label', 'Level 2');
-    await expect(trigger).toHaveAccessibleName('Level 2');
+    // T-NEW21a: on phones the button lives on Explore home, so the saved
+    // level shows there once the story and shelf page close.
+    if (testInfo.project.name !== 'phone') {
+      await expect(trigger).toHaveAttribute('data-level', '2');
+      await expect(trigger.locator('.trophies-trigger__count')).toHaveText(
+        '2',
+      );
+      await expect(trigger).toHaveAttribute('aria-label', 'Level 2');
+      await expect(trigger).toHaveAccessibleName('Level 2');
+    } else {
+      await expect
+        .poll(() =>
+          page.evaluate(() =>
+            JSON.parse(
+              localStorage.getItem('wonderbook.level.v1') ?? 'null',
+            ),
+          ),
+        )
+        .toMatchObject({ version: 2, highest: 2 });
+    }
 
     const firstStar = page.locator('[data-badge-celebration="first-star"]');
     await expect(firstStar).toHaveCount(0);
@@ -660,6 +678,19 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     await page.goBack();
     await expect(levelCard).toHaveCount(0);
     await expect(reader).toBeVisible();
+
+    if (testInfo.project.name === 'phone') {
+      await page.goBack();
+      await expect(reader).toBeHidden();
+      await page.locator('[data-shelf-back]').click();
+      await expect(page.locator('[data-explore-home]')).toBeVisible();
+      await expect(trigger).toHaveAttribute('data-level', '2');
+      await expect(trigger.locator('.trophies-trigger__count')).toHaveText(
+        '2',
+      );
+      await expect(trigger).toHaveAttribute('aria-label', 'Level 2');
+      await expect(trigger).toHaveAccessibleName('Level 2');
+    }
   });
 
   test('Scholar kids and Try-the-Scholar use the same quiz and Deep Diver reads are saved', async ({
