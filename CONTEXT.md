@@ -8,10 +8,10 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM 0.
-- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards, story top under 900px, story headings + green `I read it!`, story boxes, Quick facts boxes, More photos heading, Keep exploring photo cards, Quick quiz card + page, story bar on every size (Listen, Text, Card, Longer/Shorter), tablet two-pane story, badge card, `LevelPage` full page.
+- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards, story top under 900px, story headings + green `I read it!`, story boxes, Quick facts boxes, More photos heading, Keep exploring photo cards, Quick quiz card + page, story bar on every size (Listen, Text, Card, Longer/Shorter), tablet two-pane story, badge card, `LevelPage`, My Trophies top.
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf column with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
-- **Still old:** top header, My Trophies, other tabs, Parents' Corner.
-- **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
+- **Still old:** top header, rest of My Trophies, other tabs, Parents' Corner.
+- **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Tokens only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--wb-safe-*`.
 - **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `useCelebrationConfetti`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
 - **Shelf photos:** each shelf names a real `photoStory`; `scripts/test-shelves.mjs` checks it.

@@ -8,6 +8,7 @@ import {
   visibleBadges,
   type ProgressReport,
 } from '../content/progress';
+import type { ReaderPicture } from '../content/readers';
 import type { ThemeId } from '../content/themes';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
@@ -35,12 +36,14 @@ export function MyTrophies({
   onOpenStory,
   theme,
   onThemeChange,
+  readerPicture,
 }: {
   onClose: () => void;
   onOpenTarget: (target: TrophyTarget) => void;
   onOpenStory: (storyId: string) => void;
   theme: ThemeId;
   onThemeChange: (theme: ThemeId) => void;
+  readerPicture: ReaderPicture;
 }) {
   const [report, setReport] = useState<ProgressReport | null>(null);
   const [level, setLevel] = useState<LevelProgress | null>(null);
@@ -99,30 +102,67 @@ export function MyTrophies({
       variant="fullscreen"
       labelledBy="trophies-title"
       onClose={close}
-      barClassName="reader__bar"
-      panelClassName="overlay__panel--reader"
+      barClassName="trophies__bar"
+      panelClassName="trophies-page"
       topBar={
-        <div className="reader__nav">
-          <button
-            type="button"
-            className="wb-btn wb-btn--ghost reader__back"
-            data-trophies-back
-            onClick={goBack}
-          >
-            <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
-            <span>{copy.trophies.back}</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          className="wb-btn wb-btn--ghost trophies__back"
+          data-trophies-back
+          onClick={goBack}
+        >
+          <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
+          <span>{copy.trophies.back}</span>
+        </button>
       }
     >
       <div className="trophies" data-trophies-panel>
-        <h2 className="overlay__title" id="trophies-title">
+        <h2 className="sr-only" id="trophies-title">
           {copy.trophies.title}
         </h2>
-
+        <div className="trophies__top">
+          {!failed && report && level && (
+            <LevelCard progress={level} readerPicture={readerPicture} />
+          )}
+        </div>
+        <div className="trophies__sheet">
         {!failed && report && level && (
           <>
-            <LevelCard progress={level} />
+            <section
+              className="trophies__stats"
+              aria-label={copy.trophies.statsLabel}
+            >
+              <div className="trophies__stat" data-trophy-stat="stories">
+                <span className="trophies__stat-value">
+                  {report.stats.stories.total}
+                </span>
+                <span className="trophies__stat-label">
+                  {report.stats.stories.total === 1
+                    ? copy.trophies.stats.storiesOne
+                    : copy.trophies.stats.stories}
+                </span>
+              </div>
+              <div className="trophies__stat" data-trophy-stat="stars">
+                <span className="trophies__stat-value">
+                  {report.stats.quizStars}
+                </span>
+                <span className="trophies__stat-label">
+                  {report.stats.quizStars === 1
+                    ? copy.trophies.stats.starsOne
+                    : copy.trophies.stats.stars}
+                </span>
+              </div>
+              <div className="trophies__stat" data-trophy-stat="days">
+                <span className="trophies__stat-value">
+                  {report.stats.daysExplored}
+                </span>
+                <span className="trophies__stat-label">
+                  {report.stats.daysExplored === 1
+                    ? copy.trophies.stats.daysOne
+                    : copy.trophies.stats.days}
+                </span>
+              </div>
+            </section>
             <section
               className="trophies__stamps"
               data-trophies-stamps
@@ -234,45 +274,8 @@ export function MyTrophies({
             {copy.trophies.loading}
           </p>
         ) : (
-          <>
-            <div className="trophies__layout">
+          <div className="trophies__layout">
             <div className="trophies__side">
-              <section
-                className="trophies__stats"
-                aria-label={copy.trophies.statsLabel}
-              >
-                <div className="trophies__stat" data-trophy-stat="stories">
-                  <span className="trophies__stat-value">
-                    {report.stats.stories.total}
-                  </span>
-                  <span className="trophies__stat-label">
-                    {report.stats.stories.total === 1
-                      ? copy.trophies.stats.storiesOne
-                      : copy.trophies.stats.stories}
-                  </span>
-                </div>
-                <div className="trophies__stat" data-trophy-stat="stars">
-                  <span className="trophies__stat-value">
-                    {report.stats.quizStars}
-                  </span>
-                  <span className="trophies__stat-label">
-                    {report.stats.quizStars === 1
-                      ? copy.trophies.stats.starsOne
-                      : copy.trophies.stats.stars}
-                  </span>
-                </div>
-                <div className="trophies__stat" data-trophy-stat="days">
-                  <span className="trophies__stat-value">
-                    {report.stats.daysExplored}
-                  </span>
-                  <span className="trophies__stat-label">
-                    {report.stats.daysExplored === 1
-                      ? copy.trophies.stats.daysOne
-                      : copy.trophies.stats.days}
-                  </span>
-                </div>
-              </section>
-
               {shelves.length > 0 && (
                 <section
                   className="trophies__shelves"
@@ -340,8 +343,8 @@ export function MyTrophies({
               onOpenTarget={onOpenTarget}
             />
           </div>
-          </>
         )}
+        </div>
       </div>
     </Modal>
 

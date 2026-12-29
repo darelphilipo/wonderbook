@@ -390,6 +390,7 @@
     ],
     "card": {
       "eyebrow": "Your level",
+      "levelWord": "Level",
       "levelLabel": "Level {level}",
       "progressLabel": "Level {level} progress",
       "storiesToNext": "{count} more stories to Level {level}",

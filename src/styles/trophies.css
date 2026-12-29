@@ -183,18 +183,106 @@ body {
   }
 }
 
-/* My Trophies full-screen page: stats + shelf bars, then the badge shelf. */
+/* T-NEW18a: My Trophies opens on a flat Notebook-dark part with a round
+   white Back, then the level ring and title. The white sheet rises 32px over
+   it and holds the counts in one row with no boxes. */
+.overlay__panel--fullscreen.trophies-page {
+  background: var(--surface-card);
+}
+
+.overlay__panel--fullscreen.trophies-page > .modal__body {
+  padding: 0;
+  background: var(--jewel-notebook-dark);
+}
+
+.modal__bar.trophies__bar,
+.modal__bar.trophies__bar[data-repaint] {
+  min-height: 0;
+  padding: calc(12px + var(--wb-safe-top)) calc(16px + var(--wb-safe-right)) 8px
+    calc(16px + var(--wb-safe-left));
+  border-bottom: 0;
+  background: var(--jewel-notebook-dark);
+}
+
+.trophies__back {
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophies__back.wb-btn--ghost:hover {
+    background: var(--surface-card);
+  }
+}
+
+.trophies__back svg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  flex: none;
+}
+
+.trophies__back span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .trophies {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  min-height: 100%;
+}
+
+.trophies__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px calc(20px + var(--wb-safe-right)) 66px
+    calc(20px + var(--wb-safe-left));
+  background: var(--jewel-notebook-dark);
+  color: var(--ink-on-jewel);
+  text-align: center;
+}
+
+.trophies__sheet {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: -32px;
+  padding: 26px calc(20px + var(--wb-safe-right)) 28px
+    calc(20px + var(--wb-safe-left));
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--surface-card);
+}
+
+.trophies__sheet > * {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.trophies__top > * {
+  width: 100%;
+  max-width: 520px;
 }
 
 .trophies .overlay__body {
   margin-top: 0;
 }
 
-/* T-POLISH6: Days Old now lives at the top of My Trophies. */
+/* T-POLISH6 / T-NEW18a: All about me holds Pick a look and Days Old. */
 .trophies__about {
   display: flex;
   flex-direction: column;
@@ -375,24 +463,26 @@ body {
 .trophies__stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
 }
 
 .trophies__stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 12px 8px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-md);
-  background: var(--surface-raised);
-  box-shadow: 0 var(--edge) 0 var(--lip-card);
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   text-align: center;
 }
 
 .trophies__stat-value {
   color: var(--ink-primary);
+  font-family: var(--font-head);
   font-size: var(--text-xl);
   font-weight: 700;
   line-height: 1;
@@ -638,143 +728,75 @@ body {
   }
 }
 
-/* T-LEVEL1b: reading level card at the top of My Trophies. A big brass star
-   medallion holds the level number beside the kid title, then one calm XP bar
-   and the stories still needed for the next level. */
+/* T-NEW18a: the level at the top of My Trophies. The reader's picture sits
+   in a 128px circle with one yellow ring, then the title and the level line
+   in white on the Notebook-dark part. */
 .level-card {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding: 14px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at 12% 10%, rgba(255, 199, 46, 0.22), transparent 45%),
-    var(--surface-card);
-  box-shadow:
-    0 var(--edge) 0 var(--lip-card),
-    var(--shadow-card);
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
 }
 
-.wb-medallion.level-card__medallion {
+.level-card__ring {
   position: relative;
-  width: 84px;
-  height: 84px;
-  min-width: 84px;
+  width: 128px;
+  height: 128px;
+  flex: none;
 }
 
-.wb-medallion.level-card__medallion svg {
-  position: absolute;
+.level-card__medallion {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.level-card__picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--ink-primary);
+  background: var(--surface-card);
+}
+
+.level-card__picture svg {
   width: 64px;
   height: 64px;
-  opacity: 0.32;
-  filter: none;
-}
-
-.level-card__number {
-  position: relative;
-  z-index: 1;
-  color: var(--ink-on-gold);
-  font-size: var(--text-lg);
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.level-card__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.level-card__eyebrow {
-  color: var(--accent-gold-ink);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.1;
-  text-transform: uppercase;
 }
 
 .level-card__title {
-  color: var(--ink-primary);
-  font-size: var(--text-lg);
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-
-.level-card__bar {
-  height: 16px;
-  overflow: hidden;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-pill);
-  background: var(--surface-sunk);
-}
-
-.level-card__bar-fill {
-  display: block;
-  height: 100%;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(
-    90deg,
-    var(--jewel-brass-light),
-    var(--jewel-brass-dark)
-  );
-  transform-origin: left center;
-}
-
-.level-card__bar-fill[data-animate='true'] {
-  animation: level-bar-fill 650ms cubic-bezier(0.22, 0.75, 0.25, 1) both;
-}
-
-@keyframes level-bar-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+  max-width: 100%;
+  color: var(--ink-on-jewel);
+  font-family: var(--font-head);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
 }
 
 .level-card__next {
-  color: var(--ink-secondary);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  line-height: 1.3;
+  color: var(--ink-on-jewel);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .level-card__bar-fill,
-  .level-card__bar-fill[data-animate='true'] {
-    animation: none;
-  }
-}
-
-/* Tablet: the level card grows a little and the numbers and shelf bars share
-   one full-width row above the badges, with badges 4 across. */
+/* Tablet: the level keeps its size and the content stays in one column,
+   with badges 4 across. */
 @media (min-width: 900px) {
-  .level-card {
-    gap: 18px;
-    padding: 16px 18px;
-  }
-
-  .wb-medallion.level-card__medallion {
-    width: 96px;
-    height: 96px;
-    min-width: 96px;
-  }
-
-  .wb-medallion.level-card__medallion svg {
-    width: 74px;
-    height: 74px;
-  }
-
-  .level-card__number {
-    font-size: var(--text-xl);
-  }
-
   .trophies__layout {
     display: flex;
     flex-direction: column;

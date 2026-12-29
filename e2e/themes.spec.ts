@@ -631,6 +631,74 @@ test.describe('WonderBook themes (T10b)', () => {
   });
 
   for (const look of ['day', 'space'] as const) {
+    test(`${look === 'day' ? 'Day' : 'Space'} My Trophies top words keep real-pixel contrast (T-NEW18a)`, async ({
+      page,
+    }) => {
+      await page.goto('/');
+      if (look === 'space') {
+        await page.evaluate(() =>
+          document.documentElement.setAttribute('data-theme', 'space'),
+        );
+        await expect(page.locator('html')).toHaveAttribute(
+          'data-theme',
+          'space',
+        );
+      } else {
+        await expect(page.locator('html')).not.toHaveAttribute(
+          'data-theme',
+          /.*/,
+        );
+      }
+      await goToTrophies(page);
+      const panel = page.locator('[data-trophies-panel]');
+      await expect(panel).toBeVisible();
+      await expect(panel.locator('[data-level-card]')).toBeVisible();
+      await expectThemeContrast(
+        page,
+        look === 'day' ? 'Day' : 'Space',
+        'My Trophies top',
+        '[data-level-card]',
+        2,
+      );
+    });
+  }
+
+  test('My Trophies top words keep real-pixel contrast at 360x740 with Extra large text (T-NEW18a)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
+    await page.addInitScript((key) => {
+      window.localStorage.setItem(
+        key,
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    }, SETUP_KEY);
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await goToTrophies(page);
+    const panel = page.locator('[data-trophies-panel]');
+    await expect(panel.locator('[data-level-card]')).toBeVisible();
+    await expectThemeContrast(
+      page,
+      'Day',
+      'My Trophies top 360 Extra large',
+      '[data-level-card]',
+      2,
+    );
+  });
+
+  for (const look of ['day', 'space'] as const) {
     test(`${look === 'day' ? 'Day' : 'Space'} photo story cards keep real-pixel contrast on light and dark photos`, async ({
       page,
     }) => {
@@ -1485,11 +1553,13 @@ test.describe('WonderBook themes (T10b)', () => {
     await page.waitForTimeout(300);
     expect(await barStyle(page, 'StatusBar')).toBe('DARK');
 
-    // The safe area can arrive late, and then the icons follow our page.
+    // The safe area can arrive late, and then the icons follow our page:
+    // white clock icons on the Notebook-dark top and dark nav icons on the
+    // white sheet in Day (T-NEW18a).
     await page.evaluate(() =>
       document.documentElement.style.setProperty('--safe-area-inset-top', '36px'),
     );
-    await expect.poll(() => barStyle(page, 'StatusBar')).toBe('LIGHT');
+    await expect.poll(() => barStyle(page, 'StatusBar')).toBe('DARK');
     await expect.poll(() => barStyle(page, 'NavigationBar')).toBe('LIGHT');
   });
 
@@ -1504,15 +1574,16 @@ test.describe('WonderBook themes (T10b)', () => {
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expectIcons('DARK');
 
-    // LIGHT means dark icons for a light page.
+    // DARK means white clock icons: My Trophies opens on the Notebook-dark
+    // top in both looks (T-NEW18a).
     await goToTrophies(page);
     const trophies = page.locator('[data-trophies-panel]');
     await expect(trophies).toBeVisible();
-    await expectIcons('LIGHT');
+    await expectIcons('DARK');
     await trophies.locator('[data-theme-option="space"]').click();
     await expectIcons('DARK');
     await trophies.locator('[data-theme-option="storybook"]').click();
-    await expectIcons('LIGHT');
+    await expectIcons('DARK');
     await page.goBack();
     await expect(trophies).toBeHidden();
     await expectIcons('DARK');

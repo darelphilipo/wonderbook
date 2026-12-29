@@ -410,14 +410,15 @@ test.describe('My Trophies (T-PROG2)', () => {
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
 
-    // All about me card sits at the top with a 56px Days Old button.
+    // The three counts sit at the top of the white sheet, then All about me
+    // with its 56px Days Old button.
     const card = dialog.locator('[data-trophies-about]');
     await expect(card).toBeVisible();
     await expect(card).toContainText(copy.trophies.allAboutMe);
     const stats = dialog.locator('.trophies__stats');
     const cardBox = (await card.boundingBox())!;
     const statsBox = (await stats.boundingBox())!;
-    expect(cardBox.y + cardBox.height).toBeLessThanOrEqual(statsBox.y + 1);
+    expect(statsBox.y + statsBox.height).toBeLessThanOrEqual(cardBox.y + 1);
     const daysButton = card.locator('[data-days-old-open]');
     await expect(daysButton).toHaveText(copy.daysOld.open);
     const daysBox = (await daysButton.boundingBox())!;
@@ -625,7 +626,7 @@ test.describe('My Trophies (T-PROG2)', () => {
       const viewport = window.innerWidth;
       const bad: string[] = [];
       for (const el of root.querySelectorAll(
-        '.trophies__shelf-line, .trophies__shelf-count, .trophies__section-title, .trophies__count, .level-card__eyebrow, .level-card__title, .level-card__next, .trophies__badge-title, .trophies__badge-left',
+        '.trophies__shelf-line, .trophies__shelf-count, .trophies__section-title, .trophies__count, .trophies__stat-label, .level-card__title, .level-card__next, .trophies__badge-title, .trophies__badge-left',
       )) {
         const box = el.getBoundingClientRect();
         if (box.width <= 0 || box.height <= 0) continue;

@@ -40,6 +40,7 @@ import {
   subscribeOverlayChange,
 } from './components/Modal';
 import type { TrophyTarget } from './components/MyTrophies';
+import { readerPictures } from './content/readers';
 import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
 import { ReaderSwitcher } from './components/ReaderSwitcher';
@@ -603,6 +604,11 @@ export default function App() {
 
   const tabId: TabId = isTabReady(activeTab) ? activeTab : 'explore';
   const tab = copy.tabs[tabId];
+  const readerIndex = readerList.profiles.findIndex(
+    (kid) => kid.id === readerList.active,
+  );
+  const readerPicture =
+    readerPictures(readerList.profiles)[Math.max(0, readerIndex)] ?? 'paw';
 
   return (
     <div className="app-shell" data-storage-mode={storageMode()}>
@@ -724,6 +730,7 @@ export default function App() {
               onOpenStory={openTrophyStory}
               theme={preferences.theme}
               onThemeChange={changeTheme}
+              readerPicture={readerPicture}
             />
           </Suspense>
         </ErrorBoundary>

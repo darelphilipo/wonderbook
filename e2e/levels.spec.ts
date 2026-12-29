@@ -27,6 +27,9 @@ import {
   openAllStories,
   openQuiz,
   pickShelf,
+  computedToken,
+  normalizeCssColor,
+  contrastRatio,
 } from './helpers';
 
 const STORY_IDS = STARTER_ARTICLES.map((article) => article.id);
@@ -631,9 +634,9 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     const bar = card.getByRole('progressbar');
     await expect(bar).toHaveAttribute('aria-valuenow', '20');
     await expect(bar).toHaveAttribute('aria-valuemax', '30');
-    await expect(card.locator('[data-level-bar]')).toHaveAttribute(
-      'style',
-      /width:\s*67%/,
+    await expect(card.locator('[data-ring-photo]')).toHaveAttribute(
+      'data-ring-done',
+      '0.67',
     );
     await expect(dialog).not.toContainText('—');
     await expect(dialog.locator('[data-star-chart]')).toHaveCount(0);
@@ -661,9 +664,9 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await expect(reopened.locator('[data-level-next]')).toHaveText(
       '2 more stories to Level 3',
     );
-    await expect(reopened.locator('[data-level-bar]')).toHaveAttribute(
-      'style',
-      /width:\s*20%/,
+    await expect(reopened.locator('[data-ring-photo]')).toHaveAttribute(
+      'data-ring-done',
+      '0.2',
     );
 
     await page.goBack();
@@ -683,9 +686,9 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await expect(before.locator('[data-level-next]')).toHaveText(
       '2 more stories to Level 3',
     );
-    await expect(before.locator('[data-level-bar]')).toHaveAttribute(
-      'style',
-      /width:\s*20%/,
+    await expect(before.locator('[data-ring-photo]')).toHaveAttribute(
+      'data-ring-done',
+      '0.2',
     );
     await page.goBack();
     await expect(before).toBeHidden();
@@ -707,13 +710,16 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
       '1 more story to Level 3',
     );
     const fill = after.locator('[data-level-bar]');
-    await expect(fill).toHaveAttribute('style', /width:\s*60%/);
     await expect(fill).toHaveAttribute('data-animate', 'true');
-    const animation = await fill.evaluate((node) => {
+    await expect(after.locator('[data-ring-photo]')).toHaveAttribute(
+      'data-ring-done',
+      '0.6',
+    );
+    const animation = await after.locator('.ring-photo__done').evaluate((node) => {
       const style = window.getComputedStyle(node);
       return { name: style.animationName, duration: style.animationDuration };
     });
-    expect(animation.name).toBe('level-bar-fill');
+    expect(animation.name).toBe('ring-photo-fill');
     expect(parseFloat(animation.duration)).toBeGreaterThan(0);
 
     await page.goBack();
@@ -735,8 +741,11 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await expect(dialog).toBeVisible();
     const fill = dialog.locator('[data-level-bar]');
     await expect(fill).toHaveAttribute('data-animate', 'false');
-    await expect(fill).toHaveAttribute('style', /width:\s*67%/);
-    const motion = await fill.evaluate((node) => {
+    await expect(dialog.locator('[data-ring-photo]')).toHaveAttribute(
+      'data-ring-done',
+      '0.67',
+    );
+    const motion = await dialog.locator('.ring-photo__done').evaluate((node) => {
       const style = window.getComputedStyle(node);
       return {
         name: style.animationName,
@@ -770,11 +779,11 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await expect(card.locator('[data-level-next]')).not.toContainText(
       'more stories to Level',
     );
-    const barWidth = await card
-      .locator('[data-level-bar]')
-      .getAttribute('style');
-    expect(barWidth).toMatch(/width:\s*\d+%/);
-    expect(barWidth).not.toMatch(/width:\s*100%/);
+    const ringDone = await card
+      .locator('[data-ring-photo]')
+      .getAttribute('data-ring-done');
+    expect(Number(ringDone)).toBeGreaterThan(0);
+    expect(Number(ringDone)).toBeLessThan(1);
 
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -807,9 +816,9 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     const bar = card.getByRole('progressbar');
     await expect(bar).toHaveAttribute('aria-valuenow', '100');
     await expect(bar).toHaveAttribute('aria-valuemax', '100');
-    await expect(card.locator('[data-level-bar]')).toHaveAttribute(
-      'style',
-      /width:\s*100%/,
+    await expect(card.locator('[data-ring-photo]')).toHaveAttribute(
+      'data-ring-done',
+      '1',
     );
 
     await page.goBack();
@@ -834,6 +843,321 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
       'data-level-next-kind',
       'stories',
     );
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('top opens on the Notebook-dark part with a 128px reader ring and one row of counts (T-NEW18a)', async ({
+    page,
+  }) => {
+    await seedSeenBadges(page);
+    await seedLevelPage(page, {
+      readIds: STORY_IDS.slice(0, 5),
+      starIds: STORY_IDS.slice(0, 2),
+    });
+    await page.goto('/');
+    const dark = normalizeCssColor(
+      await computedToken(page, '--jewel-notebook-dark'),
+    );
+    const white = normalizeCssColor(await computedToken(page, '--ink-on-jewel'));
+    const surface = normalizeCssColor(await computedToken(page, '--surface-card'));
+    expect(contrastRatio(white, dark)).toBeGreaterThanOrEqual(4.5);
+
+    await goToTrophies(page);
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    const panel = dialog.locator('[data-trophies-panel]');
+    const card = panel.locator('[data-level-card]');
+    await expect(card).toBeVisible();
+    const back = dialog.locator('[data-trophies-back]');
+    await expect(back).toHaveAccessibleName(copy.trophies.back);
+    await expect(card.locator('[data-ring-photo]')).toHaveCount(1);
+    await expect(card.locator('.level-card__picture svg')).toHaveCount(1);
+    await expect(panel.locator('.level-card__next')).toHaveText(
+      'Level 3. 1 more story to Level 4.',
+    );
+
+    const metrics = await dialog.evaluate((dialogEl) => {
+      const root = dialogEl.querySelector<HTMLElement>('[data-trophies-panel]')!;
+      const bar = dialogEl.querySelector<HTMLElement>('[data-modal-bar]')!;
+      const top = root.querySelector<HTMLElement>('.trophies__top')!;
+      const sheet = root.querySelector<HTMLElement>('.trophies__sheet')!;
+      const title = root.querySelector<HTMLElement>('[data-level-title]')!;
+      const next = root.querySelector<HTMLElement>('.level-card__next')!;
+      const ring = root.querySelector<HTMLElement>('[data-ring-photo]')!;
+      const backBtn = dialogEl.querySelector<HTMLElement>('[data-trophies-back]')!;
+      const backLabel = backBtn.querySelector<HTMLElement>('span')!;
+      const stats = Array.from(
+        root.querySelectorAll<HTMLElement>('.trophies__stat'),
+      );
+      const box = (el: HTMLElement) => el.getBoundingClientRect();
+      const style = (el: HTMLElement) => getComputedStyle(el);
+      const probe = document.createElement('span');
+      probe.style.fontSize = 'var(--text-xl)';
+      document.body.append(probe);
+      const xl = getComputedStyle(probe).fontSize;
+      probe.remove();
+      const topBox = box(top);
+      const sheetBox = box(sheet);
+      return {
+        viewport: window.innerWidth,
+        barBg: style(bar).backgroundColor,
+        barWidth: box(bar).width,
+        topBg: style(top).backgroundColor,
+        topWidth: topBox.width,
+        sheetBg: style(sheet).backgroundColor,
+        sheetRadius: style(sheet).borderTopLeftRadius,
+        radiusToken: getComputedStyle(document.documentElement)
+          .getPropertyValue('--radius-sheet')
+          .trim(),
+        sheetOverlap: topBox.bottom - sheetBox.top,
+        ringW: box(ring).width,
+        ringH: box(ring).height,
+        titleColor: style(title).color,
+        titleFont: style(title).fontSize,
+        xl,
+        nextColor: style(next).color,
+        firstSheetChild: sheet.firstElementChild?.className ?? '',
+        backW: box(backBtn).width,
+        backH: box(backBtn).height,
+        backRadius: style(backBtn).borderRadius,
+        backBg: style(backBtn).backgroundColor,
+        backLabelW: box(backLabel).width,
+        backLabelH: box(backLabel).height,
+        backLabelClip: style(backLabel).clipPath,
+        stats: stats.map((stat) => {
+          const statBox = box(stat);
+          const statStyle = style(stat);
+          return {
+            x: statBox.x,
+            y: statBox.y,
+            width: statBox.width,
+            border: statStyle.borderTopWidth,
+            bg: statStyle.backgroundColor,
+            shadow: statStyle.boxShadow,
+          };
+        }),
+      };
+    });
+
+    expect(normalizeCssColor(metrics.barBg)).toBe(dark);
+    expect(normalizeCssColor(metrics.topBg)).toBe(dark);
+    expect(normalizeCssColor(metrics.sheetBg)).toBe(surface);
+    expect(metrics.barWidth).toBeCloseTo(metrics.viewport, 0);
+    expect(metrics.topWidth).toBeCloseTo(metrics.viewport, 0);
+    expect(parseFloat(metrics.sheetRadius)).toBe(
+      parseFloat(metrics.radiusToken),
+    );
+    expect(metrics.sheetOverlap).toBeCloseTo(32, 0);
+    expect(metrics.ringW).toBeCloseTo(128, 0);
+    expect(metrics.ringH).toBeCloseTo(128, 0);
+    expect(normalizeCssColor(metrics.titleColor)).toBe(white);
+    expect(normalizeCssColor(metrics.nextColor)).toBe(white);
+    expect(metrics.titleFont).toBe(metrics.xl);
+    expect(metrics.firstSheetChild).toContain('trophies__stats');
+    expect(metrics.backW).toBeGreaterThanOrEqual(56);
+    expect(metrics.backH).toBeGreaterThanOrEqual(56);
+    expect(metrics.backRadius).toBe('50%');
+    expect(normalizeCssColor(metrics.backBg)).toBe(surface);
+    expect(metrics.backLabelW).toBeLessThanOrEqual(1);
+    expect(metrics.backLabelH).toBeLessThanOrEqual(1);
+    expect(metrics.backLabelClip).toContain('inset');
+    expect(metrics.stats).toHaveLength(3);
+    for (const stat of metrics.stats) {
+      expect(stat.y).toBeCloseTo(metrics.stats[0].y, 0);
+      expect(stat.border).toBe('0px');
+      expect(stat.bg).toBe('rgba(0, 0, 0, 0)');
+      expect(stat.shadow).toBe('none');
+    }
+    expect(metrics.stats[1].x).toBeGreaterThan(metrics.stats[0].x);
+    expect(metrics.stats[2].x).toBeGreaterThan(metrics.stats[1].x);
+
+    // Back closes one layer, and the in-view round Back closes it too.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await goToTrophies(page);
+    const reopened = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(reopened).toBeVisible();
+    await reopened.locator('[data-trophies-back]').click();
+    await expect(reopened).toBeHidden();
+  });
+
+  test('max level fills the ring and the line has no next level (T-NEW18a)', async ({
+    page,
+  }) => {
+    await seedSeenBadges(page);
+    await seedLevelPage(page, {
+      readIds: STORY_IDS.slice(0, 5),
+      starIds: STORY_IDS.slice(0, 2),
+    });
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.level.v1',
+        JSON.stringify({ version: 2, highest: 100, celebrated: 100 }),
+      );
+    });
+    await page.goto('/');
+    await goToTrophies(page);
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    const card = dialog.locator('[data-level-card]');
+    await expect(card.locator('[data-level-number]')).toHaveText('100');
+    await expect(card.locator('[data-level-title]')).toHaveText(
+      levelTitle(MAX_LEVEL),
+    );
+    await expect(card.locator('[data-level-next]')).toHaveText(
+      copy.levels.card.maxLevel.replace('{level}', String(MAX_LEVEL)),
+    );
+    await expect(card.locator('[data-level-next]')).toHaveAttribute(
+      'data-level-next-kind',
+      'max',
+    );
+    await expect(card.locator('[data-level-next]')).not.toContainText(
+      'to Level',
+    );
+    const ring = card.locator('[data-ring-photo]');
+    await expect(ring).toHaveAttribute('data-ring-done', '1');
+    await expect(ring.locator('.ring-photo__done')).toHaveAttribute(
+      'stroke-dasharray',
+      '100 100',
+    );
+    const bar = card.getByRole('progressbar');
+    await expect(bar).toHaveAttribute('aria-valuenow', '100');
+    await expect(bar).toHaveAttribute('aria-valuemax', '100');
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('longest level title wraps only between words at 360x740 with Extra large text (T-NEW18a)', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
+    const longestIndex = copy.levels.titles.reduce(
+      (best, title, index) =>
+        title.length > copy.levels.titles[best].length ? index : best,
+      0,
+    );
+    const longest = copy.levels.titles[longestIndex];
+    const level = Math.min(MAX_LEVEL, longestIndex * 10 + 1);
+    await page.addInitScript(
+      ({ setupKey, levelKey, highest }) => {
+        window.localStorage.setItem(
+          setupKey,
+          JSON.stringify({
+            readingLevel: 'explorer',
+            textSize: 'xlarge',
+            setupComplete: true,
+          }),
+        );
+        window.localStorage.setItem(
+          levelKey,
+          JSON.stringify({ version: 2, highest, celebrated: highest }),
+        );
+      },
+      { setupKey: 'wonderbook.preferences.v1', levelKey: 'wonderbook.level.v1', highest: level },
+    );
+    await seedSeenBadges(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale', 'cheetah', 'axolotl']),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await goToTrophies(page);
+    const dialog = page.getByRole('dialog', { name: copy.trophies.title });
+    await expect(dialog).toBeVisible();
+    const panel = dialog.locator('[data-trophies-panel]');
+    const title = panel.locator('[data-level-title]');
+    await expect(title).toHaveText(longest);
+
+    const metrics = await panel.evaluate((root) => {
+      const titleEl = root.querySelector<HTMLElement>('[data-level-title]')!;
+      const nextEl = root.querySelector<HTMLElement>('.level-card__next')!;
+      const textNode = Array.from(titleEl.childNodes).find(
+        (node) => node.nodeType === Node.TEXT_NODE,
+      ) as Text | undefined;
+      const raw = textNode?.data ?? titleEl.textContent ?? '';
+      const words = raw.trim().split(/\s+/);
+      const wordRects: Array<{ word: string; rects: number; width: number }> = [];
+      let from = 0;
+      for (const word of words) {
+        const start = raw.indexOf(word, from);
+        if (textNode && start >= 0) {
+          const range = document.createRange();
+          range.setStart(textNode, start);
+          range.setEnd(textNode, start + word.length);
+          wordRects.push({
+            word,
+            rects: range.getClientRects().length,
+            width: range.getBoundingClientRect().width,
+          });
+        }
+        from = start + word.length;
+      }
+      const titleStyle = getComputedStyle(titleEl);
+      const stats = Array.from(
+        root.querySelectorAll<HTMLElement>('.trophies__stat'),
+      ).map((stat) => {
+        const box = stat.getBoundingClientRect();
+        return {
+          x: box.x,
+          y: box.y,
+          width: box.width,
+          scrollWidth: stat.scrollWidth,
+          clientWidth: stat.clientWidth,
+        };
+      });
+      return {
+        overflowWrap: titleStyle.overflowWrap,
+        wordBreak: titleStyle.wordBreak,
+        hyphens: titleStyle.hyphens,
+        titleWidth: titleEl.clientWidth,
+        titleScrollWidth: titleEl.scrollWidth,
+        titleBox: titleEl.getBoundingClientRect().toJSON(),
+        wordRects,
+        nextScrollWidth: nextEl.scrollWidth,
+        nextClientWidth: nextEl.clientWidth,
+        nextBox: nextEl.getBoundingClientRect().toJSON(),
+        stats,
+        pageOverflow:
+          document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+    expect(metrics.overflowWrap).toBe('normal');
+    expect(metrics.wordBreak).toBe('normal');
+    expect(metrics.hyphens).toBe('none');
+    expect(metrics.titleScrollWidth).toBeLessThanOrEqual(
+      metrics.titleWidth + 1,
+    );
+    expect(metrics.titleBox.left).toBeGreaterThanOrEqual(-1);
+    expect(metrics.titleBox.right).toBeLessThanOrEqual(361);
+    for (const word of metrics.wordRects) {
+      expect(word.rects, word.word).toBe(1);
+      expect(word.width, word.word).toBeLessThanOrEqual(metrics.titleWidth + 1);
+    }
+    expect(metrics.nextScrollWidth).toBeLessThanOrEqual(
+      metrics.nextClientWidth + 1,
+    );
+    expect(metrics.nextBox.left).toBeGreaterThanOrEqual(-1);
+    expect(metrics.nextBox.right).toBeLessThanOrEqual(361);
+    expect(metrics.stats).toHaveLength(3);
+    for (const stat of metrics.stats) {
+      expect(stat.y).toBeCloseTo(metrics.stats[0].y, 0);
+      expect(stat.scrollWidth).toBeLessThanOrEqual(stat.clientWidth + 1);
+    }
+    expect(metrics.pageOverflow).toBeLessThanOrEqual(1);
 
     await page.goBack();
     await expect(dialog).toBeHidden();

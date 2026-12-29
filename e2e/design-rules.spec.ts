@@ -1464,11 +1464,12 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
 
-    // My Trophies Back is the same pill.
+    // My Trophies Back is a round white button on the dark top (T-NEW18a).
     await goToTrophies(page);
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
     const trophiesBack = await styles('[data-trophies-back]');
-    expect(parseFloat(trophiesBack.radius)).toBeGreaterThanOrEqual(999);
+    expect(trophiesBack.radius).toBe('50%');
+    expect(trophiesBack.svgWidth).toBeGreaterThanOrEqual(20);
     await page.goBack();
     await expect(page.locator('[data-trophies-panel]')).toBeHidden();
 

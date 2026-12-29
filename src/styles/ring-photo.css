@@ -14,6 +14,19 @@
   object-fit: cover;
 }
 
+/* T-NEW18a: a child (for example a reader's picture) in place of a photo. */
+.ring-photo__child {
+  position: absolute;
+  inset: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  height: 90%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
 .ring-photo__ring {
   position: absolute;
   inset: 0;
@@ -35,4 +48,23 @@
 .ring-photo__done {
   stroke: var(--accent-gold);
   stroke-linecap: round;
+}
+
+.ring-photo--animate .ring-photo__done {
+  animation: ring-photo-fill var(--move-win) ease-out both;
+}
+
+@keyframes ring-photo-fill {
+  from {
+    stroke-dasharray: 0 100;
+  }
+  to {
+    stroke-dasharray: var(--ring-dash) 100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-photo--animate .ring-photo__done {
+    animation: none;
+  }
 }

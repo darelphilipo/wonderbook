@@ -375,3 +375,4 @@
 - [x] **T-NEW14b (New Look: Quick Facts and Photos in a Story):** Size it up is a shelf-dark box, Quick facts are soft boxes two across on tablets, More photos has a sentence-case heading and rounded corners; tests pass both views.
 - [x] **T-NEW14c:** Keep exploring uses 3 heart-free shelf photo cards, sentence-case heading, phone wide + 2 beside, large text 1 per row, tablet 3 across; tests pass.
 - [x] **T-NEW15a (New Look: The Quiz Opens as Its Own Page):** Story Quick quiz is a yellow card opening a fullscreen quiz page; quiz place lives in ArticleReader, Back closes quiz then story, tests pass both views.
+- [x] **T-NEW15b (New Look: The Quiz Page):** Quiz page: shelf dark color, top bars/star, photo ring, Rex thinking, white answers, rising sheet; tests pass both views and looks.
