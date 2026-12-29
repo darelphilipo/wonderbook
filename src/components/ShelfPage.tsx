@@ -21,6 +21,7 @@ import { RingPhoto } from './RingPhoto';
 import { StoryGrid } from './StoryGrid';
 import { loadExploreVisibleCount } from './explorePlace';
 import type { ReadingLevel } from '../storage/preferences';
+import { useKeepScrollOnResize } from '../hooks/useKeepScrollOnResize';
 
 type ShelfPageProps = {
   category: CategoryFilter;
@@ -68,6 +69,7 @@ export function ShelfPage({
   autoFocusTitle,
 }: ShelfPageProps) {
   const titleRef = useRef<HTMLHeadingElement>(null);
+  useKeepScrollOnResize();
   const keepScrollRef = useRef<number | null>(null);
   const list = useExploreList({
     query: '',

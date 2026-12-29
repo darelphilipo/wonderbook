@@ -64,7 +64,7 @@
 
   /* Keep the photo zoom tap area clear of the round Back and heart buttons. */
   .reader-page .reader__head .reader__photo-zoom {
-    top: 88px;
+    top: calc(88px + var(--wb-safe-top));
   }
 
   /* The shelf name stays for screen readers but leaves the screen. */
@@ -121,7 +121,7 @@
 
   .reader-page .reader__head .reader__nav {
     position: absolute;
-    top: 20px;
+    top: calc(20px + var(--wb-safe-top));
     right: 20px;
     left: 20px;
     z-index: 2;
@@ -163,7 +163,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    padding: 40px calc(40px + var(--wb-safe-right))
+    padding: calc(40px + var(--wb-safe-top)) calc(40px + var(--wb-safe-right))
       calc(130px + var(--wb-safe-bottom))
       calc(40px + var(--wb-safe-left));
     background: var(--surface-card);

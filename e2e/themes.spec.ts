@@ -21,6 +21,7 @@ import {
   goToTrophies,
   openAllStories,
   searchBox,
+  closeTrophies,
 } from './helpers';
 
 /**
@@ -1156,6 +1157,7 @@ test.describe('WonderBook themes (T10b)', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
     await dialog.locator('[data-parents-back]').click();
     await expect(dialog).toBeHidden();
+    await closeTrophies(page);
     const savedAfterText = await page.evaluate(
       (key) => JSON.parse(window.localStorage.getItem(key) ?? '{}'),
       SETUP_KEY,
@@ -1233,6 +1235,7 @@ test.describe('WonderBook themes (T10b)', () => {
     );
     await dialog.locator('[data-parents-back]').click();
     await expect(dialog).toBeHidden();
+    await closeTrophies(page);
     const stored = await page.evaluate(
       (key) => window.localStorage.getItem(key),
       SETUP_KEY,
@@ -1623,9 +1626,12 @@ test.describe('WonderBook themes (T10b)', () => {
     await recordBarStyles(page);
     const expectIcons = (style: 'LIGHT' | 'DARK') =>
       expect.poll(() => barStyle(page, 'StatusBar')).toBe(style);
+    // T-NEW21c: Explore on a tablet starts on the pale rail in Day, while a
+    // phone starts on the dark Discovery photo.
+    const homeIcons = testInfo.project.name === 'phone' ? 'DARK' : 'LIGHT';
     await page.goto('/');
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-    await expectIcons('DARK');
+    await expectIcons(homeIcons);
 
     // DARK means white clock icons: My Trophies opens on the Notebook-dark
     // top in both looks (T-NEW18a).
@@ -1639,7 +1645,7 @@ test.describe('WonderBook themes (T10b)', () => {
     await expectIcons('DARK');
     await page.goBack();
     await expect(trophies).toBeHidden();
-    await expectIcons('DARK');
+    await expectIcons(homeIcons);
 
     // Parents' Corner starts as a small dialog and grows into a full page.
     const parents = await unlockParents(page);
@@ -1647,15 +1653,14 @@ test.describe('WonderBook themes (T10b)', () => {
     await page.goBack();
     await expect(parents).toBeHidden();
     await expectIcons('DARK');
-    if (testInfo.project.name === 'phone') {
-      // T-NEW21b: on phones the lock lives in My Trophies, so close it first.
-      await expect(trophies).toBeVisible();
-      await page.goBack();
-      await expect(trophies).toBeHidden();
-      await expectIcons('DARK');
-    }
+    // T-NEW21c: the lock lives in My Trophies on every viewport, so close it
+    // before opening a story from Explore.
+    await expect(trophies).toBeVisible();
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+    await expectIcons(homeIcons);
 
-    // A story keeps the header, and the photo viewer is dark.
+    // A story starts at the top with no header, and the photo viewer is dark.
     await openAllStories(page);
     await page.locator('[data-article-open]').first().click();
     await page.locator('[data-reader-photo-open], .reader__hero button').first().click();

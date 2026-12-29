@@ -1022,6 +1022,8 @@ test.describe('WonderBook explore feature: story more', () => {
       testInfo.project.name === 'phone'
         ? reader.locator('.modal__body')
         : reader.locator('.reader__sheet');
+    // A full-height tablet page may show the strip without any scroll.
+    await body.evaluate((node) => node.scrollBy(0, 60));
     const before = await body.evaluate((node) => node.scrollTop);
     expect(before).toBeGreaterThan(0);
     await strip.locator('[data-more-photo]').first().click();

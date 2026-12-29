@@ -3,6 +3,7 @@ import { ArrowLeft } from '@phosphor-icons/react';
 import type { TrailSignals } from '../content/recommend';
 import { copy, format } from '../i18n';
 import { useExploreList } from '../hooks/useExploreList';
+import { useKeepScrollOnResize } from '../hooks/useKeepScrollOnResize';
 import type { ReadingLevel } from '../storage/preferences';
 import { ExploreEmptySearch, ExploreSearch } from './ExploreSearch';
 import { SearchResults } from './SearchResults';
@@ -56,6 +57,7 @@ export function SearchPage({
   onVisibleCountChange,
 }: SearchPageProps) {
   const keepScrollRef = useRef<number | null>(null);
+  useKeepScrollOnResize();
   const restoredRef = useRef(!restoreOnMount);
   const list = useExploreList({
     query,

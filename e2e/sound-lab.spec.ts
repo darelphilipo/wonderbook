@@ -3,7 +3,7 @@ import soundsData from '../public/media/sounds/sounds.json' with { type: 'json' 
 import {
   copy,
   seedKidMode,
-  soundButton,
+  tapSoundSwitch,
   tapInView,
 } from './helpers';
 import { format } from '../src/i18n';
@@ -306,12 +306,9 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     );
 
     // Turning sound off while a clip plays stops it and disables the tiles
-    // with a plain hint about where the Sound button lives.
-    await soundButton(page).click();
-    await expect(soundButton(page)).toHaveAttribute(
-      'data-sound-state',
-      'muted',
-    );
+    // with a plain hint and a button that turns it back on.
+    await tapSoundSwitch(page, 'muted');
+    await page.locator('[data-tab="sounds"]').first().click();
     const muted = page.locator('[data-sound-muted]');
     await expect(muted).toBeVisible();
     await expect(muted).toHaveText(copy.soundsLab.muted);
@@ -343,11 +340,8 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     expect((await labAudio(page)).plays.length).toBe(playsWhileMuted);
 
     // Turning sound back on enables the cards and plays again.
-    await soundButton(page).click();
-    await expect(soundButton(page)).toHaveAttribute(
-      'data-sound-state',
-      'on',
-    );
+    await tapInView(page.locator('[data-turn-sound-on]'));
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
     await expect(muted).toHaveCount(0);
     await expect(orcaTile).toBeEnabled();
     await orcaTile.click();
@@ -698,7 +692,8 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
 
     // Turning sound off shows the plain mute hint inside the small screen.
-    await soundButton(page).click();
+    await tapSoundSwitch(page, 'muted');
+    await page.locator('[data-tab="sounds"]').first().click();
     const muted = page.locator('[data-sound-muted]');
     await expect(muted).toBeVisible();
     await expect(muted).toHaveText(copy.soundsLab.muted);
@@ -716,6 +711,9 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     expect(mutedFit.right).toBeLessThanOrEqual(mutedFit.width + 1);
     expect(mutedFit.overflow).toBeLessThanOrEqual(1);
     expect(mutedFit.font).toBeGreaterThanOrEqual(14);
+    const turnOnBox = (await page.locator('[data-turn-sound-on]').boundingBox())!;
+    expect(turnOnBox.height).toBeGreaterThanOrEqual(56);
+    expect(turnOnBox.x + turnOnBox.width).toBeLessThanOrEqual(mutedFit.width);
 
     // A failed sound list keeps its calm error text and 56px retry button inside
     // the screen at the same small size.
@@ -1157,8 +1155,8 @@ test.describe('Guess the Sound game (T7c)', () => {
     await expect(page.locator('[data-sound-lab]')).toBeVisible();
 
     // Muted Sound Lab blocks opening the game with the calm mute hint.
-    const soundToggle = soundButton(page);
-    await soundToggle.click();
+    await tapSoundSwitch(page, 'muted');
+    await page.locator('[data-tab="sounds"]').first().click();
     await expect(page.locator('[data-sound-muted]')).toHaveText(
       copy.soundsLab.muted,
     );
@@ -1173,7 +1171,7 @@ test.describe('Guess the Sound game (T7c)', () => {
       ).click();
     });
     await expect(page.locator('[data-guess-sound]')).toHaveCount(0);
-    await soundToggle.click();
+    await page.locator('[data-turn-sound-on]').click();
     await expect(openGame).toBeEnabled();
 
     // The on-screen Back button also closes the game in one step.

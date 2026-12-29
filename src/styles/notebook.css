@@ -861,12 +861,12 @@
 
 @media (min-width: 900px) {
   .notebook__board {
-    /* Fill the rest of the tablet screen under the topbar, leaving room for
-       the status line, board gap/border and content padding. */
+    /* Fill the rest of the tablet screen, leaving room for the status line,
+       board gap/border, content padding and the system bars. */
     --page-height: max(
       420px,
       calc(
-        100dvh - var(--topbar-height) - 30px - 24px - 21px - 8px - 4px -
+        100dvh - var(--wb-safe-top) - 30px - 24px - 21px - 8px - 4px -
           var(--wb-safe-bottom)
       )
     );
@@ -1041,14 +1041,16 @@
    only about 640px left once Android's own buttons take their strip. */
 @media (min-width: 900px) and (max-height: 760px) {
   .content:has(.notebook) {
-    padding-top: 8px;
+    padding-top: calc(8px + var(--wb-safe-top));
     padding-bottom: calc(10px + var(--wb-safe-bottom));
   }
 
   .notebook__board {
     --page-height: max(
       420px,
-      calc(100dvh - var(--topbar-height) - 51px - var(--wb-safe-bottom))
+      calc(
+        100dvh - 51px - var(--wb-safe-top) - var(--wb-safe-bottom)
+      )
     );
   }
 

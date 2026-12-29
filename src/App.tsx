@@ -7,7 +7,7 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
-import { AppHeader } from './components/AppHeader';
+import { TurnSoundOnContext } from './components/SoundOffNote';
 import { BadgeCelebration } from './components/BadgeCelebration';
 import { LevelPage } from './components/LevelPage';
 import { crashIfRequested, ErrorBoundary } from './components/ErrorBoundary';
@@ -247,7 +247,7 @@ export default function App() {
   } = readingTime;
 
   // One obvious sound switch for the whole app, remembered on device. The
-  // header button and Parents' Corner both use this same saved state.
+  // switch in My Trophies, Parents' Corner and `Turn sound on` share it.
   const changeSoundMuted = useCallback(
     (next: boolean) => {
       if (next === soundMuted) return;
@@ -270,6 +270,10 @@ export default function App() {
   const toggleSound = useCallback(() => {
     changeSoundMuted(!soundMuted);
   }, [changeSoundMuted, soundMuted]);
+
+  const turnSoundOn = useCallback(() => {
+    changeSoundMuted(false);
+  }, [changeSoundMuted]);
 
   const changeTab = useCallback((next: TabId) => {
     // Tabs still on placeholder copy stay shut, so a kid never opens an
@@ -630,22 +634,13 @@ export default function App() {
     readerPictures(readerList.profiles)[Math.max(0, readerIndex)] ?? 'paw';
 
   return (
+    <TurnSoundOnContext value={turnSoundOn}>
     <div className="app-shell" data-storage-mode={storageMode()}>
       <a className="skip-link" href="#main">
         {copy.app.skipToContent}
       </a>
 
-      {!isPhone && (
-        <AppHeader
-          soundMuted={soundMuted}
-          profiles={readerList.profiles}
-          activeReaderId={readerList.active}
-          onOpenReaders={openReaders}
-          onToggleSound={toggleSound}
-          onOpenParents={openParents}
-        />
-      )}
-      {isPhone && tabId !== 'explore' && <PhoneTopStrip />}
+      {tabId !== 'explore' && <PhoneTopStrip />}
 
       <main
         id="main"
@@ -816,5 +811,6 @@ export default function App() {
         </p>
       )}
     </div>
+    </TurnSoundOnContext>
   );
 }

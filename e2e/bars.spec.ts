@@ -58,7 +58,7 @@ test.describe('Fixed bars stay painted', () => {
       page.evaluate(() => window.scrollBy(0, window.scrollY > 0 ? -60 : 60));
 
     const phone = testInfo.project.name === 'phone';
-    const topBar = phone ? '.phone-top-strip' : '.topbar';
+    const topBar = '.phone-top-strip';
     // The Sound Lab list arrives late and makes the page longer.
     await page.locator('.tabbar [data-tab="sounds"]').click();
     await expect(page.locator('[data-sound-lab]')).toBeVisible();
@@ -75,8 +75,8 @@ test.describe('Fixed bars stay painted', () => {
         () => document.documentElement.scrollHeight > window.innerHeight + 60,
       );
       if (!canScroll) continue;
-      // T-NEW21b: Explore has no top bar on phones (the photo owns the top).
-      if (!phone || tab !== 'explore') {
+      // T-NEW21c: Explore has no top strip on either viewport (the photo owns the top).
+      if (tab !== 'explore') {
         await redrawsDuring(page, topBar, scrollPage);
       }
       await redrawsDuring(page, '.tabbar', scrollPage);

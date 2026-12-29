@@ -116,15 +116,16 @@ test.describe('WonderBook app shell', () => {
 
   test('repaints the fixed bars after each tab switch without moving layout, focus or scroll', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.goto('/');
-    const phone = testInfo.project.name === 'phone';
     const tabbar = page.locator('.tabbar');
     const notebookTab = tabbar.locator('[data-tab="notebook"]');
     const exploreTab = tabbar.locator('[data-tab="explore"]');
 
     await expect(tabbar).toHaveAttribute('data-repaint', 'a');
-    if (!phone) await expect(page.locator('.topbar')).toHaveAttribute('data-repaint', 'a');
+    // T-NEW21c: Explore has no top bar on any viewport (the photo owns the top).
+    await expect(page.getByRole('banner')).toHaveCount(0);
+    await expect(page.locator('.phone-top-strip')).toHaveCount(0);
 
     const boxOf = async (locator: Locator) => {
       const box = await locator.boundingBox();
@@ -154,11 +155,11 @@ test.describe('WonderBook app shell', () => {
         if (record[key][record[key].length - 1] !== value) record[key].push(value);
       };
       const tab = document.querySelector('.tabbar');
-      const top = document.querySelector('.topbar, .phone-top-strip');
+      const top = document.querySelector('.phone-top-strip');
       remember(top, 'top');
       remember(tab, 'tabbar');
       const observer = new MutationObserver(() => {
-        const nextTop = document.querySelector('.topbar, .phone-top-strip');
+        const nextTop = document.querySelector('.phone-top-strip');
         remember(nextTop, 'top');
         remember(document.querySelector('.tabbar'), 'tabbar');
       });
@@ -210,8 +211,8 @@ test.describe('WonderBook app shell', () => {
     await notebookTab.click();
     await expect(page.locator('[data-notebook]')).toBeVisible();
     await expect(notebookTab).toBeFocused();
-    await expectRepaintFlip(!phone);
-    if (phone) await expect(page.locator('.phone-top-strip')).toHaveAttribute('data-repaint', 'a');
+    await expectRepaintFlip(true);
+    await expect(page.locator('.phone-top-strip')).toHaveAttribute('data-repaint', 'a');
     expect(await boxOf(tabbar)).toEqual(tabbarSize);
     expect(await boxOf(notebookTab)).toEqual(notebookSize);
     expect(await boxOf(exploreTab)).toEqual(exploreSize);
@@ -233,12 +234,12 @@ test.describe('WonderBook app shell', () => {
     await page.evaluate(() => {
       document.dispatchEvent(new Event('visibilitychange'));
     });
-    await expectRepaintFlip(!phone);
+    await expectRepaintFlip(false);
   });
 
   test('repaints the fixed bars after a slow lazy Notebook appears and a story closes', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.route('**/src/components/FieldNotebook.tsx*', async (route) => {
       await new Promise((resolve) => setTimeout(resolve, 900));
       await route.continue();
@@ -253,7 +254,7 @@ test.describe('WonderBook app shell', () => {
       (window as unknown as { __afterNotebook?: LazyRecord }).__afterNotebook = record;
       const read = () => {
         const tab = document.querySelector('.tabbar');
-        const top = document.querySelector('.topbar, .phone-top-strip');
+        const top = document.querySelector('.phone-top-strip');
         if (!tab || !top) return;
         if (!record.seen) {
           if (!document.querySelector('[data-notebook]')) return;
@@ -292,7 +293,6 @@ test.describe('WonderBook app shell', () => {
     // Closing a full-page story repaints the fixed bars as well.
     await tabbar.locator('[data-tab="explore"]').click();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-    const phone = testInfo.project.name === 'phone';
     const dialog = page.getByRole('dialog', { name: todaysDiscovery().title });
     await page.getByRole('button', { name: copy.discovery.cta }).click();
     await expect(dialog).toBeVisible();
@@ -307,7 +307,7 @@ test.describe('WonderBook app shell', () => {
         if (record[key][record[key].length - 1] !== value) record[key].push(value);
       };
       const observer = new MutationObserver(() => {
-        remember(document.querySelector('.topbar, .phone-top-strip'), 'top');
+        remember(document.querySelector('.phone-top-strip'), 'top');
         remember(document.querySelector('.tabbar'), 'tabbar');
       });
       observer.observe(document.body, {
@@ -324,7 +324,7 @@ test.describe('WonderBook app shell', () => {
           () => (window as unknown as { __afterStory?: { top: string[]; tabbar: string[] } }).__afterStory,
         );
         const hasBoth = (seq: string[]) => seq.includes('a') && seq.includes('b');
-        return hasBoth(record?.tabbar ?? []) && (phone || hasBoth(record?.top ?? []));
+        return hasBoth(record?.tabbar ?? []);
       })
       .toBe(true);
   });
@@ -341,7 +341,7 @@ test.describe('WonderBook app shell', () => {
       await page.evaluate(
         () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())),
       );
-      await expect(page.locator('.topbar')).toHaveCount(0);
+      await expect(page.getByRole('banner')).toHaveCount(0);
       await expect(page.locator('.tabbar')).toBeVisible();
       // Explore Discovery photo starts at the top, controls below the clock.
       const heroTop = await page.locator('[data-discovery-hero]').evaluate((node) => node.getBoundingClientRect().top);
@@ -388,46 +388,39 @@ test.describe('WonderBook app shell', () => {
     }
   });
 
-  test('sound-on button uses a dark speaker icon on calmer brass', async ({
+  test('My Trophies sound switch shows a clear speaker icon in on and muted states', async ({
     page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name === 'phone', 'header is tablet-only after T-NEW21b');
+  }) => {
     await page.goto('/');
+    await goToTrophies(page);
 
     const mute = soundButton(page);
     await expect(mute).toHaveAttribute('data-sound-state', 'on');
 
     const fill = await mute.evaluate(
-      (button) => getComputedStyle(button).backgroundImage,
+      (button) => getComputedStyle(button).backgroundColor,
     );
-    // Softened brass fill, not the old bright yellow-gold wash.
-    const softBrass = await computedToken(page, '--sound-brass-light');
-    const softBrassDeep = await computedToken(page, '--sound-brass-dark');
-    expect(fill).toContain(softBrass);
-    expect(fill).toContain(softBrassDeep);
-    expect(fill).not.toContain(await computedToken(page, '--gold-btn-light'));
+    // Calm Notebook jewel circle, not the bright yellow-gold primary button.
+    const jewel = await computedToken(page, '--jewel-notebook-lip');
+    expect(fill).toBe(jewel);
+    expect(fill).not.toBe(await computedToken(page, '--gold-btn-light'));
 
     const iconColor = await mute.evaluate(
       (button) => getComputedStyle(button).color,
     );
-    // Dark ink instead of light brass on gold.
-    expect(iconColor).toBe(await computedToken(page, '--ink-on-gold'));
-    expect(contrastRatio(iconColor, softBrass)).toBeGreaterThanOrEqual(7);
-    expect(
-      contrastRatio(iconColor, softBrassDeep),
-    ).toBeGreaterThanOrEqual(4.5);
+    expect(iconColor).toBe(await computedToken(page, '--ink-on-jewel'));
+    expect(contrastRatio(iconColor, fill)).toBeGreaterThanOrEqual(4.5);
 
-    // Muting keeps a light icon so the off state still reads on the header.
+    // Muting keeps a light icon so the off state still reads.
     await mute.click();
     await expect(mute).toHaveAttribute('data-sound-state', 'muted');
     const mutedColor = await mute.evaluate(
       (button) => getComputedStyle(button).color,
     );
-    const mutedInk = await computedToken(page, '--ink-on-jewel');
-    expect(mutedColor).toContain(mutedInk.replace(/^rgb\(|\)$/g, ''));
+    expect(mutedColor).toBe(await computedToken(page, '--ink-on-jewel'));
   });
 
-  test('primary gold button stays brighter than the calm header sound switch', async ({
+  test('primary gold button stays brighter than the calm sound switch', async ({
     page,
   }) => {
     await page.goto('/');
@@ -445,10 +438,11 @@ test.describe('WonderBook app shell', () => {
       expect(contrastRatio(ctaStyle.color, stop)).toBeGreaterThanOrEqual(7);
     }
 
-    // Header brass stays calmer than the primary gold button's lightest stop.
-    const soundBrass = await computedToken(page, '--sound-brass-light');
+    // The Notebook jewel sound switch stays calmer than the primary gold
+    // button's lightest stop.
+    const soundJewel = await computedToken(page, '--jewel-notebook-lip');
     const goldLight = await computedToken(page, '--gold-btn-light');
-    expect(relativeLuminance(soundBrass)).toBeLessThan(
+    expect(relativeLuminance(soundJewel)).toBeLessThan(
       relativeLuminance(goldLight),
     );
   });
@@ -542,9 +536,7 @@ test.describe('WonderBook app shell', () => {
     await expect(reader).toBeHidden();
 
     // Parents' Corner gate.
-    if (!(await page.locator('.topbar').isVisible().catch(() => false))) {
-      await goToTrophies(page);
-    }
+    await goToTrophies(page);
     await parentsButton(page).click();
     const gate = page.getByRole('dialog', { name: copy.parents.title });
     await expectOpensAtTop(gate);
@@ -555,15 +547,13 @@ test.describe('WonderBook app shell', () => {
     await expect(gate).toBeHidden();
   });
 
-  test('keeps kid controls at least 56px', async ({ page }, testInfo) => {
+  test('keeps kid controls at least 56px', async ({ page }) => {
     await page.goto('/');
     const controls = [
       ...VISIBLE_TAB_IDS.map((tabId) =>
         page.getByRole('button', { name: copy.tabs[tabId].label }),
       ),
-      ...(testInfo.project.name === 'phone'
-        ? [page.locator('[data-trophies-trigger]').first()]
-        : [page.getByRole('button', { name: copy.parents.open })]),
+      page.locator('[data-trophies-trigger]').first(),
     ];
 
     for (const control of controls) {
@@ -576,9 +566,9 @@ test.describe('WonderBook app shell', () => {
 
   test('parents corner is gated and closes with Android Back', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.goto('/');
-    if (testInfo.project.name === 'phone') await goToTrophies(page);
+    await goToTrophies(page);
 
     const trigger = parentsButton(page);
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
@@ -629,9 +619,9 @@ test.describe('WonderBook app shell', () => {
 
   test('mute switch flips with one tap and Back asks once before leaving', async ({
     page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name === 'phone', 'header is tablet-only after T-NEW21b');
+  }) => {
     await page.goto('/');
+    await goToTrophies(page);
 
     const mute = soundButton(page);
     const parentsLock = page.getByRole('button', { name: copy.parents.open });
@@ -640,7 +630,7 @@ test.describe('WonderBook app shell', () => {
     await expect(mute).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
 
-    // Both topbar controls stay chunky 56px targets and share one row.
+    // Both My Trophies controls stay chunky 56px targets and share one row.
     const muteBox = await mute.boundingBox();
     const lockBox = await parentsLock.boundingBox();
     expect(muteBox).not.toBeNull();
@@ -664,6 +654,10 @@ test.describe('WonderBook app shell', () => {
         window.localStorage.getItem('wonderbook.sound.v1'),
       ),
     ).toBe('off');
+
+    // Close My Trophies back to Explore before checking the root Back guard.
+    await page.goBack();
+    await expect(page.locator('[data-trophies-panel]')).toBeHidden();
 
     // Root Back asks once instead of dropping a kid out of the app.
     const hint = page.locator('[data-back-hint]');
@@ -888,9 +882,7 @@ test.describe('WonderBook app shell', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
 
-    if (!(await page.locator('.topbar').isVisible().catch(() => false))) {
-      await goToTrophies(page);
-    }
+    await goToTrophies(page);
     await parentsButton(page).click();
     const gate = page.getByRole('dialog', { name: copy.parents.title });
     await expect(gate).toBeVisible();

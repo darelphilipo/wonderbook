@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Ear, Play, Stop } from '@phosphor-icons/react';
 import '../styles/sounds.css';
 import { copy, format } from '../i18n';
+import { TurnSoundOnButton } from './SoundOffNote';
 import {
   SOUND_GROUPS,
   SOUND_HABITATS,
@@ -111,14 +112,12 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
   return (
     <div className="sound-lab" data-sound-lab data-sound-active={playingId ?? ''}>
       {soundMuted && (
-        <p
-          className="sound-lab__hint"
-          id="sound-muted-note"
-          data-sound-muted
-          role="status"
-        >
-          {copy.soundsLab.muted}
-        </p>
+        <div className="sound-lab__hint sound-off">
+          <p id="sound-muted-note" data-sound-muted role="status">
+            {copy.soundsLab.muted}
+          </p>
+          <TurnSoundOnButton />
+        </div>
       )}
 
       {!sounds && !loadError && (

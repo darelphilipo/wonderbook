@@ -128,24 +128,50 @@ test('the opened photo fits above its caption on short tablet screens', async ({
   await expect(page.locator('[data-reader-body]')).toBeVisible();
 });
 
-test('header buttons and their lips stay inside the header', async ({
+test('there is no header, the rail picture clears the clock and the four tab names stay on one line at 640px height', async ({
   page,
 }) => {
-  await page.goto('/');
-  const header = await box(page, '.topbar');
-  const lips = await page
-    .locator('.topbar__actions > button')
-    .evaluateAll((buttons) =>
-      buttons.map((button) => ({
-        bottom: button.getBoundingClientRect().bottom,
-        shadow: getComputedStyle(button).boxShadow,
-      })),
+  await page.setViewportSize(SHORT);
+  await page.addInitScript(() => {
+    window.localStorage.setItem(
+      'wonderbook.preferences.v1',
+      JSON.stringify({
+        readingLevel: 'explorer',
+        textSize: 'xlarge',
+        setupComplete: true,
+      }),
     );
-  expect(lips).toHaveLength(3);
-  for (const lip of lips) {
-    expect(lip.shadow).toMatch(/ 0px 0px 0px 0px$/);
-    // The brass line is the last 2px of the header.
-    expect(lip.bottom + 2).toBeLessThanOrEqual(header.y + header.height - 2);
+  });
+  await page.goto('/');
+  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  await page.evaluate(() => document.fonts?.ready);
+  await expect(page.locator('.app-shell > header')).toHaveCount(0);
+
+  const rail = await box(page, '.tabbar');
+  const trigger = await box(page, '[data-trophies-trigger]');
+  expect(rail.y).toBeLessThanOrEqual(1);
+  expect(rail.height).toBeGreaterThanOrEqual(SHORT.height - 1);
+  expect(trigger.y).toBeGreaterThanOrEqual(STATUS_BAR);
+  expect(trigger.y + trigger.height).toBeLessThanOrEqual(SHORT.height);
+
+  const labels = await page.locator('.tabbar__label').evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const box = node.getBoundingClientRect();
+      const style = getComputedStyle(node);
+      return {
+        text: node.textContent ?? '',
+        left: box.left,
+        right: box.right,
+        height: box.height,
+        font: parseFloat(style.fontSize),
+      };
+    }),
+  );
+  expect(labels).toHaveLength(4);
+  for (const label of labels) {
+    expect(label.left, label.text).toBeGreaterThanOrEqual(rail.x - 1);
+    expect(label.right, label.text).toBeLessThanOrEqual(rail.x + rail.width + 1);
+    expect(label.height, label.text).toBeLessThanOrEqual(label.font * 1.6);
   }
 });
 
@@ -162,7 +188,7 @@ for (const size of [
     await page.evaluate(() => document.fonts?.ready);
     const landscape = size.width >= 900;
 
-    const bar = await box(page, '.topbar');
+    await expect(page.locator('.app-shell > header')).toHaveCount(0);
     const rail = await box(page, '.tabbar');
     const hero = await box(page, '[data-discovery-hero]');
     const sheet = await box(page, '[data-explore-shelf]:not([data-shelf-page])');
@@ -175,7 +201,7 @@ for (const size of [
     // The photo's Read story button is seen without scrolling at every size.
     expect(cta.x).toBeGreaterThanOrEqual(0);
     expect(cta.x + cta.width).toBeLessThanOrEqual(size.width + 1);
-    expect(cta.y).toBeGreaterThanOrEqual(bar.height);
+    expect(cta.y).toBeGreaterThanOrEqual(0);
     expect(cta.y + cta.height).toBeLessThanOrEqual(size.height);
 
     // The words in the photo never overlap each other or leave the photo.
@@ -215,9 +241,9 @@ for (const size of [
         Math.min(392, (size.width - rail.width) * 0.36),
       );
       expect(hero.x).toBeCloseTo(rail.x + rail.width, 0);
-      expect(hero.y).toBeCloseTo(bar.height, 0);
+      expect(hero.y).toBeCloseTo(0, 0);
       expect(hero.width).toBeCloseTo(expectedWidth, 0);
-      expect(hero.height).toBeCloseTo(size.height - bar.height, 0);
+      expect(hero.height).toBeCloseTo(size.height, 0);
       expect(sheet.x).toBeCloseTo(hero.x + hero.width, 0);
       expect(sheet.y).toBeCloseTo(hero.y, 0);
       expect(sheet.width).toBeCloseTo(
@@ -229,7 +255,7 @@ for (const size of [
         return { position: style.position, top: style.top, radius: style.borderTopLeftRadius };
       });
       expect(sticky.position).toBe('sticky');
-      expect(sticky.top).toBe(`${bar.height}px`);
+      expect(sticky.top).toBe('0px');
       expect(sticky.radius).toBe('0px');
 
       // Only the three round actions exist on the right, two tiles across.
@@ -275,7 +301,7 @@ for (const size of [
       );
       expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
       const shownHero = await box(page, '[data-discovery-hero]');
-      expect(shownHero.y).toBeCloseTo(bar.height, 0);
+      expect(shownHero.y).toBeCloseTo(0, 0);
     } else {
       // Under 900px the phone layout stays, with four tiles across when wide.
       expect(hero.width).toBeCloseTo(size.width, 0);
@@ -351,11 +377,11 @@ test('Explore keeps Read story clear at 1200x640 with Extra large text (T-NEW11)
   await page.goto('/');
   await page.evaluate(() => document.fonts?.ready);
 
-  const bar = await box(page, '.topbar');
+  await expect(page.locator('.app-shell > header')).toHaveCount(0);
   const hero = await box(page, '[data-discovery-hero]');
   const sheet = await box(page, '[data-explore-shelf]:not([data-shelf-page])');
   const cta = await box(page, '.discovery-hero__cta');
-  expect(cta.y).toBeGreaterThanOrEqual(bar.height);
+  expect(cta.y).toBeGreaterThanOrEqual(0);
   expect(cta.y + cta.height).toBeLessThanOrEqual(SHORT.height);
   expect(cta.x).toBeGreaterThanOrEqual(hero.x - 1);
   expect(cta.x + cta.width).toBeLessThanOrEqual(hero.x + hero.width + 1);
@@ -407,8 +433,9 @@ test('turning the tablet keeps the open shelf, typed words and place (T-NEW11)',
   await expect(shelfPage.locator('[data-shelf-page-title]')).toHaveText(
     copy.explore.categories.space,
   );
-  const place = await page.evaluate(() => {
+  const place = await page.evaluate(async () => {
     window.scrollTo(0, 180);
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
     return window.scrollY;
   });
   expect(place).toBeGreaterThan(0);
@@ -437,8 +464,9 @@ test('turning the tablet keeps the open shelf, typed words and place (T-NEW11)',
   const input = page.locator('#explore-search');
   await input.fill('water');
   await expect(searchPage.locator('[data-shelf-results]')).toBeVisible();
-  const searchPlace = await page.evaluate(() => {
+  const searchPlace = await page.evaluate(async () => {
     window.scrollTo(0, 160);
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
     return window.scrollY;
   });
   expect(searchPlace).toBeGreaterThan(0);

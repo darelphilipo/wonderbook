@@ -49,6 +49,7 @@ import { useOfflineVoiceAvailable } from './ReadAloudButton';
 import { ReaderBody, storyBodyParts } from './ReaderBody';
 import { ReaderExtras, ReaderWeird } from './ReaderExtras';
 import { ReaderNextReads } from './ReaderNextReads';
+import { TurnSoundOnButton } from './SoundOffNote';
 import { StoryBar } from './StoryBar';
 import { StoryFactCard } from './StoryFactCard';
 import { StoryFacts } from './StoryFacts';
@@ -509,13 +510,12 @@ export function ArticleReader({
             )}
 
             {showSoundOffNotice && (
-              <p
-                className="reader__voice-note"
-                role="status"
-                data-read-aloud-notice="sound-off"
-              >
-                {copy.explore.readAloudSoundOff}
-              </p>
+              <div className="reader__voice-note sound-off">
+                <p role="status" data-read-aloud-notice="sound-off">
+                  {copy.explore.readAloudSoundOff}
+                </p>
+                <TurnSoundOnButton />
+              </div>
             )}
             {showSpeechFailedNotice && (
               <p

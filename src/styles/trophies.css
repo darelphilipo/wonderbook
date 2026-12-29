@@ -82,39 +82,6 @@
   pointer-events: none;
 }
 
-/* Three 56px header targets share one row on narrow phones, so the header
-   tightens its gaps while keeping the 44px brand medallion and the full
-   WonderBook name on screen at 360px with zero sideways scroll (T-POLISH17). */
-@media (max-width: 599px) {
-  .topbar {
-    gap: 6px;
-    padding-right: calc(8px + var(--wb-safe-right));
-    padding-left: calc(8px + var(--wb-safe-left));
-  }
-
-  .wordmark {
-    gap: 4px;
-  }
-
-  .wordmark__name {
-    overflow: visible;
-    white-space: nowrap;
-    text-overflow: clip;
-  }
-
-  .topbar__actions {
-    gap: 4px;
-  }
-}
-
-/* T-POLISH20a: below 360px the full name would run under the star button,
-   so show only the 44px brass medallion again. */
-@media (max-width: 359px) {
-  .wordmark__name {
-    display: none;
-  }
-}
-
 /* One-time badge celebration card (T-PROG3c / T-FIX26): fixed above the bottom
    bar on phones so scrolling never hides it, never a dialog, with celebrating
    Rex and one Got it tap. */

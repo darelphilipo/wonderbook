@@ -283,17 +283,18 @@
 @media (min-width: 900px) {
   .shelf-page__top {
     min-height: 240px;
-    padding: 104px calc(36px + var(--wb-safe-right)) 48px
+    padding: calc(88px + var(--wb-safe-top))
+      calc(36px + var(--wb-safe-right)) 48px
       calc(36px + var(--wb-safe-left));
   }
 
   .shelf-page__back {
-    top: 32px;
+    top: calc(16px + var(--wb-safe-top));
     left: calc(36px + var(--wb-safe-left));
   }
 
   .shelf-page__ring {
-    top: 18px;
+    top: calc(8px + var(--wb-safe-top));
     right: -48px;
     transform: scale(0.75);
   }
@@ -320,15 +321,10 @@
   position: relative;
   z-index: 1;
   min-height: 100%;
-  padding: 20px calc(20px + var(--wb-safe-right))
+  padding: calc(20px + var(--wb-safe-top))
+    calc(20px + var(--wb-safe-right))
     calc(24px + var(--wb-safe-bottom)) calc(20px + var(--wb-safe-left));
   background: var(--surface-card);
-}
-
-@media (max-width: 899px) {
-  .search-page {
-    padding-top: calc(20px + var(--wb-safe-top));
-  }
 }
 
 .search-page__top {

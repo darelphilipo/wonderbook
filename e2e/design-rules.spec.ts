@@ -10,7 +10,7 @@ import {
   unlockParents,
   trophiesButton,
   goToTrophies,
-  soundButton,
+  openParentsGate,
   pickShelf,
   openAllStories,
   openQuiz,
@@ -490,12 +490,15 @@ async function checkExploreRules(
 }
 
 async function checkReaderSwitcherRules(page: Page): Promise<Scan> {
-  const trigger = page.locator('[data-reader-switch]');
-  await expect(trigger).toBeVisible();
-  await trigger.click();
+  // The reader picker opens from My Trophies on every screen size.
+  await goToTrophies(page);
+  await page.locator('[data-reader-switch]').click();
   await expect(page.locator('[data-reader-switcher]')).toBeVisible();
   await expect(page.locator('[data-reader-tile]')).toHaveCount(2);
-  const result = await scan(page, '[role="dialog"]');
+  const result = await scan(
+    page,
+    '[role="dialog"]:has([data-reader-switcher])',
+  );
   expectCleanScreen(result);
   expect
     .soft(result.exits, 'Exactly one exit in Who is reading?')
@@ -719,18 +722,20 @@ async function expectLabelsFit(page: Page, screen: string): Promise<void> {
       '[class*="__name"]',
       '.shelf-cat__label',
       '.notebook__label',
-      '.wordmark__name',
     ].join(', ');
     for (const el of document.querySelectorAll(selectors)) {
       if (!shown(el)) continue;
       if (!(el.textContent ?? '').trim() && !el.matches('input')) continue;
       const style = getComputedStyle(el);
       const box = el.getBoundingClientRect();
-      if (el.scrollWidth > el.clientWidth + 1) {
+      // The level number sits on the edge of the picture button on purpose, so
+      // there the number itself has to fit inside its yellow pill.
+      const fits = el.querySelector('[data-header-level]') ?? el;
+      if (fits.scrollWidth > fits.clientWidth + 1) {
         found.add(
           `"${label(el)}" is clipped sideways (${
-            el.scrollWidth
-          }px in ${el.clientWidth}px)`,
+            fits.scrollWidth
+          }px in ${fits.clientWidth}px)`,
         );
       }
       if (
@@ -799,7 +804,7 @@ async function visitMainScreens(
   visit: (screen: string) => Promise<void>,
 ): Promise<void> {
   await markBadgesSeen(page, ['first-drawing', 'first-card']);
-  // Two readers so the header switch and "Who is reading?" are in the list.
+  // Two readers so the picker button and "Who is reading?" are in the list.
   const readerCount = await page.evaluate(async () => {
     const path = '/src/storage/profiles.ts';
     const api = (await import(/* @vite-ignore */ path)) as typeof import('../src/storage/profiles');
@@ -817,6 +822,9 @@ async function visitMainScreens(
   await visit(`Who is reading? ${tag}`);
   await page.goBack();
   await expect(page.locator('[data-reader-switcher]')).toBeHidden();
+  await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('[data-trophies-panel]')).toBeHidden();
   await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 
   await page.locator('[data-tab="sounds"]').first().click();
@@ -871,6 +879,8 @@ async function visitMainScreens(
 
   await seedSavedCard(page);
   await seedSavedDrawing(page);
+  // Phones open My Trophies from Explore, so go back to the Notebook.
+  await page.locator('[data-tab="notebook"]').first().click();
   await page.locator('[data-notebook-entries]').click();
   await expect(page.locator('[data-notebook-entries-panel]')).toBeVisible();
   await visit(`My saves ${tag}`);
@@ -883,66 +893,31 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   });
 
-  test('header is a slim 64px bar with a 44px medallion and 56px controls', async ({
+  test('there is no header on either viewport and the tablet rail leads with the reader picture', async ({
     page,
   }, testInfo) => {
-    if (testInfo.project.name === 'phone') {
-      // T-NEW21b: the header is gone under 900px.
-      await expect(page.locator('.topbar')).toHaveCount(0);
-      const triggerBox = (await trophiesButton(page).boundingBox())!;
-      expect(Math.round(triggerBox.width)).toBe(64);
-      expect(Math.round(triggerBox.height)).toBe(64);
-      return;
-    }
-    const topbar = page.locator('.topbar');
-    const bar = (await topbar.boundingBox())!;
-    expect(bar.height).toBeLessThanOrEqual(64);
-
-    const padding = await topbar.evaluate((node) => {
-      const style = getComputedStyle(node);
-      return parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-    });
-    expect(padding).toBeLessThanOrEqual(6);
-
-    const varHeight = await page.evaluate(() =>
-      getComputedStyle(document.querySelector('.app-shell')!)
-        .getPropertyValue('--topbar-height')
-        .trim(),
-    );
-    expect(varHeight).toContain('64px');
-
-    // 44px brand medallion and a single-line app name, no tagline anywhere.
-    const mark = (await topbar.locator('.wordmark__mark').boundingBox())!;
-    expect(Math.round(mark.width)).toBe(44);
-    expect(Math.round(mark.height)).toBe(44);
-    const name = topbar.locator('.wordmark__name');
-    await expect(name).toHaveText(copy.app.name);
-    const nameBox = (await name.boundingBox())!;
-    expect(nameBox.height).toBeLessThanOrEqual(28);
-    expect(await page.locator('.wordmark__tagline').count()).toBe(0);
-    expect(await page.getByText('A guide for curious kids').count()).toBe(0);
-    const actionsBox = (await topbar.locator('.topbar__actions').boundingBox())!;
-    expect(actionsBox.x - (nameBox.x + nameBox.width)).toBeGreaterThanOrEqual(6);
-
-    // T-NEW21a: the level button left the header. Sound and lock stay 56px
-    // controls on one row, and the reader's picture button opens My Trophies.
-    await expect(
-      topbar.locator('[data-trophies-trigger]'),
-    ).toHaveCount(0);
-    const controls = [
-      soundButton(page),
-      page.getByRole('button', { name: copy.parents.open }),
-    ];
-    for (const control of controls) {
-      const box = (await control.boundingBox())!;
-      expect(Math.round(box.width)).toBe(56);
-      expect(Math.round(box.height)).toBe(56);
-      expect(Math.abs(box.y - bar.y - (bar.height - 56) / 2)).toBeLessThanOrEqual(8);
-    }
+    // T-NEW21c: the header is gone everywhere.
+    await expect(page.locator('.app-shell > header')).toHaveCount(0);
     const trigger = trophiesButton(page);
     const triggerBox = (await trigger.boundingBox())!;
     expect(Math.round(triggerBox.width)).toBe(64);
     expect(Math.round(triggerBox.height)).toBe(64);
+    if (testInfo.project.name === 'tablet') {
+      const nav = page.getByRole('navigation', { name: copy.tabs.label });
+      const navBox = (await nav.boundingBox())!;
+      expect(navBox.y).toBeLessThanOrEqual(1);
+      expect(triggerBox.y).toBeGreaterThanOrEqual(navBox.y);
+      expect(triggerBox.y + triggerBox.height).toBeLessThanOrEqual(navBox.y + 96);
+      const firstTab = (await nav
+        .locator('.tabbar__button')
+        .first()
+        .boundingBox())!;
+      expect(firstTab.y).toBeGreaterThanOrEqual(triggerBox.y + triggerBox.height);
+    } else {
+      const heroBox = (await page.locator('[data-discovery-hero]').boundingBox())!;
+      expect(triggerBox.x).toBeGreaterThanOrEqual(heroBox.x);
+      expect(triggerBox.y).toBeGreaterThanOrEqual(heroBox.y);
+    }
   });
 
   test('Explore Discovery and controls start on the first phone screen at 390 and 360 (T-NEW6)', async ({
@@ -993,7 +968,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
             height: box.height,
           };
         };
-        const headerGone = !document.querySelector('.topbar');
+        const headerGone = !document.querySelector('.app-shell > header');
         const photoBox = boxOf(photo);
         return {
           overflow: document.documentElement.scrollWidth - window.innerWidth,
@@ -1147,9 +1122,6 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           parseFloat(inputStyle.borderRightWidth) -
           parseFloat(inputStyle.paddingLeft) -
           parseFloat(inputStyle.paddingRight);
-        const name = document.querySelector('.wordmark__name');
-        const nameStyle = name ? getComputedStyle(name) : null;
-        const nameBox = name?.getBoundingClientRect() ?? null;
         const surprise = document.querySelector('[data-surprise-me]')!;
         const surpriseLabel = surprise.querySelector('span')!;
         const surpriseStyle = getComputedStyle(surpriseLabel);
@@ -1164,16 +1136,6 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
         const cardOverflow = getComputedStyle(card).overflow;
         return {
           overflow: document.documentElement.scrollWidth - window.innerWidth,
-          topbar: rect(document.querySelector('.topbar')),
-          mark: rect(document.querySelector('.wordmark__mark')),
-          actions: rect(document.querySelector('.topbar__actions')),
-          nameVisible:
-            Boolean(name && nameStyle && nameBox) &&
-            nameStyle!.display !== 'none' &&
-            nameBox!.width > 0 &&
-            nameBox!.height > 0,
-          nameRight: nameBox?.right ?? 0,
-          actionsLeft: rect(document.querySelector('.topbar__actions'))?.left ?? 0,
           card: {
             left: cardBox.left,
             right: cardBox.right,
@@ -1229,20 +1191,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       expect(view.placeholderWidth, label).toBeLessThanOrEqual(
         view.inputContentWidth + 0.5,
       );
-      if (phone) {
-        expect(view.topbar, label).toBeNull();
-        expect(view.nameVisible, label).toBe(false);
-      } else {
-        expect(view.mark!.left, label).toBeGreaterThanOrEqual(
-          view.topbar!.left,
-        );
-        expect(view.mark!.right, label).toBeLessThanOrEqual(
-          view.actions!.left,
-        );
-        expect(view.actions!.right, label).toBeLessThanOrEqual(
-          view.topbar!.right + 0.5,
-        );
-      }
+      expect(await page.locator('.app-shell > header').count(), label).toBe(0);
       // The search box fits its hint and the yellow card holds Surprise me
       // without Rex covering its words, even on small phones.
       expect(view.search!.width, label).toBeGreaterThanOrEqual(200);
@@ -1258,14 +1207,6 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       expect(view.surpriseLabelVisible, label).toBe(true);
       expect(view.icon.width, label).toBeGreaterThanOrEqual(20);
       expect(view.icon.height, label).toBeGreaterThanOrEqual(20);
-      if (phone) {
-        expect(view.nameVisible, label).toBe(false);
-      } else if (size.width < 360) {
-        expect(view.nameVisible, label).toBe(false);
-      } else {
-        expect(view.nameVisible, label).toBe(true);
-        expect(view.actionsLeft - view.nameRight, label).toBeGreaterThanOrEqual(6);
-      }
     }
   });
 
@@ -1421,15 +1362,22 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           return { width: Math.round(box.width), height: Math.round(box.height) };
         });
 
-    // Header sound and lock share one 26px icon; the reader's picture button
-    // keeps the same 26px icon inside its level ring.
+    // The reader's picture button keeps a 26px icon inside its level ring.
+    expect(await svgSize('.trophies-trigger__picture svg')).toEqual({
+      width: 26,
+      height: 26,
+    });
+    // The My Trophies sound and lock buttons share the same 26px icon on
+    // their calm jewel circles.
+    await goToTrophies(page);
     for (const selector of [
-      '.sound-toggle svg',
-      '.parents-trigger svg',
-      '.trophies-trigger__picture svg',
+      '.trophies__top-bar [data-sound-toggle] svg',
+      '.trophies__top-bar [data-parents-trigger] svg',
     ]) {
       expect(await svgSize(selector), selector).toEqual({ width: 26, height: 26 });
     }
+    await page.goBack();
+    await expect(page.locator('[data-trophies-panel]')).toBeHidden();
 
     // Read story is 16px with a 22px icon on phone and tablet.
     const heroCta = await styles('.discovery-hero__cta');
@@ -1857,7 +1805,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     ).toBeVisible();
   });
 
-  test('story crash leaves header and tabs working and Back closes it', async ({
+  test('story crash leaves the shell and tabs working and Back closes it', async ({
     page,
   }) => {
     const shelf = page.locator('[data-explore-shelf]');
@@ -1886,14 +1834,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     expect(backBox.width).toBeGreaterThanOrEqual(MIN_TARGET_PX);
     expect(backBox.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
 
-    // On tablets the header stays live while the story error page is open;
-    // on phones there is no header since T-NEW21b.
-    if ((await page.locator('.topbar').count()) > 0) {
-      const sound = soundButton(page);
-      await expect(sound).toHaveAttribute('data-sound-state', 'on');
-      await sound.click();
-      await expect(sound).toHaveAttribute('data-sound-state', 'muted');
-    }
+    // T-NEW21c: no header on any viewport, so the tabs stay the live shell.
+    await expect(page.locator('.app-shell > header')).toHaveCount(0);
 
     await page.goBack();
     await expect(errorScreen).toBeHidden();
@@ -2380,9 +2322,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   test("Parents' Corner gate has one exit and every control is tappable", async ({
     page,
   }) => {
-    await page
-      .getByRole('button', { name: copy.parents.open })
-      .click();
+    await openParentsGate(page);
     const dialog = page.locator('[role="dialog"][aria-modal="true"]');
     await expect(dialog).toBeVisible();
     await expect(dialog.locator('[data-gate-locked]')).toBeVisible();
@@ -2395,7 +2335,8 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expectTapsClear(page, "Parents' Corner gate");
 
     await page.goBack();
-    await expect(dialog).toBeHidden();
+    await expect(page.locator('form.gate')).toBeHidden();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
   });
 
   test('Read story labels keep plain casing on Explore and Keep exploring (T-POLISH22)', async ({

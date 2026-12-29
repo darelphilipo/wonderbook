@@ -173,15 +173,8 @@ test.describe('WonderBook explore feature: discovery', () => {
       normalizeCssColor(await computedToken(page, '--surface-card')),
     );
 
-    if (testInfo.project.name === 'phone') {
-      // T-NEW21b: no header on phones; the photo starts at the very top.
-      await expect(page.locator('.topbar')).toHaveCount(0);
-    } else {
-      // T-POLISH5: slim header, one-line app name and no tagline.
-      const bar = (await page.locator('.topbar').boundingBox())!;
-      expect(bar.height).toBeLessThanOrEqual(64);
-      await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
-    }
+    // T-NEW21c: no header on either viewport; the photo starts at the top.
+    await expect(page.locator('.app-shell > header')).toHaveCount(0);
 
     if (testInfo.project.name === 'phone') {
       // The white sheet slides 32px over the photo with round top corners.
@@ -205,8 +198,8 @@ test.describe('WonderBook explore feature: discovery', () => {
       expect(searchButtonBox.y).toBeGreaterThanOrEqual(heroBox.y);
       expect(searchButtonBox.y + searchButtonBox.height).toBeLessThanOrEqual(navBox.y);
     } else {
-      // T-NEW11: the tall photo sits beside the shelf column with no sheet.
-      const bar = (await page.locator('.topbar').boundingBox())!;
+      // T-NEW11 / T-NEW21c: the tall photo sits beside the shelf column with
+      // no sheet and starts at the very top.
       const railBox = (await page.locator('.tabbar').boundingBox())!;
       const viewport = page.viewportSize()!;
       const expectedWidth = Math.max(
@@ -218,14 +211,14 @@ test.describe('WonderBook explore feature: discovery', () => {
       expect(sheetStyle.marginTop).toBe('0px');
       expect(heroBox.x).toBeCloseTo(railBox.x + railBox.width, 0);
       expect(heroBox.width).toBeCloseTo(expectedWidth, 0);
-      expect(heroBox.y).toBeCloseTo(bar.height, 0);
-      expect(heroBox.height).toBeCloseTo(viewport.height - bar.height, 0);
+      expect(heroBox.y).toBeCloseTo(0, 0);
+      expect(heroBox.height).toBeCloseTo(viewport.height, 0);
       const heroStyle = await hero.evaluate((node) => {
         const style = getComputedStyle(node);
         return { position: style.position, top: style.top };
       });
       expect(heroStyle.position).toBe('sticky');
-      expect(heroStyle.top).toBe(`${bar.height}px`);
+      expect(heroStyle.top).toBe('0px');
       expect(sheetBox.x).toBeCloseTo(heroBox.x + heroBox.width, 0);
       expect(sheetBox.y).toBeCloseTo(heroBox.y, 0);
       expect(sheetBox.width).toBeCloseTo(
@@ -253,9 +246,10 @@ test.describe('WonderBook explore feature: discovery', () => {
       .boundingBox())!;
     const searchButton = (await page.locator('[data-search-open]').boundingBox())!;
     const firstChipBox = (await sheet.locator('.shelf-tile').first().boundingBox())!;
-    const bar = (await page.locator('.topbar').boundingBox())!;
+    await expect(page.locator('.app-shell > header')).toHaveCount(0);
 
-    expect(heroBox.height).toBeCloseTo(640 - bar.height, 0);
+    expect(heroBox.y).toBeCloseTo(0, 0);
+    expect(heroBox.height).toBeCloseTo(640, 0);
     expect(sheetBox.y).toBeCloseTo(heroBox.y, 0);
     expect(sheetBox.x).toBeCloseTo(heroBox.x + heroBox.width, 0);
     // The photo's Read story button is seen without scrolling at 1200x640.
@@ -740,12 +734,13 @@ test.describe('WonderBook explore feature: discovery', () => {
       '[data-discovery-title]',
       '[data-discovery-hook]',
     ]) {
-      // A long title can cover the middle of the photo, so tap its clear corner.
+      // A long title can cover the middle of the photo and the round
+      // buttons sit in the corners, so tap the clear spot between them.
       await hero
         .locator(selector)
         .click(
           selector === '[data-discovery-photo]'
-            ? { position: { x: 24, y: 24 } }
+            ? { position: { x: 180, y: 40 } }
             : undefined,
         );
       const dialog = page.getByRole('dialog', { name: discovery.title });

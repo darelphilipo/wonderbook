@@ -155,9 +155,9 @@ test.describe('WonderBook explore feature', () => {
     await expect(page.locator('.shelf__search')).toHaveCount(0);
   });
 
-  test('a new kid sees shelf sizes with no zeros and Level 1 in the header', async ({
+  test('a new kid sees shelf sizes with no zeros and Level 1 on the trigger', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.goto('/');
 
     const shelf = page.locator('[data-explore-shelf]');
@@ -178,30 +178,16 @@ test.describe('WonderBook explore feature', () => {
       expect(count).not.toContain('0 of');
     }
 
-    // The header star shows the reading level number from the start.
+    // The reader picture trigger shows the reading level number from the start.
     const trigger = trophiesButton(page);
     await expect(trigger).toHaveAttribute('data-level', '1');
     await expect(trigger.locator('.trophies-trigger__count')).toHaveText('1');
     await expect(trigger).toHaveAttribute('aria-label', 'Level 1');
     await expect(trigger).toHaveAccessibleName('Level 1');
-
-    // At 390px, 1024px and 360px the full WonderBook name stays beside the
-    // brass book medallion (T-POLISH17).
-    await expect(page.locator('.wordmark__name')).toBeVisible();
-    await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
-    if (testInfo.project.name === 'phone') {
-      await page.setViewportSize({ width: 360, height: 740 });
-      await expect(page.locator('.wordmark__text')).toBeVisible();
-      await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
-      await expect(page.locator('.wordmark__mark')).toBeVisible();
-      const mark = (await page.locator('.wordmark__mark').boundingBox())!;
-      expect(Math.round(mark.width)).toBe(44);
-      expect(Math.round(mark.height)).toBe(44);
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - window.innerWidth,
-      );
-      expect(overflow).toBeLessThanOrEqual(1);
-    }
+    await expect(page.locator('.app-shell > header')).toHaveCount(0);
+    const triggerBox = (await trigger.boundingBox())!;
+    expect(Math.round(triggerBox.width)).toBe(64);
+    expect(Math.round(triggerBox.height)).toBe(64);
 
     // A quiz star alone stays at Level 1; removed stories never add XP.
     await page.addInitScript(() => {
@@ -251,7 +237,7 @@ test.describe('WonderBook explore feature', () => {
         'data-text-size',
         textSize,
       );
-      await expect(page.locator('.topbar')).toHaveCount(0);
+      await expect(page.locator('.app-shell > header')).toHaveCount(0);
       const measured = await page.evaluate(() => {
         const search = document.querySelector('[data-search-open]')!.getBoundingClientRect();
         const trigger = document.querySelector('[data-trophies-trigger]')!.getBoundingClientRect();
@@ -2244,7 +2230,7 @@ test.describe('WonderBook explore feature', () => {
     test.skip(testInfo.project.name !== 'tablet', 'tablet layout only');
     await page.goto('/');
 
-    const topbarBox = await page.locator('.topbar').boundingBox();
+    await expect(page.locator('.app-shell > header')).toHaveCount(0);
     const navBox = await page
       .getByRole('navigation', { name: copy.tabs.label })
       .boundingBox();
@@ -2252,23 +2238,15 @@ test.describe('WonderBook explore feature', () => {
       .locator('[data-discovery-hero]')
       .boundingBox();
 
-    expect(topbarBox).not.toBeNull();
     expect(navBox).not.toBeNull();
     expect(titleBox).not.toBeNull();
 
-    // The walnut header spans the full tablet width above the left rail.
-    expect(topbarBox!.x).toBeLessThanOrEqual(1);
-    expect(topbarBox!.width).toBeGreaterThanOrEqual(TABLET.width - 1);
-    expect(navBox!.y).toBeGreaterThanOrEqual(
-      topbarBox!.y + topbarBox!.height - 1,
-    );
-
+    // T-NEW21c: the rail runs the full height and the photo starts at the top.
+    expect(navBox!.y).toBeLessThanOrEqual(1);
     expect(navBox!.x).toBeLessThan(8);
     expect(navBox!.width).toBeLessThan(200);
-    expect(navBox!.height).toBeGreaterThanOrEqual(
-      TABLET.height - topbarBox!.height - 20,
-    );
-    // The photo runs edge to edge, right up to the rail.
+    expect(navBox!.height).toBeGreaterThanOrEqual(TABLET.height - 1);
+    expect(titleBox!.y).toBeLessThanOrEqual(1);
     expect(titleBox!.x).toBeGreaterThanOrEqual(navBox!.x + navBox!.width - 0.5);
   });
 

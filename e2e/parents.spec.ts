@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Locator } from '@playwright/test';
-import { todaysDiscovery } from '../src/content/explore';
 import { calculateLevel, xpFromRecords } from '../src/content/levels';
 import {
   ACTIVE_PROGRESS_SHELVES,
@@ -33,6 +32,10 @@ import {
   goToTrophies,
   soundButton,
   parentsButton,
+  openParentsGate,
+  closeTrophies,
+  expectSound,
+  tapSoundSwitch,
 } from './helpers';
 
 /** Story tiers above the bundled 60 wait until enough stories ship, and hidden shelves wait for 10 stories (T-SCALE4a, T-CU1). */
@@ -362,10 +365,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toBeVisible();
 
     // Kid Mode opens with the same muted state, saved under the sound key.
-    const mute = soundButton(page);
-    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
-    await expect(mute).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
+    await expectSound(page, 'muted');
     expect(
       await page.evaluate(() =>
         window.localStorage.getItem('wonderbook.sound.v1'),
@@ -374,18 +374,15 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     // The choice survives a cold start.
     await reloadSettled(page);
-    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
-    await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
+    await expectSound(page, 'muted');
     await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
   });
 
-  test('sound can be changed in Parents Corner and matches the header switch (T-LEVEL2)', async ({
+  test('sound can be changed in Parents Corner and matches the switch in My Trophies (T-LEVEL2)', async ({
     page,
   }) => {
     await page.goto('/');
-    const mute = soundButton(page);
-    await expect(mute).toHaveAttribute('data-sound-state', 'on');
-    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
+    await expectSound(page, 'on');
 
     const parents = await unlockParents(page);
     const soundGroup = parents.locator('[data-parents-sounds]');
@@ -404,13 +401,11 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(Math.abs(offBox!.y - onBox!.y)).toBeLessThan(4);
     expect(offBox!.x).toBeGreaterThanOrEqual(onBox!.x + onBox!.width);
 
-    // Turning sound Off in Parents' Corner updates the header switch too.
+    // Turning sound Off in Parents' Corner saves right away.
     await off.click();
     await expect(
       soundGroup.getByRole('radio', { name: copy.setup.sounds.off, exact: true }),
     ).toBeChecked();
-    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
-    await expect(mute).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
     expect(
       await page.evaluate(() =>
@@ -418,20 +413,19 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       ),
     ).toBe('off');
 
-    // Back closes Parents' Corner cleanly, then the header turns sound On.
+    // Back closes Parents' Corner cleanly, then My Trophies shows
+    // the same choice and turns sound On.
     await page.goBack();
     await expect(parents).toBeHidden();
-    await expect(page.locator('.app-shell')).toBeVisible();
-    await mute.click();
-    await expect(mute).toHaveAttribute('data-sound-state', 'on');
-    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
+    await expectSound(page, 'muted');
+    await tapSoundSwitch(page, 'on');
     expect(
       await page.evaluate(() =>
         window.localStorage.getItem('wonderbook.sound.v1'),
       ),
     ).toBe('on');
 
-    // Reopening Parents' Corner shows the same On choice the header has.
+    // Reopening Parents' Corner shows the same On choice.
     const reopened = await unlockParents(page);
     await expect(
       reopened
@@ -516,7 +510,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(record.hash).toMatch(/^[0-9a-f]{64}$/);
 
     // The gate now asks for the PIN, not the sum.
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
     await expect(dialog).toBeVisible();
     const input = dialog.locator('#parents-answer');
@@ -609,7 +603,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       ),
     ).toBeNull();
 
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
     await expect(dialog).toBeVisible();
     const input = dialog.getByRole('textbox');
@@ -717,25 +711,22 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test('nested overlays step back one level at a time', async ({ page }) => {
     await page.goto('/');
 
-    // Open the Discovery story, then stack Parents' Corner on top of it.
-    await page.getByRole('button', { name: copy.discovery.cta }).click();
-    const story = page.getByRole('dialog', { name: todaysDiscovery().title });
-    await expect(story).toBeVisible();
-
-    await parentsButton(page).evaluate((node) => {
-      (node as HTMLButtonElement).click();
-    });
+    // My Trophies opens first, then Parents' Corner on top of it.
+    await goToTrophies(page);
+    const trophies = page.locator('[data-trophies-panel]');
+    await expect(trophies).toBeVisible();
+    await parentsButton(page).click();
     const gate = page.getByRole('dialog', { name: copy.parents.title });
     await expect(gate).toBeVisible();
 
-    // First Back closes only the top overlay, leaving the story open.
+    // First Back closes only the top overlay, leaving My Trophies open.
     await page.goBack();
     await expect(gate).toBeHidden();
-    await expect(story).toBeVisible();
+    await expect(trophies).toBeVisible();
 
-    // The next Back closes the story itself instead of leaving the app.
+    // The next Back closes My Trophies instead of leaving the app.
     await page.goBack();
-    await expect(story).toBeHidden();
+    await expect(trophies).toBeHidden();
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
@@ -752,12 +743,13 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     const badge = page.locator('[data-badge-celebration="first-story"]');
     await expect(badge).toBeVisible();
-    await parentsButton(page).click();
+    await openParentsGate(page);
     const gate = page.getByRole('dialog', { name: copy.parents.title });
     await expect(gate).toBeVisible();
 
     await page.goBack();
     await expect(gate).toBeHidden();
+    await closeTrophies(page);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect(badge).toBeVisible();
     await expect(page.locator('html')).not.toHaveAttribute(
@@ -781,18 +773,39 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         ...args: []
       ) {
         const request = originalGetAll.apply(this, args);
-        request.addEventListener('success', () => {
-          probe.__wbNotebookReads = (probe.__wbNotebookReads ?? 0) + 1;
+        // Hold the answer until the gate is open, then let it through.
+        let held = false;
+        request.addEventListener('success', (event) => {
+          if (held) return;
+          held = true;
+          event.stopImmediatePropagation();
+          const wait = () => {
+            if (!document.querySelector('form.gate')) {
+              window.setTimeout(wait, 20);
+              return;
+            }
+            request.dispatchEvent(new Event('success'));
+            probe.__wbNotebookReads = (probe.__wbNotebookReads ?? 0) + 1;
+          };
+          wait();
         });
         return request;
       };
       const openLock = () => {
-        const trigger = document.querySelector<HTMLElement>(
+        // My Trophies first, then the lock inside it, as soon as each shows.
+        const lock = document.querySelector<HTMLElement>(
           '[data-parents-trigger]',
         );
-        if (!trigger) return false;
-        trigger.click();
-        return true;
+        if (lock) {
+          lock.click();
+          return true;
+        }
+        if (!document.querySelector('[data-trophies-panel]')) {
+          document
+            .querySelector<HTMLElement>('[data-trophies-trigger]')
+            ?.click();
+        }
+        return false;
       };
       const watchForLock = () => {
         if (openLock()) return;
@@ -833,6 +846,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await page.goBack();
     await expect(gate).toBeHidden();
+    await closeTrophies(page);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect(
       page.locator('[data-badge-celebration="first-story"]'),
@@ -859,7 +873,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.locator('[data-parents-credits]')).toHaveCount(0);
     expect(creditRequests).toEqual([]);
 
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
     await expect(dialog).toBeVisible();
     await expect(dialog.locator('[data-parents-credits]')).toHaveCount(0);
@@ -1169,10 +1183,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   }) => {
     await page.goto('/');
 
-    const trigger = page.getByRole('button', { name: copy.parents.open });
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
 
-    await trigger.click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
 
     // The compact locked gate has one exit only: the X, never a bottom button.
@@ -1208,23 +1221,27 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await close.click();
     await expect(dialog).toBeHidden();
-    await expect(trigger).toBeFocused();
+    // My Trophies is right below, so it gets the keyboard focus back.
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    expect(
+      await page.evaluate(() =>
+        Boolean(document.activeElement?.closest('[role="dialog"]')),
+      ),
+    ).toBe(true);
 
     // A backdrop tap closes the locked gate too, never unlocking it.
-    await trigger.click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
-    await page.locator('.overlay').click({ position: { x: 4, y: 4 } });
+    await page.locator('.overlay').last().click({ position: { x: 4, y: 4 } });
     await expect(dialog).toBeHidden();
     await expect(page.locator('[data-parents-prefs]')).toHaveCount(0);
-    await expect(
-      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
-    ).toBeVisible();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
 
     // A drag from inside the panel onto the backdrop never closes the dialog.
-    await trigger.click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
     const panelBox = await dialog.boundingBox();
-    const overlayBox = await page.locator('.overlay').boundingBox();
+    const overlayBox = await page.locator('.overlay').last().boundingBox();
     expect(panelBox).not.toBeNull();
     expect(overlayBox).not.toBeNull();
     const panelCenter = {
@@ -1250,7 +1267,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(dialog).toBeVisible();
 
     // A clean backdrop click still closes it.
-    await page.locator('.overlay').click({ position: { x: 4, y: 4 } });
+    await page.locator('.overlay').last().click({ position: { x: 4, y: 4 } });
     await expect(dialog).toBeHidden();
   });
 
@@ -1260,9 +1277,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
     await page.goto('/');
 
-    const trigger = page.getByRole('button', { name: copy.parents.open });
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
-    await trigger.click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
 
     const form = dialog.locator('form.gate');
@@ -1298,7 +1314,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await trigger.click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
 
     // The third wrong answer still puts the gate to rest after reopening.
@@ -1321,7 +1337,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Closing with Back and reopening does not skip the rest.
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await trigger.click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
     await expect(form).toHaveAttribute('data-gate-locked', 'true');
     await expect(input).toBeDisabled();
@@ -1331,7 +1347,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
-    await trigger.click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
     await expect(form).toHaveAttribute('data-gate-locked', 'true');
     await expect(input).toBeDisabled();
@@ -1351,7 +1367,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     page,
   }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
     const form = dialog.locator('form.gate');
     const input = dialog.getByRole('textbox');
@@ -1413,7 +1429,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
     await page.goto('/');
 
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
     const form = dialog.locator('form.gate');
     await expect(form).toHaveAttribute('data-gate-locked', 'true');
@@ -1484,7 +1500,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Back closes Parents' Corner; reopening asks for the PIN.
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
     const input = dialog.locator('#parents-answer');
     await expect(input).toHaveAttribute('type', 'password');
@@ -1496,7 +1512,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Back closes the locked gate without unlocking it.
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
     await expect(dialog.locator('[data-parents-prefs]')).toHaveCount(0);
 
@@ -1530,9 +1546,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     }, record);
     await page.goto('/');
 
-    const trigger = page.getByRole('button', { name: copy.parents.open });
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
-    await trigger.click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
 
     const form = dialog.locator('form.gate');
@@ -1581,7 +1596,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Back and reopen still shows the rest, then it clears after 30 seconds.
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await trigger.click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
     await expect(form).toHaveAttribute('data-gate-locked', 'true');
     await page.clock.fastForward(31_000);
@@ -1599,9 +1614,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     }, record);
     await page.goto('/');
 
-    const trigger = page.getByRole('button', { name: copy.parents.open });
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
-    await trigger.click();
+    await openParentsGate(page);
     await dialog.locator('#parents-answer').fill('4826');
     await dialog.getByRole('button', { name: copy.parents.submit }).click();
     await expect(page.locator('[data-parents-prefs]')).toBeVisible();
@@ -1620,7 +1634,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await trigger.click();
+    await openParentsGate(page);
     await expect(dialog.locator('#parents-answer')).toHaveAttribute(
       'type',
       'password',
@@ -1654,7 +1668,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await trigger.click();
+    await openParentsGate(page);
     await expect(dialog.locator('.gate__label')).toContainText('×');
     await expect(dialog.locator('#parents-answer')).toHaveAttribute(
       'type',
@@ -1697,7 +1711,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     }, record);
     await page.goto('/');
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
 
     await page.evaluate(() => {
@@ -1794,9 +1808,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
-    await expect(
-      page.getByRole('button', { name: copy.parents.open }),
-    ).toBeVisible();
+    await expect(parentsButton(page)).toBeVisible();
   });
 
   test('broken saved PIN data shows the math gate instead of locking out', async ({
@@ -1804,7 +1816,6 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   }) => {
     await page.goto('/');
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
-    const trigger = page.getByRole('button', { name: copy.parents.open });
 
     for (const bad of [
       '4826',
@@ -1814,7 +1825,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       await page.evaluate((value) => {
         window.localStorage.setItem('wonderbook.pin.v1', value);
       }, bad);
-      await trigger.click();
+      await openParentsGate(page);
       await expect(dialog).toBeVisible();
       await expect(dialog.locator('.gate__label')).toContainText('×');
       await expect(dialog.locator('#parents-answer')).toHaveAttribute(
@@ -1841,10 +1852,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       await expect(page.getByText(phrase, { exact: false })).toHaveCount(0);
     }
 
-    const trigger = page.getByRole('button', { name: copy.parents.open });
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
 
-    await trigger.click();
+    await openParentsGate(page);
     await expect(dialog).toBeVisible();
 
     // The settings are gated: no editable controls until the sum is solved.
@@ -1910,6 +1920,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Android / browser Back closes the overlay instead of leaving the app.
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await closeTrophies(page);
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
@@ -1956,7 +1967,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       'data-text-size',
       'xlarge',
     );
-    await trigger.click();
+    await openParentsGate(page);
     await unlockParents(page, { gateOpen: true });
     await expect(
       page
@@ -1991,7 +2002,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
 
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
     // Log and timer stay hidden until the parental gate is solved.
     await expect(page.locator('[data-parents-log]')).toHaveCount(0);
@@ -2065,7 +2076,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
     await page.goto('/');
 
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     await expect(page.locator('[data-parents-summary]')).toHaveCount(0);
     await unlockParents(page, { gateOpen: true });
 
@@ -2151,6 +2162,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       page.getByRole('dialog', { name: copy.parents.title }),
     ).toBeHidden();
+    await closeTrophies(page);
   });
 
   test('reading log uses one-count labels at 1 (T-POLISH18)', async ({
@@ -2173,7 +2185,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       );
     });
     await page.goto('/');
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     await unlockParents(page, { gateOpen: true });
 
     const summary = page.locator('[data-parents-summary]');
@@ -2198,6 +2210,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       page.getByRole('dialog', { name: copy.parents.title }),
     ).toBeHidden();
+    await closeTrophies(page);
   });
 
   test('My Trophies and Parents Corner show the same badge count', async ({
@@ -2248,6 +2261,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       page.getByRole('dialog', { name: copy.parents.title }),
     ).toBeHidden();
+    await closeTrophies(page);
   });
 
   test('Time Up card shows today stories and stars', async ({
@@ -2275,6 +2289,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       page.getByRole('dialog', { name: copy.parents.title }),
     ).toBeHidden();
+    await closeTrophies(page);
 
     const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
@@ -2409,6 +2424,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       page.getByRole('dialog', { name: copy.parents.title }),
     ).toBeHidden();
+    await closeTrophies(page);
 
     const whale = FULL_STORIES.find(
       (article) => article.id === 'blue-whale',
@@ -2473,6 +2489,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       page.getByRole('dialog', { name: copy.parents.title }),
     ).toBeHidden();
+    await closeTrophies(page);
 
     await openAllStories(page);
     await page
@@ -2735,7 +2752,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
           document.documentElement.dataset.textSize = next;
         }, textSize);
 
-        await page.getByRole('button', { name: copy.parents.open }).click();
+        await openParentsGate(page);
         const gate = page.getByRole('dialog', { name: copy.parents.title });
         await expect(gate).toBeVisible();
         await expectTitleClearsClose(gate, `${size.width} ${textSize} gate`);
@@ -2767,6 +2784,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
         await page.goBack();
         await expect(gate).toBeHidden();
+        await closeTrophies(page);
 
         // The Time's Up dialog uses the same pinned X and centered heading.
         await openAllStories(page);
@@ -2816,11 +2834,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(attribution).toHaveAttribute('data-modal-variant', 'dialog');
 
     // Only the top dialog stays modal while Parents' Corner is covered.
+    // My Trophies, Parents' Corner and this page are stacked.
     const overlays = page.locator('.overlay');
-    await expect(overlays).toHaveCount(2);
+    await expect(overlays).toHaveCount(3);
     await expect(page.getByRole('dialog')).toHaveCount(1);
-    await expect(overlays.first()).toHaveAttribute('aria-hidden', 'true');
-    await expect(overlays.first()).toHaveAttribute('inert');
+    await expect(overlays.nth(1)).toHaveAttribute('aria-hidden', 'true');
+    await expect(overlays.nth(1)).toHaveAttribute('inert');
     await expect(attribution).toHaveAttribute('aria-modal', 'true');
 
     // Every license group and point is present, including Wikipedia CC BY-SA.
@@ -2897,9 +2916,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Back closes the credit list only, leaving Parents' Corner open.
     await page.goBack();
     await expect(attribution).toHaveCount(0);
-    await expect(overlays).toHaveCount(1);
-    await expect(overlays.first()).not.toHaveAttribute('aria-hidden');
-    await expect(overlays.first()).not.toHaveAttribute('inert');
+    await expect(overlays).toHaveCount(2);
+    await expect(overlays.nth(1)).not.toHaveAttribute('aria-hidden');
+    await expect(overlays.nth(1)).not.toHaveAttribute('inert');
     await expect(dialog).toHaveAttribute('aria-modal', 'true');
     await expect(dialog).toBeVisible();
     await expect(section).toBeVisible();
@@ -2913,6 +2932,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await closeTrophies(page);
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
@@ -2948,7 +2968,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.locator('[data-parents-rate]')).toHaveCount(0);
 
     // The section stays hidden while the gate is still closed.
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     const gate = page.getByRole('dialog', { name: copy.parents.title });
     await expect(gate).toBeVisible();
     await expect(page.locator('[data-parents-rate]')).toHaveCount(0);
@@ -3050,13 +3070,14 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     // Only the top dialog stays modal: the covered Parents panel is inert and
     // hidden from TalkBack so a screen reader cannot wander underneath.
+    // My Trophies, Parents' Corner and this page are stacked.
     const overlays = page.locator('.overlay');
-    await expect(overlays).toHaveCount(2);
+    await expect(overlays).toHaveCount(3);
     await expect(page.getByRole('dialog')).toHaveCount(1);
-    await expect(overlays.first()).toHaveAttribute('aria-hidden', 'true');
-    await expect(overlays.first()).toHaveAttribute('inert');
+    await expect(overlays.nth(1)).toHaveAttribute('aria-hidden', 'true');
+    await expect(overlays.nth(1)).toHaveAttribute('inert');
     await expect(
-      overlays.first().locator('[role="dialog"]'),
+      overlays.nth(1).locator('[role="dialog"]'),
     ).not.toHaveAttribute('aria-modal', 'true');
     await expect(privacy).toHaveAttribute('aria-modal', 'true');
     const points = privacy.locator('[data-parents-privacy-points] > li');
@@ -3088,9 +3109,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Back closes the summary only, leaving Parents' Corner open.
     await page.goBack();
     await expect(privacy).toHaveCount(0);
-    await expect(overlays).toHaveCount(1);
-    await expect(overlays.first()).not.toHaveAttribute('aria-hidden');
-    await expect(overlays.first()).not.toHaveAttribute('inert');
+    await expect(overlays).toHaveCount(2);
+    await expect(overlays.nth(1)).not.toHaveAttribute('aria-hidden');
+    await expect(overlays.nth(1)).not.toHaveAttribute('inert');
     await expect(dialog).toHaveAttribute('aria-modal', 'true');
     await expect(dialog).toBeVisible();
     await expect(section).toBeVisible();
@@ -3104,6 +3125,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await closeTrophies(page);
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
@@ -3167,6 +3189,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Back on Explore the kid's read stamp and heart are still there.
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await closeTrophies(page);
     const shelf = page.locator('[data-explore-shelf]');
     await expect(shelf).toBeVisible();
     await openAllStories(page);
@@ -3280,6 +3303,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(confirm).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await closeTrophies(page);
     expect(await storedKeys()).toEqual(
       expect.arrayContaining(seededKeys),
     );
@@ -3478,10 +3502,13 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       parseFloat(getComputedStyle(document.body).fontSize),
     );
     expect(bodyFontSize).toBeGreaterThanOrEqual(20);
+    await goToTrophies(page);
     await expect(soundButton(page)).toHaveAttribute(
       'data-sound-state',
       'muted',
     );
+    await page.goBack();
+    await expect(page.locator('[data-trophies-panel]')).toBeHidden();
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
     await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
 

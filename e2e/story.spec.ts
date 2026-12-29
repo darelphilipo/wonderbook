@@ -127,9 +127,8 @@ test.describe('WonderBook explore feature: story', () => {
     let dialog = page.getByRole('dialog', { name: whale.title });
     await expect(dialog).toBeVisible();
 
-    // T-READER1a: the reader is a real full page, not a dimmed pop-up. It
-    // sits below the slim header with no backdrop or sheet rounding and no
-    // top-right X: a pinned solid bar above a separate scrolling body.
+    // T-READER1a: the reader is a real full page, not a dimmed pop-up, with
+    // no backdrop or sheet rounding and no top-right X.
     await expect(dialog).toHaveAttribute('data-modal-variant', 'page');
     const overlayChrome = await dialog.evaluate((panel) => {
       const style = getComputedStyle(panel.parentElement!);
@@ -147,18 +146,9 @@ test.describe('WonderBook explore feature: story', () => {
     expect(
       await dialog.evaluate((node) => getComputedStyle(node).borderRadius),
     ).toBe('0px');
-    if (testInfo.project.name === 'phone') {
-      // T-NEW21b: phones have no header, so the story page starts at the top.
-      expect(sheetBox!.y).toBeLessThanOrEqual(1);
-    } else {
-      const topbarBox = (await page.locator('.topbar').boundingBox())!;
-      expect(sheetBox!.y).toBeGreaterThanOrEqual(
-        topbarBox.y + topbarBox.height - 1,
-      );
-      expect(sheetBox!.y).toBeLessThanOrEqual(
-        topbarBox.y + topbarBox.height + 1,
-      );
-    }
+    // T-NEW21c: no header on either viewport, so the story starts at the top.
+    await expect(page.locator('.app-shell > header')).toHaveCount(0);
+    expect(sheetBox!.y).toBeLessThanOrEqual(1);
     expect(sheetBox!.y + sheetBox!.height).toBeGreaterThanOrEqual(
       viewport.height - 1,
     );
@@ -2323,7 +2313,7 @@ test.describe('WonderBook explore feature: story', () => {
     }
   });
 
-  test('story page keeps the header controls and tabs live while Back returns to the story', async ({
+  test('story page keeps the shell controls and tabs live while Back returns to the story', async ({
     page,
   }, testInfo) => {
     await page.goto('/');
@@ -2354,32 +2344,32 @@ test.describe('WonderBook explore feature: story', () => {
         .evaluate((node) => node.hasAttribute('inert')),
     ).toBe(false);
 
+    await expect(page.locator('.app-shell > header')).toHaveCount(0);
     if (testInfo.project.name === 'tablet') {
-      // On tablets the header stays live on a story page (T-NEW21b removes it
-      // on phones). Sound toggles and the story stays open.
+      // T-NEW21c: the rail's reader picture opens My Trophies on top of the
+      // story; the sound and lock controls live there now. Back returns to it.
+      await goToTrophies(page);
+      await expect(page.locator('[data-trophies-panel]')).toBeVisible();
       const sound = soundButton(page);
       const soundBefore = await sound.getAttribute('data-sound-state');
       await sound.click();
       await expect(sound).not.toHaveAttribute('data-sound-state', soundBefore!);
-      await expect(reader).toBeVisible();
+      // My Trophies covers the story for now, and the story stays open below.
+      await expect(page.locator('.overlay--page')).toHaveCount(1);
+      await expect(reader).toBeHidden();
 
-      // The rail's reader picture opens My Trophies on top of the story; Back
-      // returns to it. T-NEW21a: on phones it lives on Explore home only.
-      await goToTrophies(page);
-      await expect(page.locator('[data-trophies-panel]')).toBeVisible();
-      await page.goBack();
-      await expect(page.locator('[data-trophies-panel]')).toBeHidden();
-      await expect(reader).toBeVisible();
-
-      // The lock opens the parent gate on top; Back returns to the story.
+      // The lock opens the parent gate on top of My Trophies; Back returns
+      // to My Trophies, and one more Back returns to the story.
       await parentsButton(page).click();
       const gate = page.getByRole('dialog', { name: copy.parents.title });
       await expect(gate).toBeVisible();
       await page.goBack();
       await expect(gate).toBeHidden();
+      await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+      await page.goBack();
+      await expect(page.locator('[data-trophies-panel]')).toBeHidden();
       await expect(reader).toBeVisible();
     } else {
-      await expect(page.locator('.topbar')).toHaveCount(0);
       await expect(page.locator('[data-trophies-trigger]')).toHaveCount(0);
     }
 
@@ -3282,14 +3272,8 @@ test.describe('WonderBook explore feature: story', () => {
     expect(discoveryOverlay.backdropFilter).toBe('none');
     const storyBox = await story.boundingBox();
     expect(storyBox).not.toBeNull();
-    if (testInfo.project.name === 'phone') {
-      expect(storyBox!.y).toBeLessThanOrEqual(1);
-    } else {
-      const discoveryTopbar = (await page.locator('.topbar').boundingBox())!;
-      expect(storyBox!.y).toBeGreaterThanOrEqual(
-        discoveryTopbar.y + discoveryTopbar.height - 1,
-      );
-    }
+    await expect(page.locator('.app-shell > header')).toHaveCount(0);
+    expect(storyBox!.y).toBeLessThanOrEqual(1);
     expect(storyBox!.y + storyBox!.height).toBeGreaterThanOrEqual(
       page.viewportSize()!.height - 1,
     );

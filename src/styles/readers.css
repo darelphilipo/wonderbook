@@ -1,28 +1,3 @@
-/* T10a-2: reader picture button in the brass book spot + "Who is reading?". */
-
-.wordmark__reader {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  margin: -6px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-}
-
-.wordmark__reader .wordmark__mark {
-  transition: transform 120ms ease;
-}
-
-.wordmark__reader:active .wordmark__mark {
-  transform: var(--press-small);
-}
-
 /* One jewel-tone medallion color for each reader picture. */
 .reader-picture--paw {
   --medallion-light: var(--jewel-explore-light);

@@ -2,9 +2,11 @@ import { expect, test, type Page } from '@playwright/test';
 import { format } from '../src/i18n';
 import {
   copy,
+  goToTrophies,
   openAllStories,
   reloadSettled,
   seedKidMode,
+  trophiesButton,
   unlockParents,
 } from './helpers';
 
@@ -60,6 +62,10 @@ async function activeProfileId(page: Page): Promise<string> {
 
 async function openSwitcher(page: Page) {
   const trigger = page.locator('[data-reader-switch]');
+  // T-NEW21c: the reader switch lives in My Trophies on every viewport.
+  if (!(await trigger.isVisible().catch(() => false))) {
+    await goToTrophies(page);
+  }
   await expect(trigger).toBeVisible();
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: copy.readers.title });
@@ -91,6 +97,11 @@ async function drawStroke(page: Page): Promise<void> {
 }
 
 async function openNotebook(page: Page): Promise<void> {
+  const trophies = page.locator('[data-trophies-panel]');
+  if (await trophies.isVisible().catch(() => false)) {
+    await page.locator('[data-trophies-back]').click();
+    await expect(trophies).toBeHidden();
+  }
   await page.locator('[data-tab="notebook"]').first().click();
   await expect(page.locator('[data-notebook]')).toBeVisible();
   await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
@@ -102,18 +113,22 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('[data-explore-shelf]')).toBeVisible();
 });
 
-test('one reader keeps the brass book and has no switch button', async ({
+test('one reader shows the reader picture and has no switch button', async ({
   page,
 }) => {
   await expect(page.locator('[data-reader-switch]')).toHaveCount(0);
-  const mark = page.locator('.wordmark__mark');
-  await expect(mark).toBeVisible();
-  await expect(mark).toHaveClass(/wb-medallion--brass/);
-  await expect(mark.locator('svg')).toHaveCount(1);
-  const box = (await mark.boundingBox())!;
-  expect(Math.round(box.width)).toBe(44);
-  expect(Math.round(box.height)).toBe(44);
-  await expect(page.locator('.wordmark__name')).toHaveText(copy.app.name);
+  const trigger = trophiesButton(page);
+  await expect(trigger).toBeVisible();
+  await expect(trigger.locator('.trophies-trigger__picture svg')).toHaveCount(1);
+  await expect(trigger.locator('.trophies-trigger__picture')).toHaveClass(
+    /reader-picture--paw/,
+  );
+  const box = (await trigger.boundingBox())!;
+  expect(Math.round(box.width)).toBe(64);
+  expect(Math.round(box.height)).toBe(64);
+  await goToTrophies(page);
+  await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+  await expect(page.locator('[data-reader-switch]')).toHaveCount(0);
 });
 
 test('two readers show the reading picture and switch there and back', async ({
@@ -133,24 +148,19 @@ test('two readers show the reading picture and switch there and back', async ({
     );
   });
 
-  const trigger = page.locator('[data-reader-switch]');
-  await expect(trigger).toHaveAttribute('data-reader-picture', 'paw');
-  await expect(trigger).toHaveAttribute(
-    'aria-label',
-    format(copy.readers.change, { name: 'Reader 1' }),
+  const trigger = trophiesButton(page);
+  await expect(trigger.locator('.trophies-trigger__picture')).toHaveClass(
+    /reader-picture--paw/,
   );
   const buttonBox = (await trigger.boundingBox())!;
-  expect(Math.round(buttonBox.width)).toBe(56);
-  expect(Math.round(buttonBox.height)).toBe(56);
-  const mark = trigger.locator('.wordmark__mark');
-  await expect(mark).toHaveClass(/wb-medallion/);
-  const markBox = (await mark.boundingBox())!;
-  expect(Math.round(markBox.width)).toBe(44);
-  expect(Math.round(markBox.height)).toBe(44);
-  expect(Math.round(markBox.x - buttonBox.x)).toBe(6);
-  expect(Math.round(markBox.y - buttonBox.y)).toBe(6);
+  expect(Math.round(buttonBox.width)).toBe(64);
+  expect(Math.round(buttonBox.height)).toBe(64);
+  const markBox = (await trigger.locator('.trophies-trigger__picture').boundingBox())!;
+  expect(Math.round(markBox.width)).toBe(47);
+  expect(Math.round(markBox.height)).toBe(47);
 
   const dialog = await openSwitcher(page);
+  await expect(page.locator('[data-reader-switch]')).toHaveCount(1);
   await expect(dialog.getByRole('heading', { name: copy.readers.title })).toBeVisible();
   const tiles = dialog.locator('[data-reader-tile]');
   await expect(tiles).toHaveCount(2);
@@ -188,7 +198,9 @@ test('two readers show the reading picture and switch there and back', async ({
       () => (window as unknown as { __readerNoReload?: string }).__readerNoReload,
     ),
   ).toBe('kept');
-  await expect(trigger).toHaveAttribute('data-reader-picture', 'paw');
+  await expect(trigger.locator('.trophies-trigger__picture')).toHaveClass(
+    /reader-picture--paw/,
+  );
 
   // Switch to Mia and land on Explore at the top in her look and text size.
   await page.evaluate(() => {
@@ -203,10 +215,8 @@ test('two readers show the reading picture and switch there and back', async ({
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
   await expect(page.locator('html')).toHaveAttribute('data-text-size', 'xlarge');
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
-  await expect(trigger).toHaveAttribute('data-reader-picture', 'fish');
-  await expect(trigger).toHaveAttribute(
-    'aria-label',
-    format(copy.readers.change, { name: 'Mia' }),
+  await expect(trigger.locator('.trophies-trigger__picture')).toHaveClass(
+    /reader-picture--fish/,
   );
 
   // Mia is now the marked tile, and switching back restores Reader 1's look.
@@ -223,7 +233,9 @@ test('two readers show the reading picture and switch there and back', async ({
   await expect(page.locator('.panel[data-tab="explore"]')).toBeVisible();
   await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/);
   await expect(page.locator('html')).toHaveAttribute('data-text-size', 'regular');
-  await expect(trigger).toHaveAttribute('data-reader-picture', 'paw');
+  await expect(trigger.locator('.trophies-trigger__picture')).toHaveClass(
+    /reader-picture--paw/,
+  );
 });
 
 test('an unmarked brother or sister uses the first free picture', async ({
@@ -311,9 +323,13 @@ test('a stroke drawn just before switching stays with the reader who drew it', a
   expect(saved.secondStrokes).toBe(0);
 });
 
-test('switching with a story open lands on Explore and Back closes only the pop-up', async ({
+test('switching with a story open lands on Explore and Back unwinds each layer', async ({
   page,
-}) => {
+}, testInfo) => {
+  test.skip(
+    testInfo.project.name !== 'tablet',
+    'on phones a full story covers the reader picture',
+  );
   await addReader(page, 'Mia', 'fish');
   await openAllStories(page);
   await page.locator('[data-article-open]').first().click();
@@ -324,6 +340,10 @@ test('switching with a story open lands on Explore and Back closes only the pop-
   await openSwitcher(page);
   await page.goBack();
   await expect(page.locator('[data-reader-switcher]')).toBeHidden();
+  // The switcher closes back to My Trophies, and one more Back reaches the story.
+  await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('[data-trophies-panel]')).toBeHidden();
   await expect(story).toBeVisible();
   await expect(story.locator('[data-reader-text]')).toBeVisible();
 
@@ -466,34 +486,22 @@ for (const theme of ['storybook', 'space'] as const) {
   });
 }
 
-test('the reader button keeps WonderBook in place at 345 and 360', async ({
+test('the reader picture stays 64px and never overflows at 345 and 360', async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'phone', 'narrow phone edge case');
 
   const measure = () =>
     page.evaluate(() => {
-      const box = (selector: string) => {
-        const el = document.querySelector(selector);
-        if (!el) return null;
-        const r = el.getBoundingClientRect();
-        const style = getComputedStyle(el);
-        return {
-          left: r.left,
-          right: r.right,
-          width: r.width,
-          height: r.height,
-          display: style.display,
-          scrollWidth: (el as HTMLElement).scrollWidth,
-          clientWidth: (el as HTMLElement).clientWidth,
-        };
-      };
+      const el = document.querySelector('[data-trophies-trigger]');
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
       return {
         overflow: document.documentElement.scrollWidth - window.innerWidth,
-        name: box('.wordmark__name')!,
-        mark: box('.wordmark__mark')!,
-        button: box('[data-reader-switch]'),
-        actions: box('.topbar__actions')!,
+        left: r.left,
+        right: r.right,
+        width: r.width,
+        height: r.height,
       };
     });
 
@@ -506,33 +514,20 @@ test('the reader button keeps WonderBook in place at 345 and 360', async ({
     await reloadSettled(page);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     const before = await measure();
-    expect(before.overflow, `${width} one reader`).toBeLessThanOrEqual(1);
-    expect(before.button, `${width} one reader`).toBeNull();
-    if (width < 360) {
-      expect(before.name.display).toBe('none');
-    } else {
-      await expect(page.locator('.wordmark__name')).toBeVisible();
-    }
+    expect(before, `${width} one reader`).not.toBeNull();
+    expect(before!.overflow, `${width} one reader`).toBeLessThanOrEqual(1);
+    expect(Math.round(before!.width)).toBe(64);
+    expect(Math.round(before!.height)).toBe(64);
 
     await addReader(page, 'Mia', 'fish');
     await page.setViewportSize({ width, height: 740 });
     const after = await measure();
-    expect(after.overflow, `${width} two readers`).toBeLessThanOrEqual(1);
-    expect(after.button, `${width} button`).not.toBeNull();
-    expect(Math.round(after.button!.width)).toBe(56);
-    expect(Math.round(after.button!.height)).toBe(56);
-    expect(Math.round(after.mark.width)).toBe(44);
-    expect(Math.round(after.mark.height)).toBe(44);
-    expect(Math.abs(after.mark.left - before.mark.left)).toBeLessThan(0.5);
-    expect(Math.abs(after.mark.right - before.mark.right)).toBeLessThan(0.5);
-    if (width < 360) {
-      expect(after.name.display).toBe('none');
-    } else {
-      expect(after.name.display).not.toBe('none');
-      expect(after.name.scrollWidth).toBeLessThanOrEqual(after.name.clientWidth + 1);
-      expect(Math.abs(after.name.left - before.name.left)).toBeLessThan(0.5);
-      expect(after.name.right).toBeLessThanOrEqual(after.actions.left);
-    }
+    expect(after, `${width} two readers`).not.toBeNull();
+    expect(after!.overflow, `${width} two readers`).toBeLessThanOrEqual(1);
+    expect(Math.round(after!.width)).toBe(64);
+    expect(Math.round(after!.height)).toBe(64);
+    expect(after!.left).toBeGreaterThanOrEqual(0);
+    expect(after!.right).toBeLessThanOrEqual(width + 1);
   }
 });
 
@@ -570,7 +565,7 @@ test("readers stay out of Kid Mode and open first behind the gate", async ({
   await expect(dialog).toBeHidden();
 });
 
-test('add, edit and delete readers updates the header at once', async ({
+test('add, edit and delete readers updates My Trophies at once', async ({
   page,
 }) => {
   await expect(page.locator('[data-reader-switch]')).toHaveCount(0);
@@ -609,10 +604,9 @@ test('add, edit and delete readers updates the header at once', async ({
     ),
   ).toBe('scholar');
 
-  // The header switch shows at once, and two-reader copy appears.
+  // The My Trophies switch shows at once, and two-reader copy appears.
   const trigger = page.locator('[data-reader-switch]');
   await expect(trigger).toBeVisible();
-  await expect(trigger).toHaveAttribute('data-reader-picture', 'paw');
   await expect(page.locator('[data-parents-settings-for]')).toHaveText(
     format(copy.readers.settingsFor, { name: 'Reader 1' }),
   );

@@ -1167,11 +1167,11 @@
      side scrolls, with no round sheet over it. */
   .explore-home > .discovery-hero {
     position: sticky;
-    top: var(--topbar-height);
+    top: 0;
     flex: 0 0 clamp(320px, 36%, 392px);
     align-self: flex-start;
     width: clamp(320px, 36%, 392px);
-    height: calc(100dvh - var(--topbar-height));
+    height: 100dvh;
     min-height: 0;
     border-radius: 0;
   }
@@ -1183,10 +1183,10 @@
   .explore-home > .shelf {
     flex: 1 1 auto;
     min-width: 0;
-    min-height: calc(100dvh - var(--topbar-height));
+    min-height: 100dvh;
     margin-top: 0;
     border-radius: 0;
-    padding-top: 24px;
+    padding-top: calc(24px + var(--wb-safe-top));
     padding-bottom: calc(24px + var(--wb-safe-bottom));
     gap: 20px;
   }
@@ -1197,7 +1197,8 @@
 
   .discovery-hero__content {
     gap: 12px;
-    padding: 96px calc(28px + var(--wb-safe-right))
+    padding: calc(96px + var(--wb-safe-top))
+      calc(28px + var(--wb-safe-right))
       calc(36px + var(--wb-safe-bottom))
       calc(28px + var(--wb-safe-left));
   }

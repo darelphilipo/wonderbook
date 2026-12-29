@@ -22,7 +22,6 @@ import {
   goToTrophies,
   openAllStories,
   reloadSettled,
-  soundButton,
   trophiesSoundButton,
   trophiesParentsButton,
   trophiesReadersButton,
@@ -1646,7 +1645,6 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(sound).toHaveAttribute('data-sound-state', 'muted');
 
     await reloadSettled(page);
-    await expect(soundButton(page)).toHaveAttribute('data-sound-state', 'muted');
     await goToTrophies(page);
     await expect(trophiesSoundButton(page)).toHaveAttribute(
       'data-sound-state',
@@ -1672,14 +1670,6 @@ test.describe('My Trophies (T-PROG2)', () => {
     await page.locator('[data-reader-tile="p2"]').click();
 
     // Switching reloads onto the new reader, with My Trophies open again.
-    await expect(
-      page.locator(
-        '.topbar [data-reader-picture="fish"], .trophies__top-bar [data-reader-picture="fish"]',
-      ).first(),
-    ).toBeVisible({ timeout: 10000 }).catch(async () => {
-      // On phones the reader picture moves to My Trophies' reader button.
-      await expect(page.locator('[data-trophies-panel]')).toBeVisible();
-    });
     panel = page.locator('[data-trophies-panel]');
     await expect(panel).toBeVisible({ timeout: 10000 });
     await expect(panel.locator('[data-trophy-stat="stories"]')).toContainText(

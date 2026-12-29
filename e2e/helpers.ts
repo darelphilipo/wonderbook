@@ -167,12 +167,7 @@ export async function unlockParents(
 ): Promise<Locator> {
   const dialog = page.getByRole('dialog', { name: copy.parents.title });
   if (!options.gateOpen) {
-    const lock = page.getByRole('button', { name: copy.parents.open });
-    // T-NEW21b: phones have no header, so the lock lives in My Trophies.
-    if (!(await lock.first().isVisible().catch(() => false))) {
-      await goToTrophies(page);
-    }
-    await lock.first().click();
+    await openParentsGate(page);
   }
   await expect(dialog).toBeVisible();
   const input = dialog.getByRole('textbox');
@@ -299,47 +294,89 @@ export async function goToTrophies(page: Page): Promise<void> {
   // T-NEW21a: on phones the button is on Explore home only, so leave another
   // tab or close a shelf/search page first and tap the real button.
   if (!(await trophiesButton(page).isVisible().catch(() => false))) {
-    const shelfBack = page.locator('[data-shelf-back]');
-    if (await shelfBack.isVisible().catch(() => false)) await shelfBack.click();
-    const searchBack = page.locator('[data-search-back]');
-    if (await searchBack.isVisible().catch(() => false)) await searchBack.click();
+    const leavePages = async () => {
+      for (const name of ['[data-shelf-back]', '[data-search-back]']) {
+        const back = page.locator(name);
+        if (await back.isVisible().catch(() => false)) await back.click();
+      }
+    };
+    await leavePages();
     const current = page.locator('.tabbar [data-tab][aria-current="page"]');
     const currentTab = (await current.count())
       ? await current.getAttribute('data-tab')
       : null;
     if (currentTab !== 'explore') {
       const explore = page.locator('.tabbar [data-tab="explore"]');
-      if (await explore.isVisible().catch(() => false)) await explore.click();
+      if (await explore.isVisible().catch(() => false)) {
+        await explore.click();
+        await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+        // Explore comes back with the shelf page a kid left open.
+        await leavePages();
+      }
     }
   }
   await trophiesButton(page).click();
 }
 
+/** Close My Trophies with Back, when it is open. */
+export async function closeTrophies(page: Page): Promise<void> {
+  const panel = page.locator('[data-trophies-panel]');
+  if (!(await panel.isVisible().catch(() => false))) return;
+  await page.goBack();
+  await expect(panel).toBeHidden();
+}
+
+/** Tap the lock. It lives in My Trophies, so that opens first when needed. */
+export async function openParentsGate(page: Page): Promise<void> {
+  if (!(await parentsButton(page).isVisible().catch(() => false))) {
+    await goToTrophies(page);
+  }
+  await parentsButton(page).click();
+}
+
+/** Check the saved sound choice on its switch in My Trophies, then go back. */
+export async function expectSound(
+  page: Page,
+  state: 'on' | 'muted',
+): Promise<void> {
+  if (!(await soundButton(page).isVisible().catch(() => false))) {
+    await goToTrophies(page);
+  }
+  const mute = soundButton(page);
+  await expect(mute).toHaveAttribute('data-sound-state', state);
+  await expect(mute).toHaveAttribute('aria-pressed', String(state === 'on'));
+  await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-sound',
+    state === 'on' ? 'on' : 'off',
+  );
+  await closeTrophies(page);
+}
+
+/** Tap the sound switch in My Trophies, then go back to the screen below. */
+export async function tapSoundSwitch(
+  page: Page,
+  next: 'on' | 'muted',
+): Promise<void> {
+  await goToTrophies(page);
+  await soundButton(page).click();
+  await expectSound(page, next);
+}
+
 /**
- * T-NEW21b: on tablets the controls stay in the header; on phones the header
- * is gone and the same jobs live in My Trophies (T-NEW20). Callers that run
- * on phones open My Trophies first.
+ * T-NEW21c: there is no header on any viewport, so the sound, lock and reader
+ * controls live in My Trophies. Callers open My Trophies first.
  */
 export function soundButton(page: Page): Locator {
-  return page
-    .locator('.topbar [data-sound-toggle], .trophies__top-bar [data-sound-toggle]')
-    .last();
+  return page.locator('.trophies__top-bar [data-sound-toggle]').last();
 }
 
 export function parentsButton(page: Page): Locator {
-  return page
-    .locator(
-      '.topbar [data-parents-trigger], .trophies__top-bar [data-parents-trigger]',
-    )
-    .last();
+  return page.locator('.trophies__top-bar [data-parents-trigger]').last();
 }
 
 export function readerSwitchButton(page: Page): Locator {
-  return page
-    .locator(
-      '.topbar [data-reader-switch], [data-trophies-panel] [data-reader-switch]',
-    )
-    .last();
+  return page.locator('[data-trophies-panel] [data-reader-switch]').last();
 }
 
 /** T-NEW20 controls on My Trophies, found inside its bar or panel. */

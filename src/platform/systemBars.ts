@@ -56,25 +56,18 @@ function toneFor(color: number[]): SystemBarsStyle {
     : SystemBarsStyle.Dark;
 }
 
-/** The dark header is still on top on tablets (until T-NEW21c). */
-function headerOnTop(): boolean {
-  const header = document.querySelector<HTMLElement>('.topbar');
-  if (header) return getComputedStyle(header).display !== 'none';
-  return window.matchMedia('(min-width: 900px)').matches;
-}
-
-/** Color of the first solid background under the clock on phones. */
+/** Color of the first solid background under the clock at the top left. */
 function topBackgroundColor(): number[] | null {
   // Before React paints there is no page to read; the boot default is dark.
   if (
     !document.querySelector(
-      '.discovery-hero, .shelf-page__top, .search-page, .panel, [data-notebook], [data-modal-variant]',
+      '.tabbar, .discovery-hero, .shelf-page__top, .search-page, .panel, [data-notebook], [data-modal-variant]',
     )
   ) {
     return null;
   }
   let node: Element | null = document.elementFromPoint(
-    Math.round(window.innerWidth / 2),
+    Math.min(24, Math.round(window.innerWidth / 2)),
     1,
   );
   while (node) {
@@ -95,7 +88,6 @@ function statusBarStyle(): SystemBarsStyle {
       readColor(getComputedStyle(panel).backgroundColor);
     if (color) return toneFor(color);
   }
-  if (headerOnTop()) return SystemBarsStyle.Dark;
   const top = topBackgroundColor();
   return top ? toneFor(top) : SystemBarsStyle.Dark;
 }

@@ -8,9 +8,10 @@ import {
   reloadSettled,
   seedKidMode,
   unlockParents,
-  soundButton,
+  tapSoundSwitch,
   openAllStories,
   openQuiz,
+  closeTrophies,
 } from './helpers';
 
 type FakeVoice = {
@@ -634,15 +635,23 @@ test.describe('Read Aloud button', () => {
     await seedKidMode(page);
     const { reader } = await openWhale(page);
     const button = reader.locator('[data-read-aloud]');
-    const soundToggle = soundButton(page);
 
     await button.click();
     await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
     await expect
       .poll(async () => (await fake(page).log()).length)
       .toBe(1);
-    await soundToggle.click();
-    await expect(soundToggle).toHaveAttribute('data-sound-state', 'muted');
+    if (test.info().project.name === 'phone') {
+      // Phones have no switch over a story, so the kid leaves it first.
+      await page.goBack();
+      await expect(reader).toBeHidden();
+      await tapSoundSwitch(page, 'muted');
+      await openAllStories(page);
+      await page.locator('[data-article-open="blue-whale"]').first().click();
+      await expect(reader.locator('[data-reader-body]')).toBeVisible();
+    } else {
+      await tapSoundSwitch(page, 'muted');
+    }
     await expect(button).toHaveAttribute('data-muted', 'true');
     await expect(button).toHaveAttribute('data-read-aloud-state', 'idle');
     await expect(button).toHaveAttribute(
@@ -663,8 +672,11 @@ test.describe('Read Aloud button', () => {
     await page.waitForTimeout(60);
     expect((await fake(page).log()).length).toBe(stoppedLog);
 
-    await soundToggle.click();
-    await expect(soundToggle).toHaveAttribute('data-sound-state', 'on');
+    // The hint has its own button, so nobody has to go looking for the switch.
+    const turnOn = reader.locator('[data-turn-sound-on]');
+    expect((await turnOn.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+    await turnOn.click();
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
     await expect(notice).toHaveCount(0);
     await expect(button).not.toHaveAttribute('data-muted', 'true');
     await button.click();
@@ -995,6 +1007,7 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
     const cancelBefore = await fake(page).cancelCount();
     await page.goBack();
     await expect(parents).toBeHidden();
+    await closeTrophies(page);
     await expect
       .poll(() => fake(page).cancelCount())
       .toBeGreaterThan(cancelBefore);
@@ -1014,6 +1027,7 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
     );
     await page.goBack();
     await expect(reopened).toBeHidden();
+    await closeTrophies(page);
 
     // A story uses the saved speed and voice after the reload.
     const shelf = page.locator('[data-explore-shelf]');
@@ -1433,6 +1447,7 @@ test.describe('Read Myself Only (T11)', () => {
     // Back closes Parents' Corner, then the story has no Read Aloud controls.
     await page.goBack();
     await expect(parents).toBeHidden();
+    await closeTrophies(page);
     await openAllStories(page);
     await shelf.locator('[data-article-open="blue-whale"]').click();
     const readerAgain = page.getByRole('dialog', { name: whale.title });
@@ -1464,6 +1479,7 @@ test.describe('Read Myself Only (T11)', () => {
     ).toHaveAttribute('data-selected', 'true');
     await page.goBack();
     await expect(parentsAgain).toBeHidden();
+    await closeTrophies(page);
     await openAllStories(page);
     await page.locator('[data-explore-shelf] [data-article-open="blue-whale"]').click();
     const readerBack = page.getByRole('dialog', { name: whale.title });
@@ -1800,10 +1816,9 @@ test.describe('Read One Section (T5b-3b)', () => {
   }) => {
     await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
     await seedKidMode(page);
+    await page.goto('/');
+    await tapSoundSwitch(page, 'muted');
     const { reader } = await openWhale(page);
-    const soundToggle = soundButton(page);
-    await soundToggle.click();
-    await expect(soundToggle).toHaveAttribute('data-sound-state', 'muted');
 
     const first = reader.locator('.reader__chunk-head .reader__read-aloud').first();
     await expect(first).toHaveAttribute('data-muted', 'true');

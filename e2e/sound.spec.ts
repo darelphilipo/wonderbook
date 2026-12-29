@@ -8,7 +8,12 @@ import {
   pickShelf,
   reloadSettled,
   seedKidMode,
+  expectSound,
+  goToTrophies,
+  closeTrophies,
+  openParentsGate,
   soundButton,
+  tapSoundSwitch,
   openAllStories,
   searchBox,
   searchFor,
@@ -179,11 +184,8 @@ test.describe('WonderBook bundled earcons', () => {
       expect(clip.size, `${clip.id}.mp3 should not be empty`).toBeGreaterThan(0);
     }
 
-    // Sound starts on and the header button reads as pressed with one label.
-    const mute = soundButton(page);
-    await expect(mute).toHaveAttribute('data-sound-state', 'on');
-    await expect(mute).toHaveAttribute('aria-pressed', 'true');
-    await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
+    // Sound starts on and the switch reads as pressed with one label.
+    await expectSound(page, 'on');
 
     // Favorite on/off uses two distinct clips (the card lives on All stories).
     await openAllStories(page);
@@ -240,7 +242,7 @@ test.describe('WonderBook bundled earcons', () => {
 
     // Parent gate: a wrong try is gentle, solving it unlocks with a chime.
     await pauseBetweenTaps();
-    await page.getByRole('button', { name: copy.parents.open }).click();
+    await openParentsGate(page);
     const gate = page.getByRole('dialog', { name: copy.parents.title });
     await expect(gate).toBeVisible();
     await pauseBetweenTaps();
@@ -261,12 +263,9 @@ test.describe('WonderBook bundled earcons', () => {
     await gate.locator('[data-parents-back]').click();
     await expect(gate).toBeHidden();
 
-    // Muting flips the clear header state and silences every earcon.
-    await mute.click();
-    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
-    await expect(mute).toHaveAttribute('aria-pressed', 'false');
-    await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
-    await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
+    // Muting flips the clear switch state and silences every earcon.
+    await closeTrophies(page);
+    await tapSoundSwitch(page, 'muted');
     const playsWhileMuted = (await getProbe()).plays.length;
 
     await pauseBetweenTaps();
@@ -282,10 +281,7 @@ test.describe('WonderBook bundled earcons', () => {
 
     // Mute survives a cold reload, still playing nothing.
     await reloadSettled(page);
-    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
-    await expect(mute).toHaveAttribute('aria-pressed', 'false');
-    await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
-    await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
+    await expectSound(page, 'muted');
 
     await openAllStories(page);
     await favorite.click();
@@ -293,11 +289,9 @@ test.describe('WonderBook bundled earcons', () => {
     expect((await getProbe()).plays).toEqual([]);
 
     // Unmuting saves 'on' and confirms with a quiet tap.
-    await mute.click();
-    await expect(mute).toHaveAttribute('data-sound-state', 'on');
-    await expect(mute).toHaveAttribute('aria-pressed', 'true');
-    await expect(mute).toHaveAttribute('aria-label', copy.sound.label);
-    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
+    await page.goBack();
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+    await tapSoundSwitch(page, 'on');
     expect(
       await page.evaluate(() =>
         window.localStorage.getItem('wonderbook.sound.v1'),
@@ -325,9 +319,7 @@ test.describe('WonderBook bundled earcons', () => {
     await seedKidMode(page);
     await page.goto('/');
 
-    const mute = soundButton(page);
-    await expect(mute).toHaveAttribute('data-sound-state', 'on');
-    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
+    await expectSound(page, 'on');
 
     const readCount = () =>
       page.evaluate(
@@ -360,10 +352,8 @@ test.describe('WonderBook bundled earcons', () => {
     await expect(discovery).toBeHidden();
 
     // Muting + unmuting updates the memory cache instead of reading it back.
-    await mute.click();
-    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
-    await mute.click();
-    await expect(mute).toHaveAttribute('data-sound-state', 'on');
+    await tapSoundSwitch(page, 'muted');
+    await tapSoundSwitch(page, 'on');
     await page.waitForTimeout(90);
     await openAllStories(page);
     await favorite.click();
@@ -446,6 +436,7 @@ test.describe('WonderBook bundled earcons', () => {
     await expect.poll(() => playCount('badge.mp3')).toBe(1);
 
     // Turning sound off stops a playing win tune right away.
+    await goToTrophies(page);
     await soundButton(page).click();
     await expect(soundButton(page)).toHaveAttribute(
       'data-sound-state',
@@ -454,6 +445,7 @@ test.describe('WonderBook bundled earcons', () => {
     await expect.poll(() => stoppedAfterPlay('badge.mp3')).toBe(true);
     await soundButton(page).click();
     await expect(soundButton(page)).toHaveAttribute('data-sound-state', 'on');
+    await closeTrophies(page);
 
     // The Got it tap is a small sound: the badge tune never plays twice.
     await badge.locator('[data-badge-dismiss]').click();
@@ -533,7 +525,7 @@ test.describe('WonderBook bundled earcons', () => {
     await expect.poll(backPlays).toBe(2);
   });
 
-  test('the Solar System opening clip stops on Android Back, mute, its button and a planet tap', async ({
+  test('the Solar System opening clip stops on Android Back, its button and a planet tap', async ({
     page,
   }) => {
     // Keep planets still so Playwright can tap Earth while it is not moving.
@@ -573,24 +565,8 @@ test.describe('WonderBook bundled earcons', () => {
       true,
     );
 
-    // Muting while the Solar System is open silences its opening clip.
-    await openOrrery(3);
-    await soundButton(page).dispatchEvent('click');
-    await expect(soundButton(page)).toHaveAttribute(
-      'data-sound-state',
-      'muted',
-    );
-    await expect.poll(() => stoppedAfterPlay(page, 'space-open.mp3')).toBe(
-      true,
-    );
-    await soundButton(page).dispatchEvent('click');
-    await expect(soundButton(page)).toHaveAttribute('data-sound-state', 'on');
-    await page.waitForTimeout(90);
-    await page.locator('[data-orrery-back]').click();
-    await expect(page.locator('[data-orrery]')).toHaveCount(0);
-
     // A planet tap replaces the opening clip with the planet clip.
-    await openOrrery(4);
+    await openOrrery(3);
     await page.waitForTimeout(90);
     await page.locator('[data-orrery-planet="earth"]').click();
     await expect(page.locator('[data-orrery-card="earth"]')).toBeVisible();
@@ -684,9 +660,7 @@ test.describe('WonderBook bundled earcons', () => {
       };
     });
     await page.goto('/');
-    const mute = soundButton(page);
-    await mute.click();
-    await expect(mute).toHaveAttribute('data-sound-state', 'muted');
+    await tapSoundSwitch(page, 'muted');
     await page.evaluate(() => {
       (window as unknown as EventProbe).__soundEvents.length = 0;
     });

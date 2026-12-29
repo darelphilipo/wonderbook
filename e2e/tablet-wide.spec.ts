@@ -40,39 +40,22 @@ test.describe('WonderBook wide tablet layout', () => {
     await seedKidMode(page);
   });
 
-  test('keeps header, rail and content clear of safe areas and fills the width', async ({
+  test('keeps the full-height rail and content clear of safe areas and fills the width', async ({
     page,
   }) => {
     await page.goto('/');
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await applyInsetSimulation(page);
 
-    const topbar = page.locator('.topbar');
-    const wordmark = page.locator('.wordmark');
+    // T-NEW21c: the tablet header is gone; the rail runs the full height.
+    await expect(page.locator('.app-shell > header')).toHaveCount(0);
     const nav = page.getByRole('navigation', { name: copy.tabs.label });
     const content = page.locator('.content');
 
-    const barBox = (await topbar.boundingBox())!;
-    const markBox = (await wordmark.boundingBox())!;
     const navBox = (await nav.boundingBox())!;
     const contentBox = (await content.boundingBox())!;
-
-    // Header spans the full tablet width and sits above the left rail.
-    expect(barBox.x).toBeLessThanOrEqual(1);
-    expect(barBox.width).toBeGreaterThanOrEqual(WIDE.width - 1);
-    expect(navBox.y).toBeGreaterThanOrEqual(barBox.y + barBox.height - 1);
-
-    // Status bar: the header pads its own height and its wordmark sits below it.
-    const barPadding = await topbar.evaluate((node) => {
-      const style = getComputedStyle(node);
-      return {
-        top: parseFloat(style.paddingTop),
-        left: parseFloat(style.paddingLeft),
-      };
-    });
-    expect(barPadding.top).toBeGreaterThanOrEqual(32);
-    expect(barPadding.left).toBeGreaterThanOrEqual(16);
-    expect(markBox.y).toBeGreaterThanOrEqual(barBox.y + 32);
+    expect(navBox.y).toBeLessThanOrEqual(1);
+    expect(navBox.height).toBeGreaterThanOrEqual(WIDE.height - 1);
 
     // Left rail: clear of the status bar, side cutout and gesture bar.
     const navPadding = await nav.evaluate((node) => {
@@ -86,6 +69,11 @@ test.describe('WonderBook wide tablet layout', () => {
     expect(navPadding.top).toBeGreaterThanOrEqual(32);
     expect(navPadding.bottom).toBeGreaterThanOrEqual(28);
     expect(navPadding.left).toBeGreaterThanOrEqual(16);
+
+    // The reader picture sits at the top of the rail, below the status bar.
+    const trigger = (await page.locator('[data-trophies-trigger]').boundingBox())!;
+    expect(trigger.y).toBeGreaterThanOrEqual(32);
+    expect(trigger.y + trigger.height).toBeLessThanOrEqual(navBox.height);
 
     const firstTab = (await nav
       .locator('.tabbar__button')
@@ -184,18 +172,15 @@ test.describe('WonderBook wide tablet layout', () => {
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveAttribute('data-modal-variant', 'page');
 
-    // T-READER1a: the story fills the content area beside the rail below the
-    // header (no centered 920px sheet).
-    const topbarBox = (await page.locator('.topbar').boundingBox())!;
+    // T-NEW21c: the story fills the content area beside the full-height rail
+    // and starts at the very top (no centered 920px sheet).
+    await expect(page.locator('.app-shell > header')).toHaveCount(0);
     const railBox = (await page.locator('.tabbar').boundingBox())!;
     const sheet = (await dialog.boundingBox())!;
     expect(sheet.x).toBeGreaterThanOrEqual(railBox.x + railBox.width - 1);
     expect(sheet.x).toBeLessThanOrEqual(railBox.x + railBox.width + 1);
     expect(sheet.width).toBeGreaterThanOrEqual(WIDE.width - 148 - 1);
-    expect(sheet.y).toBeGreaterThanOrEqual(
-      topbarBox.y + topbarBox.height - 1,
-    );
-    expect(sheet.y).toBeLessThanOrEqual(topbarBox.y + topbarBox.height + 1);
+    expect(sheet.y).toBeLessThanOrEqual(1);
     expect(sheet.y + sheet.height).toBeGreaterThanOrEqual(WIDE.height - 1);
     // T-NEW16: the left pane has Today's Discovery width, stays put, and holds
     // the cropped photo with Back and the heart on it, then the title/hook.
@@ -205,7 +190,7 @@ test.describe('WonderBook wide tablet layout', () => {
     const expectedLeftWidth = Math.min(392, Math.max(320, contentWidth * 0.36));
     expect(Math.abs(headBox.width - expectedLeftWidth)).toBeLessThanOrEqual(2);
     expect(headBox.x).toBeGreaterThanOrEqual(railBox.x + railBox.width - 1);
-    expect(headBox.height).toBeGreaterThanOrEqual(WIDE.height - topbarBox.height - 1);
+    expect(headBox.height).toBeGreaterThanOrEqual(WIDE.height - 1);
     const hero = dialog.locator('[data-reader-photo="blue-whale"]');
     const heroInfo = await hero.evaluate((node) => {
       const img = node as HTMLImageElement;

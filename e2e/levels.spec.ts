@@ -579,7 +579,7 @@ test.describe('Badges show the way (T-LEVEL1d)', () => {
     await expect(page.locator('[data-notebook]')).toBeVisible();
 
     // A reading badge opens Explore on All.
-    await trigger.click();
+    await goToTrophies(page);
     const readingDialog = page.getByRole('dialog', {
       name: copy.trophies.title,
     });
