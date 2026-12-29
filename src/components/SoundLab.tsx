@@ -1,7 +1,15 @@
-import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from 'react';
+import { createPortal } from 'react-dom';
 import { Ear, Play, Stop } from '@phosphor-icons/react';
 import '../styles/sounds.css';
 import { copy, format } from '../i18n';
+import { useBarTint } from '../hooks/barTint';
 import { TurnSoundOnButton } from './SoundOffNote';
 import {
   SOUND_GROUPS,
@@ -86,6 +94,11 @@ export function SoundLab({
   const [retryKey, setRetryKey] = useState(0);
   const [gameOpen, setGameOpen] = useState(false);
   const [pickedId, setPickedId] = useState<string | null>(null);
+  const [playerInView, setPlayerInView] = useState(true);
+  const playerRef = useRef<HTMLDivElement>(null);
+  const nowRef = useRef<HTMLElement>(null);
+  const clearTileRef = useRef<string | null>(null);
+  const tint = useBarTint();
   const activeId = useSyncExternalStore(
     subscribeSoundLabWithName,
     getActiveSoundLabWithNameId,
@@ -94,6 +107,11 @@ export function SoundLab({
   const playingId = soundMuted ? null : activeId;
   const pickedSound =
     sounds?.find((sound) => sound.id === pickedId) ?? sounds?.[0] ?? null;
+  const playingSound =
+    sounds?.find((sound) => sound.id === playingId) ?? null;
+  const showNowPlaying = Boolean(
+    playingId && playingSound && !playerInView && !gameOpen,
+  );
   const pickedIsPlaying = Boolean(
     pickedSound && playingId === pickedSound.id,
   );
@@ -156,8 +174,77 @@ export function SoundLab({
     void loadOfflineVoices();
   }, []);
 
+  // T-NEW22b: the Now playing card leaves as soon as the top player is back in
+  // view and returns when a far-down sound plays again.
+  const hasPlayer = Boolean(pickedSound);
+  useEffect(() => {
+    const node = playerRef.current;
+    if (!node) return;
+    if (typeof IntersectionObserver !== 'function') {
+      const update = () => {
+        const box = node.getBoundingClientRect();
+        setPlayerInView(box.bottom > 0 && box.top < window.innerHeight);
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      return () => {
+        window.removeEventListener('scroll', update);
+        window.removeEventListener('resize', update);
+      };
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        if (entry) setPlayerInView(entry.isIntersecting);
+      },
+      { threshold: 0 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasPlayer]);
+
+  // The floating card reserves room at the bottom of the page (like the badge
+  // card) so the last tile can scroll clear, and pushes the tapped tile out
+  // from under itself right after it appears.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!showNowPlaying || !playingId) {
+      root.style.removeProperty('--sound-now-space');
+      return;
+    }
+    const card = nowRef.current;
+    if (!card) return;
+    root.style.setProperty(
+      '--sound-now-space',
+      `${card.offsetHeight + 12}px`,
+    );
+    if (clearTileRef.current === playingId) {
+      clearTileRef.current = null;
+      const tile = document.querySelector<HTMLElement>(
+        `[data-sound-tile="${playingId}"]`,
+      );
+      if (tile) {
+        const cardBox = card.getBoundingClientRect();
+        const tileBox = tile.getBoundingClientRect();
+        const overlap =
+          tileBox.top < cardBox.bottom && tileBox.bottom > cardBox.top;
+        if (overlap) {
+          window.scrollBy(0, tileBox.bottom - cardBox.top + 12);
+        }
+      }
+    }
+    return () => {
+      root.style.removeProperty('--sound-now-space');
+    };
+  }, [showNowPlaying, playingId]);
+
   // Leaving the tab or unmounting always stops the last call.
   useEffect(() => () => stopSoundLabWithName(), []);
+
+  const stopNowPlaying = () => {
+    stopSoundLabWithName();
+  };
 
   const openGame = () => {
     if (soundMuted) return;
@@ -207,6 +294,7 @@ export function SoundLab({
 
         {pickedSound && (
           <div
+            ref={playerRef}
             className="sound-player"
             data-sound-player
             data-sound-picked={pickedSound.id}
@@ -411,6 +499,7 @@ export function SoundLab({
                           aria-describedby={`sound-fact-${sound.id}`}
                           disabled={soundMuted}
                           onClick={() => {
+                            clearTileRef.current = sound.id;
                             setPickedId(sound.id);
                             toggleSoundLabWithName(
                               sound.id,
@@ -485,6 +574,41 @@ export function SoundLab({
           onClose={closeGame}
         />
       )}
+
+      {showNowPlaying &&
+        playingSound &&
+        createPortal(
+          <aside
+            ref={nowRef}
+            className="sound-now"
+            data-sound-now
+            data-sound-now-id={playingSound.id}
+            data-repaint={tint}
+            aria-label={copy.soundsLab.nowPlaying}
+          >
+            <div className="sound-now__body">
+              <h2 className="sound-now__name" data-sound-now-name>
+                {playingSound.name}
+              </h2>
+              <p className="sound-now__fact" data-sound-now-fact>
+                {playingSound.fact}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="wb-btn sound-now__stop"
+              data-sound-now-stop
+              aria-label={format(copy.soundsLab.stopLabel, {
+                name: playingSound.name,
+              })}
+              onClick={stopNowPlaying}
+            >
+              <Stop weight="fill" aria-hidden="true" focusable="false" />
+              {copy.soundsLab.stop}
+            </button>
+          </aside>,
+          document.body,
+        )}
 
       <StoryReaderOverlay
         activeArticle={activeArticle}

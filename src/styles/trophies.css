@@ -94,7 +94,7 @@ body {
 .badge-card {
   position: fixed;
   right: 12px;
-  bottom: calc(84px + var(--wb-safe-bottom));
+  bottom: calc(84px + var(--wb-safe-bottom) + var(--sound-now-space, 0px));
   left: 12px;
   z-index: 40;
   display: grid;
@@ -160,7 +160,7 @@ body {
 @media (min-width: 900px) {
   .badge-card {
     right: auto;
-    bottom: 28px;
+    bottom: calc(28px + var(--sound-now-space, 0px));
     left: calc(50% + 74px);
     width: min(640px, calc(100vw - 190px));
     transform: translateX(-50%);

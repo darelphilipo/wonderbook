@@ -70,6 +70,7 @@
   "soundsLab": {
     "play": "Play",
     "stop": "Stop",
+    "nowPlaying": "Now playing",
     "playLabel": "Play {name} sound",
     "stopLabel": "Stop {name} sound",
     "loading": "Loading sounds...",

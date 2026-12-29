@@ -5,7 +5,7 @@
 .content.content--sounds {
   max-width: none;
   margin: 0;
-  padding: 0;
+  padding: 0 0 var(--sound-now-space, 0px);
 }
 
 .panel[data-tab='sounds'] {
@@ -220,6 +220,79 @@
   font-size: var(--text-base);
   line-height: 1.45;
   text-wrap: pretty;
+}
+
+/* T-NEW22b: a small dark blue Now playing card floats above the tab bar (or
+   at the bottom of the tablet content) while a sound plays far from the
+   player. It lives in a portal so a badge card can sit above it. */
+.sound-now {
+  position: fixed;
+  right: calc(12px + var(--wb-safe-right));
+  bottom: calc(84px + var(--wb-safe-bottom));
+  left: calc(12px + var(--wb-safe-left));
+  z-index: 35;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-header);
+  color: var(--ink-on-header);
+  box-shadow: var(--shadow-float);
+}
+
+.sound-now[data-repaint='b'] {
+  background: color-mix(in srgb, var(--bg-header) 99%, var(--ink-on-jewel));
+}
+
+.sound-now__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sound-now__name {
+  margin: 0;
+  color: var(--ink-on-header);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: normal;
+}
+
+.sound-now__fact {
+  margin: 0;
+  color: var(--ink-on-header-soft);
+  font-size: var(--text-base);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.sound-now__stop {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 18px;
+  border-color: var(--surface-card);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  gap: 8px;
+}
+
+.sound-now__stop svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  flex: none;
+}
+
+.sound-now__stop:focus-visible {
+  outline: 3px solid var(--ink-on-header);
+  outline-offset: 2px;
 }
 
 .sound-lab__sheet {
@@ -447,6 +520,14 @@
 }
 
 @media (min-width: 900px) {
+  .sound-now {
+    right: calc(36px + var(--wb-safe-right));
+    bottom: calc(20px + var(--wb-safe-bottom));
+    left: calc(184px + var(--wb-safe-left));
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
   .sound-lab__top {
     padding: calc(40px + var(--wb-safe-top)) 36px 62px;
   }

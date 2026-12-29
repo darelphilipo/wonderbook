@@ -384,3 +384,4 @@
 - [x] **T-NEW17a (New Look: The Small Badge Card):** Flat white `--radius-lg` badge card with Rex on a `--tint-word` circle, sentence-case eyebrow, larger wrapping title and yellow `Got it`; length and pixel-contrast tests pass.
 - [x] **T-NEW18a (New Look: The Top of My Trophies):** Dark Notebook top edge to edge with round white Back, 128px reader ring, white level title and combined level line, rising white sheet with one-row counts; tests pass both views.
 - [x] **T-NEW17b (New Look: The New Level Page):** New level opens as a full `Modal` page with filling yellow ring, white title, praise, one yellow `Got it`; badge cards come first, Back returns to story; tests pass both views.
+- [x] **T-NEW18b (New Look: Pick a Look):** Pick a look moved under the three counts as two flat picture cards with a 3px dark edge and check; All about me heading gone, Days Old at page end.

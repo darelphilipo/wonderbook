@@ -955,6 +955,210 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
   });
 
+  test('Now playing card follows a far sound, clears the tapped tile, stops it and leaves on tab change', async ({
+    page,
+  }, testInfo) => {
+    await seedKidMode(page);
+    await installAudioProbe(page);
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    await nav.getByRole('button', { name: copy.tabs.sounds.label }).click();
+    await expect(page.locator('[data-sound-tile]')).toHaveCount(SOUNDS.length);
+
+    const last = SOUNDS[SOUNDS.length - 1];
+    const lastTile = page.locator(`[data-sound-tile="${last.id}"]`);
+    const card = page.locator('[data-sound-now]');
+    const stop = page.locator('[data-sound-now-stop]');
+    await expect(card).toHaveCount(0);
+
+    await tapInView(lastTile);
+    await expect(card).toBeVisible();
+    await expect
+      .poll(async () => (await labAudio(page)).plays.at(-1) ?? '')
+      .toContain(`/${last.audio.split('/').at(-1)}`);
+    await expect(card).toHaveAttribute('data-sound-now-id', last.id);
+    await expect(page.locator('[data-sound-now-name]')).toHaveText(
+      soundName(last),
+    );
+    await expect(page.locator('[data-sound-now-fact]')).toHaveText(last.fact);
+    await expect(stop).toHaveText(copy.soundsLab.stop);
+    await expect(stop).toHaveAttribute(
+      'aria-label',
+      format(copy.soundsLab.stopLabel, { name: soundName(last) }),
+    );
+    const stopBox = (await stop.boundingBox())!;
+    expect(stopBox.width).toBeGreaterThanOrEqual(56);
+    expect(stopBox.height).toBeGreaterThanOrEqual(56);
+    await expect(card).toHaveAttribute('data-repaint', /^[ab]$/);
+
+    const portal = await card.evaluate((node) => ({
+      position: getComputedStyle(node).position,
+      insideMain: Boolean(node.closest('main')),
+      parentIsBody: node.parentElement === document.body,
+    }));
+    expect(portal.position).toBe('fixed');
+    expect(portal.insideMain).toBe(false);
+    expect(portal.parentIsBody).toBe(true);
+
+    // The card never sits over the sound tile that was just tapped.
+    await expect
+      .poll(async () => {
+        const cardBox = await card.boundingBox();
+        const tileBox = await lastTile.boundingBox();
+        if (!cardBox || !tileBox) return true;
+        return (
+          tileBox.y < cardBox.y + cardBox.height - 1 &&
+          tileBox.y + tileBox.height > cardBox.y + 1
+        );
+      })
+      .toBe(false);
+
+    const layout = await page.evaluate(() => {
+      const cardEl = document.querySelector<HTMLElement>('[data-sound-now]')!;
+      const bar = document.querySelector<HTMLElement>('.tabbar')!;
+      const c = cardEl.getBoundingClientRect();
+      const b = bar.getBoundingClientRect();
+      return {
+        cardLeft: c.left,
+        cardBottom: c.bottom,
+        barRight: b.right,
+        barTop: b.top,
+        height: window.innerHeight,
+      };
+    });
+    if (testInfo.project.name === 'tablet') {
+      expect(layout.cardLeft).toBeGreaterThanOrEqual(layout.barRight - 1);
+      expect(layout.cardBottom).toBeLessThanOrEqual(layout.height);
+    } else {
+      expect(layout.cardBottom).toBeLessThanOrEqual(layout.barTop + 1);
+    }
+
+    // Back at the top, the player is in view again so the card leaves.
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(card).toHaveCount(0);
+    await lastTile.evaluate((node) =>
+      node.scrollIntoView({ block: 'center', inline: 'nearest' }),
+    );
+    await expect(card).toBeVisible();
+
+    const pausesBeforeStop = (await labAudio(page)).pauses.length;
+    await stop.click();
+    await expect(card).toHaveCount(0);
+    await expect(page.locator('[data-sound-lab]')).toHaveAttribute(
+      'data-sound-active',
+      '',
+    );
+    await expect
+      .poll(async () => (await labAudio(page)).pauses.length)
+      .toBeGreaterThan(pausesBeforeStop);
+    await expect(lastTile).toHaveAttribute('aria-pressed', 'false');
+
+    // Changing tab also stops the clip and takes the card away.
+    const playsBeforeTab = (await labAudio(page)).plays.length;
+    await tapInView(lastTile);
+    await expect(card).toBeVisible();
+    await expect
+      .poll(async () => (await labAudio(page)).plays.length)
+      .toBeGreaterThan(playsBeforeTab);
+    const pausesBeforeTab = (await labAudio(page)).pauses.length;
+    await nav.getByRole('button', { name: copy.tabs.explore.label }).click();
+    await expect(page.locator('[data-sound-lab]')).toHaveCount(0);
+    await expect(card).toHaveCount(0);
+    await expect
+      .poll(async () => (await labAudio(page)).pauses.length)
+      .toBeGreaterThan(pausesBeforeTab);
+  });
+
+  test('Now playing card shows its name, fact and Stop whole at 360x740 Extra large text', async ({
+    page,
+  }, testInfo) => {
+    await seedKidMode(page);
+    await installAudioProbe(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.setViewportSize(
+      testInfo.project.name === 'phone'
+        ? { width: 360, height: 740 }
+        : { width: 1024, height: 768 },
+    );
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .click();
+    await expect(page.locator('[data-sound-tile]')).toHaveCount(SOUNDS.length);
+
+    const longestName = [...SOUNDS].sort(
+      (a, b) => soundName(b).length - soundName(a).length,
+    )[0];
+    const longestFact = [...SOUNDS].sort(
+      (a, b) => b.fact.length - a.fact.length,
+    )[0];
+    for (const sound of [longestName, longestFact]) {
+      const tile = page.locator(`[data-sound-tile="${sound.id}"]`);
+      const card = page.locator('[data-sound-now]');
+      await tapInView(tile);
+      await expect(card).toBeVisible();
+      await expect(page.locator('[data-sound-now-fact]')).toHaveText(
+        sound.fact,
+      );
+      const issues = await page.evaluate(() => {
+        const found: string[] = [];
+        const cardEl = document.querySelector<HTMLElement>('[data-sound-now]')!;
+        const cardBox = cardEl.getBoundingClientRect();
+        if (cardBox.top < -1 || cardBox.bottom > window.innerHeight + 1) {
+          found.push('card sits outside the screen');
+        }
+        if (
+          cardEl.scrollWidth > cardEl.clientWidth + 1 ||
+          cardEl.scrollHeight > cardEl.clientHeight + 1
+        ) {
+          found.push('card clips its contents');
+        }
+        for (const selector of [
+          '[data-sound-now-name]',
+          '[data-sound-now-fact]',
+          '[data-sound-now-stop]',
+        ]) {
+          const node = document.querySelector<HTMLElement>(selector)!;
+          const box = node.getBoundingClientRect();
+          if (box.left < -1 || box.right > window.innerWidth + 1) {
+            found.push(`${selector} sits past the screen edge`);
+          }
+          if (box.top < cardBox.top - 1 || box.bottom > cardBox.bottom + 1) {
+            found.push(`${selector} sits outside the card`);
+          }
+          if (node.scrollWidth > node.clientWidth + 1) {
+            found.push(`${selector} clips sideways`);
+          }
+          if (parseFloat(getComputedStyle(node).fontSize) < 14) {
+            found.push(`${selector} text is below 14px`);
+          }
+          if (node.matches('button') && (box.width < 56 || box.height < 56)) {
+            found.push(`${selector} is under 56px`);
+          }
+        }
+        return found;
+      });
+      expect(issues).toEqual([]);
+      await page.locator('[data-sound-now-stop]').click();
+      await expect(card).toHaveCount(0);
+    }
+    const overflow = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      width: window.innerWidth,
+    }));
+    expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
+  });
+
   test('shows a calm error and a 56px Try again button when the sound list fails', async ({
     page,
   }) => {
