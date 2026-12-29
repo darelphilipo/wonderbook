@@ -4,12 +4,12 @@ import { copy, format } from '../i18n';
 import { playSound } from '../platform/sound';
 import {
   EXPLORE_SHELVES,
-  articleThumbSrc,
   loadReadIds,
   STARTER_ARTICLES,
   type StoryIndexEntry,
 } from '../content/explore';
 import { Modal } from './Modal';
+import { RingPhoto } from './RingPhoto';
 
 /** T-STAMP1: up to `limit` newest earned stamps, from the read list order. */
 export function newestStamps(
@@ -73,8 +73,8 @@ export function StoryStamps({
       variant="fullscreen"
       labelledBy="story-stamps-title"
       onClose={close}
-      barClassName="reader__bar"
-      panelClassName="overlay__panel--reader"
+      barClassName="reader__bar stamps__top-bar"
+      panelClassName="overlay__panel--reader stamps-page"
       topBar={
         <div className="reader__nav">
           <button
@@ -140,26 +140,24 @@ export function StoryStamps({
                           data-stamp-open={article.id}
                           onClick={() => onOpenStory(article.id)}
                         >
-                          <span className="stamps__ring" aria-hidden="true">
-                            {earned ? (
-                              <img
-                                className="stamps__photo"
-                                src={articleThumbSrc(article)}
-                                alt=""
-                                decoding="async"
-                                loading={eager ? undefined : 'lazy'}
-                                width={96}
-                                height={96}
-                              />
-                            ) : (
+                          {earned ? (
+                            <RingPhoto
+                              photo={article}
+                              size={84}
+                              done={1}
+                              lazy={!eager}
+                              className="stamps__earned-ring"
+                            />
+                          ) : (
+                            <span className="stamps__ring" aria-hidden="true">
                               <Stamp
                                 className="stamps__outline"
                                 weight="duotone"
                                 aria-hidden="true"
                                 focusable="false"
                               />
-                            )}
-                          </span>
+                            </span>
+                          )}
                           <span className="stamps__name">{article.title}</span>
                         </button>
                         <span className="sr-only">

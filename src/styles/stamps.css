@@ -1,5 +1,18 @@
 /* ---------- My Stamps collection (T9c-4a / T-STAMP1) ---------- */
 
+/* T-NEW19a: the full stamps page is a flat white page with no rule under
+   its top bar. */
+.overlay__panel--fullscreen.stamps-page,
+.stamps-page > .modal__body {
+  background: var(--surface-card);
+}
+
+.modal__bar.stamps__top-bar,
+.modal__bar.stamps__top-bar[data-repaint] {
+  border-bottom: 0;
+  background: var(--surface-card);
+}
+
 .stamps {
   display: flex;
   flex-direction: column;
@@ -38,18 +51,20 @@
 
 .stamps__shelf-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--border-card);
+  gap: 2px 12px;
 }
 
 .stamps__shelf-title {
   margin: 0;
   color: var(--ink-primary);
-  font-size: var(--text-base);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
   font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
 }
 
 .stamps__shelf-count {
@@ -96,7 +111,8 @@
   cursor: pointer;
 }
 
-.stamps__open:active .stamps__ring {
+.stamps__open:active .stamps__ring,
+.stamps__open:active .ring-photo {
   transform: var(--press-small);
 }
 
@@ -145,7 +161,16 @@
   font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+}
+
+.stamps-page .stamps__name {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+[data-text-size='xlarge'] .stamps-page .stamps__list {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
 }
 
 .stamps__item[data-stamp-earned='false'] .stamps__name {
@@ -157,39 +182,54 @@
     grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
     gap: 16px 12px;
   }
-
-  .stamps__ring {
-    width: 96px;
-    height: 96px;
-  }
 }
 
-/* T-STAMP1: My stamps card under the level card in My Trophies. */
+/* T-NEW19a: My stamps sits flat under Pick a look: heading with the count
+   beside it, then the newest four round photos with their yellow rings. */
 .trophies__stamps {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px 14px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  background: var(--surface-card);
-  box-shadow:
-    0 var(--edge) 0 var(--lip-card),
-    var(--shadow-card);
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 
 .trophies__stamps-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 6px 8px;
 }
 
 .trophies__stamps-heading {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex: 0 0 auto;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
   min-width: 0;
+  max-width: 100%;
+}
+
+.trophies__stamps-heading .trophies__section-title {
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.trophies__stamps-heading .trophies__count {
+  color: var(--ink-secondary);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .trophies__stamps-empty {
@@ -200,64 +240,55 @@
 }
 
 .trophies__stamps-row {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 360px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .trophies__stamp-cell {
-  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
   min-width: 0;
 }
 
 .trophies__stamp {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
   min-width: var(--tap);
   min-height: var(--tap);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: 50%;
   background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
 
-.trophies__stamp .stamps__ring {
-  width: 64px;
-  height: 64px;
+.trophies__stamp-ring {
+  transition: transform var(--move-fast) ease;
 }
 
-.trophies__stamp:active .stamps__ring {
+.trophies__stamp:active .trophies__stamp-ring {
   transform: var(--press-small);
 }
 
 .trophies__stamp:focus-visible {
   outline: 3px solid var(--accent-brass);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .trophies__stamps-all {
   flex: none;
   align-self: center;
+  margin-left: auto;
+  padding: 0 10px;
   font-family: inherit;
   font-size: var(--text-sm);
-}
-
-@media (min-width: 900px) {
-  .trophies__stamps-row {
-    gap: 12px;
-  }
-
-  .trophies__stamp .stamps__ring {
-    width: 72px;
-    height: 72px;
-  }
 }

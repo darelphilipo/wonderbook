@@ -771,10 +771,11 @@ test.describe('My Trophies (T-PROG2)', () => {
       .all()) {
       expect(await stampPhoto.getAttribute('src')).toMatch(/-thumb\.webp$/);
     }
-    await expect(whale.locator('.stamps__ring')).toHaveCSS(
+    await expect(whale.locator('.ring-photo__img')).toHaveCSS(
       'border-radius',
       '50%',
     );
+    await expect(whale.locator('[data-ring-done="1"]')).toBeVisible();
     // Unearned stamps stay a soft outline with the plain hint, never a lock.
     const axolotl = dialog.locator('[data-stamp-id="axolotl"]');
     await expect(axolotl).toHaveAttribute('data-stamp-earned', 'false');
@@ -865,12 +866,18 @@ test.describe('My Trophies (T-PROG2)', () => {
       );
       expect(noSidewaysScroll).toBe(true);
 
-      // See all sits at the right of the heading, with the count under it.
+      // See all sits at the right of the heading, with the count beside it.
       const titleBox = (await title.boundingBox())!;
       const countBox = (await count.boundingBox())!;
       const seeAllBox = (await seeAll.boundingBox())!;
-      expect(countBox.y).toBeGreaterThanOrEqual(titleBox.y + titleBox.height - 1);
-      expect(Math.abs(countBox.x - titleBox.x)).toBeLessThanOrEqual(1);
+      expect(countBox.x).toBeGreaterThanOrEqual(
+        titleBox.x + titleBox.width - 1,
+      );
+      expect(
+        Math.abs(
+          countBox.y + countBox.height - (titleBox.y + titleBox.height),
+        ),
+      ).toBeLessThanOrEqual(14);
       expect(seeAllBox.height).toBeGreaterThanOrEqual(56);
       expect(seeAllBox.x).toBeGreaterThanOrEqual(titleBox.x + titleBox.width);
       expect(seeAllBox.x + seeAllBox.width).toBeLessThanOrEqual(
@@ -881,7 +888,11 @@ test.describe('My Trophies (T-PROG2)', () => {
       );
     }
 
-    // The full My stamps page keeps its names under every stamp.
+    // The full My stamps page keeps its names under every stamp, and Back
+    // returns to the same place in My Trophies.
+    const scroller = page.locator('.trophies-page > .modal__body');
+    await seeAll.scrollIntoViewIfNeeded();
+    const scrollBefore = await scroller.evaluate((node) => node.scrollTop);
     await seeAll.click();
     const dialog = page.getByRole('dialog', {
       name: copy.trophies.stampsTitle,
@@ -892,8 +903,87 @@ test.describe('My Trophies (T-PROG2)', () => {
     ).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
+    await expect(trophies).toBeVisible();
+    const scrollAfter = await scroller.evaluate((node) => node.scrollTop);
+    expect(Math.abs(scrollAfter - scrollBefore)).toBeLessThanOrEqual(1);
     await page.goBack();
     await expect(trophies).toBeHidden();
+  });
+
+  test('one stamp and the longest shelf name fit at 360x740 with Extra large text (T-NEW19a)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
+    await seedSeenBadges(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+      if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await goToTrophies(page);
+    const trophies = page.locator('[data-trophies-panel]');
+    await expect(trophies).toBeVisible();
+
+    // One earned stamp shows as one round photo with its yellow ring.
+    const newest = trophies.locator('[data-trophies-stamp]');
+    await expect(newest).toHaveCount(1);
+    await expect(newest.first().locator('.ring-photo')).toBeVisible();
+    await expect(newest.first().locator('.ring-photo__done')).toBeVisible();
+    await expect(trophies.locator('[data-trophies-stamps-count]')).toHaveText(
+      `1 of ${STARTER_ARTICLES.length} stamps`,
+    );
+
+    // The longest shelf name and its count stay whole on the page.
+    const longest = [...SHELVES].sort(
+      (a, b) =>
+        copy.trophies.shelves[b.id].length - copy.trophies.shelves[a.id].length,
+    )[0];
+    const row = trophies.locator(`[data-trophy-shelf="${longest.id}"]`);
+    await expect(row.locator('.trophies__shelf-name')).toHaveText(
+      copy.trophies.shelves[longest.id],
+    );
+    await expect(row.locator('.trophies__shelf-count')).toHaveText(
+      /^\d+ of \d+$/,
+    );
+    const fits = await row.evaluate((node) => {
+      const viewport = window.innerWidth;
+      return [
+        ...node.querySelectorAll(
+          '.trophies__shelf-line, .trophies__shelf-name, .trophies__shelf-count',
+        ),
+      ].map((el) => {
+        const box = el.getBoundingClientRect();
+        return (
+          box.left >= -1 &&
+          box.right <= viewport + 1 &&
+          el.scrollWidth <= el.clientWidth + 1
+        );
+      });
+    });
+    expect(fits.every(Boolean)).toBe(true);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
   });
 
   test('every stamp opens its story, earned or not, and closes My Trophies', async ({

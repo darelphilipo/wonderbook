@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, Cake } from '@phosphor-icons/react';
-import { articleThumbSrc, loadReadIds, STARTER_ARTICLES } from '../content/explore';
+import { loadReadIds, STARTER_ARTICLES } from '../content/explore';
 import type { LevelProgress } from '../content/levels';
 import {
   ACTIVE_PROGRESS_SHELVES,
@@ -9,6 +9,7 @@ import {
   type ProgressReport,
 } from '../content/progress';
 import type { ReaderPicture } from '../content/readers';
+import { shelfColorStyle } from '../content/shelves';
 import type { ThemeId } from '../content/themes';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
@@ -17,6 +18,7 @@ import { loadLevelProgress } from '../storage/levels';
 import { DaysOld } from './DaysOld';
 import { LevelCard } from './LevelCard';
 import { Modal } from './Modal';
+import { RingPhoto } from './RingPhoto';
 import { newestStamps, StoryStamps } from './StoryStamps';
 import { TrophyBadges, type TrophyTarget } from './TrophyBadges';
 import { TrophyLooks } from './TrophyLooks';
@@ -219,16 +221,12 @@ export function MyTrophies({
                         data-trophies-stamp={article.id}
                         onClick={() => onOpenStory(article.id)}
                       >
-                        <span className="stamps__ring" aria-hidden="true">
-                          <img
-                            className="stamps__photo"
-                            src={articleThumbSrc(article)}
-                            alt=""
-                            decoding="async"
-                            width={64}
-                            height={64}
-                          />
-                        </span>
+                        <RingPhoto
+                          photo={article}
+                          size={72}
+                          done={1}
+                          className="trophies__stamp-ring"
+                        />
                         <span className="sr-only">{article.title}</span>
                       </button>
                     </li>
@@ -283,6 +281,7 @@ export function MyTrophies({
                           key={shelf}
                           className="trophies__shelf"
                           data-trophy-shelf={shelf}
+                          style={shelfColorStyle(shelf)}
                         >
                           <p className="trophies__shelf-line">
                             <span className="trophies__shelf-name">

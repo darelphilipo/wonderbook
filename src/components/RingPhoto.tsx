@@ -26,6 +26,8 @@ type RingPhotoProps = {
   seenArc?: { from: number; sweep: number };
   /** Fill the yellow ring once after it opens (T-NEW18a). */
   animate?: boolean;
+  /** Wait until the photo scrolls near view (used by long stamp shelves). */
+  lazy?: boolean;
   className?: string;
 };
 
@@ -42,6 +44,7 @@ export function RingPhoto({
   done,
   seenArc,
   animate = false,
+  lazy = false,
   className,
 }: RingPhotoProps) {
   const clamped = Number.isFinite(done) ? Math.min(1, Math.max(0, done)) : 0;
@@ -79,6 +82,7 @@ export function RingPhoto({
           width="400"
           height="267"
           decoding="async"
+          loading={lazy ? 'lazy' : undefined}
           style={photoFocusStyle(photo)}
         />
       ) : (

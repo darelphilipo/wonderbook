@@ -377,3 +377,4 @@
 - [x] **T-NEW15a (New Look: The Quiz Opens as Its Own Page):** Story Quick quiz is a yellow card opening a fullscreen quiz page; quiz place lives in ArticleReader, Back closes quiz then story, tests pass both views.
 - [x] **T-NEW15b (New Look: The Quiz Page):** Quiz page: shelf dark color, top bars/star, photo ring, Rex thinking, white answers, rising sheet; tests pass both views and looks.
 - [x] **T-NEW12a (New Look: The Top of a Story):** Under 900px: edge-to-edge photo, shelf-dark white title block, rising white sheet; tests pass both views and looks.
+- [x] **T-NEW12b (New Look: Story Headings and I read it!):** Story headings use shelf ink at `--text-lg`, body line height 1.6, and both `I read it!` buttons share one green 60px class; tests pass both views and looks.
