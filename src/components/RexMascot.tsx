@@ -2,20 +2,25 @@ import { useEffect } from 'react';
 import { playSound } from '../platform/sound';
 
 /**
- * Rex, the WonderBook field-guide mascot (T-MASCOT1a).
+ * The WonderBook mascot: a red panda explorer. The code still says Rex, the
+ * name of the green dinosaur it took over from. Kids never see a name.
  *
- * The four transparent 319x319 WebP poses ship inside the bundle, so Rex
+ * The transparent 560x560 WebP poses ship inside the bundle, so the mascot
  * appears with the radio off. Rex is purely decorative: every pose is
  * `alt=""` + `aria-hidden`, and a single 350ms pop-in settles into a still
  * picture so nothing loops while a kid reads. `prefers-reduced-motion` turns
  * the pop-in off entirely, including its quiet rex-pop earcon (T-SOUND1b).
  */
 export const REX_POSES = [
-  'teaching',
   'peeking',
   'magnifying',
   'celebrating',
   'thinking',
+  'sleepy',
+  'oops',
+  'waving',
+  'listening',
+  'drawing',
 ] as const;
 
 export type RexPose = (typeof REX_POSES)[number];
@@ -44,8 +49,8 @@ export function RexMascot({ pose, className }: RexMascotProps) {
       alt=""
       aria-hidden="true"
       draggable={false}
-      width="319"
-      height="319"
+      width="560"
+      height="560"
       decoding="async"
       data-rex-pose={pose}
     />

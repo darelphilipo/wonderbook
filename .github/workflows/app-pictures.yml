@@ -47,7 +47,7 @@ jobs:
     needs: look
     if: needs.look.outputs.go == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -86,6 +86,8 @@ jobs:
             grep -oE 'system-images;android-(3[6-9]|4[0-9])[^; ]*;google_apis[^; ]*;x86_64' | sort -u
 
       - name: Take the Pictures
+        id: first
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
@@ -93,6 +95,32 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: ${{ matrix.profile }}
+          cores: 4
+          ram-size: 4096M
+          script: |
+            adb install -r /tmp/apk/app-debug.apk
+            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures
+            test ! -f /tmp/pictures/missing-${{ matrix.kind }}.txt
+
+      # An emulator can die halfway, twice at the same screen on December 29. So the
+      # second try uses a newer Android. Pictures from the first try stay.
+      - name: Get Ready for a Second Try
+        if: steps.first.outcome == 'failure'
+        run: |
+          rm -f /tmp/pictures/missing-*.txt /tmp/pictures/look-at-*.txt
+          free -m
+          sudo dmesg | tail -n 15
+
+      - name: Take the Pictures Again
+        if: steps.first.outcome == 'failure'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          system-image-api-level: "36.1"
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          avd-name: again
           cores: 4
           ram-size: 4096M
           script: |

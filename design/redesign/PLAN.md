@@ -89,7 +89,7 @@ Small moves that answer a tap or show something earned. Plain CSS, no new librar
 | The right quiz answer pops once. A wrong one never shakes | 200ms | T-NEW15 |
 | The ring fills to its new place after something is earned | 600ms | T-NEW17, T-NEW18 |
 
-- **Kept from today:** badge confetti, Rex, the read stamp, the sound waves and the gliding My favorites list.
+- **Kept from today:** badge confetti, the mascot, the read stamp, the sound waves and the gliding My favorites list.
 - **Only `transform` and `opacity` move**, plus the line of a ring. Never height, width, top, shadow or blur, which stutter on cheap phones.
 - **Never move a bar, or any parent of a bar.** A `transform` on a parent breaks `position: fixed` and can bring back the blank bars. The story sheet moves on its own and drops its `transform` when done.
 - **Never make a kid wait.** The next tap works from the first moment, Back closes at once, and nothing loops while a kid reads.

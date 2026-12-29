@@ -25,7 +25,7 @@ function AppErrorScreen() {
   return (
     <main className="error-screen" data-error-screen="app" role="alert">
       <div className="error-card">
-        <RexMascot pose="teaching" className="error-card__rex" />
+        <RexMascot pose="oops" className="error-card__rex" />
         <h1 className="error-card__title">{copy.error.appMessage}</h1>
         <button
           type="button"
@@ -95,7 +95,7 @@ function StoryErrorScreen({ onBack }: { onBack: () => void }) {
         data-error-screen="story"
         role="alert"
       >
-        <RexMascot pose="peeking" className="error-card__rex" />
+        <RexMascot pose="oops" className="error-card__rex" />
         <h2 className="error-card__title" id="story-error-title">
           {copy.error.storyMessage}
         </h2>

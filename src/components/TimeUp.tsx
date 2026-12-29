@@ -51,7 +51,7 @@ export function TimeUp({ minutes, onClose }: TimeUpProps) {
       onClose={onClose}
     >
       <div className="timeup" data-time-up>
-        <RexMascot pose="teaching" className="timeup__rex" />
+        <RexMascot pose="sleepy" className="timeup__rex" />
         <p className="overlay__eyebrow">{copy.timeUp.eyebrow}</p>
         <h2 className="overlay__title" id="timeup-title">
           {copy.timeUp.title}
