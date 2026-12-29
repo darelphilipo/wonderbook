@@ -22,9 +22,9 @@ export function TrophyLooks({
       role="group"
       aria-labelledby="trophies-look-label"
     >
-      <p className="trophies__about-label" id="trophies-look-label">
+      <h3 className="trophies__section-title trophies__look-title" id="trophies-look-label">
         {copy.themes.pick}
-      </p>
+      </h3>
       <div className="trophies__look-options">
         {THEMES.map((entry) => {
           const picked = theme === entry.id;
@@ -45,19 +45,22 @@ export function TrophyLooks({
                 className="trophies__look-preview"
                 data-theme-preview={entry.id}
                 aria-hidden="true"
-              />
+              >
+                <span className="trophies__look-sheet" />
+                <span className="trophies__look-dots" />
+              </span>
               <span className="trophies__look-name">
+                {picked && (
+                  <span
+                    className="trophies__look-check"
+                    data-theme-check={entry.id}
+                    aria-hidden="true"
+                  >
+                    <CheckCircle weight="fill" focusable="false" />
+                  </span>
+                )}
                 {copy.themes[entry.nameKey]}
               </span>
-              {picked && (
-                <span
-                  className="trophies__look-check"
-                  data-theme-check={entry.id}
-                  aria-hidden="true"
-                >
-                  <CheckCircle weight="fill" focusable="false" />
-                </span>
-              )}
             </button>
           );
         })}

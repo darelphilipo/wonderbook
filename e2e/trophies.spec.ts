@@ -400,7 +400,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('All about me card opens Days Old and Back returns to My Trophies', async ({
+  test('Days Old sits at the end of My Trophies and Back returns to it', async ({
     page,
   }) => {
     await seedKidMode(page);
@@ -410,16 +410,25 @@ test.describe('My Trophies (T-PROG2)', () => {
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
 
-    // The three counts sit at the top of the white sheet, then All about me
-    // with its 56px Days Old button.
-    const card = dialog.locator('[data-trophies-about]');
-    await expect(card).toBeVisible();
-    await expect(card).toContainText(copy.trophies.allAboutMe);
+    // The three counts sit at the top of the white sheet, then Pick a look.
+    await expect(dialog).not.toContainText('All about me');
     const stats = dialog.locator('.trophies__stats');
-    const cardBox = (await card.boundingBox())!;
+    const picker = dialog.locator('[data-theme-picker]');
+    await expect(picker).toBeVisible();
     const statsBox = (await stats.boundingBox())!;
-    expect(statsBox.y + statsBox.height).toBeLessThanOrEqual(cardBox.y + 1);
-    const daysButton = card.locator('[data-days-old-open]');
+    const pickerBox = (await picker.boundingBox())!;
+    expect(statsBox.y + statsBox.height).toBeLessThanOrEqual(
+      pickerBox.y + 1,
+    );
+
+    // Days Old waits as a plain 60px button at the end of the page.
+    const foot = dialog.locator('[data-trophies-about]');
+    const layout = dialog.locator('.trophies__layout');
+    await expect(layout).toBeVisible();
+    const footBox = (await foot.boundingBox())!;
+    const layoutBox = (await layout.boundingBox())!;
+    expect(footBox.y).toBeGreaterThanOrEqual(layoutBox.y + layoutBox.height - 1);
+    const daysButton = dialog.locator('[data-days-old-open]');
     await expect(daysButton).toHaveText(copy.daysOld.open);
     const daysBox = (await daysButton.boundingBox())!;
     expect(daysBox.height).toBeGreaterThanOrEqual(56);
@@ -436,7 +445,7 @@ test.describe('My Trophies (T-PROG2)', () => {
     await page.goBack();
     await expect(days).toBeHidden();
     await expect(dialog).toBeVisible();
-    await expect(card).toBeVisible();
+    await expect(foot).toBeVisible();
 
     // The in-view Back button also closes Days Old back to the trophies.
     await daysButton.click();

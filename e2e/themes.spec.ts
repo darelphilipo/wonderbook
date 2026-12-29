@@ -1068,10 +1068,17 @@ test.describe('WonderBook themes (T10b)', () => {
     await goToTrophies(page);
     const panel = page.locator('[data-trophies-panel]');
     await expect(panel).toBeVisible();
-    const about = panel.locator('[data-trophies-about]');
-    const picker = about.locator('[data-theme-picker]');
+    const picker = panel.locator('[data-theme-picker]');
     await expect(picker).toBeVisible();
     await expect(picker).toContainText(copy.themes.pick);
+    const stats = panel.locator('.trophies__stats');
+    const statsBox = await stats.boundingBox();
+    const pickerBox = await picker.boundingBox();
+    expect(statsBox).not.toBeNull();
+    expect(pickerBox).not.toBeNull();
+    expect(statsBox!.y + statsBox!.height).toBeLessThanOrEqual(
+      pickerBox!.y + 1,
+    );
     const storybook = picker.locator('[data-theme-option="storybook"]');
     const space = picker.locator('[data-theme-option="space"]');
     await expect(storybook).toContainText(copy.themes.storybook);
@@ -1237,6 +1244,52 @@ test.describe('WonderBook themes (T10b)', () => {
     });
   });
 
+  test('Pick a look switches both ways, keeps scroll and has a clear picked edge', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+    await goToTrophies(page);
+    const panel = page.locator('[data-trophies-panel]');
+    await expect(panel).toBeVisible();
+    const picker = panel.locator('[data-theme-picker]');
+    const storybook = picker.locator('[data-theme-option="storybook"]');
+    const space = picker.locator('[data-theme-option="space"]');
+    const scroller = page.locator('.trophies-page > .modal__body');
+    await picker.scrollIntoViewIfNeeded();
+    const startScroll = await scroller.evaluate((node) => {
+      node.scrollTop = 80;
+      return node.scrollTop;
+    });
+    expect(startScroll).toBeGreaterThan(0);
+
+    const pickedContrast = async () => {
+      const option = picker.locator('[aria-pressed="true"]');
+      const style = await option.evaluate((node) => {
+        const view = getComputedStyle(node);
+        return { shadow: view.boxShadow, background: view.backgroundColor };
+      });
+      return tokenContrast(style.shadow, style.background);
+    };
+
+    await expect(storybook).toHaveAttribute('aria-pressed', 'true');
+    expect(await pickedContrast()).toBeGreaterThanOrEqual(3);
+    await space.click();
+    await expect(space).toHaveAttribute('aria-pressed', 'true');
+    await expect(storybook).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+    expect(await pickedContrast()).toBeGreaterThanOrEqual(3);
+    expect(await scroller.evaluate((node) => node.scrollTop)).toBe(startScroll);
+    await storybook.click();
+    await expect(storybook).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/);
+    expect(await pickedContrast()).toBeGreaterThanOrEqual(3);
+    expect(await scroller.evaluate((node) => node.scrollTop)).toBe(startScroll);
+    await page.goBack();
+    await expect(panel).toBeHidden();
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/);
+  });
+
   test('Pick a look row fits at 360x740 with Extra large text', async ({
     page,
   }, testInfo) => {
@@ -1266,7 +1319,7 @@ test.describe('WonderBook themes (T10b)', () => {
       const rectOf = (el: Element | null) =>
         el ? el.getBoundingClientRect() : null;
       const pickerRect = node.getBoundingClientRect();
-      const label = node.querySelector('.trophies__about-label');
+      const label = node.querySelector('.trophies__look-title');
       const labelRect = rectOf(label);
       return {
         pickerLeft: pickerRect.left,

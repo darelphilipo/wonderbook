@@ -163,6 +163,11 @@ export function MyTrophies({
                 </span>
               </div>
             </section>
+          </>
+        )}
+        <TrophyLooks theme={theme} onThemeChange={onThemeChange} />
+        {!failed && report && level && (
+          <>
             <section
               className="trophies__stamps"
               data-trophies-stamps
@@ -233,33 +238,6 @@ export function MyTrophies({
             </section>
           </>
         )}
-
-        <section
-          className="trophies__about"
-          data-trophies-about
-          aria-labelledby="trophies-about-label"
-        >
-          <div className="trophies__about-head">
-            <p className="trophies__about-label" id="trophies-about-label">
-              {copy.trophies.allAboutMe}
-            </p>
-            <button
-              type="button"
-              className="wb-btn wb-btn--ghost trophies__days-old"
-              data-days-old-open
-              aria-haspopup="dialog"
-              onClick={() => {
-                playSound('tap');
-                void hapticTap();
-                setDaysOldOpen(true);
-              }}
-            >
-              <Cake weight="duotone" aria-hidden="true" focusable="false" />
-              <span>{copy.daysOld.open}</span>
-            </button>
-          </div>
-          <TrophyLooks theme={theme} onThemeChange={onThemeChange} />
-        </section>
 
         {failed ? (
           <p
@@ -344,6 +322,23 @@ export function MyTrophies({
             />
           </div>
         )}
+
+        <div className="trophies__about-foot" data-trophies-about>
+          <button
+            type="button"
+            className="wb-btn trophies__days-old"
+            data-days-old-open
+            aria-haspopup="dialog"
+            onClick={() => {
+              playSound('tap');
+              void hapticTap();
+              setDaysOldOpen(true);
+            }}
+          >
+            <Cake weight="fill" aria-hidden="true" focusable="false" />
+            <span>{copy.daysOld.open}</span>
+          </button>
+        </div>
         </div>
       </div>
     </Modal>

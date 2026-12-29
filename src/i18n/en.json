@@ -585,7 +585,6 @@
   },
   "trophies": {
     "title": "My Trophies",
-    "allAboutMe": "All about me",
     "back": "Back",
     "loading": "Loading your trophies...",
     "loadFailed": "Could not load your trophies. Try again.",

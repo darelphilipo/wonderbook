@@ -241,6 +241,8 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100%;
+  padding-bottom: 1px;
+  background: var(--surface-card);
 }
 
 .trophies__top {
@@ -282,69 +284,19 @@ body {
   margin-top: 0;
 }
 
-/* T-POLISH6 / T-NEW18a: All about me holds Pick a look and Days Old. */
-.trophies__about {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 10px 12px 12px 14px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-md);
-  background: var(--surface-raised);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
-}
-
-.trophies__about-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.trophies__about-label {
-  color: var(--accent-gold-ink);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.trophies__days-old {
-  gap: 8px;
-  min-height: var(--tap);
-  padding: 0 16px;
-  border-radius: var(--radius-pill);
-  font-family: inherit;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.trophies__days-old svg {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  color: var(--ink-secondary);
-}
-
-.trophies__days-old:focus-visible {
-  outline: 3px solid var(--accent-brass);
-  outline-offset: 2px;
-}
-
-/* T10b-2: Pick a look sits inside All about me, two free themes, no pop-up. */
+/* T-NEW18b: Pick a look sits right under the three counts, two flat cards
+   side by side, each with a small picture of that look. */
 .trophies__look {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-card);
+  gap: 14px;
 }
 
 .trophies__look-options {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 220px));
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 440px;
 }
 
 .trophies__look-option {
@@ -352,31 +304,26 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
   min-width: var(--tap);
   min-height: var(--tap);
-  padding: 10px 8px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-md);
-  background: var(--surface-card);
-  box-shadow: 0 var(--edge) 0 var(--lip-card);
+  padding: 10px 10px 14px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-canvas);
+  box-shadow: inset 0 0 0 3px transparent;
   color: var(--ink-primary);
-  font-family: inherit;
-  font-size: var(--text-sm);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1;
   cursor: pointer;
-  transition:
-    transform 120ms ease,
-    box-shadow 120ms ease,
-    border-color 160ms ease;
+  transition: transform var(--move-fast) ease;
 }
 
 .trophies__look-option:active {
   transform: var(--press);
-  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 .trophies__look-option:focus-visible {
@@ -385,67 +332,118 @@ body {
 }
 
 .trophies__look-option[aria-pressed='true'] {
-  border-color: var(--accent-gold);
-  box-shadow:
-    0 var(--edge) 0 var(--lip-card),
-    0 0 0 3px var(--accent-gold);
-}
-
-.trophies__look-option[aria-pressed='true']:active {
-  box-shadow:
-    0 var(--edge-pressed) 0 var(--lip-card),
-    0 0 0 3px var(--accent-gold);
+  box-shadow: inset 0 0 0 3px var(--ink-primary);
 }
 
 .trophies__look-preview {
+  position: relative;
   display: block;
   width: 100%;
-  max-width: 96px;
-  height: 48px;
-  border: 2px solid var(--look-header);
-  border-radius: var(--radius-sm);
-  background:
-    linear-gradient(var(--look-header), var(--look-header)) top / 100% 12px
-      no-repeat,
-    radial-gradient(circle, var(--look-gold) 0 7px, transparent 7.5px) 88% 80% /
-      14px 14px no-repeat,
-    linear-gradient(var(--look-card), var(--look-card)) 14% 55% / 58% 40%
-      no-repeat,
-    var(--look-canvas);
+  height: 84px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--look-canvas);
 }
 
 .trophies__look-preview[data-theme-preview='storybook'] {
   --look-canvas: var(--look-storybook-canvas);
   --look-card: var(--look-storybook-card);
-  --look-header: var(--look-storybook-header);
   --look-gold: var(--look-storybook-gold);
 }
 
 .trophies__look-preview[data-theme-preview='space'] {
   --look-canvas: var(--look-space-canvas);
   --look-card: var(--look-space-card);
-  --look-header: var(--look-space-header);
   --look-gold: var(--look-space-gold);
 }
 
-.trophies__look-name {
-  text-align: center;
-  overflow-wrap: anywhere;
+.trophies__look-sheet {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 52px;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--look-card);
 }
 
-.trophies__look-check {
+.trophies__look-dots {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  bottom: 14px;
+  left: 14px;
+  width: 60px;
+  height: 26px;
+  background:
+    radial-gradient(
+        circle at calc(100% - 13px) 13px,
+        var(--look-gold) 0 13px,
+        transparent 13.5px
+      ),
+    radial-gradient(
+      circle at 13px 13px,
+      var(--jewel-explore-dark) 0 13px,
+      transparent 13.5px
+    );
+}
+
+.trophies__look-name {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-gold);
+  gap: 6px;
+  text-align: center;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.trophies__look-check {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-primary);
 }
 
 .trophies__look-check svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* T-NEW18b: Days Old waits as a plain pale button at the end of the page. */
+.trophies__about-foot {
+  display: flex;
+}
+
+.trophies__days-old {
+  width: 100%;
+  min-height: 60px;
+  gap: 10px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--bg-canvas);
+  box-shadow: none;
+  color: var(--ink-primary);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophies__days-old.wb-btn:hover {
+    background: var(--bg-canvas);
+  }
+}
+
+.trophies__days-old svg {
   width: 24px;
   height: 24px;
+  flex: none;
+}
+
+.trophies__days-old:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
 }
 
 .trophies__layout {
