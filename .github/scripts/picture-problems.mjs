@@ -3,8 +3,8 @@
  *
  *   node .github/scripts/picture-problems.mjs <notes of the app-pictures release>
  *
- * Each set of pictures is read once: its APK time goes to
- * `.autopilot/pictures-read.txt`. What is wrong goes to
+ * Each set of pictures is read once: the time it was taken goes
+ * to `.autopilot/pictures-read.txt`, since one APK can get more than one set. What is wrong goes to
  * `.autopilot/picture-problems.md`, which the run fixes and then deletes. Slow
  * photos and an emulator that died are not the app's fault, so they stay out.
  */
@@ -28,13 +28,18 @@ export function findProblems(notes) {
   return [...new Set(lines)].slice(0, 20);
 }
 
+/** When the pictures were taken, which is new for every set. */
+export function takenTime(notes) {
+  return notes.match(/^Taken (.+? at \d+:\d+) UTC/m)?.[1] ?? '';
+}
+
 export function apkTime(notes) {
   return notes.match(/^APK time: (\S+)/m)?.[1] ?? '';
 }
 
 function main() {
   const notes = fs.readFileSync(process.argv[2], 'utf8');
-  const time = apkTime(notes);
+  const time = takenTime(notes);
   const last = fs.existsSync(READ) ? fs.readFileSync(READ, 'utf8').trim() : '';
   if (!time || time === last) return console.log('No new app pictures.');
   const problems = findProblems(notes);
@@ -45,7 +50,7 @@ function main() {
     [
       '# Problems in the Newest App Pictures',
       '',
-      `Found on real Android emulators, in the APK of ${time}. Each line is device, way up, Android buttons and screen, then what is wrong.`,
+      `Found on real Android emulators, in the APK of ${apkTime(notes)}. Each line is device, way up, Android buttons and screen, then what is wrong.`,
       '',
       ...problems.map((line) => `- ${line}`),
       '',

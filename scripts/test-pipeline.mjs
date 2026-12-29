@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { countStrike, failingTests, readHalves, updateFailures } from '../.github/scripts/failures.mjs';
-import { apkTime, findProblems } from '../.github/scripts/picture-problems.mjs';
+import { apkTime, findProblems, takenTime } from '../.github/scripts/picture-problems.mjs';
 
 const script = path.resolve('.github/scripts/ci-push.sh');
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-pipeline-'));
@@ -131,6 +131,7 @@ assert.equal(check(...['a', 'b', 'c', 'd', 'e', 'f'].map((name) => failed(name))
 
 // The app pictures: only real layout problems reach the next run.
 const notes = [
+  'Taken December 29, 2026 at 19:02 UTC in Android emulators.',
   'APK time: 2026-12-29T10:54:54Z',
   'phone-upright-swipe-parents: [data-parents-trigger] did not come',
   'tablet-upright-swipe-trophies: [data-trophies-panel] did not come',
@@ -143,6 +144,8 @@ const notes = [
   'phone-upright-buttons-shelf: DeepSeek sees: the title is cut off',
 ].join('\n');
 assert.equal(apkTime(notes), '2026-12-29T10:54:54Z');
+// Two sets of the same APK are two sets.
+assert.equal(takenTime(notes), 'December 29, 2026 at 19:02');
 assert.deepEqual(
   findProblems(notes).map((line) => line.split(':')[0]),
   ['phone-upright-swipe-parents', 'phone-upright-buttons-story', 'tablet-sideways-buttons-top10', 'phone-upright-swipe-quiz', 'phone-upright-buttons-shelf'],
