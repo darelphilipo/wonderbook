@@ -129,7 +129,7 @@ Hard-reject or strip any source section containing:
 
 ### Audio Technical Bar (`Wild Sound Lab`)
 - **Sources:** NASA Audio Collection (Public Domain) and Wikimedia Commons recordings of animals, nature, machines and the body (`CC0`, `PD`, `CC BY`, `CC BY-SA`). Real recordings only, never made on a computer or by AI.
-- **Kid-safe sounds:** no talking, names, music, sirens, alarms or crying, no toilet or illness sounds, and no sudden loud bang at the start. A thunder or rocket clip fades in. The file title and Commons page must name the thing we say it is.
+- **Kid-safe sounds:** no talking, names, music, sirens, alarms or crying, no toilet or illness sounds, and no sudden loud bang at the start. A thunder or rocket clip fades in. The file title and Commons page must name the thing we say it is. The photo, the fact and the sound are about the same kind of thing (a jet sound gets a jet photo, a ticking clock gets a fact about ticking).
 - **Format:** Mono `.opus` or `.mp3`, trimmed to `4–10 seconds`, normalized to `-16 LUFS`, `< 90 KB` per clip.
 
 ---

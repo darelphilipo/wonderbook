@@ -620,6 +620,7 @@ body {
 .trophies__badge-note,
 .trophies__badge-left {
   color: var(--ink-secondary);
+  text-wrap: balance;
   font-size: var(--text-sm);
   line-height: 1.25;
 }

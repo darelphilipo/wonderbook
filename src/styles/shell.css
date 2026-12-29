@@ -229,7 +229,8 @@
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 18px 16px calc(24px + var(--wb-safe-bottom));
+  /* The app shell already leaves room for the bar and the Android buttons. */
+  padding: 18px 16px 24px;
 }
 
 .panel {

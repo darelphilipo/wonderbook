@@ -640,6 +640,18 @@ test.describe('My Trophies (T-PROG2)', () => {
       return bad;
     });
     expect(cutOff).toEqual([]);
+    // Headings add no room of their own, so lines in a card sit close together.
+    const looseHeadings = await panel.evaluate((root) =>
+      [...root.querySelectorAll('h3, h4')]
+        .filter((node) => {
+          const style = getComputedStyle(node);
+          return (
+            parseFloat(style.marginTop) > 8 || parseFloat(style.marginBottom) > 8
+          );
+        })
+        .map((node) => node.className),
+    );
+    expect(looseHeadings).toEqual([]);
     // T-KID2: at 360px a lone last badge keeps its normal width and centers.
     await expectBalancedLastRow(panel.locator('.trophies__grid'));
     const overflow = await page.evaluate(
