@@ -316,9 +316,10 @@ async function takeSet(nav, way, names) {
   app?.close();
 }
 
-// The tablet emulator died four times on December 29, each time right after the
-// quiz. So the quiz comes last, when all other pictures are safe.
-const LAST = ['quiz'];
+// The tablet emulator died six times on December 29, each time on My Trophies,
+// once with an old frame still on the screen. The page itself had loaded, so its
+// drawing is too much for the emulator. It comes last, when the rest is safe.
+const LAST = ['trophies'];
 const first = Object.keys(SCREENS).filter((name) => !LAST.includes(name));
 for (const names of [first, LAST]) {
   for (const nav of Object.keys(NAV)) {

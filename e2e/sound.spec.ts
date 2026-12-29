@@ -200,6 +200,9 @@ test.describe('WonderBook bundled earcons', () => {
 
     // Rex pops in on an empty search and plays the quiet rex-pop earcon.
     await pauseBetweenTaps();
+    // Opening search makes a tap sound of its own, so wait before typing too.
+    await searchBox(page);
+    await pauseBetweenTaps();
     await searchFor(page, 'zzzz');
     await expect(
       page.locator('[data-shelf-empty] [data-rex-pose="magnifying"]'),
