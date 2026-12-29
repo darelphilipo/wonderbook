@@ -7,6 +7,7 @@ import {
   tapInView,
 } from './helpers';
 import { format } from '../src/i18n';
+import { STARTER_ARTICLES } from '../src/content/explore';
 import {
   createGuessPicker,
   nextGuessRound,
@@ -748,6 +749,210 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     expect(retryBox).not.toBeNull();
     expect(retryBox!.width).toBeGreaterThanOrEqual(56);
     expect(retryBox!.height).toBeGreaterThanOrEqual(56);
+  });
+
+  test('player shows the first sound ready, plays, stops, switches and opens its story', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await installAudioProbe(page);
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: copy.tabs.label });
+    await nav
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .click();
+    await expect(page.locator('[data-sound-lab]')).toBeVisible();
+
+    const first = SOUNDS[0];
+    const player = page.locator('[data-sound-player]');
+    await expect(player).toBeVisible();
+    await expect(player).toHaveAttribute('data-sound-picked', first.id);
+    await expect(player).toHaveAttribute('data-sound-playing', 'false');
+    await expect(page.locator('[data-sound-player-name]')).toHaveText(
+      soundName(first),
+    );
+    await expect(page.locator('[data-sound-player-fact]')).toHaveText(
+      first.fact,
+    );
+    const toggle = page.locator('[data-sound-player-toggle]');
+    await expect(toggle).toHaveText(copy.soundsLab.play);
+    const toggleBox = (await toggle.boundingBox())!;
+    expect(toggleBox.width).toBeGreaterThanOrEqual(56);
+    expect(toggleBox.height).toBeGreaterThanOrEqual(56);
+    expect((await labAudio(page)).plays).toEqual([]);
+
+    // Nothing plays by itself; the first tap starts the picked sound.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await toggle.click();
+    await expect(player).toHaveAttribute('data-sound-playing', 'true');
+    await expect(toggle).toHaveText(copy.soundsLab.stop);
+    await expect(toggle).toHaveAttribute(
+      'aria-label',
+      format(copy.soundsLab.stopLabel, { name: soundName(first) }),
+    );
+    await expect(page.locator(`[data-sound-tile="${first.id}"]`)).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    const ringAnimation = await page
+      .locator('[data-sound-player-ring]')
+      .evaluate((node) => getComputedStyle(node).animationName);
+    expect(ringAnimation).toContain('sound-player-ring');
+    await expect
+      .poll(async () => (await labAudio(page)).plays.at(-1) ?? '')
+      .toContain(`/${first.audio.split('/').at(-1)}`);
+
+    await toggle.click();
+    await expect(player).toHaveAttribute('data-sound-playing', 'false');
+    await expect(toggle).toHaveText(copy.soundsLab.play);
+    await expect(page.locator('[data-sound-lab]')).toHaveAttribute(
+      'data-sound-active',
+      '',
+    );
+
+    // Picking another sound moves the player to it and plays that clip.
+    const other = SOUNDS.find((sound) => sound.id !== first.id && !sound.story)!;
+    await tapInView(page.locator(`[data-sound-tile="${other.id}"]`));
+    await expect(player).toHaveAttribute('data-sound-picked', other.id);
+    await expect(page.locator('[data-sound-player-name]')).toHaveText(
+      soundName(other),
+    );
+    await expect(page.locator('[data-sound-player-fact]')).toHaveText(
+      other.fact,
+    );
+    await expect(toggle).toHaveText(copy.soundsLab.stop);
+    await expect(page.locator('[data-sound-player-story]')).toHaveCount(0);
+
+    // A sound with a story stops first, then opens it like Top 10 does.
+    const withStory = SOUNDS.find((sound) => Boolean(sound.story))!;
+    await tapInView(page.locator(`[data-sound-tile="${withStory.id}"]`));
+    await expect(player).toHaveAttribute('data-sound-picked', withStory.id);
+    await expect(page.locator('[data-sound-player-story]')).toHaveText(
+      copy.explore.openStory,
+    );
+    await expect
+      .poll(async () => (await labAudio(page)).plays.at(-1) ?? '')
+      .toContain(`/${withStory.audio.split('/').at(-1)}`);
+    const pausesBeforeStory = (await labAudio(page)).pauses.length;
+    await tapInView(page.locator('[data-sound-player-story]'));
+    const article = STARTER_ARTICLES.find(
+      (item) => item.id === withStory.story,
+    )!;
+    const dialog = page.getByRole('dialog', { name: article.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('heading', { level: 2, name: article.title })).toBeVisible();
+    await expect(page.locator('[data-sound-lab]')).toHaveAttribute(
+      'data-sound-active',
+      '',
+    );
+    await expect
+      .poll(async () => (await labAudio(page)).pauses.length)
+      .toBeGreaterThan(pausesBeforeStory);
+    await expect(
+      page.locator(`[data-sound-tile="${withStory.id}"]`),
+    ).toHaveAttribute('aria-pressed', 'false');
+
+    // Back closes the story and comes back to the same picked sound.
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(player).toBeVisible();
+    await expect(player).toHaveAttribute('data-sound-picked', withStory.id);
+
+    // Sound off shows the reason and disables the player button.
+    await tapSoundSwitch(page, 'muted');
+    await page.locator('[data-tab="sounds"]').first().click();
+    await expect(page.locator('[data-sound-muted]')).toHaveText(
+      copy.soundsLab.muted,
+    );
+    await expect(toggle).toBeDisabled();
+    await expect(toggle).toHaveAttribute('aria-describedby', 'sound-muted-note');
+  });
+
+  test('player fits the longest name, fact and buttons at 360x740 Extra large and 1024x768', async ({
+    page,
+  }, testInfo) => {
+    await seedKidMode(page);
+    await installAudioProbe(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.setViewportSize(
+      testInfo.project.name === 'phone'
+        ? { width: 360, height: 740 }
+        : { width: 1024, height: 768 },
+    );
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .click();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    const longestName = [...SOUNDS].sort(
+      (a, b) => soundName(b).length - soundName(a).length,
+    )[0];
+    const longestFact = [...SOUNDS].sort((a, b) => b.fact.length - a.fact.length)[0];
+    for (const sound of [longestName, longestFact]) {
+      await tapInView(page.locator(`[data-sound-tile="${sound.id}"]`));
+      await expect(page.locator('[data-sound-player]')).toHaveAttribute(
+        'data-sound-picked',
+        sound.id,
+      );
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const issues = await page.evaluate(() => {
+        const found: string[] = [];
+        for (const selector of [
+          '[data-sound-player-name]',
+          '[data-sound-player-fact]',
+          '[data-sound-player-toggle]',
+        ]) {
+          const node = document.querySelector<HTMLElement>(selector)!;
+          const box = node.getBoundingClientRect();
+          if (box.left < -1 || box.right > window.innerWidth + 1) {
+            found.push(`${selector} sits past the screen edge`);
+          }
+          if (node.scrollWidth > node.clientWidth + 1) {
+            found.push(`${selector} clips sideways`);
+          }
+          if (parseFloat(getComputedStyle(node).fontSize) < 14) {
+            found.push(`${selector} text is below 14px`);
+          }
+          if (node.matches('button') && (box.height < 56 || box.width < 56)) {
+            found.push(`${selector} is under 56px`);
+          }
+        }
+        const ring = document
+          .querySelector<HTMLElement>('.sound-player__ring')!
+          .getBoundingClientRect();
+        const info = document
+          .querySelector<HTMLElement>('.sound-player__info')!
+          .getBoundingClientRect();
+        if (
+          ring.left < info.right - 1 &&
+          info.left < ring.right - 1 &&
+          ring.top < info.bottom - 1 &&
+          info.top < ring.bottom - 1
+        ) {
+          found.push('ring and text overlap');
+        }
+        return found;
+      });
+      expect(issues).toEqual([]);
+    }
+    const overflow = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      width: window.innerWidth,
+    }));
+    expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
   });
 
   test('shows a calm error and a 56px Try again button when the sound list fails', async ({

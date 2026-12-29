@@ -5,17 +5,10 @@ import { photoFocusStyle } from '../content/articleText';
 import {
   STARTER_ARTICLES,
   articleThumbSrc,
-  loadFavorites,
-  loadReadIds,
-  loadScholarReadIds,
-  markScholarRead,
-  markStoryRead,
-  saveFavorites,
-  saveReadIds,
-  saveScholarReadIds,
 } from '../content/explore';
 import { loadTop10Lists, type Top10List } from '../content/records';
 import { usePhoneLayout } from '../hooks/usePhoneLayout';
+import { useStoryReader } from '../hooks/useStoryReader';
 import {
   scrollRowItemIntoView,
   useScrollFade,
@@ -24,8 +17,7 @@ import { copy } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import type { ReadingLevel } from '../storage/preferences';
-import { ArticleReader, StoryHistoryStep } from './ArticleReader';
-import { ErrorBoundary } from './ErrorBoundary';
+import { StoryReaderOverlay } from './StoryReaderOverlay';
 import {
   clearTop10Anchor,
   loadTop10ListId,
@@ -72,13 +64,26 @@ export function Top10({
   const [selectedListId, setSelectedListId] = useState<string | null>(() =>
     loadTop10ListId(),
   );
-  const [favorites, setFavorites] = useState<string[]>(loadFavorites);
-  const [readIds, setReadIds] = useState<string[]>(loadReadIds);
-  const [storyPath, setStoryPath] = useState<string[]>([]);
-  const openArticleId =
-    storyPath.length > 0 ? storyPath[storyPath.length - 1] : null;
-  const previousArticleId =
-    storyPath.length > 1 ? storyPath[storyPath.length - 2] : null;
+  const {
+    activeArticle,
+    storyPath,
+    favorites,
+    readIds,
+    openArticleId,
+    previousArticleId,
+    showArticle,
+    openNextArticle,
+    stepBackArticle,
+    markRead,
+    recordScholarRead,
+    toggleFavorite,
+  } = useStoryReader({
+    readingBlocked,
+    onReadingChange,
+    onReadingBlocked,
+    onProgressChange,
+    storyCloseRequest,
+  });
 
   useEffect(() => {
     onReady?.();
@@ -174,82 +179,14 @@ export function Top10({
     return () => window.cancelAnimationFrame(frame);
   }, [openArticleId]);
 
-  // Let App count reading minutes and enforce the grown-up's daily limit.
-  useEffect(() => {
-    const reading = openArticleId !== null;
-    onReadingChange(reading);
-    return () => {
-      if (reading) onReadingChange(false);
-    };
-  }, [openArticleId, onReadingChange]);
-
-  useEffect(() => {
-    if (readingBlocked) {
-      setStoryPath((current) => (current.length === 0 ? current : []));
-    }
-  }, [readingBlocked]);
-
-  const showArticle = (
+  const openFromList = (
     id: string,
     asHop = false,
     tapped: HTMLElement | null = null,
   ) => {
-    if (readingBlocked && onReadingBlocked()) return;
-    if (!asHop) rememberTop10Anchor(id, tapped);
-    playSound('story-open');
-    void hapticTap();
-    setStoryPath((current) => {
-      if (!asHop || current.length === 0) return [id];
-      if (current[current.length - 1] === id) return current;
-      return [...current, id];
+    showArticle(id, asHop, () => {
+      if (!asHop) rememberTop10Anchor(id, tapped);
     });
-  };
-
-  const openNextArticle = (id: string) => showArticle(id, true);
-
-  const stepBackArticle = () => {
-    setStoryPath((current) =>
-      current.length <= 1 ? [] : current.slice(0, -1),
-    );
-  };
-
-  // Tab taps close the whole story trail at once.
-  const handledCloseRequestRef = useRef(storyCloseRequest);
-  useEffect(() => {
-    if (storyCloseRequest === handledCloseRequestRef.current) return;
-    handledCloseRequestRef.current = storyCloseRequest;
-    setStoryPath((current) => (current.length === 0 ? current : []));
-  }, [storyCloseRequest]);
-
-  // Save the read list before checking progress, so a new badge or level card
-  // can show right over the open story.
-  const markRead = (id: string) => {
-    const current = loadReadIds();
-    const next = markStoryRead(current, id);
-    if (next.length === current.length) return;
-    saveReadIds(next);
-    setReadIds(next);
-    onProgressChange?.();
-  };
-
-  // Scholar-version reads count toward the Deep Diver badge.
-  const recordScholarRead = (id: string) => {
-    const current = loadScholarReadIds();
-    const next = markScholarRead(current, id);
-    if (next.length === current.length) return;
-    saveScholarReadIds(next);
-    onProgressChange?.();
-  };
-
-  const toggleFavorite = (id: string) => {
-    const wasSaved = favorites.includes(id);
-    const next = wasSaved
-      ? favorites.filter((savedId) => savedId !== id)
-      : [...favorites, id];
-    saveFavorites(next);
-    setFavorites(next);
-    playSound(wasSaved ? 'favorite-off' : 'favorite-on');
-    void hapticTap();
   };
 
   const pickList = (id: string) => {
@@ -259,10 +196,6 @@ export function Top10({
     setSelectedListId(id);
     rememberTop10List(id);
   };
-
-  const activeArticle = openArticleId
-    ? STORY_BY_ID.get(openArticleId)
-    : undefined;
 
   return (
     <div className="top10" data-top10 data-top10-active-list={activeList?.id ?? ''}>
@@ -350,7 +283,7 @@ export function Top10({
                       data-top10-open={record.story}
                       aria-haspopup="dialog"
                       onClick={(event) =>
-                        showArticle(record.story, false, event.currentTarget)
+                        openFromList(record.story, false, event.currentTarget)
                       }
                       onFocus={(event) => {
                         if (isPhone || !rowRef.current) return;
@@ -405,34 +338,22 @@ export function Top10({
         </>
       )}
 
-      {activeArticle && (
-        <ErrorBoundary
-          resetKey={activeArticle.id}
-          variant="story"
-          onBack={stepBackArticle}
-        >
-          <ArticleReader
-            article={activeArticle}
-            readingLevel={readingLevel}
-            isFavorite={favorites.includes(activeArticle.id)}
-            isRead={readIds.includes(activeArticle.id)}
-            trailReason={null}
-            previousArticleId={previousArticleId}
-            onToggleFavorite={() => toggleFavorite(activeArticle.id)}
-            onMarkRead={markRead}
-            onMarkScholarRead={recordScholarRead}
-            onOpenArticle={openNextArticle}
-            onStarEarned={onStarEarned}
-            onProgressChange={onProgressChange}
-            onClose={stepBackArticle}
-          />
-        </ErrorBoundary>
-      )}
-
-      {activeArticle &&
-        storyPath.slice(1).map((id, index) => (
-          <StoryHistoryStep key={`${index}-${id}`} onBack={stepBackArticle} />
-        ))}
+      <StoryReaderOverlay
+        activeArticle={activeArticle}
+        storyPath={storyPath}
+        readingLevel={readingLevel}
+        favorites={favorites}
+        readIds={readIds}
+        trailReason={null}
+        previousArticleId={previousArticleId}
+        onToggleFavorite={toggleFavorite}
+        onMarkRead={markRead}
+        onMarkScholarRead={recordScholarRead}
+        onOpenArticle={openNextArticle}
+        onStarEarned={onStarEarned}
+        onProgressChange={onProgressChange}
+        onBack={stepBackArticle}
+      />
     </div>
   );
 }

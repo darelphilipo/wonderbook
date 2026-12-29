@@ -5,7 +5,14 @@ import { useBarTint } from '../hooks/barTint';
  * fixed strip in the page color covers the clock area when cards scroll
  * under it. It takes the same repaint tint as every other fixed bar.
  */
-export function PhoneTopStrip() {
+export function PhoneTopStrip({ tone = 'canvas' }: { tone?: 'canvas' | 'sounds' }) {
   const tint = useBarTint();
-  return <div className="phone-top-strip" aria-hidden="true" data-repaint={tint} />;
+  return (
+    <div
+      className="phone-top-strip"
+      aria-hidden="true"
+      data-repaint={tint}
+      data-tone={tone}
+    />
+  );
 }

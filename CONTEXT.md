@@ -7,15 +7,15 @@
 - **Copy and media:** US kid English, no em dashes; CC0/PD/CC BY/CC BY-SA only.
 
 ## New Look (rebuild in progress)
-- **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM 0.
-- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards/top/boxes/headings/quiz/bar, tablet two-pane story, badge card, `LevelPage`, My Trophies top + look + stamps + buttons, Explore reader trigger, shelf bars, badges + Days Old, no header (`PhoneTopStrip` on pale tabs).
+- **Read:** `design/redesign/PLAN.md` (order, lessons, moves, sounds), `screens/`, DESIGN_SYSTEM 0.
+- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards/top/boxes/headings/quiz/bar, tablet two-pane story, badge card, `LevelPage`, My Trophies top + look + stamps + buttons, Explore reader trigger, shelf bars, badges + Days Old, no header (`PhoneTopStrip` on pale tabs), Sound Lab player + Guess card.
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf column with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
 - **Still old:** other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Tokens only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--wb-safe-*`.
-- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `useCelebrationConfetti`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
+- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `StoryReaderOverlay`, `useStoryReader`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
 - **Shelf photos:** each shelf names a real `photoStory`; `scripts/test-shelves.mjs` checks it.
-- **Sizes:** phone below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 Extra large, 750x1130, 1024.
+- **Sizes:** phone below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 XL, 750x1130, 1024.
 - **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on phones. Phones: `position: fixed`, `[data-repaint]`.
 - **Clock icons:** `systemBars.ts` `refreshStatusBar` reads the color at the top left, under the clock; `page` modals cover.
 - **CSS order:** `main.tsx` imports shell, setup, explore, reader, reader-tablet, quiz, lightbox, notebook, trophies, level-page, days-old, stamps, parents, readers.
@@ -24,7 +24,7 @@
 ## Tech Stack & Gates
 - **Web:** Vite 7, React 19, TS (`base: './'`, no StrictMode), Phosphor icons. Body font Atkinson with a plain 0.
 - **Native:** Capacitor 8.4.0 (SDK 36, AGP 8.13.0), sqlite 8.1.1 (lazy, 16 KB), haptics, app, tts. No `AD_ID`, backup off.
-- **Build gates:** content, script tests, tokens, madge, jscpd <1%, JS <=215 KB, CSS <=28 KB gzip, dist <=150 MB.
+- **Build gates:** content, script tests, tokens, madge, jscpd <1%, JS/CSS/size limits.
 - **Checks:** smoke each run; full + APK every 5; Lighthouse >=90; `saved-data.json` proves old saves still open.
 
 ## Saved Data (never wiped)
@@ -44,7 +44,7 @@
 - **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
 - **Quiz:** yellow card opens shelf-dark quiz page (top bars, photo ring, rising answer sheet); keeps place; 3 questions, star, `I read it!`, `Play again`.
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.
-- **Sound Lab:** lazy; 4 habitats, shelf groups (My Body 6 clips); Guess the Sound 3 fair choices, no repeats; Steam Train photo matches clip.
+- **Sound Lab:** lazy; orange player (ring, waves, Play/Stop, fact, Read story via shared story hook); 4 habitats + shelf groups; Guess the Sound dark card (yellow Play), 3 fair choices, no repeats; Steam Train photo matches clip.
 - **Sounds:** 24 clips (8 animal, 6 body, 5 earth, 5 machines); Back plays `back`; Solar System plays `space-open`/`planet` (stops on close/mute); only wins play over voice/Sound Lab at 0.35.
 - **Top 10:** lazy, 9 lists from `records.json`; sideways cards on tablets.
 - **Notebook:** strokes replay on load; `notebookCanvas`, `notebookLiveInk`, `floodFill`; tools, stamps, fact cards, My saves.

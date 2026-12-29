@@ -370,7 +370,10 @@ test.describe('WonderBook app shell', () => {
         await page.locator(`.tabbar [data-tab="${tab}"]`).click();
         await expect(page.locator(`.tabbar [data-tab="${tab}"]`)).toHaveAttribute('aria-current', 'page');
         await expect(page.locator('.phone-top-strip')).toHaveCount(1);
-        const title = await page.locator('.panel__title, [data-notebook-board]').first().boundingBox();
+        const title = await page
+          .locator('.panel__title, .sound-lab__title, [data-notebook-board]')
+          .first()
+          .boundingBox();
         if (title) expect(title.y, `${tab} title at ${safeTop}`).toBeGreaterThanOrEqual(safeTop);
       }
       // A story starts at the top with its bar below the clock.

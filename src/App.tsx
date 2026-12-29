@@ -640,11 +640,19 @@ export default function App() {
         {copy.app.skipToContent}
       </a>
 
-      {tabId !== 'explore' && <PhoneTopStrip />}
+      {tabId !== 'explore' && (
+        <PhoneTopStrip tone={tabId === 'sounds' ? 'sounds' : 'canvas'} />
+      )}
 
       <main
         id="main"
-        className={tabId === 'explore' ? 'content content--explore' : 'content'}
+        className={
+          tabId === 'explore'
+            ? 'content content--explore'
+            : tabId === 'sounds'
+              ? 'content content--sounds'
+              : 'content'
+        }
         tabIndex={-1}
       >
         {currentCelebration &&
@@ -672,15 +680,17 @@ export default function App() {
             </h1>
           )}
 
-          {tabId !== 'explore' && tabId !== 'notebook' && (
-            <div className="panel__head">
-              <p className="panel__eyebrow">{tab.kicker}</p>
-              <h1 className="panel__title" id={`tab-title-${tabId}`}>
-                {tab.title}
-              </h1>
-              <p className="panel__blurb">{tab.blurb}</p>
-            </div>
-          )}
+          {tabId !== 'explore' &&
+            tabId !== 'notebook' &&
+            tabId !== 'sounds' && (
+              <div className="panel__head">
+                <p className="panel__eyebrow">{tab.kicker}</p>
+                <h1 className="panel__title" id={`tab-title-${tabId}`}>
+                  {tab.title}
+                </h1>
+                <p className="panel__blurb">{tab.blurb}</p>
+              </div>
+            )}
 
           {tabId === 'explore' ? (
             <ExploreShelf
@@ -715,7 +725,17 @@ export default function App() {
           ) : tabId === 'sounds' ? (
             <ErrorBoundary variant="part">
               <Suspense fallback={null}>
-                <SoundLab soundMuted={soundMuted} onReady={requestRepaint} />
+                <SoundLab
+                  soundMuted={soundMuted}
+                  readingLevel={preferences.readingLevel}
+                  readingBlocked={readingOverLimit}
+                  onReadingChange={handleShelfReading}
+                  onReadingBlocked={forceTimeUp}
+                  onStarEarned={syncLevelNumber}
+                  onProgressChange={refreshCelebrations}
+                  storyCloseRequest={storyCloseRequest}
+                  onReady={requestRepaint}
+                />
               </Suspense>
             </ErrorBoundary>
           ) : (

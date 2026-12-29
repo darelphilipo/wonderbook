@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { Ear, Play, Stop } from '@phosphor-icons/react';
 import '../styles/sounds.css';
 import { copy, format } from '../i18n';
@@ -13,7 +13,9 @@ import {
   type SoundHabitat,
   type SoundShelf,
 } from '../content/sounds';
+import { STARTER_ARTICLES } from '../content/explore';
 import { GUESS_CHOICE_COUNT, hasGuessRound } from '../content/soundGame';
+import { useStoryReader } from '../hooks/useStoryReader';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { loadOfflineVoices } from '../platform/readAloud';
@@ -23,11 +25,27 @@ import {
   subscribeSoundLabWithName,
   toggleSoundLabWithName,
 } from '../platform/soundLabName';
+import type { ReadingLevel } from '../storage/preferences';
+import { StoryReaderOverlay } from './StoryReaderOverlay';
 import { GuessSound } from './GuessSound';
+
+const STORY_IDS = new Set(STARTER_ARTICLES.map((article) => article.id));
+
+const WAVE_BARS = [
+  8, 34, 33, 14, 9, 17, 24, 8, 36, 42, 20, 17, 17, 10, 8, 29, 40, 22, 23, 33,
+  19, 8, 16, 29,
+];
 
 type SoundLabProps = {
   /** The global mute switch from the header and Parents' Corner. */
   soundMuted: boolean;
+  readingLevel: ReadingLevel;
+  readingBlocked: boolean;
+  onReadingChange: (open: boolean) => void;
+  onReadingBlocked: () => boolean;
+  onStarEarned?: () => void;
+  onProgressChange?: () => void;
+  storyCloseRequest?: number;
   /** T-FIX64: tells App the lazy Sound Lab has really appeared. */
   onReady?: () => void;
 };
@@ -44,8 +62,22 @@ function groupLabel(group: SoundGroup): string {
  * groups first, then shelf groups (My Body, Wild Earth, How It Works) when they
  * have sounds. One clip plays at a time, a second tap stops it, and leaving
  * the tab stops all audio.
+ *
+ * T-NEW22a: the flat orange player at the top shows one picked sound with a
+ * filling photo ring, waves, Play or Stop, its fact and Read story when it has
+ * one. Guess the Sound sits below on the white sheet as a dark blue card.
  */
-export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
+export function SoundLab({
+  soundMuted,
+  readingLevel,
+  readingBlocked,
+  onReadingChange,
+  onReadingBlocked,
+  onStarEarned,
+  onProgressChange,
+  storyCloseRequest,
+  onReady,
+}: SoundLabProps) {
   useEffect(() => {
     onReady?.();
   }, [onReady]);
@@ -53,12 +85,37 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
   const [loadError, setLoadError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
   const [gameOpen, setGameOpen] = useState(false);
+  const [pickedId, setPickedId] = useState<string | null>(null);
   const activeId = useSyncExternalStore(
     subscribeSoundLabWithName,
     getActiveSoundLabWithNameId,
     getActiveSoundLabWithNameId,
   );
   const playingId = soundMuted ? null : activeId;
+  const pickedSound =
+    sounds?.find((sound) => sound.id === pickedId) ?? sounds?.[0] ?? null;
+  const pickedIsPlaying = Boolean(
+    pickedSound && playingId === pickedSound.id,
+  );
+  const {
+    activeArticle,
+    storyPath,
+    favorites,
+    readIds,
+    previousArticleId,
+    showArticle,
+    openNextArticle,
+    stepBackArticle,
+    markRead,
+    recordScholarRead,
+    toggleFavorite,
+  } = useStoryReader({
+    readingBlocked,
+    onReadingChange,
+    onReadingBlocked,
+    onProgressChange,
+    storyCloseRequest,
+  });
   const canGuess = Boolean(
     sounds &&
       sounds.length >= GUESS_CHOICE_COUNT &&
@@ -82,6 +139,12 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
       cancelled = true;
     };
   }, [retryKey]);
+
+  // The playing tile becomes the sound in the player, so it never shows the
+  // wrong name, photo or fact while another clip plays.
+  useEffect(() => {
+    if (playingId) setPickedId(playingId);
+  }, [playingId]);
 
   // Turning the global mute switch on silences Sound Lab right away.
   useEffect(() => {
@@ -109,168 +172,311 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
     setGameOpen(false);
   };
 
+  const togglePicked = () => {
+    if (!pickedSound || soundMuted) return;
+    setPickedId(pickedSound.id);
+    toggleSoundLabWithName(
+      pickedSound.id,
+      soundMediaSrc(pickedSound.audio),
+      pickedSound.name,
+    );
+  };
+
+  const openSoundStory = (storyId: string) => {
+    stopSoundLabWithName();
+    showArticle(storyId);
+  };
+
+  const ringStyle = pickedSound
+    ? ({
+        '--sound-duration': `${pickedSound.durationSec}s`,
+      } as CSSProperties)
+    : undefined;
+
   return (
-    <div className="sound-lab" data-sound-lab data-sound-active={playingId ?? ''}>
-      {soundMuted && (
-        <div className="sound-lab__hint sound-off">
-          <p id="sound-muted-note" data-sound-muted role="status">
-            {copy.soundsLab.muted}
-          </p>
-          <TurnSoundOnButton />
-        </div>
-      )}
+    <div
+      className="sound-lab"
+      data-sound-lab
+      data-sound-active={playingId ?? ''}
+    >
+      <header className="sound-lab__top">
+        <h1 className="sound-lab__title" id="tab-title-sounds">
+          {copy.tabs.sounds.title}
+        </h1>
+        <p className="sound-lab__blurb">{copy.tabs.sounds.blurb}</p>
 
-      {!sounds && !loadError && (
-        <p className="sound-lab__hint" role="status">
-          {copy.soundsLab.loading}
-        </p>
-      )}
-
-      {loadError && (
-        <div className="sound-lab__error" data-sound-error role="alert">
-          <p className="sound-lab__error-text">{copy.soundsLab.error}</p>
-          <button
-            type="button"
-            className="wb-btn wb-btn--gold sound-lab__retry"
-            data-sound-retry
-            onClick={() => setRetryKey((key) => key + 1)}
+        {pickedSound && (
+          <div
+            className="sound-player"
+            data-sound-player
+            data-sound-picked={pickedSound.id}
+            data-sound-playing={pickedIsPlaying ? 'true' : 'false'}
           >
-            {copy.soundsLab.retry}
-          </button>
-        </div>
-      )}
-
-      {canGuess && sounds && (
-        <section
-          className="sound-lab__game"
-          data-sound-game-card
-          aria-labelledby="sound-game-title"
-        >
-          <div className="sound-lab__game-text">
-            <h2 className="sound-lab__game-title" id="sound-game-title">
-              {copy.soundsGame.title}
-            </h2>
-            <p className="sound-lab__game-blurb">{copy.soundsGame.blurb}</p>
-          </div>
-          <button
-            type="button"
-            className="wb-btn wb-btn--gold sound-lab__game-start"
-            data-sound-game-open
-            disabled={soundMuted}
-            aria-describedby={soundMuted ? 'sound-muted-note' : undefined}
-            onClick={openGame}
-          >
-            <Ear weight="bold" aria-hidden="true" focusable="false" />
-            {copy.soundsGame.start}
-          </button>
-        </section>
-      )}
-
-      {sounds &&
-        SOUND_GROUPS.map((group) => {
-          const cards = sounds.filter((sound) => sound.group === group);
-          if (cards.length === 0) return null;
-          const label = groupLabel(group);
-          return (
-            <section
-              key={group}
-              className="sound-lab__habitat"
-              data-sound-group={group}
-              aria-labelledby={`sound-group-${group}`}
-            >
-              <h2
-                className="sound-lab__habitat-title"
-                id={`sound-group-${group}`}
+            <div className="sound-player__ring">
+              <img
+                className="sound-player__photo"
+                src={soundMediaSrc(pickedSound.photo)}
+                alt={pickedSound.photoAlt}
+                width="800"
+                height="533"
+                loading="eager"
+                decoding="async"
+              />
+              <svg
+                key={`${pickedSound.id}-${pickedIsPlaying ? 'play' : 'idle'}`}
+                aria-hidden="true"
+                focusable="false"
+                viewBox="0 0 132 132"
+                style={ringStyle}
               >
-                {label}
+                <circle
+                  className="sound-player__ring-track"
+                  cx="66"
+                  cy="66"
+                  r="62"
+                />
+                <circle
+                  className="sound-player__ring-fill"
+                  data-sound-player-ring
+                  cx="66"
+                  cy="66"
+                  r="62"
+                  pathLength="1"
+                  transform="rotate(-90 66 66)"
+                />
+              </svg>
+            </div>
+
+            <div className="sound-player__info">
+              <h2 className="sound-player__name" data-sound-player-name>
+                {pickedSound.name}
               </h2>
-              <ul className="sound-lab__grid">
-                {cards.map((sound) => {
-                  const isPlaying = playingId === sound.id;
-                  return (
-                    <li key={sound.id} className="sound-lab__item">
-                      <button
-                        type="button"
-                        className="sound-tile"
-                        data-sound-tile={sound.id}
-                        data-sound-playing={isPlaying ? 'true' : 'false'}
-                        aria-pressed={isPlaying}
-                        aria-label={
-                          isPlaying
-                            ? format(copy.soundsLab.stopLabel, {
-                                name: sound.name,
-                              })
-                            : format(copy.soundsLab.playLabel, {
-                                name: sound.name,
-                              })
-                        }
-                        aria-describedby={`sound-fact-${sound.id}`}
-                        disabled={soundMuted}
-                        onClick={() =>
-                          toggleSoundLabWithName(
-                            sound.id,
-                            soundMediaSrc(sound.audio),
-                            sound.name,
-                          )
-                        }
-                      >
-                        <span className="sound-tile__media">
-                          <img
-                            className="sound-tile__photo"
-                            src={soundMediaSrc(sound.photo)}
-                            alt={sound.photoAlt}
-                            width="800"
-                            height="533"
-                            loading="eager"
-                            decoding="async"
-                          />
-                          {isPlaying && (
-                            <span
-                              className="sound-tile__wave"
-                              data-sound-wave
-                              aria-hidden="true"
+              <div
+                className={`sound-player__waves${
+                  pickedIsPlaying ? ' sound-player__waves--playing' : ''
+                }`}
+                data-sound-player-waves
+                aria-hidden="true"
+              >
+                {WAVE_BARS.map((height, index) => (
+                  <span key={index} style={{ height: `${height}px` }} />
+                ))}
+              </div>
+              <div className="sound-player__actions">
+                <button
+                  type="button"
+                  className="wb-btn sound-player__toggle"
+                  data-sound-player-toggle
+                  aria-pressed={pickedIsPlaying}
+                  aria-label={
+                    pickedIsPlaying
+                      ? format(copy.soundsLab.stopLabel, {
+                          name: pickedSound.name,
+                        })
+                      : format(copy.soundsLab.playLabel, {
+                          name: pickedSound.name,
+                        })
+                  }
+                  aria-describedby={
+                    soundMuted ? 'sound-muted-note' : undefined
+                  }
+                  disabled={soundMuted}
+                  onClick={togglePicked}
+                >
+                  {pickedIsPlaying ? (
+                    <Stop weight="fill" aria-hidden="true" focusable="false" />
+                  ) : (
+                    <Play weight="fill" aria-hidden="true" focusable="false" />
+                  )}
+                  {pickedIsPlaying ? copy.soundsLab.stop : copy.soundsLab.play}
+                </button>
+                {pickedSound.story && STORY_IDS.has(pickedSound.story) && (
+                  <button
+                    type="button"
+                    className="wb-btn sound-player__story"
+                    data-sound-player-story
+                    onClick={() => openSoundStory(pickedSound.story!)}
+                  >
+                    {copy.explore.openStory}
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {pickedSound && (
+          <p className="sound-player__fact" data-sound-player-fact>
+            {pickedSound.fact}
+          </p>
+        )}
+      </header>
+
+      <div className="sound-lab__sheet">
+        {soundMuted && (
+          <div className="sound-lab__hint sound-off">
+            <p id="sound-muted-note" data-sound-muted role="status">
+              {copy.soundsLab.muted}
+            </p>
+            <TurnSoundOnButton />
+          </div>
+        )}
+
+        {!sounds && !loadError && (
+          <p className="sound-lab__hint" role="status">
+            {copy.soundsLab.loading}
+          </p>
+        )}
+
+        {loadError && (
+          <div className="sound-lab__error" data-sound-error role="alert">
+            <p className="sound-lab__error-text">{copy.soundsLab.error}</p>
+            <button
+              type="button"
+              className="wb-btn wb-btn--gold sound-lab__retry"
+              data-sound-retry
+              onClick={() => setRetryKey((key) => key + 1)}
+            >
+              {copy.soundsLab.retry}
+            </button>
+          </div>
+        )}
+
+        {canGuess && sounds && (
+          <section
+            className="sound-lab__game"
+            data-sound-game-card
+            aria-labelledby="sound-game-title"
+          >
+            <div className="sound-lab__game-text">
+              <h2 className="sound-lab__game-title" id="sound-game-title">
+                {copy.soundsGame.title}
+              </h2>
+              <p className="sound-lab__game-blurb">
+                {copy.soundsGame.blurb}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="wb-btn wb-btn--gold sound-lab__game-start"
+              data-sound-game-open
+              disabled={soundMuted}
+              aria-describedby={soundMuted ? 'sound-muted-note' : undefined}
+              onClick={openGame}
+            >
+              <Ear weight="bold" aria-hidden="true" focusable="false" />
+              {copy.soundsGame.start}
+            </button>
+          </section>
+        )}
+
+        {sounds &&
+          SOUND_GROUPS.map((group) => {
+            const cards = sounds.filter((sound) => sound.group === group);
+            if (cards.length === 0) return null;
+            const label = groupLabel(group);
+            return (
+              <section
+                key={group}
+                className="sound-lab__habitat"
+                data-sound-group={group}
+                aria-labelledby={`sound-group-${group}`}
+              >
+                <h2
+                  className="sound-lab__habitat-title"
+                  id={`sound-group-${group}`}
+                >
+                  {label}
+                </h2>
+                <ul className="sound-lab__grid">
+                  {cards.map((sound) => {
+                    const isPlaying = playingId === sound.id;
+                    return (
+                      <li key={sound.id} className="sound-lab__item">
+                        <button
+                          type="button"
+                          className="sound-tile"
+                          data-sound-tile={sound.id}
+                          data-sound-playing={isPlaying ? 'true' : 'false'}
+                          aria-pressed={isPlaying}
+                          aria-label={
+                            isPlaying
+                              ? format(copy.soundsLab.stopLabel, {
+                                  name: sound.name,
+                                })
+                              : format(copy.soundsLab.playLabel, {
+                                  name: sound.name,
+                                })
+                          }
+                          aria-describedby={`sound-fact-${sound.id}`}
+                          disabled={soundMuted}
+                          onClick={() => {
+                            setPickedId(sound.id);
+                            toggleSoundLabWithName(
+                              sound.id,
+                              soundMediaSrc(sound.audio),
+                              sound.name,
+                            );
+                          }}
+                        >
+                          <span className="sound-tile__media">
+                            <img
+                              className="sound-tile__photo"
+                              src={soundMediaSrc(sound.photo)}
+                              alt={sound.photoAlt}
+                              width="800"
+                              height="533"
+                              loading="eager"
+                              decoding="async"
                             />
-                          )}
-                        </span>
-                        <span className="sound-tile__body">
-                          <span className="sound-tile__top">
-                            <span className="sound-tile__name">
-                              {sound.name}
+                            {isPlaying && (
+                              <span
+                                className="sound-tile__wave"
+                                data-sound-wave
+                                aria-hidden="true"
+                              />
+                            )}
+                          </span>
+                          <span className="sound-tile__body">
+                            <span className="sound-tile__top">
+                              <span className="sound-tile__name">
+                                {sound.name}
+                              </span>
+                              <span className="sound-tile__action">
+                                {isPlaying ? (
+                                  <Stop
+                                    weight="fill"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  />
+                                ) : (
+                                  <Play
+                                    weight="fill"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  />
+                                )}
+                                {isPlaying
+                                  ? copy.soundsLab.stop
+                                  : copy.soundsLab.play}
+                              </span>
                             </span>
-                            <span className="sound-tile__action">
-                              {isPlaying ? (
-                                <Stop
-                                  weight="fill"
-                                  aria-hidden="true"
-                                  focusable="false"
-                                />
-                              ) : (
-                                <Play
-                                  weight="fill"
-                                  aria-hidden="true"
-                                  focusable="false"
-                                />
-                              )}
-                              {isPlaying
-                                ? copy.soundsLab.stop
-                                : copy.soundsLab.play}
+                            <span
+                              className="sound-tile__fact"
+                              id={`sound-fact-${sound.id}`}
+                            >
+                              {sound.fact}
                             </span>
                           </span>
-                          <span
-                            className="sound-tile__fact"
-                            id={`sound-fact-${sound.id}`}
-                          >
-                            {sound.fact}
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          );
-        })}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            );
+          })}
+      </div>
 
       {gameOpen && sounds && (
         <GuessSound
@@ -279,6 +485,23 @@ export function SoundLab({ soundMuted, onReady }: SoundLabProps) {
           onClose={closeGame}
         />
       )}
+
+      <StoryReaderOverlay
+        activeArticle={activeArticle}
+        storyPath={storyPath}
+        readingLevel={readingLevel}
+        favorites={favorites}
+        readIds={readIds}
+        trailReason={null}
+        previousArticleId={previousArticleId}
+        onToggleFavorite={toggleFavorite}
+        onMarkRead={markRead}
+        onMarkScholarRead={recordScholarRead}
+        onOpenArticle={openNextArticle}
+        onStarEarned={onStarEarned}
+        onProgressChange={onProgressChange}
+        onBack={stepBackArticle}
+      />
     </div>
   );
 }

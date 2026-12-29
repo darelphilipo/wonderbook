@@ -57,6 +57,19 @@
   background: color-mix(in srgb, var(--bg-canvas) 99%, var(--ink-primary));
 }
 
+/* T-NEW22a: Sound Lab's flat jewel top runs under the clock too. */
+.phone-top-strip[data-tone='sounds'] {
+  background: var(--jewel-sounds-dark);
+}
+
+.phone-top-strip[data-tone='sounds'][data-repaint='b'] {
+  background: color-mix(
+    in srgb,
+    var(--jewel-sounds-dark) 99%,
+    var(--ink-on-jewel)
+  );
+}
+
 /* "Sound is off." with its Turn sound on button, in Sound Lab and stories. */
 .sound-off {
   display: flex;

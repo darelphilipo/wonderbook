@@ -34,7 +34,7 @@ import { preloadStory } from '../content/storyLoader';
 import { usePhoneLayout } from '../hooks/usePhoneLayout';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { ErrorBoundary } from './ErrorBoundary';
-import { ArticleReader, StoryHistoryStep } from './ArticleReader';
+import { StoryReaderOverlay } from './StoryReaderOverlay';
 import { DiscoveryHero } from './DiscoveryHero';
 import { ExploreControls } from './ExploreControls';
 import { ExploreRows } from './ExploreRows';
@@ -633,37 +633,26 @@ export function ExploreShelf({
         />
       )}
 
-      {activeArticle && (
-        <ErrorBoundary
-          resetKey={activeArticle.id}
-          variant="story"
-          onBack={stepBackArticle}
-        >
-          <ArticleReader
-            article={activeArticle}
-            readingLevel={readingLevel}
-            isFavorite={favorites.includes(activeArticle.id)}
-            isRead={readIds.includes(activeArticle.id)}
-            trailReason={
-              trailReason?.articleId === activeArticle.id
-                ? trailReason.text
-                : null
-            }
-            previousArticleId={previousArticleId}
-            onToggleFavorite={() => toggleFavorite(activeArticle.id)}
-            onMarkRead={markRead}
-            onMarkScholarRead={recordScholarRead}
-            onOpenArticle={openNextArticle}
-            onStarEarned={onStarEarned}
-            onProgressChange={onProgressChange}
-            onClose={stepBackArticle}
-          />
-        </ErrorBoundary>
-      )}
-      {activeArticle &&
-        storyPath.slice(1).map((id, index) => (
-          <StoryHistoryStep key={`${index}-${id}`} onBack={stepBackArticle} />
-        ))}
+      <StoryReaderOverlay
+        activeArticle={activeArticle}
+        storyPath={storyPath}
+        readingLevel={readingLevel}
+        favorites={favorites}
+        readIds={readIds}
+        trailReason={
+          activeArticle && trailReason?.articleId === activeArticle.id
+            ? trailReason.text
+            : null
+        }
+        previousArticleId={previousArticleId}
+        onToggleFavorite={toggleFavorite}
+        onMarkRead={markRead}
+        onMarkScholarRead={recordScholarRead}
+        onOpenArticle={openNextArticle}
+        onStarEarned={onStarEarned}
+        onProgressChange={onProgressChange}
+        onBack={stepBackArticle}
+      />
 
       {orreryOpen && (
         <ErrorBoundary variant="sheet" onBack={() => setOrreryOpen(false)}>
