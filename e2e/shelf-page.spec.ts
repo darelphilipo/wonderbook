@@ -2074,7 +2074,7 @@ test.describe('Shelf colors come from the shelf list', () => {
 
   test('chips, cards, trail cards and reader badges keep their shelf colors', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.goto('/');
     const SHELF_COLORS = await readShelfColors(page);
     const usedColors = Object.values(SHELF_COLORS).map((color) => color.dark);
@@ -2163,8 +2163,9 @@ test.describe('Shelf colors come from the shelf list', () => {
       normalizeCssColor(await computedToken(page, '--ink-on-jewel')),
     );
 
-    // Reader eyebrow and Keep exploring badges keep their shelf colors. On a
-    // phone the eyebrow is only for screen readers and is as white as the title.
+    // Reader eyebrow and Keep exploring badges keep their shelf colors. On
+    // every size the eyebrow is only for screen readers and is as white as the
+    // title (T-NEW12a/T-NEW16).
     await openAllStories(page);
     await shelf.locator('[data-article-open="blue-whale"]').click();
     const reader = page.getByRole('dialog', { name: 'Blue Whale' });
@@ -2176,13 +2177,7 @@ test.describe('Shelf colors come from the shelf list', () => {
         await eyebrow.evaluate((node) => getComputedStyle(node).color),
       ),
       'reader eyebrow',
-    ).toBe(
-      normalizeCssColor(
-        testInfo.project.name === 'phone'
-          ? await computedToken(page, '--ink-on-jewel')
-          : SHELF_COLORS.animals.dark,
-      ),
-    );
+    ).toBe(normalizeCssColor(await computedToken(page, '--ink-on-jewel')));
     const nextBadge = reader.locator('[data-reader-next] .shelf-card__badge').first();
     await expect(nextBadge).toBeVisible();
     const nextCategory = (await nextBadge.evaluate((node) =>

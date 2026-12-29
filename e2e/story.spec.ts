@@ -321,7 +321,7 @@ test.describe('WonderBook explore feature: story', () => {
     expect(await storyBar.getAttribute('data-repaint')).toMatch(/^[ab]$/);
     expect(
       await storyBar.evaluate((node) => getComputedStyle(node).position),
-    ).toBe(phoneLayout ? 'fixed' : 'absolute');
+    ).toBe('fixed');
 
     // No tool row between the hook and the story: on tablets the text starts
     // right after, and on phones the white sheet rises 32px over the head.

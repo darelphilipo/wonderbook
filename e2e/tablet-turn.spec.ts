@@ -116,7 +116,7 @@ test('the opened photo fits above its caption on short tablet screens', async ({
   await page.goto('/');
   await openAllStories(page);
   await page.locator('[data-article-card] button').first().click();
-  await page.locator('[data-reader-photo]').first().click();
+  await page.locator('[data-reader-photo-open]').first().click();
   await expect(page.locator('.lightbox__img')).toBeVisible();
   const photo = await box(page, '.lightbox__img');
   const caption = await box(page, '.lightbox__caption');
