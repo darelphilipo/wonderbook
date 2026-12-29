@@ -562,3 +562,4 @@
 | 2026-12-29 13:21 | #577 | 227s | no | no | 161 tokens | OFF | pass | pass | main |
 | 2026-12-29 13:55 | #578 | 1321s | yes | no | 161 tokens | OFF | pass | fail | checkpoint |
 | 2026-12-29 14:23 | #579 | 1320s | yes | no | 161 tokens | OFF | fail | skip | checkpoint |
+| 2026-12-29 14:55 | #580 | 1320s | yes | no | 161 tokens | OFF | pass | pass | checkpoint |
