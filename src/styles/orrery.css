@@ -1,32 +1,153 @@
-/* Solar System Orrery (T15). Loaded only with the lazy Orrery chunk. */
+/* Solar System Orrery (T15, T-NEW24a). Loaded only with the lazy Orrery chunk. */
+
+/* T-NEW24a: one night sky from top to bottom in both looks. The pale sheet
+   holds Pause/Play, the speeds and the sideways-scrolling planet names. */
+.overlay__panel--fullscreen.orrery-page {
+  --orrery-night: var(--look-space-card);
+  --orrery-sheet: var(--look-storybook-card);
+  --orrery-ink: var(--look-storybook-header);
+  --orrery-chip: color-mix(in srgb, var(--orrery-ink) 5%, var(--orrery-sheet));
+  --orrery-chip-picked: color-mix(
+    in srgb,
+    var(--jewel-notebook-light) 30%,
+    var(--orrery-sheet)
+  );
+  --orrery-orbit: color-mix(
+    in srgb,
+    var(--jewel-notebook-light) 62%,
+    var(--orrery-night)
+  );
+  background: var(--orrery-night);
+  color: var(--ink-on-header);
+}
+
+.modal__bar.orrery-page__bar,
+.modal__bar.orrery-page__bar[data-repaint] {
+  min-height: 0;
+  align-items: flex-start;
+  gap: 14px;
+  padding: calc(12px + var(--wb-safe-top)) calc(20px + var(--wb-safe-right)) 8px
+    calc(20px + var(--wb-safe-left));
+  border-bottom: 0;
+  background: var(--orrery-night);
+}
+
+.orrery__top {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.orrery__back {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--orrery-sheet);
+  color: var(--orrery-ink);
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .orrery__back.wb-btn--ghost:hover {
+    background: var(--orrery-sheet);
+  }
+}
+
+.orrery__back:active {
+  transform: var(--press-small);
+  box-shadow: none;
+}
+
+.orrery__back svg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  flex: none;
+}
+
+.orrery__back span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.orrery__heading {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.orrery__title {
+  margin: 0;
+  color: var(--ink-on-header);
+  font-family: var(--font-head);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.orrery__intro {
+  margin: 0;
+  color: var(--ink-on-header);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.overlay__panel--fullscreen.orrery-page > .modal__body {
+  padding: 0;
+  overflow: hidden;
+  background: var(--orrery-night);
+  color: var(--ink-on-header);
+}
 
 .orrery {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  max-width: 680px;
-  margin-inline: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.orrery__sky {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px 16px;
+  overflow: hidden;
+  container-type: size;
 }
 
 .orrery__stage {
   position: relative;
-  width: 100%;
-  /* Short sideways tablets: keep Play and the speeds in view. */
-  max-width: max(calc(var(--tap) * 5), min(calc(var(--tap) * 7), calc(100dvh - 340px - var(--safe-area-inset-top, 0px))));
-  aspect-ratio: 1 / 1;
-  margin-inline: auto;
-  overflow: hidden;
-  /* hidden can still scroll when an edge planet gets focus; clip never does. */
-  overflow: clip;
-  border: 2px solid rgb(53, 80, 127);
-  border-radius: var(--radius-lg);
-  background: radial-gradient(circle at 50% 50%, rgb(28, 52, 98), rgb(8, 16, 36) 76%);
-  box-shadow: 0 var(--edge) 0 rgb(10, 21, 48);
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  overflow: visible;
 }
 
 .orrery__orbits {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .orrery__system {
@@ -34,16 +155,10 @@
   inset: 0;
 }
 
-.orrery__orbits {
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
 .orrery__orbit {
   fill: none;
-  stroke: rgba(191, 219, 254, 0.28);
-  stroke-width: 1;
+  stroke: var(--orrery-orbit);
+  stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
 
@@ -64,9 +179,14 @@
   will-change: transform;
 }
 
-.orrery :focus-visible {
+.orrery__stage :focus-visible {
   outline: 3px solid var(--accent-brass);
   outline-offset: 3px;
+}
+
+.orrery__sheet :focus-visible {
+  outline: 3px solid var(--orrery-ink);
+  outline-offset: 2px;
 }
 
 .orrery__body {
@@ -98,58 +218,137 @@
   pointer-events: none;
 }
 
+.orrery__sheet {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px calc(20px + var(--wb-safe-right))
+    calc(20px + var(--wb-safe-bottom)) calc(20px + var(--wb-safe-left));
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--orrery-sheet);
+  color: var(--orrery-ink);
+}
+
 .orrery__controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
   gap: 8px;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
 }
 
-.orrery__btn {
-  gap: 6px;
+.orrery__play {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--tap);
   padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--orrery-ink);
+  color: var(--ink-on-header);
+  box-shadow: none;
+  font-family: var(--font-head);
+  font-size: var(--text-md);
+  font-weight: 700;
 }
 
-.orrery__btn svg {
+.orrery__play svg {
   width: var(--icon-md);
   height: var(--icon-md);
+  flex: none;
 }
 
 .orrery__speeds {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 8px;
 }
 
-.orrery__speed[data-active='true'] {
-  border-color: var(--accent-gold-ink);
-  background: var(--surface-sunk);
-  box-shadow: 0 var(--edge) 0 var(--accent-gold-ink);
-  color: var(--accent-gold-ink);
+.orrery__speed.wb-btn--ghost {
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--orrery-chip);
+  color: var(--orrery-ink);
+  box-shadow: none;
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.orrery__speed.wb-btn--ghost[data-active='true'] {
+  border-color: var(--orrery-ink);
+  background: var(--orrery-chip-picked);
+  color: var(--orrery-ink);
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .orrery__speed.wb-btn--ghost:hover {
+    background: var(--orrery-chip);
+  }
+
+  .orrery__speed.wb-btn--ghost[data-active='true']:hover {
+    background: var(--orrery-chip-picked);
+  }
+}
+
+.orrery__names-wrap {
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
 }
 
 .orrery__names {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 8px;
-  padding-bottom: 12px;
-}
-
-.orrery__names p {
-  flex: 1 0 100%;
-  text-align: center;
-}
-
-.orrery__name {
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 8px;
-  padding: 0 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.orrery__names::-webkit-scrollbar {
+  display: none;
+}
+
+.orrery__name.wb-btn--ghost {
+  flex: none;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--orrery-chip);
+  color: var(--orrery-ink);
+  box-shadow: none;
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .orrery__name.wb-btn--ghost:hover {
+    background: var(--orrery-chip);
+  }
 }
 
 .orrery__dot {
-  width: 18px;
-  height: 18px;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  flex: none;
   border-radius: 50%;
   background: var(--planet-color);
 }

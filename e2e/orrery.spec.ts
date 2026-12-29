@@ -6,7 +6,9 @@ import {
 } from '../src/content/orrery';
 import {
   copy,
+  relativeLuminance,
   seedKidMode,
+  SETUP_KEY,
   pickShelf,
 } from './helpers';
 
@@ -613,7 +615,7 @@ test.describe('Solar System Orrery', () => {
       const stage = document.querySelector<HTMLElement>(
         '[data-orrery-stage]',
       )!;
-      const intro = document.querySelector<HTMLElement>('[data-orrery] .overlay__body')!;
+      const intro = document.querySelector<HTMLElement>('.orrery-page .orrery__intro')!;
       const controls = [
         ...document.querySelectorAll<HTMLElement>(
           '[data-orrery] button',
@@ -670,6 +672,317 @@ test.describe('Solar System Orrery', () => {
     expect(cardLayout.textsFit).toBe(true);
     expect(cardLayout.minFont).toBeGreaterThanOrEqual(14);
   });
+
+  for (const size of [
+    {
+      name: 'phone',
+      width: 390,
+      height: 844,
+      top: 28,
+      bottom: 24,
+      project: 'phone',
+    },
+    {
+      name: 'short sideways tablet',
+      width: 1200,
+      height: 640,
+      top: 36,
+      bottom: 48,
+      project: 'tablet',
+    },
+  ]) {
+    test(`all planets and controls stay in view with no scrolling on a ${size.name}`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(
+        testInfo.project.name !== size.project,
+        'runs on its own viewport project',
+      );
+      await page.setViewportSize({ width: size.width, height: size.height });
+      await page.addInitScript(
+        ({ top, bottom }) => {
+          const write = () => {
+            if (!document.documentElement) return false;
+            document.documentElement.style.setProperty(
+              '--safe-area-inset-top',
+              `${top}px`,
+            );
+            document.documentElement.style.setProperty(
+              '--safe-area-inset-bottom',
+              `${bottom}px`,
+            );
+            return true;
+          };
+          if (write()) return;
+          const observer = new MutationObserver(() => {
+            if (write()) observer.disconnect();
+          });
+          observer.observe(document, { childList: true });
+        },
+        { top: size.top, bottom: size.bottom },
+      );
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/');
+      await openOrrery(page);
+
+      const layout = await page.evaluate(() => {
+        const body = document.querySelector<HTMLElement>(
+          '[role="dialog"][aria-labelledby="orrery-title"] .modal__body',
+        )!;
+        const sheet = document.querySelector<HTMLElement>('.orrery__sheet')!;
+        const bar = document.querySelector<HTMLElement>('.orrery-page__bar')!;
+        const stage = document.querySelector<HTMLElement>(
+          '[data-orrery-stage]',
+        )!;
+        const boxOf = (node: Element) => {
+          const r = node.getBoundingClientRect();
+          return {
+            left: r.left,
+            top: r.top,
+            right: r.right,
+            bottom: r.bottom,
+            width: r.width,
+            height: r.height,
+          };
+        };
+        return {
+          bodyScroll: {
+            x: body.scrollWidth - body.clientWidth,
+            y: body.scrollHeight - body.clientHeight,
+          },
+          bar: boxOf(bar),
+          stage: boxOf(stage),
+          sheet: boxOf(sheet),
+          namesWrap: boxOf(
+            document.querySelector<HTMLElement>('.orrery__names-wrap')!,
+          ),
+          planets: [
+            ...document.querySelectorAll<HTMLElement>('[data-orrery-planet]'),
+          ].map((node) => ({
+            id: node.dataset.orreryPlanet,
+            box: boxOf(node),
+          })),
+          controls: [
+            ...document.querySelectorAll<HTMLElement>(
+              '[data-orrery-play], [data-speed-step]',
+            ),
+          ].map((node) => ({
+            label:
+              node.hasAttribute('data-orrery-play')
+                ? 'play'
+                : node.getAttribute('data-speed-step'),
+            box: boxOf(node),
+          })),
+        };
+      });
+
+      expect(layout.bodyScroll).toEqual({ x: 0, y: 0 });
+      expect(layout.stage.width).toBeGreaterThan(280);
+      expect(Math.abs(layout.stage.width - layout.stage.height)).toBeLessThan(
+        2,
+      );
+      for (const planet of layout.planets) {
+        expect(planet.box.left, planet.id).toBeGreaterThanOrEqual(0);
+        expect(planet.box.top, planet.id).toBeGreaterThanOrEqual(
+          layout.bar.bottom - 1,
+        );
+        expect(planet.box.right, planet.id).toBeLessThanOrEqual(
+          size.width + 0.5,
+        );
+        expect(planet.box.bottom, planet.id).toBeLessThanOrEqual(
+          layout.sheet.top + 1,
+        );
+      }
+      for (const control of layout.controls) {
+        const label = String(control.label);
+        expect(control.box.width, label).toBeGreaterThanOrEqual(56);
+        expect(control.box.height, label).toBeGreaterThanOrEqual(56);
+        expect(control.box.left, label).toBeGreaterThanOrEqual(0);
+        expect(control.box.top, label).toBeGreaterThanOrEqual(
+          layout.sheet.top,
+        );
+        expect(control.box.right, label).toBeLessThanOrEqual(
+          layout.sheet.right + 0.5,
+        );
+        expect(control.box.bottom, label).toBeLessThanOrEqual(
+          size.height + 0.5,
+        );
+      }
+      expect(layout.namesWrap.left).toBeGreaterThanOrEqual(0);
+      expect(layout.namesWrap.right).toBeLessThanOrEqual(size.width + 0.5);
+      expect(layout.namesWrap.bottom).toBeLessThanOrEqual(size.height + 0.5);
+    });
+  }
+
+  test('every planet name can be reached at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone text size check');
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await openOrrery(page);
+
+    const row = page.locator('.orrery__names');
+    const wrap = page.locator('.orrery__names-wrap');
+    const wrapBox = (await wrap.boundingBox())!;
+    for (const planet of ORRERY_PLANETS) {
+      const name = page.locator(`[data-orrery-name="${planet.id}"]`);
+      await name.scrollIntoViewIfNeeded();
+      const box = (await name.boundingBox())!;
+      expect(box.x, planet.name).toBeGreaterThanOrEqual(wrapBox.x - 1);
+      expect(box.x + box.width, planet.name).toBeLessThanOrEqual(
+        wrapBox.x + wrapBox.width + 1,
+      );
+      expect(box.y, planet.name).toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height, planet.name).toBeLessThanOrEqual(740);
+      expect(box.height, planet.name).toBeGreaterThanOrEqual(56);
+      const text = await name.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return {
+          whiteSpace: style.whiteSpace,
+          scrollWidth: node.scrollWidth,
+          clientWidth: node.clientWidth,
+          scrollHeight: node.scrollHeight,
+          clientHeight: node.clientHeight,
+        };
+      });
+      expect(text.whiteSpace, planet.name).toBe('nowrap');
+      expect(text.scrollWidth, planet.name).toBeLessThanOrEqual(
+        text.clientWidth + 1,
+      );
+      expect(text.scrollHeight, planet.name).toBeLessThanOrEqual(
+        text.clientHeight + 1,
+      );
+    }
+
+    const metrics = await row.evaluate((node) => ({
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth,
+    }));
+    expect(metrics.scrollWidth).toBeGreaterThan(metrics.clientWidth);
+    await row.evaluate((node) => {
+      node.scrollLeft = 0;
+    });
+    await expect(wrap).toHaveAttribute('data-fade-right', 'true');
+    await row.evaluate((node) => {
+      node.scrollLeft = node.scrollWidth;
+    });
+    await expect(wrap).toHaveAttribute('data-fade-left', 'true');
+  });
+
+  for (const look of ['day', 'space'] as const) {
+    test(`Android clock icons stay white on the Solar System in ${look}`, async ({
+      page,
+    }) => {
+      await page.addInitScript(
+        ({ key, theme }) => {
+          window.localStorage.setItem(
+            key,
+            JSON.stringify(
+              theme === 'space'
+                ? {
+                    readingLevel: 'explorer',
+                    setupComplete: true,
+                    theme,
+                  }
+                : { readingLevel: 'explorer', setupComplete: true },
+            ),
+          );
+          const write = () => {
+            if (!document.documentElement) return false;
+            document.documentElement.style.setProperty(
+              '--safe-area-inset-top',
+              '36px',
+            );
+            return true;
+          };
+          if (write()) return;
+          const observer = new MutationObserver(() => {
+            if (write()) observer.disconnect();
+          });
+          observer.observe(document, { childList: true });
+        },
+        { key: SETUP_KEY, theme: look },
+      );
+      await page.addInitScript(() => {
+        const sent: Record<string, string> = {};
+        Object.assign(window, {
+          __orreryBarStyles: sent,
+          androidBridge: { postMessage() {} },
+          Capacitor: {
+            PluginHeaders: [
+              {
+                name: 'SystemBars',
+                methods: [{ name: 'setStyle', rtype: 'promise' }],
+              },
+              { name: 'App', methods: [{ name: 'addListener', rtype: 'promise' }] },
+            ],
+            nativePromise: (
+              _plugin: string,
+              _method: string,
+              options: { bar?: string; style?: string },
+            ) => {
+              if (options?.bar) sent[options.bar] = options.style ?? '';
+              return Promise.resolve('callback-id');
+            },
+          },
+        });
+      });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/');
+      if (look === 'space') {
+        await expect(page.locator('html')).toHaveAttribute(
+          'data-theme',
+          'space',
+        );
+      }
+      await openOrrery(page);
+      const bar = page.locator('.orrery-page__bar');
+      const colors = await bar.evaluate((node) => {
+        const r = node.getBoundingClientRect();
+        return {
+          background: getComputedStyle(node).backgroundColor,
+          top: r.top,
+          height: r.height,
+        };
+      });
+      expect(colors.top).toBe(0);
+      expect(colors.height).toBeGreaterThanOrEqual(56 + 36);
+      expect(relativeLuminance(colors.background)).toBeLessThan(0.05);
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              (
+                window as unknown as {
+                  __orreryBarStyles: Record<string, string>;
+                }
+              ).__orreryBarStyles.StatusBar,
+          ),
+        )
+        .toBe('DARK');
+      expect(
+        await page
+          .locator('.orrery__sheet')
+          .evaluate((node) => getComputedStyle(node).backgroundColor),
+      ).toBe('rgb(255, 255, 255)');
+    });
+  }
 });
 
 test('every tab opens with no blank page once the app is idle', async ({ page }) => {

@@ -29,6 +29,7 @@ import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound, stopSpaceOpen } from '../platform/sound';
 import { Modal } from './Modal';
+import { useScrollFade } from '../hooks/useScrollFade';
 
 type OrreryProps = {
   onClose: () => void;
@@ -70,6 +71,7 @@ export function Orrery({ onClose }: OrreryProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const planetRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const elapsedRef = useRef(0);
+  const { wrapRef, rowRef } = useScrollFade<HTMLDivElement>(true, []);
 
   const cardPlanet = cardId ? planetById(cardId) : undefined;
 
@@ -192,35 +194,33 @@ export function Orrery({ onClose }: OrreryProps) {
         variant="fullscreen"
         labelledBy="orrery-title"
         onClose={onClose}
-        barClassName="reader__bar"
+        panelClassName="orrery-page"
+        barClassName="orrery-page__bar"
         topBar={
-          <div className="reader__nav">
+          <div className="orrery__top">
             <button
               type="button"
-              className="wb-btn wb-btn--ghost reader__back"
+              className="wb-btn wb-btn--ghost orrery__back"
               data-orrery-back
               onClick={leaveOrrery}
             >
               <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
               <span>{copy.explore.readerBack}</span>
             </button>
+            <div className="orrery__heading">
+              <p className="sr-only" style={shelfColorStyle('space')}>
+                {copy.explore.categories.space}
+              </p>
+              <h2 className="orrery__title" id="orrery-title">
+                {copy.orrery.title}
+              </h2>
+              <p className="orrery__intro">{copy.orrery.intro}</p>
+            </div>
           </div>
         }
       >
         <div className="orrery" data-orrery>
-          <div className="story-column">
-            <p
-              className="overlay__eyebrow"
-              style={shelfColorStyle('space')}
-            >
-              {copy.explore.categories.space}
-            </p>
-            <h2 className="overlay__title" id="orrery-title">
-              {copy.orrery.title}
-            </h2>
-            <p className="overlay__body">{copy.orrery.intro}</p>
-          </div>
-
+          <div className="orrery__sky">
           <div
             className="orrery__stage"
             ref={stageRef}
@@ -275,66 +275,79 @@ export function Orrery({ onClose }: OrreryProps) {
               ))}
             </div>
           </div>
-
-          <div
-            className="orrery__controls"
-            role="group"
-            aria-label={copy.orrery.controlsLabel}
-          >
-            <button
-              type="button"
-              className="wb-btn orrery__btn orrery__play"
-              data-orrery-play
-              aria-pressed={playing}
-              onClick={togglePlay}
-            >
-              {playing ? (
-                <Pause weight="fill" aria-hidden="true" focusable="false" />
-              ) : (
-                <Play weight="fill" aria-hidden="true" focusable="false" />
-              )}
-              <span>{playing ? copy.orrery.pause : copy.orrery.play}</span>
-            </button>
-            <div
-              className="orrery__speeds"
-              role="group"
-              aria-label={copy.orrery.speedLabel}
-            >
-              {ORRERY_SPEEDS.map((step) => (
-                <button
-                  key={step}
-                  type="button"
-                  className="wb-btn wb-btn--ghost orrery__speed"
-                  data-speed-step={step}
-                  data-active={speed === step}
-                  aria-pressed={speed === step}
-                  aria-label={format(copy.orrery.speedAria, { step })}
-                  onClick={() => pickSpeed(step)}
-                >
-                  {format(copy.orrery.speedText, { step })}
-                </button>
-              ))}
-            </div>
           </div>
 
-          <div className="orrery__names" role="group" aria-labelledby="orrery-names">
-            <p className="story__facts-label" id="orrery-names">
+          <section className="orrery__sheet">
+            <div
+              className="orrery__controls"
+              role="group"
+              aria-label={copy.orrery.controlsLabel}
+            >
+              <button
+                type="button"
+                className="wb-btn orrery__play"
+                data-orrery-play
+                aria-pressed={playing}
+                onClick={togglePlay}
+              >
+                {playing ? (
+                  <Pause weight="fill" aria-hidden="true" focusable="false" />
+                ) : (
+                  <Play weight="fill" aria-hidden="true" focusable="false" />
+                )}
+                <span>{playing ? copy.orrery.pause : copy.orrery.play}</span>
+              </button>
+              <div
+                className="orrery__speeds"
+                role="group"
+                aria-label={copy.orrery.speedLabel}
+              >
+                {ORRERY_SPEEDS.map((step) => (
+                  <button
+                    key={step}
+                    type="button"
+                    className="wb-btn wb-btn--ghost orrery__speed"
+                    data-speed-step={step}
+                    data-active={speed === step}
+                    aria-pressed={speed === step}
+                    aria-label={format(copy.orrery.speedAria, { step })}
+                    onClick={() => pickSpeed(step)}
+                  >
+                    {format(copy.orrery.speedText, { step })}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <p className="sr-only" id="orrery-names">
               {copy.orrery.pickLabel}
             </p>
-            {ORRERY_PLANETS.map((planet) => (
-              <button
-                key={planet.id}
-                type="button"
-                className="wb-btn wb-btn--ghost orrery__name"
-                data-orrery-name={planet.id}
-                style={planetStyle(planet)}
-                onClick={() => openPlanet(planet)}
+            <div
+              className="shelf-scroll-wrap orrery__names-wrap"
+              ref={wrapRef}
+            >
+              <div
+                className="orrery__names"
+                ref={rowRef}
+                role="group"
+                aria-labelledby="orrery-names"
               >
-                <span className="orrery__dot" aria-hidden="true" />
-                {planet.name}
-              </button>
-            ))}
-          </div>
+                {ORRERY_PLANETS.map((planet) => (
+                  <button
+                    key={planet.id}
+                    type="button"
+                    className="wb-btn wb-btn--ghost orrery__name"
+                    data-orrery-name={planet.id}
+                    style={planetStyle(planet)}
+                    onClick={() => openPlanet(planet)}
+                  >
+                    <span className="orrery__dot" aria-hidden="true" />
+                    {planet.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
         </div>
       </Modal>
 
