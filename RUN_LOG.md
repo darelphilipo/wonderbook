@@ -569,3 +569,4 @@
 | 2026-12-29 19:53 | #585 | 340s | no | no | 161 tokens | OFF | pass | pass | main |
 | 2026-12-29 20:07 | #586 | 279s | no | no | 75 tokens | OFF | pass | pass | main |
 | 2026-12-29 20:17 | #587 | 2s | no | yes | n/a | OFF | skip | skip | no-op |
+| 2026-12-29 21:25 | #588 | 1320s | yes | no | 75 tokens | OFF | pass | pass | checkpoint |
