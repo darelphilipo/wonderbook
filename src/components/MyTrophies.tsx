@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, Cake } from '@phosphor-icons/react';
+import {
+  ArrowLeft,
+  Cake,
+  LockKey,
+  SpeakerHigh,
+  SpeakerSlash,
+} from '@phosphor-icons/react';
 import { loadReadIds, STARTER_ARTICLES } from '../content/explore';
 import type { LevelProgress } from '../content/levels';
 import {
@@ -15,6 +21,7 @@ import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { loadLevelProgress } from '../storage/levels';
+import type { Profile } from '../storage/profiles';
 import { DaysOld } from './DaysOld';
 import { LevelCard } from './LevelCard';
 import { Modal } from './Modal';
@@ -39,6 +46,12 @@ export function MyTrophies({
   theme,
   onThemeChange,
   readerPicture,
+  soundMuted,
+  profiles,
+  activeReaderId,
+  onOpenReaders,
+  onToggleSound,
+  onOpenParents,
 }: {
   onClose: () => void;
   onOpenTarget: (target: TrophyTarget) => void;
@@ -46,16 +59,26 @@ export function MyTrophies({
   theme: ThemeId;
   onThemeChange: (theme: ThemeId) => void;
   readerPicture: ReaderPicture;
+  soundMuted: boolean;
+  profiles: Profile[];
+  activeReaderId: string;
+  onOpenReaders: () => void;
+  onToggleSound: () => void;
+  onOpenParents: () => void;
 }) {
   const [report, setReport] = useState<ProgressReport | null>(null);
   const [level, setLevel] = useState<LevelProgress | null>(null);
   const [failed, setFailed] = useState(false);
   const [daysOldOpen, setDaysOldOpen] = useState(false);
   const [stampsOpen, setStampsOpen] = useState(false);
-  const [readIds] = useState(() => loadReadIds());
+  const [readIds, setReadIds] = useState(() => loadReadIds());
 
   useEffect(() => {
     let active = true;
+    setFailed(false);
+    setReport(null);
+    setLevel(null);
+    setReadIds(loadReadIds());
     void loadProgress()
       .then((next) => {
         if (!active) return;
@@ -68,7 +91,7 @@ export function MyTrophies({
     return () => {
       active = false;
     };
-  }, []);
+  }, [activeReaderId]);
 
   const close = () => {
     void hapticTap();
@@ -88,6 +111,8 @@ export function MyTrophies({
     readSet.has(article.id),
   ).length;
   const newestStampList = newestStamps(readIds, 4);
+  const readerIndex = profiles.findIndex((kid) => kid.id === activeReaderId);
+  const showReaders = profiles.length >= 2 && readerIndex >= 0;
 
   // One shared helper keeps My Trophies and Parents' Corner in step (T-FIX23).
   const visible = visibleBadges(report ? report.badges : []);
@@ -107,15 +132,52 @@ export function MyTrophies({
       barClassName="trophies__top-bar"
       panelClassName="trophies-page"
       topBar={
-        <button
-          type="button"
-          className="wb-btn wb-btn--ghost trophies__back"
-          data-trophies-back
-          onClick={goBack}
-        >
-          <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
-          <span>{copy.trophies.back}</span>
-        </button>
+        <>
+          <button
+            type="button"
+            className="wb-btn wb-btn--ghost trophies__back"
+            data-trophies-back
+            onClick={goBack}
+          >
+            <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
+            <span>{copy.trophies.back}</span>
+          </button>
+          <div className="trophies__bar-actions">
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost trophies__top-btn"
+              data-sound-toggle
+              data-sound-state={soundMuted ? 'muted' : 'on'}
+              aria-pressed={!soundMuted}
+              aria-label={copy.sound.label}
+              onClick={onToggleSound}
+            >
+              {soundMuted ? (
+                <SpeakerSlash
+                  weight="fill"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+              ) : (
+                <SpeakerHigh
+                  weight="fill"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+              )}
+            </button>
+            <button
+              type="button"
+              className="wb-btn wb-btn--ghost trophies__top-btn"
+              data-parents-trigger
+              aria-haspopup="dialog"
+              aria-label={copy.parents.open}
+              onClick={onOpenParents}
+            >
+              <LockKey weight="fill" aria-hidden="true" focusable="false" />
+            </button>
+          </div>
+        </>
       }
     >
       <div className="trophies" data-trophies-panel>
@@ -125,6 +187,17 @@ export function MyTrophies({
         <div className="trophies__top">
           {!failed && report && level && (
             <LevelCard progress={level} readerPicture={readerPicture} />
+          )}
+          {showReaders && !failed && report && level && (
+            <button
+              type="button"
+              className="wb-btn trophies__readers"
+              data-reader-switch
+              aria-haspopup="dialog"
+              onClick={onOpenReaders}
+            >
+              {copy.readers.title}
+            </button>
           )}
         </div>
         <div className="trophies__sheet">

@@ -379,3 +379,4 @@
 - [x] **T-NEW12a (New Look: The Top of a Story):** Under 900px: edge-to-edge photo, shelf-dark white title block, rising white sheet; tests pass both views and looks.
 - [x] **T-NEW12b (New Look: Story Headings and I read it!):** Story headings use shelf ink at `--text-lg`, body line height 1.6, and both `I read it!` buttons share one green 60px class; tests pass both views and looks.
 - [x] **T-NEW13a (New Look: The Bottom Story Bar):** Dark fixed bottom story bar with Listen and Text; top bar keeps Back and heart; tab bar hides on phones and returns on Back; tests pass both views.
+- [x] **T-NEW13b (New Look: Card and Longer in the Story Bar):** Phone story bar adds Card and Longer/Shorter, hides old in-story jobs, saved status shows above bar; tests pass both views.

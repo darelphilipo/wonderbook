@@ -17,6 +17,12 @@ import {
   goToTrophies,
   parentsButton,
   openAllStories,
+  reloadSettled,
+  soundButton,
+  trophiesSoundButton,
+  trophiesParentsButton,
+  trophiesReadersButton,
+  unlockParents,
 } from './helpers';
 
 const animals = FULL_STORIES.filter(
@@ -70,6 +76,22 @@ async function seedTrophies(page: Page, stars: string[] = seededStars) {
       },
     },
   );
+}
+
+
+async function addReader(page: Page, name: string, avatar: string) {
+  const added = await page.evaluate(
+    async (arg) => {
+      const path = '/src/storage/profiles.ts';
+      const api = (await import(/* @vite-ignore */ path)) as {
+        addProfile: (name: string, avatar: string, level: string) => unknown;
+      };
+      return Boolean(api.addProfile(arg.name, arg.avatar, 'explorer'));
+    },
+    { name, avatar },
+  );
+  expect(added).toBe(true);
+  await reloadSettled(page);
 }
 
 test.describe('My Trophies (T-PROG2)', () => {
@@ -1282,6 +1304,170 @@ test.describe('My Trophies (T-PROG2)', () => {
     await page.goBack();
     await expect(dialog).toBeHidden();
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+  });
+
+
+  test('T-NEW20: sound, lock and reader buttons sit in My Trophies and open their own layers', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await seedTrophies(page);
+    await page.goto('/');
+    await addReader(page, 'Mia', 'fish');
+
+    // Pretend Android draws a 40px status bar over the top of the page.
+    await page.addStyleTag({
+      content: ':root { --safe-area-inset-top: 40px; }',
+    });
+    await goToTrophies(page);
+    const panel = page.locator('[data-trophies-panel]');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('[data-level-card]')).toBeVisible();
+
+    const back = page.locator('[data-trophies-back]');
+    const sound = trophiesSoundButton(page);
+    const lock = trophiesParentsButton(page);
+    const readers = trophiesReadersButton(page);
+    for (const button of [back, sound, lock]) {
+      await expect(button).toBeVisible();
+      const box = (await button.boundingBox())!;
+      expect(Math.round(box.width)).toBe(56);
+      expect(Math.round(box.height)).toBe(56);
+      expect(box.y, 'top button clears the clock').toBeGreaterThanOrEqual(40);
+    }
+    const soundBox = (await sound.boundingBox())!;
+    const lockBox = (await lock.boundingBox())!;
+    expect(Math.abs(soundBox.y - lockBox.y)).toBeLessThan(2);
+    expect(soundBox.x + soundBox.width).toBeLessThan(lockBox.x);
+
+    // "Who is reading?" sits under the level picture.
+    await expect(readers).toBeVisible();
+    await expect(readers).toHaveText(copy.readers.title);
+    const levelBox = (await panel.locator('[data-level-card]').boundingBox())!;
+    const readersBox = (await readers.boundingBox())!;
+    expect(readersBox.y).toBeGreaterThanOrEqual(
+      levelBox.y + levelBox.height - 1,
+    );
+    expect(readersBox.height).toBeGreaterThanOrEqual(56);
+
+    // Reader picker opens over My Trophies and Back returns to it.
+    await readers.click();
+    await expect(page.locator('[data-reader-switcher]')).toBeVisible();
+    await expect(page.locator('[data-reader-tile]')).toHaveCount(2);
+    await page.goBack();
+    await expect(page.locator('[data-reader-switcher]')).toBeHidden();
+    await expect(panel).toBeVisible();
+
+    // Lock opens Parents' Corner behind the Parent Gate and Back returns.
+    await lock.click();
+    const gate = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(gate).toBeVisible();
+    await page.goBack();
+    await expect(gate).toBeHidden();
+    await expect(panel).toBeVisible();
+
+    // Sound switch is the one shared app switch.
+    await expect(sound).toHaveAttribute('data-sound-state', 'on');
+    await sound.click();
+    await expect(sound).toHaveAttribute('data-sound-state', 'muted');
+    await expect(sound).toHaveAttribute('aria-pressed', 'false');
+    await sound.click();
+    await expect(sound).toHaveAttribute('data-sound-state', 'on');
+  });
+
+  test('T-NEW20: sound switched off in My Trophies stays off after a reload', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+    await goToTrophies(page);
+    const sound = trophiesSoundButton(page);
+    await expect(sound).toHaveAttribute('data-sound-state', 'on');
+    await sound.click();
+    await expect(sound).toHaveAttribute('data-sound-state', 'muted');
+
+    await reloadSettled(page);
+    await expect(soundButton(page)).toHaveAttribute('data-sound-state', 'muted');
+    await goToTrophies(page);
+    await expect(trophiesSoundButton(page)).toHaveAttribute(
+      'data-sound-state',
+      'muted',
+    );
+  });
+
+  test('T-NEW20: changing reader in My Trophies shows the new reader numbers', async ({
+    page,
+  }) => {
+    await seedKidMode(page);
+    await seedTrophies(page);
+    await page.goto('/');
+    await addReader(page, 'Mia', 'fish');
+    await goToTrophies(page);
+    let panel = page.locator('[data-trophies-panel]');
+    await expect(panel.locator('[data-trophy-stat="stories"]')).toContainText(
+      '5',
+    );
+
+    await trophiesReadersButton(page).click();
+    await expect(page.locator('[data-reader-switcher]')).toBeVisible();
+    await page.locator('[data-reader-tile="p2"]').click();
+
+    // Switching reloads onto the new reader, with My Trophies open again.
+    await expect(
+      page.locator('.topbar [data-reader-picture="fish"]'),
+    ).toBeVisible({ timeout: 10000 });
+    panel = page.locator('[data-trophies-panel]');
+    await expect(panel).toBeVisible({ timeout: 10000 });
+    await expect(panel.locator('[data-trophy-stat="stories"]')).toContainText(
+      '0',
+    );
+    await expect(panel.locator('[data-trophy-stat="stars"]')).toContainText(
+      '0',
+    );
+  });
+
+  test('T-NEW20: Back closes Privacy, Parents Corner and My Trophies while a badge waits', async ({
+    page,
+  }) => {
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, [animals[0].id]);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const badge = page.locator('[data-badge-celebration="first-story"]');
+    await expect(badge).toBeVisible();
+    await goToTrophies(page);
+    const trophies = page.locator('[data-trophies-panel]');
+    await expect(trophies).toBeVisible();
+
+    await trophiesParentsButton(page).click();
+    await unlockParents(page, { gateOpen: true });
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await page.locator('[data-parents-privacy-button]').click();
+    const privacy = page.getByRole('dialog', { name: copy.parents.privacyTitle });
+    await expect(privacy).toBeVisible();
+
+    // Layer 3 closes: Privacy back to Parents' Corner.
+    await page.goBack();
+    await expect(privacy).toBeHidden();
+    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(trophies).toBeVisible();
+
+    // Layer 2 closes: Parents' Corner back to My Trophies.
+    await page.goBack();
+    await expect(page.locator('[data-parents-prefs]')).toBeHidden();
+    await expect(trophies).toBeVisible();
+
+    // Layer 1 closes: My Trophies back to Explore, badge still waiting.
+    await page.goBack();
+    await expect(trophies).toBeHidden();
+    await expect(badge).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
   });
 
 });

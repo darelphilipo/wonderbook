@@ -294,12 +294,30 @@ export async function goToTrophies(page: Page): Promise<void> {
   await trophiesButton(page).click();
 }
 
+/** Header controls stay first until T-NEW21 moves them off the header. */
 export function soundButton(page: Page): Locator {
-  return page.locator('[data-sound-toggle]');
+  return page.locator('.topbar [data-sound-toggle]');
 }
 
 export function parentsButton(page: Page): Locator {
-  return page.locator('[data-parents-trigger]');
+  return page.locator('.topbar [data-parents-trigger]');
+}
+
+export function readerSwitchButton(page: Page): Locator {
+  return page.locator('.topbar [data-reader-switch]');
+}
+
+/** T-NEW20 controls on My Trophies, found inside its bar or panel. */
+export function trophiesSoundButton(page: Page): Locator {
+  return page.locator('.trophies__top-bar [data-sound-toggle]');
+}
+
+export function trophiesParentsButton(page: Page): Locator {
+  return page.locator('.trophies__top-bar [data-parents-trigger]');
+}
+
+export function trophiesReadersButton(page: Page): Locator {
+  return page.locator('[data-trophies-panel] [data-reader-switch]');
 }
 
 /** The Explore search box on its own page. Opens the page when not open. */

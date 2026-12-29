@@ -8,7 +8,7 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM 0.
-- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards, story top under 900px, story headings + green `I read it!`, story boxes, Quick facts boxes, More photos heading, Keep exploring photo cards, Quick quiz card + page, story bar on every size (Listen, Text, Card, Longer/Shorter), tablet two-pane story, badge card, `LevelPage`, My Trophies top + Pick a look + My stamps, shelf bars, badges + Days Old.
+- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards, story top under 900px, story headings + green `I read it!`, story boxes, More photos heading, Keep exploring cards, Quick quiz card + page, story bar, tablet two-pane story, badge card, `LevelPage`, My Trophies top + look + stamps + sound/lock/reader buttons, shelf bars, badges + Days Old.
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf column with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
 - **Still old:** top header, rest of My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Tokens only from `styles/tokens.css`.

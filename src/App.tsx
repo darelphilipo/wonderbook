@@ -43,7 +43,7 @@ import type { TrophyTarget } from './components/MyTrophies';
 import { readerPictures } from './content/readers';
 import { ParentSetup } from './components/ParentSetup';
 import { ParentsGate, type PreferencePatch } from './components/ParentsGate';
-import { ReaderSwitcher } from './components/ReaderSwitcher';
+import { ReaderSwitcher, REOPEN_TROPHIES_KEY } from './components/ReaderSwitcher';
 import { TabBar } from './components/TabBar';
 import { TimeUp } from './components/TimeUp';
 import { useBarRepaint } from './hooks/useBarRepaint';
@@ -137,7 +137,17 @@ export default function App() {
   const [discoveryRequest, setDiscoveryRequest] = useState<string | null>(null);
   const [shelfReading, setShelfReading] = useState(false);
   const [storyCloseRequest, setStoryCloseRequest] = useState(0);
-  const [trophiesOpen, setTrophiesOpen] = useState(false);
+  const [trophiesOpen, setTrophiesOpen] = useState(() => {
+    try {
+      if (window.sessionStorage.getItem(REOPEN_TROPHIES_KEY) !== '1') {
+        return false;
+      }
+      window.sessionStorage.removeItem(REOPEN_TROPHIES_KEY);
+      return true;
+    } catch {
+      return false;
+    }
+  });
   const [notebookDrawing, setNotebookDrawing] = useState(false);
   // T-LEVEL1d: remount Explore on a fresh shelf when a badge sends the kid there.
   const [exploreResetKey, setExploreResetKey] = useState(0);
@@ -731,6 +741,12 @@ export default function App() {
               theme={preferences.theme}
               onThemeChange={changeTheme}
               readerPicture={readerPicture}
+              soundMuted={soundMuted}
+              profiles={readerList.profiles}
+              activeReaderId={readerList.active}
+              onOpenReaders={openReaders}
+              onToggleSound={toggleSound}
+              onOpenParents={openParents}
             />
           </Suspense>
         </ErrorBoundary>
@@ -740,6 +756,7 @@ export default function App() {
           profiles={readerList.profiles}
           activeId={readerList.active}
           onClose={closeReaders}
+          reopenTrophies={trophiesOpen}
         />
       )}
       {parentsOpen && (

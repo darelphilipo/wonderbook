@@ -237,6 +237,50 @@ body {
   white-space: nowrap;
 }
 
+.trophies__bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.trophies__top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  min-width: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--jewel-notebook-lip);
+  box-shadow: none;
+  color: var(--ink-on-jewel);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophies__top-btn.wb-btn--ghost:hover {
+    background: var(--jewel-notebook-lip);
+  }
+}
+
+.trophies__top-btn:active {
+  transform: var(--press);
+  box-shadow: none;
+}
+
+.trophies__top-btn:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.trophies__top-btn svg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  flex: none;
+}
+
 .trophies {
   display: flex;
   flex-direction: column;
@@ -249,11 +293,43 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 12px;
   padding: 6px calc(20px + var(--wb-safe-right)) 66px
     calc(20px + var(--wb-safe-left));
   background: var(--jewel-notebook-dark);
   color: var(--ink-on-jewel);
   text-align: center;
+}
+
+.trophies__top > .trophies__readers {
+  align-self: center;
+  width: auto;
+  min-height: var(--tap);
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--jewel-notebook-lip);
+  box-shadow: none;
+  color: var(--ink-on-jewel);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trophies__readers.wb-btn:hover {
+    background: var(--jewel-notebook-lip);
+  }
+}
+
+.trophies__readers:active {
+  transform: var(--press);
+  box-shadow: none;
+}
+
+.trophies__readers:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 2px;
 }
 
 .trophies__sheet {

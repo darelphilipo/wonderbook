@@ -19,6 +19,8 @@ import { stopSoundLab } from '../platform/soundLab';
 import { chooseProfile, type Profile } from '../storage/profiles';
 import { Modal } from './Modal';
 
+export const REOPEN_TROPHIES_KEY = 'wonderbook.reopen-trophies.v1';
+
 const READER_ICONS = {
   paw: PawPrint,
   rocket: Rocket,
@@ -46,10 +48,12 @@ export function ReaderSwitcher({
   profiles,
   activeId,
   onClose,
+  reopenTrophies = false,
 }: {
   profiles: Profile[];
   activeId: string;
   onClose: () => void;
+  reopenTrophies?: boolean;
 }) {
   const pictures = readerPictures(profiles);
   const [failed, setFailed] = useState(false);
@@ -67,6 +71,13 @@ export function ReaderSwitcher({
     if (!chooseProfile(id)) {
       setFailed(true);
       return;
+    }
+    if (reopenTrophies) {
+      try {
+        window.sessionStorage.setItem(REOPEN_TROPHIES_KEY, '1');
+      } catch {
+        // Reopening My Trophies is a comfort, never a reason to block a switch.
+      }
     }
     window.location.reload();
   };
