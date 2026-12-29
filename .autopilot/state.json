@@ -6,5 +6,16 @@
   "last_outcome": "main",
   "consecutive_failures": 0,
   "commits_since_regression": 7,
-  "regression_fix_attempts": 0
+  "regression_fix_attempts": 1,
+  "regression_strikes": {
+    "design-rules.spec.ts :: story reader follows the rules, with one exit and a short line length": 1,
+    "design-rules.spec.ts :: Top 10 follows the rules with one row of lists, a sideways card row on tablets and one exit in its story": 1,
+    "design-rules.spec.ts :: quiz page keeps one exit and Back walks out past a waiting new badge card": 1,
+    "explore.spec.ts :: eyebrow labels and faint ink meet WCAG AA contrast": 1,
+    "read-aloud.spec.ts :: plays, pauses and resumes from the same sentence with the right highlight": 1,
+    "story-more.spec.ts :: reader ends with three Keep exploring photo cards that open the next story at the top": 1,
+    "story-more.spec.ts :: More photos has the new heading and rounded corners and Back keeps the reader place": 1,
+    "story.spec.ts :: story chunks show headings above paragraphs and size_it_up leads Quick facts only when present": 1,
+    "story.spec.ts :: modals portal out of the inert shell, restore focus, and keep primary ink at Extra large text": 1
+  }
 }
