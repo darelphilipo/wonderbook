@@ -14,6 +14,7 @@ import {
   pickShelf,
   openAllStories,
   openQuiz,
+  closeLevelPage,
   searchBox,
   searchFor,
 } from './helpers';
@@ -489,6 +490,51 @@ async function checkReaderSwitcherRules(page: Page): Promise<Scan> {
     .soft(result.exits, 'Exactly one exit in Who is reading?')
     .toHaveLength(1);
   await expectTapsClear(page, 'Who is reading?');
+  return result;
+}
+
+/** Seed a waiting Level 2 page with no badge card in front of it. */
+async function seedLevelPage(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    if (window.localStorage.getItem('wonderbook.read.v1') !== null) return;
+    window.localStorage.setItem(
+      'wonderbook.read.v1',
+      JSON.stringify(['blue-whale', 'axolotl']),
+    );
+    window.localStorage.setItem(
+      'wonderbook.level.v1',
+      JSON.stringify({ version: 2, highest: 2, celebrated: 1 }),
+    );
+    window.localStorage.setItem(
+      'wonderbook.badges.v1',
+      JSON.stringify({
+        version: 1,
+        earned: { 'first-story': '2026-12-20' },
+        celebrated: ['first-story'],
+      }),
+    );
+  });
+  await reloadSettled(page);
+  await expect(page.locator('[data-level-celebration="2"]')).toBeVisible();
+}
+
+/** T-NEW17b: the new-level full page has one Got it button and clear taps. */
+async function checkLevelPageRules(page: Page, screen: string): Promise<Scan> {
+  const levelPage = page.locator('[data-level-celebration="2"]');
+  await expect(levelPage).toBeVisible();
+  const dialog = page.locator('[role="dialog"][aria-modal="true"]');
+  await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
+  const result = await scan(page, '[role="dialog"][aria-modal="true"]');
+  expectCleanScreen(result);
+  const buttons = dialog.locator('button');
+  await expect(buttons).toHaveCount(1);
+  await expect(buttons).toHaveText(copy.progress.celebration.dismiss);
+  const box = (await buttons.boundingBox())!;
+  const viewportHeight = await dialog.evaluate(() => window.innerHeight);
+  expect(box.height, screen).toBeGreaterThanOrEqual(64);
+  expect(box.y + box.height, screen).toBeLessThanOrEqual(viewportHeight);
+  await expect(buttons).toBeInViewport();
+  await expectTapsClear(page, screen);
   return result;
 }
 
@@ -1854,6 +1900,49 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(page.locator('[data-trophies-panel]')).toBeHidden();
   });
 
+  test('new-level page follows the rules with one Got it button and Back', async ({
+    page,
+  }, testInfo) => {
+    await seedLevelPage(page);
+    await checkLevelPageRules(page, 'new-level page');
+    await page.goBack();
+    await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+
+    // Re-open the level page at the second size by un-marking it as seen.
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.level.v1',
+        JSON.stringify({ version: 2, highest: 2, celebrated: 1 }),
+      );
+    });
+    if (testInfo.project.name === 'phone') {
+      await page.evaluate(() => {
+        window.localStorage.setItem(
+          'wonderbook.preferences.v1',
+          JSON.stringify({
+            readingLevel: 'explorer',
+            textSize: 'xlarge',
+            setupComplete: true,
+          }),
+        );
+      });
+      await page.setViewportSize({ width: 360, height: 740 });
+      await page.reload();
+      await expect(page.locator('[data-level-celebration="2"]')).toBeVisible();
+      await checkLevelPageRules(page, 'new-level page 360x740 xlarge');
+      await page.goBack();
+      await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+    } else {
+      await page.setViewportSize({ width: 1200, height: 640 });
+      await page.reload();
+      await expect(page.locator('[data-level-celebration="2"]')).toBeVisible();
+      await checkLevelPageRules(page, 'new-level page 1200x640');
+      await page.goBack();
+      await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+    }
+  });
+
   test('Field Notebook follows the rules', async ({ page }) => {
     await checkNotebookRules(page);
   });
@@ -1871,6 +1960,9 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await markBadgesSeen(page, ['first-story', 'first-drawing', 'first-card']);
     await reloadSettled(page);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    if (await page.locator('[data-level-celebration]').isVisible()) {
+      await closeLevelPage(page);
+    }
 
     await checkNotebookRules(page);
     await page.locator('[data-notebook-stamps]').click();

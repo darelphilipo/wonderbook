@@ -8,17 +8,17 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, movement, sounds), the mockup in `screens/`, DESIGN_SYSTEM 0.
-- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards, story top under 900px, story headings + green `I read it!`, story boxes, Quick facts boxes, More photos heading, Keep exploring photo cards, Quick quiz card + page, story bar on every size (Listen, Text, Card, Longer/Shorter), tablet two-pane story, small new-badge card.
+- **Moved so far:** colors, clock, buttons, bars, Explore parts, story cards, story top under 900px, story headings + green `I read it!`, story boxes, Quick facts boxes, More photos heading, Keep exploring photo cards, Quick quiz card + page, story bar on every size (Listen, Text, Card, Longer/Shorter), tablet two-pane story, badge card, `LevelPage` full page.
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf column with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
-- **Still old:** top header, My Trophies, other tabs, Parents' Corner; the new-level card still shares the badge card.
+- **Still old:** top header, My Trophies, other tabs, Parents' Corner.
 - **Looks:** Day (saved id `storybook`) and Space, `content/themes.ts`. Colors, sizes and moves only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--wb-safe-*`.
-- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
+- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `useCelebrationConfetti`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
 - **Shelf photos:** each shelf names a real `photoStory`; `scripts/test-shelves.mjs` checks it.
 - **Sizes:** phone layout below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 Extra large, 750x1130, 1024.
 - **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on phones. Phones: `position: fixed`, `[data-repaint]`.
 - **Clock icons:** `platform/systemBars.ts` reads the color at the top of a full page; the header itself always gets white icons.
-- **CSS order:** `main.tsx` imports shell, setup, explore, reader, reader-tablet, quiz, lightbox, notebook, trophies, days-old, stamps, parents, readers.
+- **CSS order:** `main.tsx` imports shell, setup, explore, reader, reader-tablet, quiz, lightbox, notebook, trophies, level-page, days-old, stamps, parents, readers.
 - **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places (shelf, story, quiz, tap, search, tokens); end with `affected-tests.mjs`.
 
 ## Tech Stack & Gates

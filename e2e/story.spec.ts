@@ -19,6 +19,7 @@ import {
   seedKidMode,
   openAllStories,
   showAllCards,
+  closeLevelPage,
   goToTrophies,
   soundButton,
   parentsButton,
@@ -966,16 +967,14 @@ test.describe('WonderBook explore feature: story', () => {
     });
     await again.locator('[data-read-it]').click();
     await expect.poll(storedScholar).toEqual(['blue-whale']);
+    await expect(page.locator('[data-level-celebration="2"]')).toBeVisible();
+    await closeLevelPage(page);
     await expect(
       again.locator('[data-reader-read-it]'),
     ).toHaveAttribute('data-scholar-read', 'true');
     await expect(again.locator('[data-read-it-done]')).toContainText(
       copy.explore.readItDone,
     );
-    const levelCard = page.locator('[data-level-celebration="2"]');
-    await expect(levelCard).toBeVisible();
-    await levelCard.locator('[data-badge-dismiss]').click();
-    await expect(levelCard).toHaveCount(0);
     await page.goBack();
     await expect(again).toBeHidden();
 

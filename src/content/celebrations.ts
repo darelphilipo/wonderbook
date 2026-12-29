@@ -15,42 +15,49 @@ export function celebrationKey(celebration: Celebration): string {
     : `badge:${celebration.badgeId}`;
 }
 
-/** Add newly found badge cards, then one level card for the highest level. */
+/**
+ * Add newly found badge cards first, then one level page for the highest
+ * level last, even when a badge arrives while a level is still waiting.
+ */
 export function mergeCelebrations(
   current: Celebration[],
   pendingBadges: BadgeId[],
   pendingLevel: number | null,
 ): Celebration[] {
-  let next = current;
-  let changed = false;
-  const have = new Set(next.map(celebrationKey));
+  const badges: Celebration[] = [];
+  const have = new Set<string>();
+  let level: number | null = null;
+  for (const item of current) {
+    if (item.kind === 'level') {
+      level = level === null ? item.level : Math.max(level, item.level);
+      continue;
+    }
+    const key = celebrationKey(item);
+    if (have.has(key)) continue;
+    have.add(key);
+    badges.push(item);
+  }
   for (const badgeId of pendingBadges) {
     const key = `badge:${badgeId}`;
     if (have.has(key)) continue;
     have.add(key);
-    if (!changed) next = [...next];
-    next.push({ kind: 'badge', badgeId });
-    changed = true;
+    badges.push({ kind: 'badge', badgeId });
   }
-  if (pendingLevel) {
-    const index = next.findIndex((item) => item.kind === 'level');
-    if (index === -1) {
-      if (!changed) next = [...next];
-      next.push({ kind: 'level', level: pendingLevel });
-      changed = true;
-    } else {
-      const item = next[index];
-      if (item.kind === 'level' && item.level !== pendingLevel) {
-        if (!changed) next = [...next];
-        next[index] = {
-          kind: 'level',
-          level: Math.max(item.level, pendingLevel),
-        };
-        changed = true;
-      }
-    }
+  if (pendingLevel !== null) {
+    level = level === null ? pendingLevel : Math.max(level, pendingLevel);
   }
-  return changed ? next : current;
+  const next: Celebration[] =
+    level === null ? badges : [...badges, { kind: 'level', level }];
+  const unchanged =
+    next.length === current.length &&
+    next.every(
+      (item, index) =>
+        celebrationKey(item) === celebrationKey(current[index]) &&
+        (item.kind !== 'level' ||
+          (current[index].kind === 'level' &&
+            item.level === current[index].level)),
+    );
+  return unchanged ? current : next;
 }
 
 /** First Drawing and First Fact Card are the two cards allowed on the Notebook tab. */

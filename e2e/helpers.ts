@@ -331,6 +331,14 @@ export async function tapInView(locator: Locator): Promise<void> {
   await locator.click();
 }
 
+/** Close the new-level full page with its one Got it button (T-NEW17b). */
+export async function closeLevelPage(page: Page): Promise<void> {
+  const levelPage = page.locator('[data-level-celebration]');
+  await expect(levelPage).toBeVisible();
+  await levelPage.locator('[data-badge-dismiss]').click();
+  await expect(levelPage).toHaveCount(0);
+}
+
 /** Open the quiz full page from an open story (T-NEW15a). */
 export async function openQuiz(page: Page): Promise<Locator> {
   const card = page.locator('[data-quiz-card]');

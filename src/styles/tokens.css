@@ -130,6 +130,7 @@
   /* Shared movement times (design/redesign PLAN.md). */
   --move-fast: 120ms;
   --move: 200ms;
+  --move-win: 600ms;
 
   /* Shape, touch & type */
   --radius-xs: 4px;

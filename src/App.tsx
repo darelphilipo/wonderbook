@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { AppHeader } from './components/AppHeader';
 import { BadgeCelebration } from './components/BadgeCelebration';
+import { LevelPage } from './components/LevelPage';
 import { crashIfRequested, ErrorBoundary } from './components/ErrorBoundary';
 import {
   celebrationKey,
@@ -625,12 +626,18 @@ export default function App() {
         className={tabId === 'explore' ? 'content content--explore' : 'content'}
         tabIndex={-1}
       >
-        {currentCelebration && (
-          <BadgeCelebration
-            celebration={currentCelebration}
-            onDismiss={() => dismissCelebration(currentCelebration)}
-          />
-        )}
+        {currentCelebration &&
+          (currentCelebration.kind === 'level' ? (
+            <LevelPage
+              level={currentCelebration.level}
+              onDismiss={() => dismissCelebration(currentCelebration)}
+            />
+          ) : (
+            <BadgeCelebration
+              celebration={currentCelebration}
+              onDismiss={() => dismissCelebration(currentCelebration)}
+            />
+          ))}
         <section
           className="panel"
           data-tab={tabId}

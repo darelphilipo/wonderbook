@@ -952,34 +952,10 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
   });
 
-  test('a waiting Level 2 card stays hidden on the Notebook and shows on Explore (T-FIX59)', async ({
+  test('a waiting Level 2 page stays hidden on the Notebook and shows on Explore (T-FIX59)', async ({
     page,
   }) => {
     await seedKidMode(page);
-    await page.addInitScript(() => {
-      if (window.localStorage.getItem('wonderbook.read.v1') === null) {
-        window.localStorage.setItem(
-          'wonderbook.read.v1',
-          JSON.stringify(['blue-whale', 'axolotl']),
-        );
-      }
-      if (window.localStorage.getItem('wonderbook.level.v1') === null) {
-        window.localStorage.setItem(
-          'wonderbook.level.v1',
-          JSON.stringify({ version: 2, highest: 2, celebrated: 1 }),
-        );
-      }
-      if (window.localStorage.getItem('wonderbook.badges.v1') === null) {
-        window.localStorage.setItem(
-          'wonderbook.badges.v1',
-          JSON.stringify({
-            version: 1,
-            earned: {},
-            celebrated: ['first-story'],
-          }),
-        );
-      }
-    });
     await page.goto('/');
 
     const levelCard = page.locator('[data-level-celebration="2"]');
@@ -987,25 +963,42 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       '[data-badge-celebration="first-drawing"]',
     );
     const tabbar = page.getByRole('navigation', { name: copy.tabs.label });
-    await expect(levelCard).toBeVisible();
 
-    // The waiting Level 2 card hides in the Notebook.
+    // Open the Notebook before any level is pending, then earn the level there.
     await tabbar
       .getByRole('button', { name: copy.tabs.notebook.label })
       .click();
     await expect(page.locator('[data-notebook]')).toBeVisible();
-    await expect(levelCard).toHaveCount(0);
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale', 'axolotl']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.level.v1',
+        JSON.stringify({ version: 2, highest: 2, celebrated: 1 }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: {},
+          celebrated: ['first-story'],
+        }),
+      );
+    });
 
-    // First Drawing still gets its turn even though Level 2 is first in line.
+    // The waiting Level 2 page hides in the Notebook.
     await drawStroke(page);
     await waitForSaved(page);
     await page.locator('[data-notebook-new]').click();
     await expect(drawingCard).toBeVisible();
+    await expect(levelCard).toHaveCount(0);
     await page.goBack();
     await expect(drawingCard).toHaveCount(0);
     await expect(levelCard).toHaveCount(0);
 
-    // Leaving the Notebook lets the waiting Level 2 card show again.
+    // Leaving the Notebook lets the waiting Level 2 page show.
     await tabbar
       .getByRole('button', { name: copy.tabs.explore.label })
       .click();

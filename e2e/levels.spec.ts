@@ -26,6 +26,7 @@ import {
   goToTrophies,
   openAllStories,
   openQuiz,
+  pickShelf,
 } from './helpers';
 
 const STORY_IDS = STARTER_ARTICLES.map((article) => article.id);
@@ -926,7 +927,7 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('a level up and a new badge show one after the other, and Back closes only the level card', async ({
+  test('a level up and a new badge show one after the other, and Back closes only the level page', async ({
     page,
   }) => {
     await seedKidMode(page);
@@ -998,18 +999,25 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     await expect(firstStar).toHaveCount(0);
     const levelCard = page.locator('[data-level-celebration="2"]');
     await expect(levelCard).toBeVisible();
-    await expect(levelCard.locator('.badge-card__title')).toHaveText(
+    await expect(
+      page.locator('[role="dialog"] [data-level-celebration="2"]'),
+    ).toBeVisible();
+    await expect(levelCard.locator('.level-page__title')).toHaveText(
       'Level 2!',
     );
     await expect(levelCard.locator('[data-level-praise]')).toHaveText(
       'You are a Curious Cub now.',
     );
     await expect(levelCard).not.toContainText('\u2014');
+    await expect(levelCard.locator('button')).toHaveCount(1);
+    await expect(
+      levelCard.locator('[data-badge-dismiss]'),
+    ).toHaveText(copy.progress.celebration.dismiss);
+    await expect(page.locator('[data-overlay-close]')).toHaveCount(0);
     await expect(trigger).toHaveAttribute('data-level', '2');
     await expect(trigger).toHaveAttribute('aria-label', 'Level 2');
-    await expect(reader).toBeVisible();
 
-    // The level is only saved as celebrated when its card is dismissed.
+    // The level is only saved as celebrated when its page is dismissed.
     await expect.poll(savedLevel).toMatchObject({
       version: 2,
       highest: 2,
@@ -1017,6 +1025,7 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     });
     await page.goBack();
     await expect(levelCard).toHaveCount(0);
+    // Back returns to the same place in the story.
     await expect(reader).toBeVisible();
     await expect.poll(savedLevel).toMatchObject({
       version: 2,
@@ -1030,6 +1039,145 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     await expect(trigger).toHaveAttribute('data-level', '2');
     await expect(trigger).toHaveAttribute('aria-label', 'Level 2');
     await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+  });
+
+  test('two badges and a level earned in one tap show both badges first, then the level page', async ({
+    page,
+  }) => {
+    const dinosaurs = STARTER_ARTICLES.filter(
+      (article) => article.category === 'dinosaurs',
+    );
+    const seeded = dinosaurs.slice(0, 9);
+    const tenth = dinosaurs[9];
+    await seedKidMode(page);
+    await page.addInitScript(
+      ({ readIds, starIds }) => {
+        if (window.localStorage.getItem('wonderbook.read.v1')) return;
+        window.localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(readIds),
+        );
+        window.localStorage.setItem(
+          'wonderbook.stars.v1',
+          JSON.stringify({ version: 1, stars: starIds }),
+        );
+        window.localStorage.setItem(
+          'wonderbook.badges.v1',
+          JSON.stringify({
+            version: 1,
+            earned: {
+              'first-story': '2026-12-20',
+              'stories-5': '2026-12-20',
+              'first-star': '2026-12-20',
+            },
+            celebrated: ['first-story', 'stories-5', 'first-star'],
+          }),
+        );
+        window.localStorage.setItem(
+          'wonderbook.level.v1',
+          JSON.stringify({ version: 2, highest: 4, celebrated: 4 }),
+        );
+      },
+      {
+        readIds: seeded.map((article) => article.id),
+        starIds: seeded.slice(0, 2).map((article) => article.id),
+      },
+    );
+    await page.goto('/');
+
+    // 9 reads + 2 stars = 100 XP (Level 4). One more read reaches Level 5 and
+    // finishes both the 10-story tier and the Dinosaurs Expert shelf.
+    await pickShelf(page, 'dinosaurs');
+    await page.locator(`[data-article-open="${tenth.id}"]`).click();
+    const reader = page.getByRole('dialog', { name: tenth.title });
+    await expect(reader).toBeVisible();
+    await reader.locator('[data-read-it]').click();
+    await expect(reader.locator('[data-read-it-done]')).toBeVisible();
+
+    const firstBadge = page.locator(
+      '[data-badge-celebration="stories-10"]',
+    );
+    await expect(firstBadge).toBeVisible();
+    await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+    await firstBadge.locator('[data-badge-dismiss]').click();
+    await expect(firstBadge).toHaveCount(0);
+
+    const secondBadge = page.locator(
+      '[data-badge-celebration="dinosaurs-expert"]',
+    );
+    await expect(secondBadge).toBeVisible();
+    await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
+    await secondBadge.locator('[data-badge-dismiss]').click();
+    await expect(secondBadge).toHaveCount(0);
+
+    const levelPage = page.locator('[data-level-celebration="5"]');
+    await expect(levelPage).toBeVisible();
+    await expect(levelPage.locator('.level-page__title')).toHaveText(
+      'Level 5!',
+    );
+    await expect(levelPage.locator('button')).toHaveCount(1);
+    // The full page does not reserve floating badge card space.
+    const cardSpace = await page.evaluate(() =>
+      document.documentElement.style.getPropertyValue('--badge-card-space'),
+    );
+    expect(cardSpace).toBe('');
+    await levelPage.locator('[data-badge-dismiss]').click();
+    await expect(levelPage).toHaveCount(0);
+    await expect(reader).toBeVisible();
+    await expect(reader.locator('[data-read-it-done]')).toBeVisible();
+  });
+
+  test('the level ring fills once with --move-win and stays still with reduced motion', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await seedKidMode(page);
+    await page.addInitScript(
+      ({ readIds }) => {
+        if (window.localStorage.getItem('wonderbook.read.v1')) return;
+        window.localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(readIds),
+        );
+        window.localStorage.setItem(
+          'wonderbook.badges.v1',
+          JSON.stringify({
+            version: 1,
+            earned: { 'first-story': '2026-12-20' },
+            celebrated: ['first-story'],
+          }),
+        );
+        window.localStorage.setItem(
+          'wonderbook.level.v1',
+          JSON.stringify({ version: 2, highest: 2, celebrated: 1 }),
+        );
+      },
+      { readIds: STORY_IDS.slice(0, 2) },
+    );
+    await page.goto('/');
+    const levelPage = page.locator('[data-level-celebration="2"]');
+    await expect(levelPage).toBeVisible();
+    const ring = levelPage.locator('.level-page__ring-done');
+    const moving = await ring.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        name: style.animationName,
+        duration: style.animationDuration,
+      };
+    });
+    expect(moving.name).toContain('level-ring-fill');
+    expect(moving.duration).toBe('0.6s');
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const still = await ring.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        name: style.animationName,
+        offset: Number.parseFloat(style.strokeDashoffset),
+      };
+    });
+    expect(still.name).toBe('none');
+    expect(still.offset).toBe(0);
   });
 });
 
