@@ -6,5 +6,9 @@
   "last_outcome": "main",
   "consecutive_failures": 0,
   "commits_since_regression": 5,
-  "regression_fix_attempts": 0
+  "regression_fix_attempts": 1,
+  "regression_strikes": {
+    "notebook.spec.ts :: T-NEW26b: My saves, fact card and stamp picker use the flat look with 20 saves": 1,
+    "orrery.spec.ts :: planets show their real maps and turn only while playing": 1
+  }
 }
