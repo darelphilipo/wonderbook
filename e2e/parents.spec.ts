@@ -8,6 +8,7 @@ import {
   evaluateBadges,
   visibleBadges,
 } from '../src/content/progress';
+import { format } from '../src/i18n';
 import { TEXT_SIZES } from '../src/storage/preferences';
 import { PLAY_PAGE } from '../src/platform/rateApp';
 import attribution from '../public/media/articles/attribution.json' with { type: 'json' };
@@ -27,6 +28,7 @@ import {
   openAllStories,
   openQuiz,
   unlockParents,
+  openParentsRow,
   seedSeenBadges,
   trophiesButton,
   goToTrophies,
@@ -385,7 +387,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expectSound(page, 'on');
 
     const parents = await unlockParents(page);
-    const soundGroup = parents.locator('[data-parents-sounds]');
+    const textRow = await openParentsRow(page, 'text');
+    const soundGroup = textRow.locator('[data-parents-sounds]');
     await expect(soundGroup).toBeVisible();
     await expect(
       soundGroup.getByRole('radio', { name: copy.setup.sounds.on, exact: true }),
@@ -413,8 +416,10 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       ),
     ).toBe('off');
 
-    // Back closes Parents' Corner cleanly, then My Trophies shows
-    // the same choice and turns sound On.
+    // Back closes the row page first, then Parents' Corner cleanly, then My
+    // Trophies shows the same choice and turns sound On.
+    await page.goBack();
+    await expect(textRow).toBeHidden();
     await page.goBack();
     await expect(parents).toBeHidden();
     await expectSound(page, 'muted');
@@ -427,11 +432,14 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     // Reopening Parents' Corner shows the same On choice.
     const reopened = await unlockParents(page);
+    const reopenedRow = await openParentsRow(page, 'text');
     await expect(
-      reopened
+      reopenedRow
         .locator('[data-parents-sounds]')
         .getByRole('radio', { name: copy.setup.sounds.on, exact: true }),
     ).toBeChecked();
+    await page.goBack();
+    await expect(reopenedRow).toBeHidden();
     await page.goBack();
     await expect(reopened).toBeHidden();
   });
@@ -520,7 +528,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
     await input.fill('4826');
     await dialog.getByRole('button', { name: copy.parents.submit }).click();
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
   });
 
   test('setup PIN starts as one button, closes without saving and clears digits (T-POLISH26)', async ({
@@ -613,7 +621,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(numbers).not.toBeNull();
     await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
     await dialog.getByRole('button', { name: copy.parents.submit }).click();
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
   });
 
   test('setup PIN labels and messages fit and scroll at 360x740 with Extra large text (T-PIN1b)', async ({
@@ -909,7 +917,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         await dialog.evaluate((node) => getComputedStyle(node).outlineStyle),
       ).toBe('none');
       const column = await dialog
-        .locator('[data-parents-prefs]')
+        .locator('[data-parents-rows]')
         .boundingBox();
       expect(column!.width).toBeLessThanOrEqual(700);
     }
@@ -1450,9 +1458,13 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   }) => {
     await page.goto('/');
     const dialog = await unlockParents(page);
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
+    await expect(page.locator('[data-parents-row="pin"]')).toContainText(
+      copy.parents.rowPinNotSet,
+    );
 
-    const panel = dialog.locator('[data-parents-pin]');
+    const pinRow = await openParentsRow(page, 'pin');
+    const panel = pinRow.locator('[data-parents-pin]');
     await expect(panel).toBeVisible();
     const setButton = panel.locator('[data-parents-pin-set]');
     expect((await setButton.boundingBox())!.height).toBeGreaterThanOrEqual(56);
@@ -1497,7 +1509,13 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(record.salt).toMatch(/^[0-9a-f]{32}$/);
     expect(record.hash).toMatch(/^[0-9a-f]{64}$/);
 
-    // Back closes Parents' Corner; reopening asks for the PIN.
+    // Back closes the PIN row first, shows the new line, then closes Parents'
+    // Corner; reopening asks for the PIN.
+    await page.goBack();
+    await expect(pinRow).toBeHidden();
+    await expect(page.locator('[data-parents-row="pin"]')).toContainText(
+      copy.parents.rowPinSet,
+    );
     await page.goBack();
     await expect(dialog).toBeHidden();
     await openParentsGate(page);
@@ -1532,8 +1550,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // The right PIN opens Parents' Corner.
     await input.fill('4826');
     await submit.click();
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
-    await expect(dialog.locator('[data-parents-pin]')).toBeVisible();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
+    const openedPin = await openParentsRow(page, 'pin');
+    await expect(openedPin.locator('[data-parents-pin]')).toBeVisible();
   });
 
   test('PIN and sum share three tries, the 30 second rest and Forgot PIN', async ({
@@ -1618,10 +1637,11 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await openParentsGate(page);
     await dialog.locator('#parents-answer').fill('4826');
     await dialog.getByRole('button', { name: copy.parents.submit }).click();
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
+    const pinRow = await openParentsRow(page, 'pin');
 
     // Change PIN asks twice and saves the new one.
-    const panel = dialog.locator('[data-parents-pin]');
+    const panel = pinRow.locator('[data-parents-pin]');
     await panel.locator('[data-parents-pin-change]').click();
     const newPin = panel.locator('#parents-pin-new');
     const confirmPin = panel.locator('#parents-pin-confirm');
@@ -1633,6 +1653,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(panel.locator('[data-parents-pin-status="saved"]')).toBeVisible();
 
     await page.goBack();
+    await expect(pinRow).toBeHidden();
+    await page.goBack();
     await expect(dialog).toBeHidden();
     await openParentsGate(page);
     await expect(dialog.locator('#parents-answer')).toHaveAttribute(
@@ -1641,7 +1663,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
     await dialog.locator('#parents-answer').fill('7351');
     await dialog.getByRole('button', { name: copy.parents.submit }).click();
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
+    await openParentsRow(page, 'pin');
 
     // Remove PIN needs two taps; Cancel backs out and one tap keeps it.
     const remove = panel.locator('[data-parents-pin-remove]');
@@ -1667,6 +1690,11 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(await readPin()).toBeNull();
 
     await page.goBack();
+    await expect(pinRow).toBeHidden();
+    await expect(page.locator('[data-parents-row="pin"]')).toContainText(
+      copy.parents.rowPinNotSet,
+    );
+    await page.goBack();
     await expect(dialog).toBeHidden();
     await openParentsGate(page);
     await expect(dialog.locator('.gate__label')).toContainText('×');
@@ -1682,12 +1710,18 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       .locator('#parents-answer')
       .fill(String(Number(numbers[1]) * Number(numbers[2])));
     await dialog.getByRole('button', { name: copy.parents.submit }).click();
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
+    await openParentsRow(page, 'pin');
     await panel.locator('[data-parents-pin-set]').click();
     await panel.locator('#parents-pin-new').fill('2468');
     await panel.locator('#parents-pin-confirm').fill('2468');
     await panel.locator('[data-parents-pin-save]').click();
     await expect(panel.locator('[data-parents-pin-status="saved"]')).toBeVisible();
+    await page.goBack();
+    await expect(pinRow).toBeHidden();
+    await expect(page.locator('[data-parents-row="pin"]')).toContainText(
+      copy.parents.rowPinSet,
+    );
 
     await page.locator('[data-parents-reset-button]').click();
     await expect(
@@ -1781,7 +1815,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const numbers = question.match(/(\d+)\s*×\s*(\d+)/)!;
     await input.fill(String(Number(numbers[1]) * Number(numbers[2])));
     await dialog.getByRole('button', { name: copy.parents.submit }).click();
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
   });
 
   test('a Credits file that cannot load keeps Parents Corner and Back working (T-FIX62)', async ({
@@ -1792,17 +1826,20 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
     await page.goto('/');
     const dialog = await unlockParents(page);
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
     await expect(dialog.locator('[data-error-part]')).toHaveText(
       copy.error.partMessage,
     );
 
     // The rest of Parents' Corner still works.
-    await page.locator('.setup__size[data-size="large"]').click();
+    const textRow = await openParentsRow(page, 'text');
+    await textRow.locator('.setup__size[data-size="large"]').click();
     await expect(page.locator('html')).toHaveAttribute(
       'data-text-size',
       'large',
     );
+    await page.goBack();
+    await expect(textRow).toBeHidden();
     await expect(page.locator('[data-parents-reset-button]')).toBeVisible();
 
     await page.goBack();
@@ -1863,9 +1900,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await unlockParents(page, { gateOpen: true });
 
-    const prefs = page.locator('[data-parents-prefs]');
     const levels = page.locator('[data-parents-levels]');
-    await expect(prefs).toBeVisible();
     await expect(levels).toBeVisible();
 
     // Current values are pre-selected, and every control is a 56px+ target.
@@ -1874,17 +1909,6 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         name: new RegExp(copy.setup.levels.explorer.label),
       }),
     ).toBeChecked();
-    await expect(
-      prefs.getByRole('radio', { name: copy.setup.textSizes.regular }),
-    ).toBeChecked();
-
-    for (const size of TEXT_SIZES) {
-      const box = await prefs
-        .locator(`.setup__size[data-size="${size}"]`)
-        .boundingBox();
-      expect(box).not.toBeNull();
-      expect(box!.height).toBeGreaterThanOrEqual(56);
-    }
 
     const explorerBox = await levels
       .locator('.setup__level[data-level="explorer"]')
@@ -1901,12 +1925,28 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       explorerBox!.x + explorerBox!.width,
     );
 
+    const textRow = await openParentsRow(page, 'text');
+    const prefs = textRow.locator('[data-parents-prefs]');
+    await expect(prefs).toBeVisible();
+    await expect(
+      prefs.getByRole('radio', { name: copy.setup.textSizes.regular }),
+    ).toBeChecked();
+    for (const size of TEXT_SIZES) {
+      const box = await prefs
+        .locator(`.setup__size[data-size="${size}"]`)
+        .boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+
     // Edits apply instantly to Kid Mode and persist locally.
     await prefs.locator('.setup__size[data-size="xlarge"]').click();
     await expect(page.locator('html')).toHaveAttribute(
       'data-text-size',
       'xlarge',
     );
+    await page.goBack();
+    await expect(textRow).toBeHidden();
     await levels.locator('.setup__level[data-level="scholar"]').click();
     await expect(
       levels.getByRole('radio', {
@@ -1973,8 +2013,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
           name: new RegExp(copy.setup.levels.scholar.label),
         }),
     ).toBeChecked();
+    const textAgain = await openParentsRow(page, 'text');
     await expect(
-      page
+      textAgain
         .locator('[data-parents-prefs]')
         .getByRole('radio', { name: copy.setup.textSizes.xlarge }),
     ).toBeChecked();
@@ -2169,6 +2210,82 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       reopened.locator('[data-parents-week-total]'),
     ).toHaveText('180 in all');
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('Parents Corner rows open, save, update their lines and close one level at a time', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const dialog = await unlockParents(page);
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
+    await expect(page.locator('[data-parents-row="readers"]')).toContainText(
+      copy.parents.rowReaders,
+    );
+    await expect(page.locator('[data-parents-row="text"]')).toContainText(
+      copy.parents.rowText,
+    );
+    await expect(page.locator('[data-parents-row="pin"]')).toContainText(
+      copy.parents.rowPin,
+    );
+    await expect(page.locator('[data-parents-row="text"]')).toContainText(
+      format(copy.parents.rowTextLine, {
+        size: copy.setup.textSizes.regular,
+        sound: copy.setup.sounds.on.toLowerCase(),
+        readAloud: copy.parents.readAloudOn,
+      }),
+    );
+
+    // Text, sound and voice save in the text row, then Back returns to the rows.
+    const textRow = await openParentsRow(page, 'text');
+    await textRow.locator('.setup__size[data-size="xlarge"]').click();
+    await textRow.locator('.setup__sound[data-sound-option="off"]').click();
+    await textRow.locator('[data-read-aloud-option="myself"]').click();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
+    await page.goBack();
+    await expect(textRow).toBeHidden();
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-parents-row="text"]')).toContainText(
+      format(copy.parents.rowTextLine, {
+        size: copy.setup.textSizes.xlarge,
+        sound: copy.setup.sounds.off.toLowerCase(),
+        readAloud: copy.parents.readMyselfOnly,
+      }),
+    );
+
+    // Readers row opens and its line follows a new reader.
+    const readersRow = await openParentsRow(page, 'readers');
+    await readersRow.locator('[data-readers-add]').click();
+    await readersRow.locator('[data-reader-name-input]').fill('Mia');
+    await readersRow.locator('[data-reader-form-save]').click();
+    await expect(readersRow.locator('[data-reader-row]')).toHaveCount(2);
+    await page.goBack();
+    await expect(readersRow).toBeHidden();
+    await expect(page.locator('[data-parents-row="readers"]')).toContainText(
+      format(copy.parents.rowReadersLine, { count: 2, max: 4 }),
+    );
+
+    // PIN row saves and updates its line.
+    const pinRow = await openParentsRow(page, 'pin');
+    await pinRow.locator('[data-parents-pin-set]').click();
+    await pinRow.locator('#parents-pin-new').fill('2468');
+    await pinRow.locator('#parents-pin-confirm').fill('2468');
+    await pinRow.locator('[data-parents-pin-save]').click();
+    await expect(
+      pinRow.locator('[data-parents-pin-status="saved"]'),
+    ).toBeVisible();
+    await page.goBack();
+    await expect(pinRow).toBeHidden();
+    await expect(page.locator('[data-parents-row="pin"]')).toContainText(
+      copy.parents.rowPinSet,
+    );
+
+    // Back closes the main Parents' Corner next.
     await page.goBack();
     await expect(dialog).toBeHidden();
   });

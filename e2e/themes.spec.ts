@@ -16,6 +16,7 @@ import {
   seedKidMode,
   SETUP_KEY,
   unlockParents,
+  openParentsRow,
   seedSeenBadges,
   computedToken,
   goToTrophies,
@@ -1153,12 +1154,15 @@ test.describe('WonderBook themes (T10b)', () => {
 
     // Changing text size in Parents' Corner keeps Space.
     const dialog = await unlockParents(page);
-    await dialog
+    const textRow = await openParentsRow(page, 'text');
+    await textRow
       .locator('[data-parents-prefs]')
       .locator('.setup__size[data-size="large"]')
       .click();
     await expect(page.locator('html')).toHaveAttribute('data-text-size', 'large');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'space');
+    await page.goBack();
+    await expect(textRow).toBeHidden();
     await dialog.locator('[data-parents-back]').click();
     await expect(dialog).toBeHidden();
     await closeTrophies(page);
@@ -1229,14 +1233,17 @@ test.describe('WonderBook themes (T10b)', () => {
     // Saved choices and progress are still there, and opening the app did
     // not rewrite the old preferences record.
     const dialog = await unlockParents(page);
-    const prefs = dialog.locator('[data-parents-prefs]');
     await expect(
       dialog.locator('.setup__level[data-level="scholar"]'),
     ).toHaveAttribute('data-selected', 'true');
+    const textRow = await openParentsRow(page, 'text');
+    const prefs = textRow.locator('[data-parents-prefs]');
     await expect(prefs.locator('.setup__size[data-size="large"]')).toHaveAttribute(
       'data-selected',
       'true',
     );
+    await page.goBack();
+    await expect(textRow).toBeHidden();
     await dialog.locator('[data-parents-back]').click();
     await expect(dialog).toBeHidden();
     await closeTrophies(page);

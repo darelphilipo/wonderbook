@@ -909,7 +909,7 @@ test.describe('WonderBook app shell', () => {
     expect(numbers).not.toBeNull();
     await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
     await gate.getByRole('button', { name: copy.parents.submit }).click();
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
     await expectNoViolations('parents corner');
   });
 

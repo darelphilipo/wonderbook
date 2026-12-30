@@ -177,7 +177,7 @@ const SCREENS = {
       input.dispatchEvent(new Event('input', { bubbles: true }));
       setTimeout(() => form.requestSubmit(), 200);
     })()`);
-    await until('Parents Corner', () => app.run(seen('[data-parents-prefs]')));
+    await until('Parents Corner', () => app.run(seen('[data-parents-rows]')));
   },
 };
 

@@ -8,6 +8,7 @@ import {
   seedKidMode,
   showAllCards,
   unlockParents,
+  openParentsRow,
   trophiesButton,
   goToTrophies,
   openParentsGate,
@@ -49,6 +50,7 @@ const EXIT_SELECTOR = [
   '[data-notebook-drawing-back]',
   '[data-guess-back]',
   '[data-parents-back]',
+  '[data-parents-row-back]',
   '[data-orrery-back]',
   '[data-orrery-card-back]',
   '[data-shelf-back]',
@@ -2376,6 +2378,40 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
   });
 
+  test("Parents' Corner row pages have one exit and every control is tappable (T-NEW27b)", async ({
+    page,
+  }) => {
+    const parents = await unlockParents(page);
+    for (const row of ['readers', 'text', 'pin'] as const) {
+      const rowPage = await openParentsRow(page, row);
+      const result = await scan(page, '[role="dialog"][aria-modal="true"]');
+      expect
+        .soft(result.smallText, `Small text in ${row} row page`)
+        .toEqual([]);
+      expect
+        .soft(result.smallTargets, `Small targets in ${row} row page`)
+        .toEqual([]);
+      expect
+        .soft(result.disabledLooks, `Disabled look in ${row} row page`)
+        .toEqual([]);
+      expect.soft(result.text, `Em dash in ${row} row page`).not.toContain('—');
+      expect
+        .soft(result.text, `Desktop words in ${row} row page`)
+        .not.toMatch(DESKTOP_WORDS);
+      expect
+        .soft(result.exits, `Exactly one exit in the ${row} row page`)
+        .toHaveLength(1);
+      await expectTapsClear(page, `Parents' Corner ${row} row`);
+
+      await page.goBack();
+      await expect(rowPage).toBeHidden();
+      await expect(parents).toBeVisible();
+    }
+
+    await page.goBack();
+    await expect(parents).toBeHidden();
+  });
+
   test('Read story labels keep plain casing on Explore and Keep exploring (T-POLISH22)', async ({
     page,
   }) => {
@@ -2451,7 +2487,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     page,
   }) => {
     const parents = await unlockParents(page);
-    await expect(parents.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(parents.locator('[data-parents-rows]')).toBeVisible();
 
     for (const kind of ['attribution', 'privacy'] as const) {
       const title =

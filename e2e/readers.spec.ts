@@ -8,6 +8,7 @@ import {
   seedKidMode,
   trophiesButton,
   unlockParents,
+  openParentsRow,
 } from './helpers';
 
 /**
@@ -538,17 +539,12 @@ test("readers stay out of Kid Mode and open first behind the gate", async ({
   await expect(page.locator('[data-readers-add]')).toHaveCount(0);
 
   const dialog = await unlockParents(page);
-  const panel = page.locator('[data-parents-readers]');
+  await expect(page.locator('[data-parents-row="readers"]')).toContainText(
+    format(copy.parents.rowReadersLine, { count: 1, max: 4 }),
+  );
+  const rowDialog = await openParentsRow(page, 'readers');
+  const panel = rowDialog.locator('[data-parents-readers]');
   await expect(panel).toBeVisible();
-  const beforePrefs = await panel.evaluate((node) => {
-    const prefs = document.querySelector('[data-parents-prefs]');
-    if (!prefs) return false;
-    return Boolean(
-      node.compareDocumentPosition(prefs) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    );
-  });
-  expect(beforePrefs).toBe(true);
 
   const row = panel.locator('[data-reader-row="p1"]');
   await expect(panel.locator('[data-reader-row]')).toHaveCount(1);
@@ -562,6 +558,8 @@ test("readers stay out of Kid Mode and open first behind the gate", async ({
   await expect(page.locator('[data-parents-settings-for]')).toHaveCount(0);
 
   await page.goBack();
+  await expect(rowDialog).toBeHidden();
+  await page.goBack();
   await expect(dialog).toBeHidden();
 });
 
@@ -570,7 +568,8 @@ test('add, edit and delete readers updates My Trophies at once', async ({
 }) => {
   await expect(page.locator('[data-reader-switch]')).toHaveCount(0);
   const dialog = await unlockParents(page);
-  const panel = page.locator('[data-parents-readers]');
+  const rowDialog = await openParentsRow(page, 'readers');
+  const panel = rowDialog.locator('[data-parents-readers]');
   await expect(panel).toBeVisible();
 
   // Add with a nickname, picture and reading level.
@@ -679,6 +678,11 @@ test('add, edit and delete readers updates My Trophies at once', async ({
   );
 
   await page.goBack();
+  await expect(rowDialog).toBeHidden();
+  await expect(page.locator('[data-parents-row="readers"]')).toContainText(
+    format(copy.parents.rowReadersLine, { count: 1, max: 4 }),
+  );
+  await page.goBack();
   await expect(dialog).toBeHidden();
 });
 
@@ -691,8 +695,9 @@ test('four readers is the most and rows stay editable', async ({ page }) => {
   await reloadSettled(page);
   await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   await unlockParents(page);
+  const rowDialog = await openParentsRow(page, 'readers');
 
-  const panel = page.locator('[data-parents-readers]');
+  const panel = rowDialog.locator('[data-parents-readers]');
   await expect(panel.locator('[data-reader-row]')).toHaveCount(4);
   await expect(panel.locator('[data-readers-add]')).toHaveCount(0);
   await expect(panel.locator('[data-readers-max]')).toHaveText(
@@ -718,7 +723,8 @@ test('the reader who is reading now cannot be deleted, and two-reader copy names
   await reloadSettled(page);
   await expect(page.locator('[data-explore-shelf]')).toBeVisible();
   const dialog = await unlockParents(page);
-  const panel = page.locator('[data-parents-readers]');
+  const rowDialog = await openParentsRow(page, 'readers');
+  const panel = rowDialog.locator('[data-parents-readers]');
 
   await expect(panel.locator('[data-reader-delete="p2"]')).toHaveCount(0);
   await expect(
@@ -732,6 +738,8 @@ test('the reader who is reading now cannot be deleted, and two-reader copy names
   await expect(page.locator('#parents-log-title')).toHaveText(
     format(copy.readers.logTitle, { name: 'Mia' }),
   );
+  await page.goBack();
+  await expect(rowDialog).toBeHidden();
 
   const reset = page.locator('[data-parents-reset]');
   await expect(reset).toContainText(copy.readers.resetBodyMany);
@@ -759,7 +767,8 @@ test('a failed reader delete shows an error line and keeps the reader', async ({
 }) => {
   await addReader(page, 'Mia', 'fish');
   await unlockParents(page);
-  const panel = page.locator('[data-parents-readers]');
+  const rowDialog = await openParentsRow(page, 'readers');
+  const panel = rowDialog.locator('[data-parents-readers]');
   const row = panel.locator('[data-reader-row="p2"]');
   await expect(row).toBeVisible();
   await panel.locator('[data-reader-delete="p2"]').click();
@@ -819,7 +828,8 @@ test('readers panel and add form fit at 360 with Extra large text', async ({
     'xlarge',
   );
   await unlockParents(page);
-  const panel = page.locator('[data-parents-readers]');
+  const rowDialog = await openParentsRow(page, 'readers');
+  const panel = rowDialog.locator('[data-parents-readers]');
   await expect(panel).toBeVisible();
 
   await panel.locator('[data-readers-add]').click();
@@ -892,6 +902,7 @@ for (const [width, textSize] of [
     }, textSize);
     await page.reload();
     await unlockParents(page);
+    await openParentsRow(page, 'readers');
     await page.locator('[data-readers-add]').click();
     const broken = await page
       .locator('.reader-form__picture-name')

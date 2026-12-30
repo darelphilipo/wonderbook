@@ -10,8 +10,11 @@ import {
 import {
   ArrowLeft,
   BookOpenText,
+  LockKey,
   SpeakerHigh,
   SpeakerSlash,
+  TextAa,
+  Users,
 } from '@phosphor-icons/react';
 import { readerName } from '../content/readers';
 import { copy, format } from '../i18n';
@@ -28,6 +31,7 @@ import {
 } from './ParentGateForm';
 import { ParentPinPanel } from './ParentPinPanel';
 import { ParentsNotices } from './ParentsNotices';
+import { ParentsRow, ParentsRowPage } from './ParentsRows';
 import { RatePanel } from './RatePanel';
 import { ReadingLogPanel } from './ReadingLogPanel';
 import { ReadingWeekChart } from './ReadingWeekChart';
@@ -49,7 +53,7 @@ import {
 } from '../storage/gate';
 import { clearAllWonderBookData } from '../storage/reset';
 import type { ScreenTimeLimit } from '../storage/screenTime';
-import type { Profile } from '../storage/profiles';
+import { MAX_PROFILES, type Profile } from '../storage/profiles';
 
 // T-FIX50: the story source list stays out of the main JS file until a
 // grown-up unlocks Parents' Corner.
@@ -175,6 +179,10 @@ export function ParentsGate({
       : 0;
   });
   const [unlocked, setUnlocked] = useState(false);
+  const [openRow, setOpenRow] = useState<'readers' | 'text' | 'pin' | null>(
+    null,
+  );
+  const [pinSet, setPinSet] = useState(() => hasPin());
   const [resetArmed, setResetArmed] = useState(false);
   const [resetError, setResetError] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -321,7 +329,20 @@ export function ParentsGate({
     setChallenge(createChallenge());
   };
 
+  const textLine = format(copy.parents.rowTextLine, {
+    size: copy.setup.textSizes[textSize],
+    sound: copy.setup.sounds[soundMuted ? 'off' : 'on'].toLowerCase(),
+    readAloud: readMyselfOnly
+      ? copy.parents.readMyselfOnly
+      : copy.parents.readAloudOn,
+  });
+  const readersLine = format(copy.parents.rowReadersLine, {
+    count: profiles.length,
+    max: MAX_PROFILES,
+  });
+
   return (
+    <>
     <Modal
       variant={unlocked ? 'fullscreen' : 'dialog'}
       labelledBy="parents-title"
@@ -424,140 +445,31 @@ export function ParentsGate({
               />
             </div>
 
-            <ErrorBoundary variant="part">
-              <ReadersPanel
-                profiles={profiles}
-                activeId={activeId}
-                readingLevel={readingLevel}
-                onProfilesChange={onProfilesChange}
+            <div className="parents-rows" data-parents-rows>
+              <ParentsRow
+                id="readers"
+                icon={<Users weight="bold" />}
+                label={copy.parents.rowReaders}
+                detail={readersLine}
+                onOpen={() => setOpenRow('readers')}
               />
-            </ErrorBoundary>
-
-            <div className="parents-prefs" data-parents-prefs>
-              <fieldset className="setup__sizes">
-                <legend className="setup__legend">
-                  {copy.parents.textSizeLabel}
-                </legend>
-                <div className="setup__size-options">
-                  {TEXT_SIZES.map((size) => {
-                    const isSelected = textSize === size;
-
-                    return (
-                      <label
-                        key={size}
-                        className="setup__size"
-                        data-size={size}
-                        data-selected={isSelected}
-                      >
-                        <input
-                          className="setup__radio"
-                          type="radio"
-                          name="parents-text-size"
-                          value={size}
-                          checked={isSelected}
-                          onChange={() => onPreferencesChange({ textSize: size })}
-                        />
-                        <span className="setup__size-sample" aria-hidden="true">
-                          Aa
-                        </span>
-                        <span className="setup__size-name">
-                          {copy.setup.textSizes[size]}
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              <fieldset className="setup__sounds" data-parents-sounds>
-                <legend className="setup__legend">
-                  {copy.parents.soundLabel}
-                </legend>
-                <div className="setup__sound-options">
-                  {SOUND_STATES.map((state) => {
-                    const Icon = SOUND_ICONS[state];
-                    const isSelected = (state === 'off') === soundMuted;
-
-                    return (
-                      <label
-                        key={state}
-                        className="setup__sound"
-                        data-sound-option={state}
-                        data-selected={isSelected}
-                      >
-                        <input
-                          className="setup__radio"
-                          type="radio"
-                          name="parents-sound-effects"
-                          value={state}
-                          checked={isSelected}
-                          onChange={() =>
-                            onSoundMutedChange(state === 'off')
-                          }
-                        />
-                        <span className="setup__sound-mark" aria-hidden="true">
-                          <Icon weight="duotone" focusable="false" />
-                        </span>
-                        <span className="setup__sound-name">
-                          {copy.setup.sounds[state]}
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              <fieldset className="setup__sounds" data-parents-read-aloud>
-                <legend className="setup__legend">
-                  {copy.parents.readAloudLabel}
-                </legend>
-                <div className="setup__sound-options">
-                  {READ_ALOUD_STATES.map((state) => {
-                    const Icon = READ_ALOUD_ICONS[state];
-                    const isSelected =
-                      (state === 'myself') === readMyselfOnly;
-
-                    return (
-                      <label
-                        key={state}
-                        className="setup__sound"
-                        data-read-aloud-option={state}
-                        data-selected={isSelected}
-                      >
-                        <input
-                          className="setup__radio"
-                          type="radio"
-                          name="parents-read-aloud"
-                          value={state}
-                          checked={isSelected}
-                          onChange={() =>
-                            onPreferencesChange({
-                              readMyselfOnly: state === 'myself',
-                            })
-                          }
-                        />
-                        <span className="setup__sound-mark" aria-hidden="true">
-                          <Icon weight="duotone" focusable="false" />
-                        </span>
-                        <span className="setup__sound-name">
-                          {state === 'on'
-                            ? copy.parents.readAloudOn
-                            : copy.parents.readMyselfOnly}
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              <p className="parents-prefs__saved">{copy.parents.saved}</p>
+              <ParentsRow
+                id="text"
+                icon={<TextAa weight="bold" />}
+                label={copy.parents.rowText}
+                detail={textLine}
+                onOpen={() => setOpenRow('text')}
+              />
+              <ParentsRow
+                id="pin"
+                icon={<LockKey weight="bold" />}
+                label={copy.parents.rowPin}
+                detail={
+                  pinSet ? copy.parents.rowPinSet : copy.parents.rowPinNotSet
+                }
+                onOpen={() => setOpenRow('pin')}
+              />
             </div>
-
-            <ErrorBoundary variant="part">
-              <VoicePanel readingLevel={readingLevel} />
-            </ErrorBoundary>
-
-            <ParentPinPanel />
 
             <ReadingLogPanel
               readerName={manyReaders ? activeReader : undefined}
@@ -657,5 +569,156 @@ export function ParentsGate({
           </>
         )}
     </Modal>
+    {unlocked && openRow === 'readers' && (
+      <ParentsRowPage
+        title={copy.readers.sectionTitle}
+        onClose={() => setOpenRow(null)}
+      >
+        <ErrorBoundary variant="part">
+          <ReadersPanel
+            profiles={profiles}
+            activeId={activeId}
+            readingLevel={readingLevel}
+            onProfilesChange={onProfilesChange}
+          />
+        </ErrorBoundary>
+      </ParentsRowPage>
+    )}
+    {unlocked && openRow === 'text' && (
+      <ParentsRowPage
+        title={copy.parents.rowText}
+        onClose={() => setOpenRow(null)}
+      >
+        <div className="parents-prefs" data-parents-prefs>
+          <fieldset className="setup__sizes">
+            <legend className="setup__legend">
+              {copy.parents.textSizeLabel}
+            </legend>
+            <div className="setup__size-options">
+              {TEXT_SIZES.map((size) => {
+                const isSelected = textSize === size;
+
+                return (
+                  <label
+                    key={size}
+                    className="setup__size"
+                    data-size={size}
+                    data-selected={isSelected}
+                  >
+                    <input
+                      className="setup__radio"
+                      type="radio"
+                      name="parents-text-size"
+                      value={size}
+                      checked={isSelected}
+                      onChange={() => onPreferencesChange({ textSize: size })}
+                    />
+                    <span className="setup__size-sample" aria-hidden="true">
+                      Aa
+                    </span>
+                    <span className="setup__size-name">
+                      {copy.setup.textSizes[size]}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <fieldset className="setup__sounds" data-parents-sounds>
+            <legend className="setup__legend">
+              {copy.parents.soundLabel}
+            </legend>
+            <div className="setup__sound-options">
+              {SOUND_STATES.map((state) => {
+                const Icon = SOUND_ICONS[state];
+                const isSelected = (state === 'off') === soundMuted;
+
+                return (
+                  <label
+                    key={state}
+                    className="setup__sound"
+                    data-sound-option={state}
+                    data-selected={isSelected}
+                  >
+                    <input
+                      className="setup__radio"
+                      type="radio"
+                      name="parents-sound-effects"
+                      value={state}
+                      checked={isSelected}
+                      onChange={() => onSoundMutedChange(state === 'off')}
+                    />
+                    <span className="setup__sound-mark" aria-hidden="true">
+                      <Icon weight="duotone" focusable="false" />
+                    </span>
+                    <span className="setup__sound-name">
+                      {copy.setup.sounds[state]}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <fieldset className="setup__sounds" data-parents-read-aloud>
+            <legend className="setup__legend">
+              {copy.parents.readAloudLabel}
+            </legend>
+            <div className="setup__sound-options">
+              {READ_ALOUD_STATES.map((state) => {
+                const Icon = READ_ALOUD_ICONS[state];
+                const isSelected = (state === 'myself') === readMyselfOnly;
+
+                return (
+                  <label
+                    key={state}
+                    className="setup__sound"
+                    data-read-aloud-option={state}
+                    data-selected={isSelected}
+                  >
+                    <input
+                      className="setup__radio"
+                      type="radio"
+                      name="parents-read-aloud"
+                      value={state}
+                      checked={isSelected}
+                      onChange={() =>
+                        onPreferencesChange({
+                          readMyselfOnly: state === 'myself',
+                        })
+                      }
+                    />
+                    <span className="setup__sound-mark" aria-hidden="true">
+                      <Icon weight="duotone" focusable="false" />
+                    </span>
+                    <span className="setup__sound-name">
+                      {state === 'on'
+                        ? copy.parents.readAloudOn
+                        : copy.parents.readMyselfOnly}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <p className="parents-prefs__saved">{copy.parents.saved}</p>
+        </div>
+
+        <ErrorBoundary variant="part">
+          <VoicePanel readingLevel={readingLevel} />
+        </ErrorBoundary>
+      </ParentsRowPage>
+    )}
+    {unlocked && openRow === 'pin' && (
+      <ParentsRowPage
+        title={copy.parents.pinTitle}
+        onClose={() => setOpenRow(null)}
+      >
+        <ParentPinPanel onPinChange={setPinSet} />
+      </ParentsRowPage>
+    )}
+    </>
   );
 }

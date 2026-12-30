@@ -8,6 +8,7 @@ import {
   reloadSettled,
   seedKidMode,
   unlockParents,
+  openParentsRow,
   tapSoundSwitch,
   openAllStories,
   openQuiz,
@@ -953,7 +954,8 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
     });
     await seedPreferences(page, { readingLevel: 'explorer' });
     await page.goto('/');
-    const parents = await unlockParents(page);
+    await unlockParents(page);
+    const parents = await openParentsRow(page, 'text');
     const panel = parents.locator('[data-parents-voice]');
     await expect(panel).toBeVisible();
     await expect(panel.locator('[data-voice-option]')).toHaveCount(2);
@@ -1007,6 +1009,7 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
     const cancelBefore = await fake(page).cancelCount();
     await page.goBack();
     await expect(parents).toBeHidden();
+    await page.goBack();
     await closeTrophies(page);
     await expect
       .poll(() => fake(page).cancelCount())
@@ -1014,7 +1017,8 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
 
     // Reload: the saved choices are still selected.
     await reloadSettled(page);
-    const reopened = await unlockParents(page);
+    await unlockParents(page);
+    const reopened = await openParentsRow(page, 'text');
     const again = reopened.locator('[data-parents-voice]');
     await expect(again.locator('[data-voice-option]')).toHaveCount(2);
     await expect(again.locator('[data-voice-speed="1"]')).toHaveAttribute(
@@ -1027,6 +1031,7 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
     );
     await page.goBack();
     await expect(reopened).toBeHidden();
+    await page.goBack();
     await closeTrophies(page);
 
     // A story uses the saved speed and voice after the reload.
@@ -1063,7 +1068,8 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
       );
     });
     await page.goto('/');
-    const parents = await unlockParents(page);
+    await unlockParents(page);
+    const parents = await openParentsRow(page, 'text');
     const panel = parents.locator('[data-parents-voice]');
     await expect(panel.locator('[data-voice-option]')).toHaveCount(2);
     await expect(
@@ -1085,7 +1091,8 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
     });
     await seedKidMode(page);
     await page.goto('/');
-    const parents = await unlockParents(page);
+    await unlockParents(page);
+    const parents = await openParentsRow(page, 'text');
     const panel = parents.locator('[data-parents-voice]');
     await expect(panel).toBeVisible();
     const note = panel.locator('[data-parents-voice-note]');
@@ -1117,7 +1124,8 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
         : { width: 1024, height: 768 },
     );
     await page.goto('/');
-    const parents = await unlockParents(page);
+    await unlockParents(page);
+    const parents = await openParentsRow(page, 'text');
     const panel = parents.locator('[data-parents-voice]');
     await expect(panel).toBeVisible();
     await expect(panel.locator('[data-voice-option]')).toHaveCount(2);
@@ -1192,7 +1200,8 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
         : { width: 1024, height: 768 },
     );
     await page.goto('/');
-    const parents = await unlockParents(page);
+    await unlockParents(page);
+    const parents = await openParentsRow(page, 'text');
     const panel = parents.locator('[data-parents-voice]');
     const note = panel.locator('[data-parents-voice-note]');
     await expect(note).toBeVisible();
@@ -1411,7 +1420,8 @@ test.describe('Read Myself Only (T11)', () => {
     await page.goBack();
     await expect(reader).toBeHidden();
 
-    const parents = await unlockParents(page);
+    await unlockParents(page);
+    const parents = await openParentsRow(page, 'text');
     const group = parents.locator('[data-parents-read-aloud]');
     await expect(group).toBeVisible();
     const on = group.locator('[data-read-aloud-option="on"]');
@@ -1447,6 +1457,7 @@ test.describe('Read Myself Only (T11)', () => {
     // Back closes Parents' Corner, then the story has no Read Aloud controls.
     await page.goBack();
     await expect(parents).toBeHidden();
+    await page.goBack();
     await closeTrophies(page);
     await openAllStories(page);
     await shelf.locator('[data-article-open="blue-whale"]').click();
@@ -1472,13 +1483,15 @@ test.describe('Read Myself Only (T11)', () => {
     await expect(readerReload).toBeHidden();
 
     // Turning it back to Read to me brings the buttons back.
-    const parentsAgain = await unlockParents(page);
+    await unlockParents(page);
+    const parentsAgain = await openParentsRow(page, 'text');
     await parentsAgain.locator('[data-read-aloud-option="on"]').click();
     await expect(
       parentsAgain.locator('[data-read-aloud-option="on"]'),
     ).toHaveAttribute('data-selected', 'true');
     await page.goBack();
     await expect(parentsAgain).toBeHidden();
+    await page.goBack();
     await closeTrophies(page);
     await openAllStories(page);
     await page.locator('[data-explore-shelf] [data-article-open="blue-whale"]').click();
@@ -1509,7 +1522,8 @@ test.describe('Read Myself Only (T11)', () => {
       'data-text-size',
       'xlarge',
     );
-    const parents = await unlockParents(page);
+    await unlockParents(page);
+    const parents = await openParentsRow(page, 'text');
     const prefs = parents.locator('[data-parents-prefs]');
     const group = prefs.locator('[data-parents-read-aloud]');
     await expect(group).toBeVisible();

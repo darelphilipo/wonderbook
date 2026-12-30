@@ -176,7 +176,24 @@ export async function unlockParents(
   expect(numbers).not.toBeNull();
   await input.fill(String(Number(numbers![1]) * Number(numbers![2])));
   await dialog.getByRole('button', { name: copy.parents.submit }).click();
-  await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+  await expect(page.locator('[data-parents-rows]')).toBeVisible();
+  return dialog;
+}
+
+/** Open one of the settings rows in Parents' Corner and return its dialog. */
+export async function openParentsRow(
+  page: Page,
+  row: 'readers' | 'text' | 'pin',
+): Promise<Locator> {
+  await page.locator(`[data-parents-row="${row}"]`).click();
+  const title =
+    row === 'readers'
+      ? copy.readers.sectionTitle
+      : row === 'text'
+        ? copy.parents.rowText
+        : copy.parents.pinTitle;
+  const dialog = page.getByRole('dialog', { name: title });
+  await expect(dialog).toBeVisible();
   return dialog;
 }
 

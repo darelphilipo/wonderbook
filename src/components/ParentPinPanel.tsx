@@ -7,8 +7,12 @@ import { PinFields, pinPairStatus } from './PinFields';
 
 type PinStatus = 'saved' | 'removed' | 'error' | null;
 
+type ParentPinPanelProps = {
+  onPinChange?: (isSet: boolean) => void;
+};
+
 /** Grown-up PIN setup inside Parents' Corner: set, change or remove the PIN. */
-export function ParentPinPanel() {
+export function ParentPinPanel({ onPinChange }: ParentPinPanelProps) {
   const [pinIsSet, setPinIsSet] = useState(() => hasPin());
   const [editing, setEditing] = useState(false);
   const [pin, setPin] = useState('');
@@ -55,6 +59,7 @@ export function ParentPinPanel() {
       return;
     }
     setPinIsSet(true);
+    onPinChange?.(true);
     setPin('');
     setConfirm('');
     setEditing(false);
@@ -73,6 +78,7 @@ export function ParentPinPanel() {
     }
     clearPin();
     setPinIsSet(false);
+    onPinChange?.(false);
     setPin('');
     setConfirm('');
     setEditing(false);

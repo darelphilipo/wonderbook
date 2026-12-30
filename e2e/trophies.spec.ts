@@ -1698,7 +1698,7 @@ test.describe('My Trophies (T-PROG2)', () => {
 
     await trophiesParentsButton(page).click();
     await unlockParents(page, { gateOpen: true });
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
     await page.locator('[data-parents-privacy-button]').click();
     const privacy = page.getByRole('dialog', { name: copy.parents.privacyTitle });
     await expect(privacy).toBeVisible();
@@ -1706,12 +1706,12 @@ test.describe('My Trophies (T-PROG2)', () => {
     // Layer 3 closes: Privacy back to Parents' Corner.
     await page.goBack();
     await expect(privacy).toBeHidden();
-    await expect(page.locator('[data-parents-prefs]')).toBeVisible();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
     await expect(trophies).toBeVisible();
 
     // Layer 2 closes: Parents' Corner back to My Trophies.
     await page.goBack();
-    await expect(page.locator('[data-parents-prefs]')).toBeHidden();
+    await expect(page.locator('[data-parents-rows]')).toBeHidden();
     await expect(trophies).toBeVisible();
 
     // Layer 1 closes: My Trophies back to Explore, badge still waiting.
