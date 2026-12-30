@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-REVIEW3 (The Story Page):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `ArticleReader.tsx`, `ReaderBody.tsx` and `PhotoLightbox.tsx`. Use a short story, the longest story and one with extra photos. 1) Open from Explore, a shelf, search, a badge and Keep exploring, and go Back each time: the kid lands where they were. 2) Five stories opened one from another, then Back five times. 3) The photo page: zoom, move, next photo, credits, close by button and by Back. 4) Read Aloud buttons: start, pause, change page, leave the story, open another. Nothing keeps saying it is reading. 5) A story counts as read only at its end, and only once. 6) Nothing is covered by the bottom bar at the end of the story in all sizes and with Extra large text.
 - [ ] **T-REVIEW4 (Quiz, Points and Badges):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `QuickQuiz.tsx`, `src/content/levels.ts` and `src/content/progress.ts`. 1) All right, all wrong, leaving in the middle, coming back, doing it again: stars and points are right and never counted twice. 2) Tap an answer twice fast, and two answers at once. 3) Levels go up at the exact number, including two levels at once and the last level. 4) Every kind of badge comes at the right moment, once, on the screen where it was earned, and several at once come one after the other. 5) Close the app (reload) while a badge card is showing: it is not lost and not shown twice. 6) My Trophies shows the same numbers as the saved data: stories, stars, days, stamps, shelves.
 - [ ] **T-REVIEW5 (Sound Lab, Guess the Sound and Top 10):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `SoundLab.tsx`, `GuessSound.tsx` and `Top10.tsx`. 1) Start, stop, switch sounds fast, leave the tab while one plays, open a story from a sound: what the screen shows always matches what plays. 2) Playing a sound moves nothing on the page, at 320, 360 and 390 wide, with motion on (`page.emulateMedia({ reducedMotion: 'no-preference' })`). 3) Guess the Sound: right, wrong, time over, leaving in the middle, playing three rounds, sound turned off. 4) Every Top 10 list: order fits the numbers shown, the photo fits the record, each story link opens the right story and Back returns to the same list and row. 5) All of it on the three tablet sizes.
 - [ ] **T-REVIEW6 (Solar System and Days Old):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `Orrery.tsx`, `src/content/orrery.ts` and `DaysOld.tsx`. 1) Every planet opens by its picture and by its name, shows its own facts, and Back returns to the moving planets. 2) No two planets or names touch at any moment, measured over a full minute with motion on, on all five sizes. 3) Pause, reduced motion, and leaving and coming back. 4) Facts on planet pages agree with the stories in the Space shelf about the same planet. 5) Days Old: today, yesterday, February 29, a date in the future, a very old date, an empty box, and staying open past midnight. The numbers are right, checked by your own math. 6) Whatever Days Old says about saving the birthday is true: look in the saved data.
@@ -26,6 +25,7 @@
 
 ## Done
 
+- [x] **T-REVIEW3 (The Story Page):** Report in `.autopilot/review/T-REVIEW3.md`.
 - [x] **T-REVIEW2 (Explore, Shelves and Search):** Report in `.autopilot/review/T-REVIEW2.md`.
 - [x] **T-REVIEW1 (Start and Hand Over):** Report in `.autopilot/review/T-REVIEW1.md`.
 - [x] **T-SETUP3 (Last Card Before the Kid):** Added the Back-aware `Before you hand it over` card before Explore; setup saves on `Start exploring`; tests pass.
@@ -33,7 +33,6 @@
 - [x] **T-SUPPORT2 (Personal Support Card):** Card waits for 10 stories, shows nickname or `Your child` with stories and drawings; tests pass, notebook and orrery regressions fixed.
 - [x] **T-NICKNAME (Nickname in Setup):** Setup has an optional nickname box that saves to the active reader and shows `{name}'s trophies` in My Trophies; phone and tablet tests pass.
 - [x] **T12b (Support Card, Part 2: Google Play):** Pinned native-purchases 8.11.2, dynamic-loaded only in purchases.ts on Parents' Corner, Billing permission added, privacy/docs synced.
-- [x] **T-PICTURES (Fix Newest App Pictures):** Tablet story sheet stops above the floating bar; starred quiz answer keeps its reward and answers whole; readable disabled Save card; fine items logged.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)
