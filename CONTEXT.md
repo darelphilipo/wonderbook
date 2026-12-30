@@ -3,7 +3,7 @@
 ## Product Lock
 - **Target:** ages 6 to 12 (Play Families), phones and tablets. Store: `Ad-Free Offline Kids Encyclopedia`.
 - **4 tabs (`src/tabs.ts`):** Explore, Sound Lab, Top 10, Notebook, plus Parents' Corner behind the lock.
-- **Money:** free Starter, bundled Packs and Pass (Billing `>= 8.0`); buy, restore and rate only behind the Parent Gate.
+- **Money:** all free, one support card in Parents' Corner (T12a, T12b); only new things may be paid later.
 - **Copy and media:** US kid English, no em dashes; CC0/PD/CC BY/CC BY-SA only.
 
 ## Look & Parts

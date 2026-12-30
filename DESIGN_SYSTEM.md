@@ -167,3 +167,9 @@
 - **Every Finished Story Gives Something:** Tapping `I read it!` always shows the kid what they got, right there in the story, even when no badge or level is due.
 - **Show a Story Once:** The same story does not appear twice in the top part of a screen (for example Today's Discovery and Picked for you).
 - **No Empty Zeros:** Hide badge counters that are `0`; the My favorites row always shows its saved count, even `0`, so the count never jumps in size.
+
+## 12. Support and Paid Extras (Grown-Ups Only)
+- **One Calm Card:** Support is one plain card in Parents' Corner, after `Rate on Google Play`. No pop-up, no red dot, no reminder, no countdown, no picked-for-you amount and no sad mascot. The amounts are equal buttons side by side, 56px high, one per row when the text does not fit.
+- **Say What It Does:** The card says it is a one-time payment and unlocks nothing. Prices come from Google Play in the family's own currency, never typed in our files. With no price there is no card.
+- **Every Tap Answers:** Bought, cancelled, waiting for payment and failed each get one short line in the card. While Google Play is open the buttons are off, so nobody pays twice by mistake.
+- **Kids See Nothing:** A paid extra that is not bought does not exist in Kid Mode: no lock, no price, no faded button, no gap where it would be, and no badge or hint that needs it.
