@@ -8,8 +8,8 @@
 
 ## Look & Parts
 - **Read:** `DESIGN_SYSTEM.md` (look, type, Back, tablet rules) and `design/redesign/PLAN.md` (moves, sounds).
-- **Upright tablet (>=900px, portrait):** Explore, story and Top 10 put a wide photo on top, the rest scrolls below.
-- **Explore tablet (>=900px, sideways):** sticky tall photo left; right shelf with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
+- **Upright tablet (>=900px, portrait):** Explore, story and Top 10 use a wide top photo; the rest scrolls below.
+- **Explore tablet (>=900px, sideways):** sticky tall photo left; right shelf has 3 round actions, 2-across tiles and picks; shelf pages 3 across.
 - **Looks:** Day (`storybook`) and Space in `content/themes.ts`; tokens only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--press*`, `--move-fast`, `--wb-safe-*`.
 - **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `StoryReaderOverlay`, `useStoryReader`, `ReadingWeekChart`, `ParentsRow`, `ParentsRowPage`, `SupportCard`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`.
@@ -18,17 +18,17 @@
 - **Bars:** `useBarRepaint`/`useBarTint` stop blank bars; fixed, `[data-repaint]`.
 - **Clock icons:** `systemBars.ts` reads top-left color; `page` modals cover.
 - **CSS from `main.tsx`:** shell, setup, explore, reader, reader-tablet, quiz, lightbox, notebook, trophies, level-page, days-old, stamps, parents, readers.
-- **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places; run `affected-tests.mjs`. Reader-switch tests with reloads use `test.slow()`.
+- **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places; run `affected-tests.mjs`; reader-switch reload tests use `test.slow()`.
 
 ## Tech Stack & Gates
 - **Web:** Vite 7, React 19, TS (`base: './'`, no StrictMode), Phosphor icons. Body font Atkinson with a plain 0.
 - **Native:** Capacitor 8.4.0 (SDK 36, AGP 8.13.0), sqlite 8.1.1 (lazy, 16 KB), haptics, app, tts, native-purchases 8.11.2 (dynamic). BILLING permission, no `AD_ID`, backup off.
 - **Build gates:** content, script tests, tokens, madge, jscpd <1%, size limits.
-- **Every screen, 8 sizes:** listed once in `scripts/app-screens.mjs`, used by `e2e/all-layouts.spec.ts` and the emulator pictures.
-- **Checks:** smoke each run; full + APK every 5; Lighthouse >=90; `saved-data.json` proves old saves open.
+- **Every screen, 8 sizes:** `scripts/app-screens.mjs`, used by `all-layouts.spec.ts` and emulator pictures.
+- **Checks:** smoke each run; full + APK every 5; Lighthouse >=90; `saved-data.json` opens old saves.
 
 ## Saved Data (never wiped)
-- **One door:** `storage/localStore.ts`, plain keys `wonderbook.<name>.v1`, per reader (`profiles.ts`, 4 max), SQLite safe copy.
+- **One door:** `storage/localStore.ts`, plain keys `wonderbook.<name>.v1`, per reader (`profiles.ts`, 4 max), SQLite copy.
 - **Preferences:** `preferences` `{ readingLevel, textSize, setupComplete, theme }`, `reader` `{ scaleIndex }`, `sound`, `voice`.
 - **Progress:** `favorites`, `stars`, `read`, `scholar`, `level`, `badges`, `days`, `readinglog`, `screentime`, `today`, `surprise`.
 - **Grown-ups:** `gate` (tries, rest), `pin` (salted SHA-256; broken means the sum).
@@ -37,20 +37,20 @@
 ## Screens
 - **Back:** `useOverlayHistory` and `Modal` close one layer per Back, keep focus inside and make the page behind inert.
 - **Errors:** `ErrorBoundary` for app, story, part and sheet; `lazyPart` + `warm()` for late screens.
-- **Explore (`ExploreShelf`, `SearchPage`, `useExploreList`):** `view` is `home`, `shelf` or `search`; full list + Show more only on shelf/search; 24 cards + Show more; 8 shelves (hidden below 10 stories).
+- **Explore (`ExploreShelf`, `SearchPage`, `useExploreList`):** `view` is `home`, `shelf` or `search`; 24 cards + Show more on shelf/search; 8 shelves (hidden below 10 stories).
 - **Picks (`recommend.ts`):** Picked for you needs a read or heart; Surprise me takes unread first; reasons true.
-- **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; tall rows with shelf ink, matched sentence third line; no words shows 8 topic chips under `Cannot pick?`.
-- **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two levels, `photoFocus` photos, `I read it!`, stamp, 3 next cards; phone body ends above fixed bar; from 900px fixed left photo/title pane, right sheet scrolls above fixed bar, zoom clears nav, turn keeps place.
+- **Search:** index loads on first tap; 1 typo from 4 letters; title start, then shelf; tall rows with shelf ink, matched sentence third line; no words shows 8 topic chips.
+- **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two levels, `photoFocus`, `I read it!`, stamp, 3 next cards; phone body ends above bar; 900px+ fixed left photo/title pane, right sheet scrolls, zoom clears nav, turn keeps place.
 - **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
-- **Quiz:** yellow card opens shelf-dark quiz page (top bars, photo ring, rising sheet); keeps place; 3 questions, star, `I read it!`, `Play again`; phone answer hides the ring so saved star and answers stay whole.
+- **Quiz:** yellow card opens shelf-dark page (top bars, photo ring, rising sheet); keeps place; 3 questions, star, `I read it!`, `Play again`; phone answer hides ring so star/answers stay whole.
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.
-- **Sound Lab:** lazy; orange player (ring, waves, Play/Stop, fact, Read story via shared hook); 4 habitats + shelf groups; Guess the Sound dark card (yellow Play), 3 fair choices, no repeats; Steam Train photo matches clip.
+- **Sound Lab:** lazy; orange player (ring, waves, Play/Stop, fact, Read story); 4 habitats + shelf groups; Guess the Sound dark card, 3 fair choices, no repeats; Steam Train photo matches clip.
 - **Sounds:** 24 clips (8 animal, 6 body, 5 earth, 5 machines); Back plays `back`; Solar System plays `space-open`/`planet` (stops on close/mute); only wins play over voice/Sound Lab at 0.35.
 - **Top 10:** lazy, 9 lists; phone rank 1 hero + sheet rows 2 to 10; tablet tall rank 1 photo left, lists + rows 2 to 10 scroll right.
-- **Notebook:** strokes replay; `notebookCanvas`, `floodFill`; page shape keeps pixels, phone tools and saved note stay clear; stamps, cards, My saves.
-- **My Trophies:** `MyTrophies` loads progress; `LevelCard` (shows `{name}'s trophies` with a saved nickname), `TrophyLooks`, `TrophyBadges`, stamps, Days Old. Levels in `levels.ts`, never go down.
-- **Parents' Corner:** `ParentSetup` first (asks optional nickname via `editProfile`), then PIN or sum gate; lazy readers/voice/credits preload before unlock; log, timer, reset, privacy.
-- **Timer:** `useReadingTime` counts only with a story open; `TimeUp` closes with Back.
+- **Notebook:** strokes replay; `notebookCanvas`, `floodFill`; page shape keeps pixels; phone tools and saved note clear; stamps, cards, My saves.
+- **My Trophies:** `MyTrophies` loads progress; `LevelCard` (`{name}'s trophies` with nickname), `TrophyLooks`, `TrophyBadges`, stamps, Days Old; levels in `levels.ts` never go down.
+- **Parents' Corner:** `ParentSetup` first (optional nickname via `editProfile`), then PIN or sum gate; lazy readers/voice/credits preload before unlock; log, timer, reset, privacy; `SupportCard` after 10 stories shows nickname/`Your child`, stories and drawings.
+- **Timer:** `useReadingTime` counts only with a story open; `TimeUp` Back closes.
 
 ## Content
 - **198 stories, 8 shelves + Solar System:** `index.json` for cards/search; one file per story via `storyLoader`.

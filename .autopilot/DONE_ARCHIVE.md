@@ -409,3 +409,4 @@
 - [x] **T-NEW28a (New Look: First Setup and the Parent Gate):** Parent Setup and the Parent Gate use the flat white look with round switches, a pinned Hand to Kid button and Rex waving.
 - [x] **T-NEW28b (New Look: Time's Up and Who Is Reading?):** Time's Up is one calm flat color with sleepy Rex and a yellow next step; the reader picker has flat white tiles with each reader's round picture and level ring.
 - [x] **T-NEW28c (New Look: The Photo Viewer):** Photo viewer now has a black page, flat round white X and arrows, white caption on the dark fade and steady arrows on every photo.
+- [x] **T-NEW29a (New Look: Clean the Styles):** Removed dead edge/lip/old-alias tokens, glossy medallion vars, unused classes (old buttons, header rests, reader scholar/fact-card) and zero-shadow lines; CSS stays 30.25 KB gzip, nothing changes visually.

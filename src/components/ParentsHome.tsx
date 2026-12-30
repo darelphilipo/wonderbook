@@ -109,8 +109,10 @@ export function ParentsHome({
   const [pinSet, setPinSet] = useState(() => hasPin());
 
   const activeIndex = profiles.findIndex((reader) => reader.id === activeId);
-  const activeReader =
-    activeIndex >= 0 ? readerName(profiles[activeIndex], activeIndex) : '';
+  const activeProfile = activeIndex >= 0 ? profiles[activeIndex] : undefined;
+  const activeReader = activeProfile
+    ? readerName(activeProfile, activeIndex)
+    : '';
   const manyReaders = profiles.length >= 2 && activeIndex >= 0;
   const weekDays = useMemo(() => readingLogLastDays(7), []);
 
@@ -239,7 +241,7 @@ export function ParentsHome({
             onOpen={openPlayPage}
           />
         )}
-        <SupportCard />
+        <SupportCard nickname={activeProfile?.name ?? ''} />
         <ParentsRow
           id="privacy"
           icon={<ShieldCheck weight="bold" />}

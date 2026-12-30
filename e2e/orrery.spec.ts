@@ -609,6 +609,8 @@ test.describe('Solar System Orrery', () => {
       'data-orrery-spinning',
       'false',
     );
+    // Let the paused animation paint once before taking the held angle.
+    await page.waitForTimeout(100);
     const held = await turn();
     await page.waitForTimeout(300);
     expect(await turn()).toBe(held);

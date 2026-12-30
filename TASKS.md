@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-SUPPORT2 (Personal Support Card):** The plan is approved. The support card in Parents' Corner speaks to the grown-up about what their own child has done, and shows only after real use. In `SupportCard.tsx`, read the counts of the reader in use with `loadProgressSnapshot` and `calculateProgress` (as `ReadingLogPanel.tsx` does), never a new count. The whole card stays hidden until that reader has read 10 stories (`SUPPORT_CARD_STORIES = 10` as a plain rule in `src/content/store.ts`), and also while the counts load or if they cannot be read. A price from the store is still needed. Above the old text show one line: `{name} has read {stories} stories and saved {drawings} drawings.` With 0 drawings it stops after the stories, and 1 drawing says `1 drawing`. The name is the saved nickname of the reader. With no nickname say `Your child`, never `Reader 1`. `ParentsHome.tsx` passes the saved nickname down as a prop. All words go in `src/i18n/en.json`. The old text stays word for word: one-time payment, unlocks nothing. Buttons, order, payment messages and `purchases.ts` do not change. Nothing new is saved, and Kid Mode shows nothing. Tests in `e2e/parents.spec.ts` on phone and tablet: hidden at 9 stories, shown at 10 with the right numbers, 0 drawings and 1 drawing, a nickname and no nickname, a second reader with 2 stories sees no card, and a 12 letter name (the longest one allowed) fits at 360x740 with Extra large text. The two old support card tests now need 10 stories read first. Take the ids from `FULL_STORIES` and call `seedSeenBadges`.
 
 ## Waiting for a Story Check (Do Not Pick)
 > The owner moves the next one to `## Queue` after the stories before it are checked, with no blank line under that heading.
@@ -17,6 +16,7 @@
 
 ## Done
 
+- [x] **T-SUPPORT2 (Personal Support Card):** Card waits for 10 stories, shows nickname or `Your child` with stories and drawings; tests pass, notebook and orrery regressions fixed.
 - [x] **T-NICKNAME (Nickname in Setup):** Setup has an optional nickname box that saves to the active reader and shows `{name}'s trophies` in My Trophies; phone and tablet tests pass.
 - [x] **T12b (Support Card, Part 2: Google Play):** Pinned native-purchases 8.11.2, dynamic-loaded only in purchases.ts on Parents' Corner, Billing permission added, privacy/docs synced.
 - [x] **T-PICTURES (Fix Newest App Pictures):** Tablet story sheet stops above the floating bar; starred quiz answer keeps its reward and answers whole; readable disabled Save card; fine items logged.
@@ -24,7 +24,6 @@
 - [x] **T-LAYOUT (Fix What the App Pictures Show):** Guess Sound is centered vertically; phone story text scrolls above the fixed bar; notebook swatch row is clear (8px gap) and recorded in `pictures-fine.txt`.
 - [x] **T-TOPICS (Search: Topics to Tap):** Search shows `Or tap a topic` with 8 round chips that fill the box and show results from the top without opening the keyboard; phone and tablet tests pass.
 - [x] **T-NEW29b (New Look: Clean the Rules):** Merged section 0 into DESIGN_SYSTEM.md, removed old-look and redesign process lines, synced AGENTS/CONTEXT/README, build passes.
-- [x] **T-NEW29a (New Look: Clean the Styles):** Removed dead edge/lip/old-alias tokens, glossy medallion vars, unused classes (old buttons, header rests, reader scholar/fact-card) and zero-shadow lines; CSS stays 30.25 KB gzip, nothing changes visually.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)

@@ -830,6 +830,14 @@
   line-height: 1.2;
 }
 
+.parents-support__progress {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 .parents-support__body {
   margin: 0;
   color: var(--ink-secondary);

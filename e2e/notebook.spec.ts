@@ -5777,13 +5777,16 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       await pip.evaluate((node) => getComputedStyle(node).borderTopLeftRadius),
     ).toBe('50%');
     const save = page.locator('[data-notebook-card-save]');
+    await expect(save).toBeDisabled();
+    await page.locator('[data-notebook-card-name]').fill('Jaguar');
+    await page.locator('[data-notebook-card-fact]').fill('It swims well.');
+    await expect(save).toBeEnabled();
     const saveStyle = await save.evaluate((node) => {
       const style = getComputedStyle(node);
       return { fill: style.backgroundImage, border: style.borderTopColor };
     });
     expect(saveStyle.fill).toContain(gold);
     expect(normalizeCssColor(saveStyle.border)).toBe(gold);
-    await expect(save).toBeDisabled();
     await page.goBack();
     await expect(form).toBeHidden();
 

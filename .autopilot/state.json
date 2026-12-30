@@ -1,11 +1,11 @@
 {
   "paused": false,
   "pause_reason": "",
-  "cooldown_until": "2026-12-30T11:56:52.009Z",
-  "last_run_at": "2026-12-30T11:51:52.009Z",
+  "cooldown_until": "2026-12-30T12:27:22.776Z",
+  "last_run_at": "2026-12-30T12:22:22.776Z",
   "last_outcome": "main",
   "consecutive_failures": 0,
-  "commits_since_regression": 5,
+  "commits_since_regression": 6,
   "regression_fix_attempts": 1,
   "regression_strikes": {
     "notebook.spec.ts :: T-NEW26b: My saves, fact card and stamp picker use the flat look with 20 saves": 1,

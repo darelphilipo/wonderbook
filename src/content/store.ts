@@ -11,6 +11,9 @@ export type Product = {
   kind: ProductKind;
 };
 
+/** A reader needs this many finished stories before the support card shows. */
+export const SUPPORT_CARD_STORIES = 10;
+
 export const PRODUCTS: readonly Product[] = [
   { id: 'support_small', kind: 'support' },
   { id: 'support_medium', kind: 'support' },

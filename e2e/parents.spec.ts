@@ -17,6 +17,7 @@ import soundsData from '../public/media/sounds/sounds.json' with { type: 'json' 
 import manifest from '../content/manifest.json' with { type: 'json' };
 import savedData from './fixtures/saved-data.json' with { type: 'json' };
 import {
+  ALL_BADGE_IDS,
   FULL_STORIES,
   PHONE,
   SETUP_KEY,
@@ -75,6 +76,64 @@ async function pinRecord(pin: string): Promise<string> {
 }
 
 type SupportResult = 'bought' | 'cancelled' | 'waiting' | 'failed';
+
+/** Seeds finished stories for the first reader and marks badges as seen. */
+async function seedStoriesRead(
+  page: Page,
+  count: number,
+  kid?: string,
+): Promise<void> {
+  await seedSeenBadges(page);
+  await page.addInitScript(
+    ({ ids, kidId }) => {
+      const key = kidId
+        ? `wonderbook.${kidId}.read.v1`
+        : 'wonderbook.read.v1';
+      if (window.localStorage.getItem(key) !== null) return;
+      window.localStorage.setItem(key, JSON.stringify(ids));
+    },
+    { ids: FULL_STORIES.slice(0, count).map((story) => story.id), kidId: kid },
+  );
+}
+
+/** Seeds saved Field Notebook drawings in IndexedDB after the app opens. */
+async function seedDrawings(page: Page, count: number): Promise<void> {
+  await page.evaluate(async (amount) => {
+    await new Promise<void>((resolve, reject) => {
+      const request = indexedDB.open('wonderbook-notebook', 1);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains('pages')) {
+          const store = db.createObjectStore('pages', { keyPath: 'id' });
+          store.createIndex('createdAt', 'createdAt');
+        }
+      };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        const tx = db.transaction('pages', 'readwrite');
+        const store = tx.objectStore('pages');
+        for (let index = 0; index < amount; index += 1) {
+          store.put({
+            id: `seed-page-${index + 1}`,
+            createdAt: 1000 + index,
+            paper: '#fffdf7',
+            strokes: [],
+            thumbnail: '',
+          });
+        }
+        tx.oncomplete = () => {
+          db.close();
+          resolve();
+        };
+        tx.onerror = () => {
+          db.close();
+          reject(tx.error);
+        };
+      };
+    });
+  }, count);
+}
 
 /** Puts a pretend store in the page before the app loads (dev build only). */
 async function seedSupportStore(
@@ -4384,6 +4443,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test('support card stays hidden with no store and Kid Mode never shows a price', async ({
     page,
   }) => {
+    await seedStoriesRead(page, 10);
     await page.goto('/');
     await expect(page.locator('[data-support-card]')).toHaveCount(0);
     await expect(page.locator('[data-support-buy]')).toHaveCount(0);
@@ -4399,6 +4459,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test('support card shows store prices and answers each payment result', async ({
     page,
   }, testInfo) => {
+    await seedStoriesRead(page, 10);
     await seedSupportStore(page, {
       prices: {
         support_small: '$1.99',
@@ -4504,6 +4565,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test('two fast taps on a support button buy once and buttons stay off while the store is open', async ({
     page,
   }) => {
+    await seedStoriesRead(page, 10);
     await seedSupportStore(page, {
       prices: { support_small: '$1.99', support_medium: '$4.99' },
       results: ['bought'],
@@ -4543,5 +4605,178 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
           .__supportStoreCalls ?? [],
     );
     expect(calls).toEqual(['support_small']);
+  });
+
+  test('support card waits for 10 stories then shows the saved nickname and story count', async ({
+    page,
+  }) => {
+    await seedStoriesRead(page, 9);
+    await seedSupportStore(page, { prices: { support_small: '$1.99' } });
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.profiles.v1') !== null) {
+        return;
+      }
+      window.localStorage.setItem(
+        'wonderbook.profiles.v1',
+        JSON.stringify({
+          version: 1,
+          active: 'p1',
+          nextId: 2,
+          profiles: [{ id: 'p1', name: 'Mia', avatar: 'fish' }],
+        }),
+      );
+    });
+    await page.goto('/');
+    await unlockParents(page);
+    const card = page.locator('[data-support-card]');
+    await expect(card).toHaveCount(0);
+    await page.waitForTimeout(150);
+    await expect(card).toHaveCount(0);
+
+    await page.evaluate((ids) => {
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, FULL_STORIES.slice(0, 10).map((story) => story.id));
+    await reloadSettled(page);
+    await unlockParents(page);
+    await expect(card).toBeVisible();
+    const progress = card.locator('[data-support-progress]');
+    await expect(progress).toHaveText(
+      format(copy.parents.supportProgress, { name: 'Mia', stories: 10 }),
+    );
+    await expect(progress).not.toContainText('drawing');
+    await expect(card).toContainText(copy.parents.supportBody);
+    expect(copy.parents.supportBody).toContain('one-time payment');
+    expect(copy.parents.supportBody).toContain('does not unlock anything extra');
+  });
+
+  test('support card says Your child with no nickname and counts one drawing', async ({
+    page,
+  }) => {
+    await seedStoriesRead(page, 10);
+    await seedSupportStore(page, { prices: { support_small: '$1.99' } });
+    await page.goto('/');
+    await seedDrawings(page, 1);
+    await unlockParents(page);
+    const progress = page.locator('[data-support-progress]');
+    await expect(progress).toHaveText(
+      format(copy.parents.supportProgressOneDrawing, {
+        name: copy.parents.supportChildName,
+        stories: 10,
+      }),
+    );
+    await expect(progress).toContainText('Your child has read 10 stories');
+    await expect(progress).toContainText('saved 1 drawing.');
+  });
+
+  test('a second reader with 2 stories sees no support card', async ({ page }) => {
+    await seedSupportStore(page, { prices: { support_small: '$1.99' } });
+    await page.addInitScript(
+      ({ ids, badgeIds }) => {
+        const key = 'wonderbook.profiles.v1';
+        if (window.localStorage.getItem(key) === null) {
+          window.localStorage.setItem(
+            key,
+            JSON.stringify({
+              version: 1,
+              active: 'p2',
+              nextId: 3,
+              profiles: [
+                { id: 'p1', name: 'Mia', avatar: 'fish' },
+                { id: 'p2', name: 'Theo', avatar: 'rocket' },
+              ],
+            }),
+          );
+        }
+        if (window.localStorage.getItem('wonderbook.read.v1') === null) {
+          window.localStorage.setItem(
+            'wonderbook.read.v1',
+            JSON.stringify(ids),
+          );
+        }
+        if (
+          window.localStorage.getItem('wonderbook.p2.read.v1') === null
+        ) {
+          window.localStorage.setItem(
+            'wonderbook.p2.read.v1',
+            JSON.stringify(ids.slice(0, 2)),
+          );
+        }
+        if (
+          window.localStorage.getItem('wonderbook.p2.badges.v1') === null
+        ) {
+          window.localStorage.setItem(
+            'wonderbook.p2.badges.v1',
+            JSON.stringify({ version: 1, earned: {}, celebrated: badgeIds }),
+          );
+        }
+      },
+      {
+        ids: FULL_STORIES.slice(0, 10).map((story) => story.id),
+        badgeIds: ALL_BADGE_IDS,
+      },
+    );
+    await page.goto('/');
+    await unlockParents(page);
+    await expect(page.locator('[data-support-card]')).toHaveCount(0);
+    await page.waitForTimeout(150);
+    await expect(page.locator('[data-support-card]')).toHaveCount(0);
+  });
+
+  test('support card fits a 12 letter name at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'sets its own size');
+    await page.setViewportSize({ width: 360, height: 740 });
+    await seedStoriesRead(page, 10);
+    await seedSupportStore(page, { prices: { support_small: '$1.99' } });
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.profiles.v1') !== null) {
+        return;
+      }
+      window.localStorage.setItem(
+        'wonderbook.profiles.v1',
+        JSON.stringify({
+          version: 1,
+          active: 'p1',
+          nextId: 2,
+          profiles: [{ id: 'p1', name: 'Maximilianus', avatar: 'fish' }],
+        }),
+      );
+    });
+    await page.goto('/');
+    await unlockParents(page);
+    await page.evaluate(() => {
+      document.documentElement.dataset.textSize = 'xlarge';
+    });
+    const card = page.locator('[data-support-card]');
+    await expect(card).toBeVisible();
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator('[data-support-progress]')).toHaveText(
+      format(copy.parents.supportProgress, {
+        name: 'Maximilianus',
+        stories: 10,
+      }),
+    );
+    const fit = await card.evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      return {
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+        left: box.left,
+        right: box.right,
+      };
+    });
+    expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
+    expect(fit.left).toBeGreaterThanOrEqual(0);
+    expect(fit.right).toBeLessThanOrEqual(360.5);
+    const progressFit = await card
+      .locator('[data-support-progress]')
+      .evaluate((node) => ({
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+      }));
+    expect(progressFit.scrollWidth).toBeLessThanOrEqual(
+      progressFit.clientWidth + 1,
+    );
   });
 });
