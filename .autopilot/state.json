@@ -1,11 +1,11 @@
 {
   "paused": false,
   "pause_reason": "",
-  "cooldown_until": "2026-12-30T01:15:24.675Z",
-  "last_run_at": "2026-12-30T01:10:24.675Z",
+  "cooldown_until": "2026-12-30T01:58:06.142Z",
+  "last_run_at": "2026-12-30T01:53:06.142Z",
   "last_outcome": "main",
   "consecutive_failures": 0,
-  "commits_since_regression": 5,
+  "commits_since_regression": 6,
   "regression_fix_attempts": 1,
   "regression_strikes": {
     "design-rules.spec.ts :: Notebook stamp picker follows the rules with one exit": 1,

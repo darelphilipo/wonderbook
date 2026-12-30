@@ -570,6 +570,20 @@ async function checkTrophiesRules(page: Page): Promise<Scan> {
   return result;
 }
 
+async function openNotebookStamps(page: Page): Promise<void> {
+  const change = page.locator('[data-notebook-stamps]');
+  if (await change.isVisible().catch(() => false)) {
+    await change.click();
+    return;
+  }
+  await page.locator('[data-notebook-tool="stamp"]').click();
+  const picker = page.locator('[data-notebook-stamps-panel]');
+  if (!(await picker.isVisible().catch(() => false))) {
+    await change.click();
+  }
+  await expect(picker).toBeVisible();
+}
+
 async function checkNotebookRules(page: Page): Promise<Scan> {
   await page.locator('[data-tab="notebook"]').first().click();
   await expect(page.locator('[data-notebook]')).toBeVisible();
@@ -863,7 +877,7 @@ async function visitMainScreens(
   );
   await visit(`Notebook ${tag}`);
 
-  await page.locator('[data-notebook-stamps]').click();
+  await openNotebookStamps(page);
   await expect(page.locator('[data-notebook-stamps-panel]')).toBeVisible();
   await visit(`Notebook stamps ${tag}`);
   await page.goBack();
@@ -1946,7 +1960,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await closeLevelPage(page);
 
     await checkNotebookRules(page);
-    await page.locator('[data-notebook-stamps]').click();
+    await openNotebookStamps(page);
     const panel = page.locator('[data-notebook-stamps-panel]');
     await expect(panel).toBeVisible();
     await expect(panel.locator('[data-notebook-stamp-pick]').first()).toBeVisible();

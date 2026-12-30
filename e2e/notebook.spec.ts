@@ -847,6 +847,27 @@ test.describe('WonderBook Field Notebook drawing page', () => {
           ) {
             return [];
           }
+          // A tool swatch clipped by its sideways scroll row is not covered.
+          let parent = el.parentElement;
+          while (parent && parent !== document.body) {
+            const overflow = getComputedStyle(parent);
+            if (
+              /(auto|scroll|hidden|clip)/.test(
+                `${overflow.overflowX} ${overflow.overflowY}`,
+              )
+            ) {
+              const clip = parent.getBoundingClientRect();
+              if (
+                x < clip.left ||
+                x > clip.right ||
+                y < clip.top ||
+                y > clip.bottom
+              ) {
+                return [];
+              }
+            }
+            parent = parent.parentElement;
+          }
           const top = document.elementFromPoint(x, y);
           if (top && (top === el || el.contains(top))) return [];
           return [
@@ -895,23 +916,23 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(noticeBox!.y + noticeBox!.height).toBeLessThanOrEqual(
       viewport!.height,
     );
+    // T-NEW25b: on phones the tools sit above the bottom tab bar, so the note
+    // sits over the top of the fresh paper (clear of the tools) in both sizes.
+    const canvasBox = await page
+      .locator('[data-notebook-canvas]')
+      .boundingBox();
+    expect(canvasBox).not.toBeNull();
+    expect(noticeBox!.y).toBeGreaterThanOrEqual(canvasBox!.y);
+    expect(noticeBox!.y + noticeBox!.height).toBeLessThanOrEqual(
+      canvasBox!.y + canvasBox!.height,
+    );
     if (testInfo.project.name === 'phone') {
-      const tabbarBox = await page.locator('.tabbar').boundingBox();
-      expect(tabbarBox).not.toBeNull();
-      expect(noticeBox!.y + noticeBox!.height).toBeLessThanOrEqual(
-        tabbarBox!.y,
-      );
-      expect(
-        tabbarBox!.y - (noticeBox!.y + noticeBox!.height),
-      ).toBeLessThanOrEqual(20);
-    } else {
-      const canvasBox = await page
-        .locator('[data-notebook-canvas]')
+      const toolsBox = await page
+        .locator('[data-notebook-tools]')
         .boundingBox();
-      expect(canvasBox).not.toBeNull();
-      expect(noticeBox!.y).toBeGreaterThanOrEqual(canvasBox!.y);
+      expect(toolsBox).not.toBeNull();
       expect(noticeBox!.y + noticeBox!.height).toBeLessThanOrEqual(
-        canvasBox!.y + canvasBox!.height,
+        toolsBox!.y,
       );
     }
 
@@ -3856,22 +3877,27 @@ test.describe('WonderBook Field Notebook drawing page', () => {
 
   test('Stamps picker lists only earned stamps newest first and remembers size and stamp', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await seedSeenBadges(page);
     await seedReadStories(page, ['cheetah', 'blue-whale']);
     await openNotebook(page);
+    const isPhone = testInfo.project.name === 'phone';
 
-    const stamps = page.locator('[data-notebook-stamps]');
+    const stamps = page.locator(
+      isPhone ? '[data-notebook-tool="stamp"]' : '[data-notebook-stamps]',
+    );
     const stampBox = await stamps.boundingBox();
     expect(stampBox).not.toBeNull();
     expect(stampBox!.width).toBeGreaterThanOrEqual(56);
     expect(stampBox!.height).toBeGreaterThanOrEqual(56);
     await expect(stamps).toHaveAttribute('aria-pressed', 'false');
-    await expect(
-      page.getByRole('group', { name: copy.notebook.groupStamps }),
-    ).toBeVisible();
+    if (!isPhone) {
+      await expect(
+        page.getByRole('group', { name: copy.notebook.groupStamps }),
+      ).toBeVisible();
+    }
 
-    await stamps.click();
+    await openNotebookStampPicker(page);
     const picker = page.locator('[data-notebook-stamps-panel]');
     await expect(picker).toBeVisible();
     await expect(
@@ -3908,7 +3934,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(picker).toBeHidden();
 
     await expect(stamps).toHaveAttribute('aria-pressed', 'true');
-    await expect(stamps.locator('.notebook__stamp-photo img')).toBeVisible();
+    await expect(
+      page.locator('.notebook__stamp-photo img').first(),
+    ).toBeVisible();
     await expect(page.locator('[data-notebook-status]')).toContainText(
       copy.notebook.stampHint,
     );
@@ -3917,7 +3945,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     }
 
     // The last size and last stamp stay picked while the Notebook is open.
-    await stamps.click();
+    await openNotebookStampPicker(page);
     await expect(picker).toBeVisible();
     await expect(large).toHaveAttribute('aria-pressed', 'true');
     await expect(
@@ -3937,7 +3965,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
         JSON.stringify(['cheetah', 'blue-whale', 'saturn-rings']),
       );
     });
-    await stamps.click();
+    await openNotebookStampPicker(page);
     await expect(picker).toBeVisible();
     expect(await pickOrder()).toEqual([
       'saturn-rings',
@@ -3948,12 +3976,16 @@ test.describe('WonderBook Field Notebook drawing page', () => {
 
   test('Stamps place in three sizes, clamp at the edge, undo and survive reload', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await seedReadStories(page, ['cheetah']);
     await openNotebook(page);
 
     const board = page.locator('[data-notebook-board]');
-    const stamps = page.locator('[data-notebook-stamps]');
+    const stamps = page.locator(
+      testInfo.project.name === 'phone'
+        ? '[data-notebook-tool="stamp"]'
+        : '[data-notebook-stamps]',
+    );
     await drawStroke(page);
     await expect(board).toHaveAttribute('data-notebook-strokes', '1');
     await waitForSaved(page);
@@ -4011,7 +4043,10 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(canvasBox).not.toBeNull();
     const bigRatio = 0.34;
     const halfX = bigRatio / 2;
-    const halfY = (canvasBox!.width * bigRatio) / (2 * canvasBox!.height);
+    // The canvas works in whole CSS pixels (T-FIX66), so clamp math uses them.
+    const pageWidth = Math.round(canvasBox!.width);
+    const pageHeight = Math.round(canvasBox!.height);
+    const halfY = (pageWidth * bigRatio) / (2 * pageHeight);
     expect(placed[3].x).toBeCloseTo(halfX, 4);
     expect(placed[3].y).toBeCloseTo(halfY, 4);
     expect((placed[3].x as number) - halfX).toBeGreaterThanOrEqual(-0.0001);

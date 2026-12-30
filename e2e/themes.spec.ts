@@ -540,8 +540,12 @@ async function checkMainScreenContrast(
   await nav.getByRole('button', { name: copy.tabs.notebook.label }).click();
   await expect(page.locator('[data-notebook]')).toBeVisible();
   await expectThemeContrast(page, theme, 'Notebook');
-  await page.locator('[data-notebook-brushes]').scrollIntoViewIfNeeded();
-  await expect(page.locator('[data-notebook-brushes]')).toBeVisible();
+  const brushes = page.locator('[data-notebook-brushes]');
+  if (!(await brushes.isVisible().catch(() => false))) {
+    await page.locator('[data-notebook-size-toggle]').click();
+  }
+  await brushes.scrollIntoViewIfNeeded();
+  await expect(brushes).toBeVisible();
   await expectThemeContrast(page, theme, 'Notebook tools');
 
   // Sound Lab cards and their Play labels.
@@ -1408,7 +1412,15 @@ test.describe('WonderBook themes (T10b)', () => {
     await nav.getByRole('button', { name: copy.tabs.notebook.label }).click();
     await expect(page.locator('[data-notebook]')).toBeVisible();
 
-    await page.locator('[data-notebook-stamps]').click();
+    const stampButton = page.locator('[data-notebook-stamps]');
+    if (await stampButton.isVisible().catch(() => false)) {
+      await stampButton.click();
+    } else {
+      await page.locator('[data-notebook-tool="stamp"]').click();
+      if (!(await page.locator('[data-notebook-stamps-panel]').isVisible())) {
+        await stampButton.click();
+      }
+    }
     const stampPicker = page.locator('[data-notebook-stamps-panel]');
     await expect(stampPicker).toBeVisible();
     await page.locator('[data-notebook-stamp-pick="blue-whale"]').click();
