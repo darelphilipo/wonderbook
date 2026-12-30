@@ -422,3 +422,4 @@
 - [x] **T-SETUP3 (Last Card Before the Kid):** Added the Back-aware `Before you hand it over` card before Explore; setup saves on `Start exploring`; tests pass.
 - [x] **T-REVIEW1 (Start and Hand Over):** Report in `.autopilot/review/T-REVIEW1.md`.
 - [x] **T-REVIEW2 (Explore, Shelves and Search):** Report in `.autopilot/review/T-REVIEW2.md`.
+- [x] **T-REVIEW3 (The Story Page):** Report in `.autopilot/review/T-REVIEW3.md`.

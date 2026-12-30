@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-REVIEW11 (Every Screen in Every Size):** Review only, change nothing. Follow `.autopilot/review/README.md`. Write one throwaway test that opens every screen in `scripts/app-screens.mjs` at 360x640, 360x740 with Extra large text, 844x390, 1024x768, 1200x640, 1500x940 and 950x1500, in Day and Space, with a 32px top and 64px bottom Android strip on tablets. Measure on each: 1) nothing wider than the page, 2) no button under 56px, 3) no two buttons over each other, 4) no button under a bar or outside the screen, 5) no word cut off or broken in the middle, 6) no text under 4.5:1, measured on real pixels as in `.autopilot/research/T10b.md`, 7) no photo box more than 1.5 times taller than wide on tablets. Use `CHECK` in `app-screens.mjs` where it already does this. Check each hit by looking at a screenshot before you call it Proven.
 - [ ] **T-REVIEW12 (Words, Promises and Help for All):** Review only, change nothing. Follow `.autopilot/review/README.md`. 1) Read every word in `src/i18n/en.json`: hard words for a 6 year old, mistakes, em dashes, two names for one thing, a number next to a full stop and another number, one and many (`1 stories`). For each, say where a kid sees it. 2) Each promise in `public/privacy.html`, `README.md` and Parents' Corner is true in the code: what is saved, where, how to delete it, no ads, works offline. 3) Every photo, sound, font and library in the app has its credit in the credits page, with the right license: compare the files with the lists by a script. 4) A screen reader: every button has a name, pictures have fitting alt text, pop-ups say their title, and focus goes into a pop-up and returns after closing. Test on every screen with axe and the keyboard.
 
 ## Waiting for a Story Check (Do Not Pick)
@@ -18,6 +17,7 @@
 
 ## Done
 
+- [x] **T-REVIEW11 (Every Screen in Every Size):** Report in `.autopilot/review/T-REVIEW11.md`.
 - [x] **T-REVIEW10 (The Android App):** Report in `.autopilot/review/T-REVIEW10.md`.
 - [x] **T-REVIEW9 (Parents' Corner):** Report in `.autopilot/review/T-REVIEW9.md`.
 - [x] **T-REVIEW8 (Readers and Saved Data):** Report in `.autopilot/review/T-REVIEW8.md`.
@@ -25,7 +25,6 @@
 - [x] **T-REVIEW6 (Solar System and Days Old):** Report in `.autopilot/review/T-REVIEW6.md`.
 - [x] **T-REVIEW5 (Sound Lab, Guess the Sound and Top 10):** Report in `.autopilot/review/T-REVIEW5.md`.
 - [x] **T-REVIEW4 (Quiz, Points and Badges):** Report in `.autopilot/review/T-REVIEW4.md`.
-- [x] **T-REVIEW3 (The Story Page):** Report in `.autopilot/review/T-REVIEW3.md`.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)
