@@ -6,9 +6,9 @@
   "last_outcome": "main",
   "consecutive_failures": 0,
   "commits_since_regression": 6,
-  "regression_fix_attempts": 1,
+  "regression_fix_attempts": 2,
   "regression_strikes": {
-    "notebook.spec.ts :: T-NEW26b: My saves, fact card and stamp picker use the flat look with 20 saves": 1,
-    "orrery.spec.ts :: planets show their real maps and turn only while playing": 1
+    "parents.spec.ts :: parents corner lists bundled photo credits as plain text": 1,
+    "readers.spec.ts :: a family of four: reads, stars, badges, levels, looks and drawings never mix": 1
   }
 }
