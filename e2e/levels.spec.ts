@@ -1202,6 +1202,42 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
     await expect(page.locator('[data-level-celebration]')).toHaveCount(0);
   });
 
+  for (const level of [1, 100]) {
+    test(`the level number keeps its star inside the pill at Level ${level}`, async ({
+      page,
+    }) => {
+      await seedKidMode(page);
+      await seedSeenBadges(page);
+      await page.addInitScript((saved) => {
+        window.localStorage.setItem(
+          'wonderbook.preferences.v1',
+          JSON.stringify({
+            readingLevel: 'explorer',
+            textSize: 'xlarge',
+            setupComplete: true,
+          }),
+        );
+        window.localStorage.setItem(
+          'wonderbook.level.v1',
+          JSON.stringify({ version: 2, highest: saved, celebrated: saved }),
+        );
+      }, level);
+      await page.goto('/');
+      const count = trophiesButton(page).locator('.trophies-trigger__count');
+      await expect(count).toHaveText(String(level));
+      const pill = (await count.boundingBox())!;
+      const star = (await count.locator('[data-level-star]').boundingBox())!;
+      expect(star.width).toBeGreaterThanOrEqual(12);
+      expect(star.x).toBeGreaterThanOrEqual(pill.x + 4);
+      expect(star.y).toBeGreaterThanOrEqual(pill.y + 4);
+      expect(star.x + star.width).toBeLessThan(pill.x + pill.width - 8);
+      // The pill is never wider than the button it sits on.
+      const button = (await trophiesButton(page).boundingBox())!;
+      expect(pill.width).toBeLessThan(button.width);
+      expect(pill.x).toBeGreaterThanOrEqual(0);
+    });
+  }
+
   test('reader picture button shows the level and Star Collector has its own unique badge icon', async ({
     page,
   }) => {

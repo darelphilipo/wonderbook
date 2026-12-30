@@ -1,3 +1,4 @@
+import { Star } from '@phosphor-icons/react';
 import { levelPercent } from '../content/levels';
 import type { ReaderPicture } from '../content/readers';
 import { copy, format } from '../i18n';
@@ -47,6 +48,8 @@ export function TrophiesButton({
         data-header-level
         aria-hidden="true"
       >
+        {/* The star says this is a level, not a count of new messages. */}
+        <Star weight="fill" focusable="false" data-level-star />
         {level}
       </span>
     </button>
