@@ -156,6 +156,10 @@ export const SCREENS = {
 /** The rest, for the thorough check. `START` says how the app opens for them. */
 export const MORE_SCREENS = {
   setup: async () => {},
+  "setup-handoff": async (app) => {
+    await tap(app, '.setup__level[data-level="explorer"]');
+    await tap(app, ".setup__cta", "[data-setup-handoff]");
+  },
   search: (app) => tap(app, "[data-search-open]", "[data-search-page]"),
   "shelf-end": async (app) => {
     await SCREENS.shelf(app);
@@ -224,6 +228,7 @@ export const MORE_SCREENS = {
 
 export const START = {
   setup: { setup: true },
+  "setup-handoff": { setup: true },
   "explore-space": { theme: "space" },
   "story-space": { theme: "space" },
   "explore-big-text": { textSize: "xlarge" },

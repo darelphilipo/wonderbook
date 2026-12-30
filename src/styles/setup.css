@@ -412,6 +412,74 @@
   height: 20px;
 }
 
+/* ---------- Hand-over card after Hand to Kid (T-SETUP3) ---------- */
+
+.setup-handoff-panel.overlay__panel {
+  width: min(440px, 100%);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+}
+
+.setup-handoff {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.setup-handoff__title {
+  margin-top: 0;
+  color: var(--ink-primary);
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.setup-handoff__intro {
+  margin-top: 0;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+.setup-handoff__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.setup-handoff__step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+}
+
+.setup-handoff__icon {
+  flex: none;
+}
+
+.setup-handoff__icon--lock {
+  background: var(--jewel-notebook-lip);
+  color: var(--ink-on-jewel);
+}
+
+.setup-handoff__text {
+  min-width: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.wb-btn.setup-handoff__start {
+  width: 100%;
+  min-height: 60px;
+  margin-top: 4px;
+}
+
 /* ---------- Parent gate dialog: flat white card and round fields ---------- */
 
 .overlay__panel--gate {

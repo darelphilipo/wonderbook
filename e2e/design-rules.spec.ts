@@ -2366,6 +2366,31 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await expect(entries).toBeHidden();
   });
 
+  test('the hand-over card has one exit and clear taps after Hand to Kid (T-SETUP3)', async ({
+    page,
+  }) => {
+    await page.evaluate(() => window.localStorage.clear());
+    await page.goto('/?setup=1');
+    await page.locator('.setup__level[data-level="explorer"]').click();
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    const dialog = page.locator('[role="dialog"][aria-modal="true"]');
+    await expect(dialog.locator('[data-setup-handoff]')).toBeVisible();
+
+    const result = await scan(page, '[role="dialog"][aria-modal="true"]');
+    expectCleanScreen(result);
+    expect
+      .soft(result.exits, 'Exactly one exit in the hand-over card')
+      .toHaveLength(1);
+    await expectTapsClear(page, 'hand-over card');
+
+    await page.goBack();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator('[data-parent-setup]')).toBeVisible();
+    await expect(
+      page.locator('.setup__level[data-level="explorer"]'),
+    ).toHaveAttribute('data-selected', 'true');
+  });
+
   test("Parents' Corner gate has one exit and every control is tappable", async ({
     page,
   }) => {

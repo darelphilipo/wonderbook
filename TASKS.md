@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-SETUP3 (Last Card Before the Kid):** The plan is approved. Do after T-SETUP2. After `Hand to Kid`, and before Explore opens, one small card shows over the setup page, once: title `Before you hand it over`, text `To set a time limit or add another child later:`, then two short steps with the real icons, `1. Tap the paw on Explore` (the same round paw picture) and `2. Tap the lock`, and one gold button `Start exploring`. It belongs to setup, so Kid Mode never shows words for parents. Use `Modal` (`dialog`). Back or the close button goes back to setup with every choice kept. Setup is saved only by `Start exploring`, in the same way `completeSetup` does it now, and the card shows again only after a full reset. All words go in `src/i18n/en.json`. The card joins the screen list in `e2e/design-rules.spec.ts` and `MORE_SCREENS` in `scripts/app-screens.mjs`. `finishSetup` in `e2e/helpers.ts` taps the new button too. Tests on phone and tablet: the card shows after `Hand to Kid`, Back (`page.goBack()`) returns to setup with the choices kept, `Start exploring` opens Explore at the top, a reload never shows it again, and it fits at 360x740 with Extra large text.
 
 ## Waiting for a Story Check (Do Not Pick)
 > The owner moves the next one to `## Queue` after the stories before it are checked, with no blank line under that heading.
@@ -17,6 +16,7 @@
 
 ## Done
 
+- [x] **T-SETUP3 (Last Card Before the Kid):** Added the Back-aware `Before you hand it over` card before Explore; setup saves on `Start exploring`; tests pass.
 - [x] **T-SETUP2 (Shorter First Setup):** Age-first setup with two short facts, age-gated Hand to Kid, and closed More choices for text, sound and PIN; tests pass.
 - [x] **T-SUPPORT2 (Personal Support Card):** Card waits for 10 stories, shows nickname or `Your child` with stories and drawings; tests pass, notebook and orrery regressions fixed.
 - [x] **T-NICKNAME (Nickname in Setup):** Setup has an optional nickname box that saves to the active reader and shows `{name}'s trophies` in My Trophies; phone and tablet tests pass.
@@ -24,7 +24,6 @@
 - [x] **T-PICTURES (Fix Newest App Pictures):** Tablet story sheet stops above the floating bar; starred quiz answer keeps its reward and answers whole; readable disabled Save card; fine items logged.
 - [x] **T12a (Support Card, Part 1: The Card and Its Rules):** Added `store.ts` rules, never-throwing `purchases.ts` adapter, hidden-until-priced `SupportCard` in Parents' Corner, copy, and phone/tablet tests.
 - [x] **T-LAYOUT (Fix What the App Pictures Show):** Guess Sound is centered vertically; phone story text scrolls above the fixed bar; notebook swatch row is clear (8px gap) and recorded in `pictures-fine.txt`.
-- [x] **T-TOPICS (Search: Topics to Tap):** Search shows `Or tap a topic` with 8 round chips that fill the box and show results from the top without opening the keyboard; phone and tablet tests pass.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)

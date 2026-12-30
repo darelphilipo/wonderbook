@@ -278,6 +278,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.getByText(copy.setup.pickAge)).toHaveCount(0);
 
     await cta.click();
+    await page
+      .getByRole('button', { name: copy.setup.handoff.start })
+      .click();
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
@@ -305,6 +308,148 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       theme: 'storybook',
     });
     expect(saved).not.toHaveProperty('age');
+  });
+
+  test('Hand to Kid shows the hand-over card once, Back keeps choices and Start opens Explore at the top (T-SETUP3)', async ({
+    page,
+  }) => {
+    await page.goto('/?setup=1');
+    const setup = page.locator('[data-parent-setup]');
+    await expect(setup).toBeVisible();
+    await page.locator('.setup__level[data-level="scholar"]').click();
+    await page.locator('#setup-nickname').fill('Mia');
+    await page.locator('[data-setup-choices-toggle]').click();
+    await page.locator('.setup__size[data-size="xlarge"]').click();
+    await page.locator('.setup__sound[data-sound-option="off"]').click();
+
+    const cta = page.getByRole('button', { name: copy.setup.cta });
+    await cta.click();
+    const dialog = page.getByRole('dialog', {
+      name: copy.setup.handoff.title,
+    });
+    const handoff = dialog.locator('[data-setup-handoff]');
+    await expect(dialog).toBeVisible();
+    await expect(handoff).toContainText(copy.setup.handoff.intro);
+    await expect(handoff).toContainText(copy.setup.handoff.stepPaw);
+    await expect(handoff).toContainText(copy.setup.handoff.stepLock);
+    // The two steps show the real round paw picture and the lock icon.
+    await expect(
+      handoff.locator('.wb-medallion.reader-picture--paw svg'),
+    ).toHaveCount(1);
+    await expect(
+      handoff.locator('.setup-handoff__icon--lock svg'),
+    ).toHaveCount(1);
+    const start = handoff.getByRole('button', {
+      name: copy.setup.handoff.start,
+    });
+    await expect(start).toHaveClass(/wb-btn--gold/);
+    await expect(start).toBeVisible();
+
+    // Back goes back to setup with every choice kept and nothing saved yet.
+    await page.goBack();
+    await expect(dialog).toHaveCount(0);
+    await expect(setup).toBeVisible();
+    await expect(
+      page.getByRole('radio', {
+        name: new RegExp(copy.setup.levels.scholar.label),
+      }),
+    ).toBeChecked();
+    await expect(page.locator('#setup-nickname')).toHaveValue('Mia');
+    await expect(
+      page.locator('.setup__size[data-size="xlarge"]'),
+    ).toHaveAttribute('data-selected', 'true');
+    await expect(
+      page.locator('.setup__sound[data-sound-option="off"]'),
+    ).toHaveAttribute('data-selected', 'true');
+    const beforeStart = await page.evaluate(
+      (key) => window.localStorage.getItem(key),
+      SETUP_KEY,
+    );
+    expect(
+      beforeStart === null ||
+        JSON.parse(beforeStart).setupComplete !== true,
+    ).toBe(true);
+
+    // The close button also returns to setup, then Start exploring saves it.
+    await cta.click();
+    await expect(dialog).toBeVisible();
+    await dialog.locator('[data-overlay-close]').click();
+    await expect(dialog).toHaveCount(0);
+    await expect(setup).toBeVisible();
+    await cta.click();
+    await expect(dialog).toBeVisible();
+    await handoff
+      .getByRole('button', { name: copy.setup.handoff.start })
+      .click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+    await expect(page.locator('[data-setup-handoff]')).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+    // A reload never shows the card or setup again.
+    await reloadSettled(page);
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+    await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
+    await expect(page.locator('[data-setup-handoff]')).toHaveCount(0);
+    expect(
+      JSON.parse(
+        (await page.evaluate(
+          (key) => window.localStorage.getItem(key),
+          SETUP_KEY,
+        )) ?? '{}',
+      ),
+    ).toMatchObject({
+      readingLevel: 'scholar',
+      textSize: 'xlarge',
+      setupComplete: true,
+    });
+  });
+
+  test('hand-over card fits a 360x740 phone with Extra large text (T-SETUP3)', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'sets its own size');
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/?setup=1');
+    await page.locator('.setup__level[data-level="explorer"]').click();
+    await page.locator('[data-setup-choices-toggle]').click();
+    await page.locator('.setup__size[data-size="xlarge"]').click();
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    const panel = page.locator('.setup-handoff-panel');
+    await expect(panel).toBeVisible();
+    const overflow = await panel.evaluate((node) => ({
+      panel: node.scrollWidth - node.clientWidth,
+      page:
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    }));
+    expect(overflow).toEqual({ panel: 0, page: 0 });
+
+    const start = page.getByRole('button', {
+      name: copy.setup.handoff.start,
+    });
+    await start.scrollIntoViewIfNeeded();
+    const startBox = (await start.boundingBox())!;
+    expect(startBox.y).toBeGreaterThanOrEqual(0);
+    expect(startBox.y + startBox.height).toBeLessThanOrEqual(740.5);
+    for (const selector of [
+      '.setup-handoff__title',
+      '.setup-handoff__intro',
+      '.setup-handoff__step',
+      '.setup-handoff__start',
+    ]) {
+      const box = (await panel.locator(selector).first().boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(360.5);
+    }
+
+    await start.click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
   });
 
   test('Hand to Kid and a local data reset both land at the top of the page (T-POLISH25)', async ({
@@ -851,6 +996,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await confirmPin.fill('4826');
     await expect(cta).toBeEnabled();
     await cta.click();
+    await page
+      .getByRole('button', { name: copy.setup.handoff.start })
+      .click();
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
@@ -932,6 +1080,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(setup.locator('#setup-pin-confirm')).toHaveCount(0);
     await expect(cta).toBeEnabled();
     await cta.click();
+    await page
+      .getByRole('button', { name: copy.setup.handoff.start })
+      .click();
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
@@ -956,6 +1107,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await setup.locator('.setup__level[data-level="explorer"]').click();
     await expect(cta).toBeEnabled();
     await cta.click();
+    await page
+      .getByRole('button', { name: copy.setup.handoff.start })
+      .click();
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();
@@ -1067,6 +1221,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(ctaBox!.y).toBeGreaterThanOrEqual(0);
     expect(ctaBox!.y + ctaBox!.height).toBeLessThanOrEqual(400);
     await cta.click();
+    await page
+      .getByRole('button', { name: copy.setup.handoff.start })
+      .click();
     await expect(
       page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
     ).toBeVisible();

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
+  LockKey,
   SpeakerHigh,
   SpeakerSlash,
 } from '@phosphor-icons/react';
@@ -19,6 +20,8 @@ import { MAX_NAME_LENGTH } from '../storage/profiles';
 import { useBarTint } from '../hooks/barTint';
 import { PinFields, pinPairStatus } from './PinFields';
 import { RexMascot } from './RexMascot';
+import { ReaderPictureMark } from './ReaderSwitcher';
+import { Modal } from './Modal';
 
 const SOUND_STATES: SoundState[] = ['on', 'off'];
 
@@ -59,6 +62,7 @@ export function ParentSetup({
   );
   const soundMuted = soundState === 'off';
   const [choicesOpen, setChoicesOpen] = useState(false);
+  const [handoffOpen, setHandoffOpen] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
   const choicesRef = useRef<HTMLDivElement>(null);
   const pinFieldsRef = useRef<HTMLDivElement>(null);
@@ -116,8 +120,16 @@ export function ParentSetup({
     }
   };
 
-  const handleComplete = async () => {
+  // Hand to Kid only checks the choices and opens the hand-over card. Nothing
+  // is saved until Start exploring, so Back returns to setup with choices kept.
+  const handleHandOff = () => {
     if (!readingLevel || pinBlocked || savingPin) return;
+    setPinSaveError(false);
+    setHandoffOpen(true);
+  };
+
+  const handleStart = async () => {
+    if (!readingLevel || savingPin) return;
     if (pinOpen && pinStatus === 'ready') {
       setSavingPin(true);
       setPinSaveError(false);
@@ -125,6 +137,7 @@ export function ParentSetup({
       setSavingPin(false);
       if (!saved) {
         setPinSaveError(true);
+        setHandoffOpen(false);
         return;
       }
     }
@@ -132,7 +145,12 @@ export function ParentSetup({
   };
 
   return (
-    <main className="setup" data-parent-setup>
+    <>
+    <main
+      className="setup"
+      data-parent-setup
+      inert={handoffOpen ? true : undefined}
+    >
       <section className="setup__card" aria-labelledby="setup-title">
         <div className="setup__hero">
           <RexMascot pose="waving" className="setup__mascot" />
@@ -387,12 +405,70 @@ export function ParentSetup({
           type="button"
           className="wb-btn wb-btn--gold setup__cta"
           disabled={!readingLevel || pinBlocked || savingPin}
-          onClick={() => void handleComplete()}
+          onClick={handleHandOff}
         >
           {copy.setup.cta}
           <ArrowRight weight="bold" aria-hidden="true" />
         </button>
       </footer>
     </main>
+    {handoffOpen && (
+      <Modal
+        variant="dialog"
+        labelledBy="setup-handoff-title"
+        describedBy="setup-handoff-intro"
+        onClose={() => setHandoffOpen(false)}
+        panelClassName="setup-handoff-panel"
+      >
+        <div className="setup-handoff" data-setup-handoff>
+          <h2
+            className="overlay__title setup-handoff__title"
+            id="setup-handoff-title"
+          >
+            {copy.setup.handoff.title}
+          </h2>
+          <p
+            className="overlay__body setup-handoff__intro"
+            id="setup-handoff-intro"
+          >
+            {copy.setup.handoff.intro}
+          </p>
+          <div className="setup-handoff__steps">
+            <div className="setup-handoff__step">
+              <span
+                className="wb-medallion reader-picture--paw setup-handoff__icon"
+                aria-hidden="true"
+              >
+                <ReaderPictureMark picture="paw" />
+              </span>
+              <span className="setup-handoff__text">
+                {copy.setup.handoff.stepPaw}
+              </span>
+            </div>
+            <div className="setup-handoff__step">
+              <span
+                className="wb-medallion setup-handoff__icon setup-handoff__icon--lock"
+                aria-hidden="true"
+              >
+                <LockKey weight="fill" />
+              </span>
+              <span className="setup-handoff__text">
+                {copy.setup.handoff.stepLock}
+              </span>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="wb-btn wb-btn--gold overlay__dismiss setup-handoff__start"
+            data-setup-handoff-start
+            disabled={savingPin}
+            onClick={() => void handleStart()}
+          >
+            {copy.setup.handoff.start}
+          </button>
+        </div>
+      </Modal>
+    )}
+    </>
   );
 }
