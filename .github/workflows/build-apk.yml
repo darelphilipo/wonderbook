@@ -61,7 +61,7 @@ jobs:
           git reset -q --hard
           git pull --rebase origin main
           node .github/scripts/failures.mjs android /tmp/android-failure.md
-          git add .autopilot/regression-failures.md
+          git add .autopilot/regression-failures.md TASKS.md
           git commit -m "chore(android): record broken APK build for Priority #0 auto-fix"
           bash .github/scripts/ci-push.sh
 

@@ -14,12 +14,14 @@
 .setup__card {
   flex: 1;
   min-height: 0;
-  width: min(640px, calc(100% - 32px));
+  /* 6px of room on each side, so the ring around a picked box is not cut off
+     by the scrolling edge. The words stay where they were. */
+  width: min(652px, calc(100% - 20px));
   min-width: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  padding-bottom: 20px;
+  padding: 0 6px 20px;
 }
 
 .setup__hero {
@@ -437,7 +439,7 @@
   }
 
   .setup__card {
-    width: min(680px, calc(100% - 64px));
+    width: min(692px, calc(100% - 52px));
   }
 
   .setup__footer {

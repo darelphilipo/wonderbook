@@ -45,6 +45,17 @@ async function profiles<T>(
   ) as Promise<T>;
 }
 
+/**
+ * Waits for Explore after the whole page loads again. Adding or switching a
+ * reader does that, and it took 11 seconds on a browser slowed 8 times, so the
+ * usual 5 seconds are not enough on CI (run #614).
+ */
+async function expectExploreLoaded(page: Page): Promise<void> {
+  await expect(page.locator('[data-explore-shelf]')).toBeVisible({
+    timeout: 25_000,
+  });
+}
+
 async function addReader(
   page: Page,
   name: string,
@@ -65,7 +76,7 @@ async function addReader(
   );
   expect(added).not.toBeNull();
   await reloadSettled(page);
-  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  await expectExploreLoaded(page);
 }
 
 async function activeProfileId(page: Page): Promise<string> {
@@ -92,7 +103,7 @@ async function switchReader(page: Page, id: string): Promise<void> {
   const fromTrophies = await page.locator('[data-trophies-panel]').isVisible();
   await tile.click();
   await expect(page.locator('[data-reader-switcher]')).toHaveCount(0);
-  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  await expectExploreLoaded(page);
   // My Trophies opens again by itself, a moment later on a slow phone.
   if (fromTrophies) {
     await expect(page.locator('[data-trophies-panel]')).toBeVisible();
@@ -127,7 +138,7 @@ async function openNotebook(page: Page): Promise<void> {
 test.beforeEach(async ({ page }) => {
   await seedKidMode(page);
   await page.goto('/');
-  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  await expectExploreLoaded(page);
 });
 
 test('one reader shows the reader picture and has no switch button', async ({
@@ -284,7 +295,7 @@ test('an unmarked brother or sister uses the first free picture', async ({
     ]),
   );
   await reloadSettled(page);
-  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  await expectExploreLoaded(page);
 
   const dialog = await openSwitcher(page);
   await expect(dialog.locator('[data-reader-tile]')).toHaveCount(4);
@@ -334,7 +345,7 @@ test('four readers with the longest names fit at 360x740 with Extra large text',
     );
   });
   await reloadSettled(page);
-  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  await expectExploreLoaded(page);
   await expect(page.locator('html')).toHaveAttribute('data-text-size', 'xlarge');
 
   const dialog = await openSwitcher(page);
@@ -590,7 +601,7 @@ async function expectOnlyTheirs(page: Page, kid: FamilyKid): Promise<void> {
 test('a family of four: reads, stars, badges, levels, looks and drawings never mix', async ({
   page,
 }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   await addReader(page, 'Mia', 'fish');
   await addReader(page, 'Leo', 'rocket', 'scholar');
   await addReader(page, 'Zoe', 'bird');
@@ -648,7 +659,7 @@ test('switching with a story open lands on Explore and Back unwinds each layer',
   expect(await activeProfileId(page)).toBe('p2');
   await expect(page.locator('.overlay--page')).toHaveCount(0);
   await expect(page.locator('.panel[data-tab="explore"]')).toBeVisible();
-  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  await expectExploreLoaded(page);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
@@ -704,7 +715,7 @@ for (const theme of ['storybook', 'space'] as const) {
       }
     }, theme);
     await reloadSettled(page);
-    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expectExploreLoaded(page);
     await expect(page.locator('html')).toHaveAttribute('data-text-size', 'xlarge');
     if (theme === 'storybook') {
       await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/);
@@ -808,7 +819,7 @@ test('the reader picture stays 64px and never overflows at 345 and 360', async (
     }
     await page.setViewportSize({ width, height: 740 });
     await reloadSettled(page);
-    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expectExploreLoaded(page);
     const before = await measure();
     expect(before, `${width} one reader`).not.toBeNull();
     expect(before!.overflow, `${width} one reader`).toBeLessThanOrEqual(1);
@@ -988,7 +999,7 @@ test('four readers is the most and rows stay editable', async ({ page }) => {
     api.addProfile('Ann', 'leaf', 'explorer');
   });
   await reloadSettled(page);
-  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  await expectExploreLoaded(page);
   await unlockParents(page);
   const rowDialog = await openParentsRow(page, 'readers');
 
@@ -1016,7 +1027,7 @@ test('the reader who is reading now cannot be deleted, and two-reader copy names
   await addReader(page, 'Mia', 'fish');
   await profiles(page, (api) => api.chooseProfile('p2'));
   await reloadSettled(page);
-  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  await expectExploreLoaded(page);
   const dialog = await unlockParents(page);
   const rowDialog = await openParentsRow(page, 'readers');
   const panel = rowDialog.locator('[data-parents-readers]');

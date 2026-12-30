@@ -9,6 +9,8 @@
  *   node failures.mjs android <file with the text>
  *
  * `web-fail` also counts strikes in `.autopilot/state.json`, see `countStrike`.
+ * The run timer starts nothing while the task list is empty, so an empty list
+ * gets one task to fix the failures, see `queueFix`.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,6 +25,26 @@ export function splitParts(text) {
   return at < 0
     ? { web: text.trim(), android: '' }
     : { web: text.slice(0, at).trim(), android: text.slice(at).trim() };
+}
+
+const TASK =
+  '- [ ] **T-FIXCHECK (Fix the Failed Check):** The plan is approved. The full check or the Android build failed and no other task was waiting. Fix everything in `.autopilot/regression-failures.md` as Step 0 says, run the named tests on phone and tablet, then delete the file. If the file is already gone, move this task to Done.';
+
+/**
+ * The task list after a check. With failures and no open task, the fixing goes
+ * on the list. With nothing left to fix, that task goes away again. (On
+ * December 30 two tests failed after the last task and no run came for hours.)
+ */
+export function queueFix(tasks, failures) {
+  if (!failures) return tasks.replace(/^- \[ \] \*\*T-FIXCHECK .*\r?\n/gm, '');
+  const from = tasks.search(/^## In Progress/m);
+  const queue = tasks.match(/^## Queue[ \t]*\r?\n(?:[ \t]*\r?\n)*/m);
+  if (from < 0 || !queue) return tasks;
+  const rest = tasks.slice(queue.index + queue[0].length);
+  const next = rest.search(/^## /m);
+  const waiting = tasks.slice(from, queue.index) + (next < 0 ? rest : rest.slice(0, next));
+  if (/^- \[ \]/m.test(waiting)) return tasks;
+  return `${tasks.slice(0, queue.index)}## Queue\n${TASK}\n\n${rest}`;
 }
 
 /** The new file text, or '' when nothing is left to fix. */
@@ -111,6 +133,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   fs.mkdirSync('.autopilot', { recursive: true });
   if (text) fs.writeFileSync(FILE, text);
   else fs.rmSync(FILE, { force: true });
+  if (fs.existsSync('TASKS.md')) {
+    fs.writeFileSync('TASKS.md', queueFix(fs.readFileSync('TASKS.md', 'utf8'), text));
+  }
   if (kind === 'web-fail') {
     const state = JSON.parse(fs.readFileSync('.autopilot/state.json', 'utf8'));
     fs.writeFileSync('.autopilot/state.json', JSON.stringify(countStrike(state, body), null, 2) + '\n');

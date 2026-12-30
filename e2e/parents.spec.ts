@@ -551,6 +551,17 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
           document.querySelector('.setup__card')!.clientWidth,
       })),
     ).toEqual({ page: 0, card: 0 });
+    // The ring around the box fits inside the scrolling card on both sides.
+    const room = await input.evaluate((node) => {
+      const style = getComputedStyle(node);
+      const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+      const box = node.getBoundingClientRect();
+      const card = node.closest('.setup__card')!.getBoundingClientRect();
+      return { ring, left: box.left - card.left, right: card.right - box.right };
+    });
+    expect(room.ring).toBeGreaterThan(0);
+    expect(room.left).toBeGreaterThanOrEqual(room.ring);
+    expect(room.right).toBeGreaterThanOrEqual(room.ring);
 
     const card = page.locator('.setup__card');
     await card.evaluate((node) => node.scrollTo(0, node.scrollHeight));
@@ -1216,21 +1227,29 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // their own row and file-based id, so each one is checked too.
     const photoId = (file: string) =>
       file.split('/').pop()?.replace(/\.[^.]+$/, '') ?? file;
-    for (const credit of attribution) {
-      const item = credits.locator(
-        `[data-photo-credit="${photoId(credit.file)}"]`,
-      );
+    // All rows are read in one go: one check per row took longer with every new
+    // photo, until the test ran out of time (run #614).
+    const plain = (text: string) => text.replace(/\s+/g, ' ').trim();
+    const rows = await items.evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        id: node.getAttribute('data-photo-credit') ?? '',
+        text: node.textContent ?? '',
+      })),
+    );
+    const rowText = new Map(rows.map((row) => [row.id, plain(row.text)]));
+    const wrongRows = attribution.flatMap((credit) => {
+      const id = photoId(credit.file);
+      const text = rowText.get(id) ?? '';
       const storyTitle =
         FULL_STORIES.find((article) => article.id === credit.article)
           ?.title ?? credit.article;
-      await expect(item).toContainText(storyTitle);
-      await expect(item).toContainText(credit.author);
-      await expect(item).toContainText(credit.license);
-    }
-    const creditedIds = await items.evaluateAll((nodes) =>
-      nodes.map((node) => node.getAttribute('data-photo-credit')),
-    );
-    expect(new Set(creditedIds)).toEqual(
+      return [storyTitle, credit.author, credit.license]
+        .filter((part) => !text.includes(plain(part)))
+        .map((part) => `${id} does not say "${part}"`);
+    });
+    expect(wrongRows).toEqual([]);
+    expect(rows).toHaveLength(attribution.length);
+    expect(new Set(rows.map((row) => row.id))).toEqual(
       new Set(attribution.map((credit) => photoId(credit.file))),
     );
 

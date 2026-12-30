@@ -8,7 +8,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { countStrike, failingTests, readHalves, updateFailures } from '../.github/scripts/failures.mjs';
+import { countStrike, failingTests, queueFix, readHalves, updateFailures } from '../.github/scripts/failures.mjs';
 import { nextStep } from '../.github/scripts/queue-layout-fix.mjs';
 import { apkTime, findProblems, takenTime } from '../.github/scripts/picture-problems.mjs';
 
@@ -90,6 +90,20 @@ const androidOnly = updateFailures(both, 'web-pass');
 assert.match(androidOnly, /app crashed/);
 assert.doesNotMatch(androidOnly, /test A/);
 assert.equal(updateFailures(updateFailures('', 'web-fail', 'x'), 'web-pass'), '');
+
+// The run timer starts nothing with an empty list, so a failed check adds a task.
+{
+  const list = (queue) => `## In Progress\n\n## Queue\n${queue}\n## Waiting (Do Not Pick)\n- [ ] **T1**\n`;
+  const queued = queueFix(list(''), 'a failure');
+  assert.match(queued, /^## In Progress\n\n## Queue\n- \[ \] \*\*T-FIXCHECK .*\n\n## Waiting/);
+  assert.equal(queueFix(queued, 'a failure'), queued, 'never queued twice');
+  assert.equal(queueFix(queued, ''), list(''), 'a check that passes takes it off again');
+  const busy = list('- [ ] **T2**\n');
+  assert.equal(queueFix(busy, 'a failure'), busy, 'a run that is coming fixes it anyway');
+  assert.equal(queueFix(busy, ''), busy);
+  const going = queued.replace('## In Progress\n', '## In Progress\n- [ ] **T3**\n').replace(/^- \[ \] \*\*T-FIXCHECK .*\n/m, '');
+  assert.equal(queueFix(going, 'a failure'), going);
+}
 const twice = updateFailures(updateFailures(both, 'android', 'second crash'), 'web-fail', '- test B');
 assert.doesNotMatch(twice, /app crashed|test A/, 'old findings are replaced, not piled up');
 
