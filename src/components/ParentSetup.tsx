@@ -14,6 +14,7 @@ import {
 } from '../storage/preferences';
 import { applySoundMuted, type SoundState } from '../storage/sound';
 import { savePin } from '../storage/gate';
+import { MAX_NAME_LENGTH } from '../storage/profiles';
 import { useBarTint } from '../hooks/barTint';
 import { PinFields, pinPairStatus } from './PinFields';
 import { RexMascot } from './RexMascot';
@@ -26,6 +27,7 @@ const SOUND_ICONS = {
 } as const;
 
 type ParentSetupProps = {
+  initialNickname: string;
   initialReadingLevel: ReadingLevel;
   initialTextSize: TextSize;
   initialSoundMuted: boolean;
@@ -33,6 +35,7 @@ type ParentSetupProps = {
     readingLevel: ReadingLevel,
     textSize: TextSize,
     soundMuted: boolean,
+    nickname: string,
   ) => void;
 };
 
@@ -43,11 +46,13 @@ type ParentSetupProps = {
  * locally by the caller.
  */
 export function ParentSetup({
+  initialNickname,
   initialReadingLevel,
   initialTextSize,
   initialSoundMuted,
   onComplete,
 }: ParentSetupProps) {
+  const [nickname, setNickname] = useState(initialNickname);
   const [readingLevel, setReadingLevel] =
     useState<ReadingLevel>(initialReadingLevel);
   const [textSize, setTextSize] = useState<TextSize>(initialTextSize);
@@ -101,7 +106,7 @@ export function ParentSetup({
         return;
       }
     }
-    onComplete(readingLevel, textSize, soundMuted);
+    onComplete(readingLevel, textSize, soundMuted, nickname);
   };
 
   return (
@@ -116,6 +121,27 @@ export function ParentSetup({
             </h1>
             <p className="setup__subtitle">{copy.setup.subtitle}</p>
           </div>
+        </div>
+
+        <div className="setup__who">
+          <h2 className="setup__legend">{copy.readers.title}</h2>
+          <label className="reader-form__label" htmlFor="setup-nickname">
+            {copy.setup.nicknameLabel}
+          </label>
+          <input
+            id="setup-nickname"
+            className="reader-form__input"
+            data-setup-nickname
+            type="text"
+            value={nickname}
+            maxLength={MAX_NAME_LENGTH}
+            autoComplete="off"
+            aria-describedby="setup-nickname-hint"
+            onChange={(event) => setNickname(event.target.value)}
+          />
+          <p className="reader-form__hint" id="setup-nickname-hint">
+            {copy.readers.nameHint}
+          </p>
         </div>
 
         <fieldset className="setup__levels">

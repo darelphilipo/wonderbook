@@ -112,6 +112,7 @@ export function MyTrophies({
   ).length;
   const newestStampList = newestStamps(readIds, 4);
   const readerIndex = profiles.findIndex((kid) => kid.id === activeReaderId);
+  const readerNickname = profiles[readerIndex]?.name.trim() ?? '';
   const showReaders = profiles.length >= 2 && readerIndex >= 0;
 
   // One shared helper keeps My Trophies and Parents' Corner in step (T-FIX23).
@@ -186,7 +187,11 @@ export function MyTrophies({
         </h2>
         <div className="trophies__top">
           {!failed && report && level && (
-            <LevelCard progress={level} readerPicture={readerPicture} />
+            <LevelCard
+              progress={level}
+              readerPicture={readerPicture}
+              readerName={readerNickname}
+            />
           )}
           {showReaders && !failed && report && level && (
             <button

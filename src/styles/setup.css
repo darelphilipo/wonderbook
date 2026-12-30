@@ -79,6 +79,22 @@
   letter-spacing: -0.01em;
 }
 
+.setup__who {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 18px 0 0;
+}
+
+.setup__who .setup__legend {
+  margin-bottom: 0;
+}
+
+.setup__who .reader-form__hint {
+  margin: 0;
+}
+
 .setup__levels,
 .setup__sizes,
 .setup__sounds,

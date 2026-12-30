@@ -111,6 +111,7 @@
     "eyebrow": "Grown-ups' setup",
     "title": "Welcome to WonderBook",
     "subtitle": "Choose a starting reading level, text size and sound. You can change them any time in Parents' Corner, and set a daily reading limit there. To open it, tap the round badge on Explore, then the lock.",
+    "nicknameLabel": "Nickname (you can skip this)",
     "levelsLabel": "Reading level",
     "textSizeLabel": "Text size",
     "soundLabel": "Sound effects",
@@ -690,6 +691,7 @@
   },
   "trophies": {
     "title": "My Trophies",
+    "namedTitle": "{name}'s trophies",
     "back": "Back",
     "loading": "Loading your trophies...",
     "loadFailed": "Could not load your trophies. Try again.",

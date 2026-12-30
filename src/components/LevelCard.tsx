@@ -26,9 +26,11 @@ function prefersReducedMotion(): boolean {
 export function LevelCard({
   progress,
   readerPicture,
+  readerName,
 }: {
   progress: LevelProgress;
   readerPicture: ReaderPicture;
+  readerName: string;
 }) {
   const [animate] = useState(() => !prefersReducedMotion());
   const maxed = progress.level >= MAX_LEVEL;
@@ -91,6 +93,11 @@ export function LevelCard({
           </RingPhoto>
         </span>
       </div>
+      {readerName && (
+        <p className="level-card__reader" data-level-reader>
+          {format(copy.trophies.namedTitle, { name: readerName })}
+        </p>
+      )}
       <h3 className="level-card__title" id="level-card-title" data-level-title>
         {progress.title}
       </h3>

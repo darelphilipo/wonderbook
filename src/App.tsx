@@ -87,6 +87,8 @@ import {
   saveSoundMuted,
 } from './storage/sound';
 import {
+  cleanName,
+  editProfile,
   loadProfiles,
   type ProfileState,
 } from './storage/profiles';
@@ -537,7 +539,12 @@ export default function App() {
   }, []);
 
   const completeSetup = useCallback(
-    (readingLevel: ReadingLevel, textSize: TextSize, soundMuted: boolean) => {
+    (
+      readingLevel: ReadingLevel,
+      textSize: TextSize,
+      soundMuted: boolean,
+      nickname: string,
+    ) => {
       const next: Preferences = {
         ...preferences,
         readingLevel,
@@ -551,6 +558,19 @@ export default function App() {
       saveSoundMuted(soundMuted);
       applySoundMuted(soundMuted);
       setSoundMuted(soundMuted);
+      const name = cleanName(nickname);
+      if (name) {
+        try {
+          const state = loadProfiles();
+          const active = state.profiles.find((kid) => kid.id === state.active);
+          if (active && active.name !== name) {
+            editProfile(state.active, name, active.avatar);
+          }
+        } catch {
+          // A nickname never blocks setup.
+        }
+      }
+      setReaderList(loadProfiles());
     },
     [preferences],
   );
@@ -621,6 +641,10 @@ export default function App() {
   if (!preferences.setupComplete) {
     return (
       <ParentSetup
+        initialNickname={
+          readerList.profiles.find((kid) => kid.id === readerList.active)
+            ?.name ?? ''
+        }
         initialReadingLevel={preferences.readingLevel}
         initialTextSize={preferences.textSize}
         initialSoundMuted={soundMuted}

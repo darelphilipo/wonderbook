@@ -48,8 +48,8 @@
 - **Sounds:** 24 clips (8 animal, 6 body, 5 earth, 5 machines); Back plays `back`; Solar System plays `space-open`/`planet` (stops on close/mute); only wins play over voice/Sound Lab at 0.35.
 - **Top 10:** lazy, 9 lists; phone rank 1 hero + sheet rows 2 to 10; tablet tall rank 1 photo left, lists + rows 2 to 10 scroll right.
 - **Notebook:** strokes replay; `notebookCanvas`, `floodFill`; page shape keeps pixels, phone tools and saved note stay clear; stamps, cards, My saves.
-- **My Trophies:** `MyTrophies` loads progress; `LevelCard`, `TrophyLooks`, `TrophyBadges`, stamps, Days Old. Levels in `levels.ts`, never go down.
-- **Parents' Corner:** `ParentSetup` first, then PIN or sum gate; lazy readers/voice/credits preload before unlock; log, timer, reset, privacy.
+- **My Trophies:** `MyTrophies` loads progress; `LevelCard` (shows `{name}'s trophies` with a saved nickname), `TrophyLooks`, `TrophyBadges`, stamps, Days Old. Levels in `levels.ts`, never go down.
+- **Parents' Corner:** `ParentSetup` first (asks optional nickname via `editProfile`), then PIN or sum gate; lazy readers/voice/credits preload before unlock; log, timer, reset, privacy.
 - **Timer:** `useReadingTime` counts only with a story open; `TimeUp` closes with Back.
 
 ## Content

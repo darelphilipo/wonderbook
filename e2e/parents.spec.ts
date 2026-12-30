@@ -350,6 +350,178 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
   });
 
+  test('setup nickname shows in My Trophies and Readers and survives a reload', async ({
+    page,
+  }) => {
+    await page.goto('/?setup=1');
+    const setup = page.locator('[data-parent-setup]');
+    await expect(setup).toContainText(copy.readers.title);
+    const input = setup.locator('[data-setup-nickname]');
+    await expect(input).toBeVisible();
+    await expect(input).not.toBeFocused();
+    await expect(input).toHaveAttribute('maxlength', '12');
+    await expect(setup.locator('label[for="setup-nickname"]')).toHaveText(
+      copy.setup.nicknameLabel,
+    );
+    await expect(setup.locator('#setup-nickname-hint')).toHaveText(
+      copy.readers.nameHint,
+    );
+
+    await input.fill('Mia');
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await expect(setup).toHaveCount(0);
+
+    await goToTrophies(page);
+    await expect(page.locator('#trophies-title')).toHaveText(
+      copy.trophies.title,
+    );
+    await expect(page.locator('[data-level-reader]')).toHaveText(
+      format(copy.trophies.namedTitle, { name: 'Mia' }),
+    );
+
+    await closeTrophies(page);
+    await reloadSettled(page);
+    await goToTrophies(page);
+    await expect(page.locator('[data-level-reader]')).toHaveText(
+      format(copy.trophies.namedTitle, { name: 'Mia' }),
+    );
+    await closeTrophies(page);
+
+    const parents = await unlockParents(page);
+    const readers = await openParentsRow(page, 'readers');
+    await expect(readers.locator('[data-reader-row]')).toHaveCount(1);
+    await expect(
+      readers.locator('[data-reader-row] .reader-row__name').first(),
+    ).toHaveText('Mia');
+    await page.goBack();
+    await expect(readers).toBeHidden();
+    await page.goBack();
+    await expect(parents).toBeHidden();
+  });
+
+  test('setup without a nickname shows no name line in My Trophies', async ({
+    page,
+  }) => {
+    await page.goto('/?setup=1');
+    const input = page.locator('[data-setup-nickname]');
+    await expect(input).toHaveValue('');
+    await expect(input).not.toBeFocused();
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
+
+    await goToTrophies(page);
+    await expect(page.locator('[data-level-title]')).toBeVisible();
+    await expect(page.locator('[data-level-reader]')).toHaveCount(0);
+  });
+
+  test('only spaces counts as empty and keeps an existing nickname', async ({
+    page,
+  }) => {
+    await page.goto('/?setup=1');
+    await page.locator('[data-setup-nickname]').fill('   ');
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
+    await goToTrophies(page);
+    await expect(page.locator('[data-level-title]')).toBeVisible();
+    await expect(page.locator('[data-level-reader]')).toHaveCount(0);
+
+    await page.evaluate(() => {
+      window.localStorage.clear();
+      window.localStorage.setItem(
+        'wonderbook.profiles.v1',
+        JSON.stringify({
+          version: 1,
+          active: 'p1',
+          nextId: 2,
+          profiles: [{ id: 'p1', name: 'Mia', avatar: 'fish' }],
+        }),
+      );
+    });
+    await page.goto('/?setup=1');
+    const input = page.locator('[data-setup-nickname]');
+    await expect(input).toHaveValue('Mia');
+    await input.fill('   ');
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await goToTrophies(page);
+    await expect(page.locator('[data-level-reader]')).toHaveText(
+      format(copy.trophies.namedTitle, { name: 'Mia' }),
+    );
+  });
+
+  test('setup nickname box is empty again after a full reset', async ({
+    page,
+  }) => {
+    await page.goto('/?setup=1');
+    await page.locator('[data-setup-nickname]').fill('Mia');
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
+
+    await unlockParents(page);
+    const resetRow = await openParentsRow(page, 'reset');
+    await resetRow.locator('[data-parents-reset-button]').click();
+    await resetRow.locator('[data-parents-reset-confirm-button]').click();
+    await expect(page.locator('[data-parent-setup]')).toBeVisible();
+    await expect(page.locator('[data-setup-nickname]')).toHaveValue('');
+  });
+
+  test('longest nickname fits My Trophies and setup scrolls at 360x740 with Extra large text', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/?setup=1');
+    await page.locator('.setup__size[data-size="xlarge"]').click();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+
+    const input = page.locator('[data-setup-nickname]');
+    await input.fill('WWWWWWWWWWWW');
+    await expect(input).toHaveValue('WWWWWWWWWWWW');
+    expect(
+      await page.evaluate(() => ({
+        page:
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+        card:
+          document.querySelector('.setup__card')!.scrollWidth -
+          document.querySelector('.setup__card')!.clientWidth,
+      })),
+    ).toEqual({ page: 0, card: 0 });
+
+    const card = page.locator('.setup__card');
+    await card.evaluate((node) => node.scrollTo(0, node.scrollHeight));
+    await expect(page.getByText(copy.setup.trust)).toBeInViewport();
+    const cta = page.getByRole('button', { name: copy.setup.cta });
+    const ctaBox = (await cta.boundingBox())!;
+    expect(ctaBox.y).toBeGreaterThanOrEqual(0);
+    expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(740.5);
+    await cta.click();
+
+    await goToTrophies(page);
+    const nameLine = page.locator('[data-level-reader]');
+    await expect(nameLine).toHaveText(
+      format(copy.trophies.namedTitle, { name: 'WWWWWWWWWWWW' }),
+    );
+    const nameBox = (await nameLine.boundingBox())!;
+    expect(nameBox.x).toBeGreaterThanOrEqual(0);
+    expect(nameBox.x + nameBox.width).toBeLessThanOrEqual(360.5);
+    expect(
+      await nameLine.evaluate((node) => node.scrollWidth <= node.clientWidth + 1),
+    ).toBe(true);
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      ),
+    ).toBe(0);
+  });
+
   test('grown-ups can turn sound effects off before handing to the kid', async ({
     page,
   }) => {
