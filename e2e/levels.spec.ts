@@ -634,7 +634,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await expect(card.locator('[data-level-number]')).toHaveText('3');
     await expect(card.locator('[data-level-title]')).toHaveText('Curious Cub');
     await expect(card.locator('[data-level-next]')).toHaveText(
-      '1 more story to Level 4',
+      'Read 1 more story to reach Level 4',
     );
     const bar = card.getByRole('progressbar');
     await expect(bar).toHaveAttribute('aria-valuenow', '20');
@@ -667,7 +667,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
       'Curious Cub',
     );
     await expect(reopened.locator('[data-level-next]')).toHaveText(
-      '2 more stories to Level 3',
+      'Read 2 more stories to reach Level 3',
     );
     await expect(
       reopened.locator('[data-level-card] [data-ring-photo]'),
@@ -688,7 +688,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     const before = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(before).toBeVisible();
     await expect(before.locator('[data-level-next]')).toHaveText(
-      '2 more stories to Level 3',
+      'Read 2 more stories to reach Level 3',
     );
     await expect(
       before.locator('[data-level-card] [data-ring-photo]'),
@@ -710,7 +710,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await expect(after).toBeVisible();
     await expect(after.locator('[data-level-number]')).toHaveText('2');
     await expect(after.locator('[data-level-next]')).toHaveText(
-      '1 more story to Level 3',
+      'Read 1 more story to reach Level 3',
     );
     const fill = after.locator('[data-level-bar]');
     await expect(fill).toHaveAttribute('data-animate', 'true');
@@ -782,7 +782,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
       'more',
     );
     await expect(card.locator('[data-level-next]')).not.toContainText(
-      'more stories to Level',
+      'more stories to reach Level',
     );
     const ringDone = await card
       .locator('[data-ring-photo]')
@@ -842,7 +842,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await expect(dialog).toBeVisible();
     const card = dialog.locator('[data-level-card]');
     await expect(card.locator('[data-level-next]')).toHaveText(
-      '1 more story to Level 4',
+      'Read 1 more story to reach Level 4',
     );
     await expect(card.locator('[data-level-next]')).toHaveAttribute(
       'data-level-next-kind',
@@ -914,7 +914,11 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
       /rex-level-01\.webp$/,
     );
     await expect(panel.locator('.level-card__next')).toHaveText(
-      'Level 3. 1 more story to Level 4.',
+      'Read 1 more story to reach Level 4',
+    );
+    // Never one line: 'Level 1. 2 more' reads as level 1.2.
+    await expect(panel.locator('.level-card__level')).toHaveText(
+      'Level 3',
     );
 
     const metrics = await dialog.evaluate((dialogEl) => {
@@ -1054,7 +1058,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
       'max',
     );
     await expect(card.locator('[data-level-next]')).not.toContainText(
-      'to Level',
+      'to reach Level',
     );
     const ring = card.locator('[data-ring-photo]');
     await expect(ring).toHaveAttribute('data-ring-done', '1');

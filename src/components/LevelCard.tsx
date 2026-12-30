@@ -19,8 +19,9 @@ function prefersReducedMotion(): boolean {
 /**
  * T-LEVEL1b / T-NEW18a: the reading level at the top of My Trophies, on the
  * flat Notebook-dark part of the page. The mascot dressed for the level title
- * sits in a 128px ring that fills once toward the next level, with the kid title and one line
- * above the white sheet.
+ * sits in a 128px ring that fills once toward the next level, with the kid
+ * title, the level and what to do next on lines of their own above the white
+ * sheet.
  */
 export function LevelCard({
   progress,
@@ -49,7 +50,6 @@ export function LevelCard({
               count: progress.storiesToNext,
               level: progress.level + 1,
             });
-  const period = /[.!?]$/.test(nextText) ? '' : '.';
 
   return (
     <section
@@ -107,19 +107,16 @@ export function LevelCard({
       <h3 className="level-card__title" id="level-card-title" data-level-title>
         {progress.title}
       </h3>
-      <p className="level-card__next">
-        <span className="level-card__level">
-          {copy.levels.card.levelWord}{' '}
-          <span data-level-number>{progress.level}</span>
-        </span>
-        {'. '}
-        <span
-          data-level-next
-          data-level-next-kind={maxed ? 'max' : progress.nextGoal}
-        >
-          {nextText}
-        </span>
-        {period}
+      <p className="level-card__level">
+        {copy.levels.card.levelWord}{' '}
+        <span data-level-number>{progress.level}</span>
+      </p>
+      <p
+        className="level-card__next"
+        data-level-next
+        data-level-next-kind={maxed ? 'max' : progress.nextGoal}
+      >
+        {nextText}
       </p>
     </section>
   );

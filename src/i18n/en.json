@@ -429,8 +429,8 @@
       "levelWord": "Level",
       "levelLabel": "Level {level}",
       "progressLabel": "Level {level} progress",
-      "storiesToNext": "{count} more stories to Level {level}",
-      "storiesToNextOne": "1 more story to Level {level}",
+      "storiesToNext": "Read {count} more stories to reach Level {level}",
+      "storiesToNextOne": "Read 1 more story to reach Level {level}",
       "moreWays": "Win quiz stars and read longer stories to level up.",
       "finished": "You finished every story, quiz and longer read!",
       "maxLevel": "You reached Level {level}!"

@@ -465,6 +465,8 @@ body {
 
 .trophies__look-name {
   display: inline-flex;
+  /* As tall as the check, so both names sit on one line. */
+  min-height: 28px;
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -869,6 +871,14 @@ body {
   word-break: normal;
   hyphens: none;
   text-wrap: balance;
+}
+
+.level-card__level {
+  color: var(--ink-on-jewel);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .level-card__next {
