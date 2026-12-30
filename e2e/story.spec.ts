@@ -626,7 +626,6 @@ test.describe('WonderBook explore feature: story', () => {
     await expect(offer).toHaveText(copy.explore.storyBarLonger);
     expect(copy.explore.tryScholar).not.toContain('—');
     await expect(dialog.locator('[data-try-scholar]')).toHaveCount(1);
-    await expect(dialog.locator('.reader__scholar')).toHaveCount(0);
     const offerBox = await offer.boundingBox();
     expect(offerBox).not.toBeNull();
     expect(offerBox!.width).toBeGreaterThanOrEqual(56);
@@ -773,8 +772,6 @@ test.describe('WonderBook explore feature: story', () => {
     );
     // The old in-story jobs are gone, so each job has one button.
     await expect(reader.locator('[data-make-fact-card]')).toHaveCount(1);
-    await expect(reader.locator('.reader__fact-card')).toHaveCount(0);
-    await expect(reader.locator('.reader__scholar')).toHaveCount(0);
     await expect(bar.locator('[data-try-scholar]')).toHaveCount(0);
     await expect(reader.locator('[data-read-shorter]')).toHaveCount(0);
 

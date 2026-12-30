@@ -125,9 +125,7 @@ export function shelfById(id: string): ShelfDefinition | undefined {
 const ALL_CATEGORY_COLOR_TOKEN = 'jewel-dino';
 
 export type ShelfColorStyle = CSSProperties & {
-  '--cat-light': string;
   '--cat-dark': string;
-  '--cat-lip': string;
   '--cat-ink': string;
 };
 
@@ -139,9 +137,7 @@ export type ShelfColorStyle = CSSProperties & {
 export function shelfColorStyle(category: string): ShelfColorStyle {
   const token = shelfById(category)?.colorToken ?? ALL_CATEGORY_COLOR_TOKEN;
   return {
-    '--cat-light': `var(--${token}-light)`,
     '--cat-dark': `var(--${token}-dark)`,
-    '--cat-lip': `var(--${token}-lip)`,
     '--cat-ink': `var(--${token}-ink)`,
   };
 }

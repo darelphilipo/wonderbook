@@ -30,7 +30,6 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-sunk);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
 }
 
 .reader__photo {
@@ -76,7 +75,6 @@
   border: 2px solid var(--border-card);
   border-radius: 50%;
   background: var(--surface-card);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
   color: var(--ink-primary);
   pointer-events: none;
 }
@@ -137,11 +135,6 @@
   line-height: 1.3;
 }
 
-.reader__close {
-  width: 100%;
-  margin-top: 16px;
-}
-
 /* Reader top bar (T-FIX6b-10): one Back button on the left, then a favorite
    heart and a compact Aa size toggle on the right. The A−/A+ controls stay
    tucked in one small popover so the bar never crowds a phone screen. */
@@ -188,7 +181,6 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
   color: var(--ink-primary);
   font-family: inherit;
   font-size: var(--text-base);
@@ -211,7 +203,6 @@
 
 .reader__tool:active {
   transform: var(--press-small);
-  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 .reader__tool:focus-visible {
@@ -229,7 +220,6 @@
 .reader__tool[data-muted='true'] {
   opacity: 0.45;
   background: var(--surface-sunk);
-  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 /* T5b-3a-2: sentence wraps only appear while Read Aloud is playing or paused,
@@ -268,7 +258,6 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-card);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
 }
 
 .reader__voice-end-title {
@@ -312,7 +301,6 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
   color: var(--ink-primary);
   font-family: inherit;
   font-size: var(--text-base);
@@ -325,7 +313,6 @@
 
 .reader__font-btn:active:not(:disabled) {
   transform: var(--press-small);
-  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 .reader__font-btn:focus-visible {
@@ -539,7 +526,6 @@
 
 .reader__more-btn:active {
   transform: var(--press-small);
-  box-shadow: 0 var(--edge-pressed) 0 var(--lip-card);
 }
 
 .reader__more-btn:focus-visible {
@@ -814,43 +800,6 @@
   overflow-wrap: anywhere;
 }
 
-/* ---------- Reader: Make a fact card (T9c-3a) ---------- */
-
-.reader__fact-card {
-  max-width: 640px;
-  margin: 12px auto 0;
-}
-
-.reader__fact-card-btn {
-  width: 100%;
-  min-height: 56px;
-  font-size: var(--text-base);
-}
-
-.reader__fact-card-btn svg {
-  width: var(--icon-md);
-  height: var(--icon-md);
-  flex: none;
-}
-
-.reader__fact-card-saved {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 8px 0 0;
-  color: var(--ink-primary);
-  font-size: var(--text-base);
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.reader__fact-card-saved svg {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  color: var(--brand-ink-strong);
-}
-
 /* Story facts are stacked 56px taps; the chosen one keeps a solid ring. */
 .story-card__facts {
   display: grid;
@@ -892,22 +841,6 @@
 .story-card__fact:focus-visible {
   outline: 3px solid var(--accent-brass);
   outline-offset: 2px;
-}
-
-/* ---------- Reader: Try the Scholar version (T-SCHOLAR1a) ---------- */
-.reader__scholar {
-  max-width: 640px;
-  margin: 12px auto 0;
-}
-
-.reader__scholar-btn {
-  width: 100%;
-  min-height: 56px;
-  font-size: var(--text-md);
-}
-
-.reader__scholar--top {
-  margin: 0 auto 16px;
 }
 
 /* ---------- Reader: Weird but true! card (T-NEW14a) ---------- */

@@ -33,7 +33,6 @@ h1,
 h2,
 h3,
 .wb-btn,
-.button-primary,
 .tabbar__label {
   font-family: var(--font-head);
   font-weight: 700;
@@ -93,8 +92,7 @@ button {
 
 /* ---------- Flat round buttons (.wb-btn) ---------- */
 
-.wb-btn,
-.button-primary {
+.wb-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -119,14 +117,12 @@ button {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .wb-btn:hover,
-  .button-primary:hover {
+  .wb-btn:hover {
     filter: brightness(1.07);
   }
 }
 
-.wb-btn:active,
-.button-primary:active {
+.wb-btn:active {
   transform: var(--press);
   box-shadow: none;
 }
@@ -142,8 +138,7 @@ button {
   box-shadow: none;
 }
 
-.wb-btn--ghost,
-.button-ghost {
+.wb-btn--ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -164,14 +159,12 @@ button {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .wb-btn--ghost:hover,
-  .button-ghost:hover {
+  .wb-btn--ghost:hover {
     background: var(--surface-sunk);
   }
 }
 
-.wb-btn--ghost:active,
-.button-ghost:active {
+.wb-btn--ghost:active {
   transform: var(--press);
   box-shadow: none;
 }
@@ -179,8 +172,7 @@ button {
 /* T-FIX37a: disabled buttons look faded and flat so a kid never taps a dead
    button. Shared by every .wb-btn variant. */
 .wb-btn:disabled,
-.wb-btn[aria-disabled='true'],
-.button-primary:disabled {
+.wb-btn[aria-disabled='true'] {
   opacity: 0.55;
   cursor: not-allowed;
   box-shadow: none;
@@ -191,15 +183,13 @@ button {
 .wb-btn:disabled:active,
 .wb-btn[aria-disabled='true']:active,
 .wb-btn--gold:disabled:active,
-.wb-btn--ghost:disabled:active,
-.button-primary:disabled:active {
+.wb-btn--ghost:disabled:active {
   transform: none;
   box-shadow: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .wb-btn:disabled:hover,
-  .button-primary:disabled:hover {
+  .wb-btn:disabled:hover {
     filter: none;
   }
 
@@ -208,11 +198,7 @@ button {
   }
 }
 
-.button-primary {
-  width: 100%;
-}
-
-/* ---------- Jewel-toned glossy medallion (.wb-medallion) ---------- */
+/* ---------- Flat medallion (.wb-medallion) ---------- */
 
 .wb-medallion {
   display: inline-flex;
@@ -232,12 +218,6 @@ button {
   width: 30px;
   height: 30px;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.22));
-}
-
-.wb-medallion--brass {
-  --medallion-light: var(--jewel-brass-light);
-  --medallion-dark: var(--jewel-brass-dark);
-  --medallion-lip: var(--jewel-brass-lip);
 }
 
 @media (prefers-reduced-motion: reduce) {

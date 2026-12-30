@@ -6,7 +6,6 @@
   /* Day (default, saved id storybook): pale blue page, white cards, dark blue ink */
   --bg-canvas: #eef2fa;
   --bg-header: #10203f;
-  --bg-header-raised: #1c3059;
   --ink-on-header: #ffffff;
   --ink-on-header-soft: #c9d2f2;
   --surface-card: #ffffff;
@@ -15,7 +14,6 @@
   --bg-surface: var(--surface-card);
   --border-subtle: var(--border-card);
   --border-card: #cdd6e6;
-  --lip-card: #b9c5da;
   --ink-primary: #10203f;
   --ink-secondary: #43516f;
   --ink-faint: #5a6785;
@@ -51,24 +49,11 @@
   --look-storybook-gold: #ffc72e;
   --look-space-canvas: #3a41c6;
   --look-space-card: #0c1233;
-  --look-space-header: #070b22;
   --look-space-gold: #ffc72e;
 
-  /* Keep older aliases pointing at the same palette */
-  --parchment: var(--surface-card);
-  --parchment-raised: var(--surface-raised);
-  --parchment-sunk: var(--surface-sunk);
-  --ink: var(--ink-primary);
-  --ink-soft: var(--ink-secondary);
-  --line: var(--border-card);
-  --line-strong: var(--lip-card);
-  --forest: var(--brand);
-  --forest-deep: var(--brand-deep);
-
-  /* Jewel-tone accents: light -> dark gradient, with grounded lip */
+  /* Jewel-tone accents */
   --jewel-explore-light: #22915f;
   --jewel-explore-dark: #157347;
-  --jewel-explore-lip: #0d4f30;
 
   --jewel-sounds-light: #cf6418;
   --jewel-sounds-dark: #a94b08;
@@ -76,7 +61,6 @@
 
   --jewel-top10-light: #b87a08;
   --jewel-top10-dark: #8f5a00;
-  --jewel-top10-lip: #633e00;
 
   --jewel-notebook-light: #5a61e0;
   --jewel-notebook-dark: #3a41c6;
@@ -84,27 +68,17 @@
 
   --jewel-dino-light: #12948e;
   --jewel-dino-dark: #0a7470;
-  --jewel-dino-lip: #07524f;
 
   --jewel-wonders-light: #d6554a;
   --jewel-wonders-dark: #b8372d;
-  --jewel-wonders-lip: #82241c;
 
-  --jewel-body-light: #935fe0;
   --jewel-body-dark: #7440c4;
-  --jewel-body-lip: #50298c;
 
-  --jewel-earth-light: #cf6418;
   --jewel-earth-dark: #a94b08;
-  --jewel-earth-lip: #773405;
 
-  --jewel-machines-light: #5a7a96;
   --jewel-machines-dark: #3b566e;
-  --jewel-machines-lip: #273a4b;
 
-  --jewel-world-light: #d24a96;
   --jewel-world-dark: #b52a79;
-  --jewel-world-lip: #7f1b54;
 
   /* Shelf-name text on light surfaces (T-NEW10b): 4.5:1+ on the card. */
   --jewel-explore-ink: #157347;
@@ -118,16 +92,11 @@
 
   --jewel-brass-light: #ffc72e;
   --jewel-brass-dark: #9a6400;
-  --jewel-brass-lip: #6b4500;
   /* Bright gold fill for primary buttons so dark ink clears 7:1 contrast. */
   --gold-btn-light: #ffc72e;
   --gold-btn-dark: #ffc72e;
   /* Saved heart fill on the white card circle (T-NEW5). */
   --heart-fill: #d3264b;
-  /* Calmer brass for the header sound switch so it never outshines content. */
-  --sound-brass-light: #b4c1ea;
-  --sound-brass-dark: #98a9dc;
-  --sound-brass-lip: #5b6ca6;
 
   /* Shared movement times (design/redesign PLAN.md). */
   --move-fast: 120ms;
@@ -136,7 +105,6 @@
 
   /* Shape, touch & type */
   --radius-xs: 4px;
-  --radius-mark: 6px;
   --radius-thumb: 8px;
   --radius-sm: 12px;
   --radius-input: 14px;
@@ -145,8 +113,6 @@
   /* T-NEW6: round top of the Explore sheet over Today's Discovery photo. */
   --radius-sheet: 32px;
   --radius-pill: 999px;
-  --radius-card-inner: calc(var(--radius-lg) - 2px);
-  --radius-thumb-inner: calc(var(--radius-md) - 2px);
   --tap: 56px;
   /* One icon scale for every button slot: small, standard and header. */
   --icon-sm: 18px;
@@ -162,11 +128,7 @@
   --root-text-large: 18px;
   --root-text-xlarge: 20px;
   --font-body: 'WonderBook Zero', 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  /* Raised edge under buttons and cards, and the move when pressed. */
-  --edge: 0px;
-  --edge-mid: 0px;
-  --edge-small: 0px;
-  --edge-pressed: 0px;
+  /* The move when pressed. */
   --press: scale(0.97);
   --press-small: scale(0.97);
   --font-head: 'Lexend', var(--font-body);
@@ -189,12 +151,10 @@
   color-scheme: dark;
   --bg-canvas: #0c1233;
   --bg-header: #070b22;
-  --bg-header-raised: #161f4a;
   --surface-card: #1a2350;
   --surface-raised: #222c60;
   --surface-sunk: #121a42;
   --border-card: #3c4a8c;
-  --lip-card: #080c26;
   --ink-primary: #ffffff;
   --ink-secondary: #c9d2f2;
   --ink-faint: #aab5dc;

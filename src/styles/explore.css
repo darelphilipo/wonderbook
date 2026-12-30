@@ -296,7 +296,6 @@
   border-radius: var(--radius-pill);
   appearance: none;
   background: var(--surface-card);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
   color: var(--ink-primary);
   font-family: inherit;
   font-size: var(--text-base);
@@ -309,9 +308,7 @@
 .shelf__search-input:focus {
   border-color: var(--brand);
   outline: none;
-  box-shadow:
-    0 0 0 3px rgba(36, 70, 127, 0.18),
-    0 var(--edge-mid) 0 var(--lip-card);
+  box-shadow: 0 0 0 3px rgba(36, 70, 127, 0.18);
 }
 
 .shelf__search-input::-webkit-search-cancel-button,
@@ -949,15 +946,11 @@
   border: 2px solid var(--border-card);
   border-radius: var(--radius-lg);
   background: var(--surface-card);
-  box-shadow:
-    0 var(--edge) 0 var(--lip-card),
-    var(--shadow-card);
+  box-shadow: var(--shadow-card);
 }
 
 .orrery-entry__mark {
-  --medallion-light: var(--cat-light);
   --medallion-dark: var(--cat-dark);
-  --medallion-lip: var(--cat-lip);
   width: 48px;
   height: 48px;
 }

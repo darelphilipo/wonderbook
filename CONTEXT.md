@@ -11,11 +11,11 @@
 - **Moved so far:** colors, clock, buttons, bars, Explore, story parts/cards/top/quiz/bar, tablet story, badge card, `LevelPage`, My Trophies, reader trigger, shelf bars, badges, Days Old, Sound Lab + Guess, Top 10, Solar System, Notebook phones (picked-tool row, tall paper, dark tool box), tablet tool panel, fact card form, My saves (`DrawingViewer`), stamp picker, Parents' Corner top + rows (Readers, text/sound/voice, PIN, log, privacy/credits, rate, reset), Parent Setup, Parent Gate, Time's Up, reader picker, photo viewer.
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
 - **Looks:** Day (`storybook`) and Space in `content/themes.ts`; tokens only from `styles/tokens.css`.
-- **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--wb-safe-*`.
-- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `StoryReaderOverlay`, `useStoryReader`, `ReadingWeekChart`, `ParentsRow`, `ParentsRowPage`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
+- **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--press*`, `--move-fast`, `--wb-safe-*`.
+- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `StoryReaderOverlay`, `useStoryReader`, `ReadingWeekChart`, `ParentsRow`, `ParentsRowPage`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`.
 - **Shelf photos:** each shelf names a real `photoStory` (`scripts/test-shelves.mjs`).
 - **Sizes:** phone below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 XL, 750x1130, 1024.
-- **Bars:** `useBarRepaint`/`useBarTint` stop blank bars on phones; fixed, `[data-repaint]`.
+- **Bars:** `useBarRepaint`/`useBarTint` stop blank bars; fixed, `[data-repaint]`.
 - **Clock icons:** `systemBars.ts` reads top-left color; `page` modals cover.
 - **CSS from `main.tsx`:** shell, setup, explore, reader, reader-tablet, quiz, lightbox, notebook, trophies, level-page, days-old, stamps, parents, readers.
 - **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places; run `affected-tests.mjs`.

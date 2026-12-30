@@ -401,3 +401,4 @@
 - [x] **T-NEW24b (New Look: Planet Cards):** Planet cards reuse the story page look: edge-to-edge photo, white title on Space color, white sheet with three stat boxes, story and credit on phone and tablet.
 - [x] **T-NEW25a (New Look: The Notebook on Phones):** Phone Notebook now has one row of round pale top buttons, tall paper, and a dark blue tool box above the tab bar.
 - [x] **T-NEW25b (New Look: Tools and Their Choices):** Phone Notebook now has six round tool tabs in the dark box with a yellow picked tool, one white choice row showing only that tool's colors, brush sizes behind a size button, papers or stamp plus Change, keeping last choices and size checks.
+- [x] **T-NEW26a (New Look: The Notebook on Tablets):** Tablet tools now fill one dark blue panel beside the page, all groups open, round buttons and fixed actions.
