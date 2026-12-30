@@ -543,7 +543,7 @@
       "category": "space",
       "tier": "iconic",
       "title": "Mars Rovers",
-      "hook": "How does a robot car drive around on Mars?",
+      "hook": "What can a robot car find out on Mars?",
       "photoAlt": "The Perseverance rover taking a selfie on the rocky surface of Mars",
       "related_ids": [
         "olympus-mons",
@@ -600,7 +600,7 @@
       "category": "space",
       "tier": "weird",
       "title": "Jupiter's Giant Storm",
-      "hook": "Which giant storm has been spinning for hundreds of years?",
+      "hook": "Which giant storm has been spinning for almost 200 years?",
       "photoAlt": "Jupiter shows its swirling clouds and the Great Red Spot near the top",
       "related_ids": [
         "saturn-rings",
@@ -2697,7 +2697,7 @@
       "category": "body",
       "tier": "iconic",
       "title": "Lungs and Breathing",
-      "hook": "How do your lungs turn air into the breath you need?",
+      "hook": "How do your lungs get oxygen out of the air?",
       "photoAlt": "A museum model shows the lungs and rib cage inside a chest",
       "photoFocus": "50% 50%",
       "related_ids": [
@@ -5620,7 +5620,7 @@
       "category": "world",
       "tier": "iconic",
       "title": "Homes Around the World",
-      "hook": "How do kids build homes around the world?",
+      "hook": "How do people build homes in hot, cold and wet places?",
       "photoAlt": "White yurts stand on a wide grassy plain under a big cloudy sky",
       "photoFocus": "50% 50%",
       "related_ids": [

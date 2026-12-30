@@ -34,7 +34,7 @@
     "word": "Mantle",
     "meaning": "A mantle is the main body part of a squid that holds its insides."
   },
-  "mystery": "How do male giant squid pass sperm to the eggs? Scientists still do not agree, and the deep ocean hides how these animals begin their lives.",
+  "mystery": "How do baby giant squid live and grow up? The deep ocean hides these animals so well that scientists still know very little about how they begin their lives.",
   "quiz": [
     {
       "prompt": "How long can a giant squid grow?",
@@ -67,7 +67,7 @@
       "because": "Researchers from Japan took the first images of a live giant squid in 2004."
     }
   ],
-  "size_it_up": "A giant squid can be about 13 meters long, about as long as a school bus.",
+  "size_it_up": "A giant squid can be about 13 meters long, a bit longer than a school bus.",
   "weird_but_true": "A giant squid has eyes at least 27 centimeters across, the biggest eyes of any living animal except maybe the colossal squid.",
   "guess": {
     "question": "What does a giant squid use to grab food?",

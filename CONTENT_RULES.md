@@ -83,6 +83,11 @@ These rules apply to every story in the four planned packs (My Body, Wild Earth,
 - **Records Go Out of Date:** `longest`, `tallest` and `biggest` change (the longest suspension bridge changed in 2022). Say `one of the longest`, or give the number with its year.
 - **Check the Saved Comparison Too:** A saved source can hold a wrong comparison (a 3D printed layer is about as thick as a hair, not a tenth of one). Work it out from the numbers before you copy it.
 - **A Size Is Something to Picture:** `size_it_up` puts the number beside something a kid has seen (a bus, a door, a hand). A date, a count of parks or a number alone goes in `facts`.
+- **Both Levels Agree:** A size, date, place or count is the same in `body`, `scholarBody`, `at_a_glance`, `guess` and `quiz`. (The Therizinosaurus claws were 90 centimeters in one place and 50 in another.)
+- **The Saved Source Can Be Wrong:** If a place, record or old idea in the Simple English page looks odd, check the long page before you use it. (One page put Northumberland in the United States. It is in England.) Use the newest view, not an old myth like the second brain of Stegosaurus.
+- **Words That Go Stale:** No small wild animal counts or "still the record" lines in an offline app. Say "only a few hundred" when the count moves from year to year.
+- **Only One Right Answer:** Read each wrong quiz choice and ask if it is also true. (Cats do use their paws to wash.) `because` explains the right answer, not something else.
+- **Fair Comparisons:** A school bus is 12 meters everywhere in the app. Use centimeters, meters and kilometers, never inches, feet or miles. Never promise that a wild animal will not bite.
 - **The Hook Is Answered in Explorer Text:** The `body` answers the `hook` in plain words, not only `scholarBody`.
 - **No Talk About Sources:** A story never says `sources say` or names Wikipedia. When dates differ, write `around 1936`.
 - **Nothing Risky to Copy, Nothing for Grown-ups:** Skip photos of a trick a kid could try at home (a disc in a microwave), and of wine, beer or cigarettes. The same photo is never used in two stories.

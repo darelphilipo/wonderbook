@@ -66,14 +66,14 @@
       "because": "Near the coast, the wave slows down and grows taller."
     },
     {
-      "prompt": "What sits on a buoy to measure water pressure?",
+      "prompt": "What tool on the sea floor helps warn people about a tsunami?",
       "choices": [
         "A sound box",
         "A wave gauge",
         "A pressure sensor"
       ],
       "answer": 2,
-      "because": "One warning system uses bottom pressure sensors attached to buoys."
+      "because": "It feels a wave pass above, and a buoy at the top helps send the warning."
     }
   ],
   "size_it_up": "In deep water, a single tsunami wave can be 200 kilometers long.",

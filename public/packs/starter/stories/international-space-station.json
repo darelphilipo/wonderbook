@@ -6,7 +6,7 @@
     "Built by many"
   ],
   "body": "The International Space Station is a big home in space. It flies about 400 kilometers above Earth. Astronauts and cosmonauts live there for months at a time. They sleep in bags tied to the wall, because nothing stays on the floor in space.\n\nThe station goes around Earth in about 90 minutes. The crew still keeps a normal day. They wake up, eat, do science and exercise. They must exercise every day so their legs do not get weak.\n\nMany countries built the station together. The first piece went up in 1998. People have lived there without a break since 2000. Astronauts look out of a big window called the Cupola. Crews use it to watch spacewalks and robots outside.",
-  "scholarBody": "The International Space Station is the largest spacecraft ever built. It flies in low Earth orbit at an altitude of about 400 km. The station is a joint project of the United States, Russia, Europe, Japan and Canada. Its first module, Zarya, reached orbit in November 1998. The first crew, Expedition 1, arrived in November 2000, and people have lived there without a break ever since.\n\nThe station circles Earth roughly every 90 minutes, so the crew sees 16 sunrises and sunsets in one day. Astronauts sleep in bags strapped to the wall and drink water from a bag or a tube. They must exercise hard every day, because their legs and muscles weaken without gravity. The Cupola has seven windows, and its central window is 80 cm wide. Astronauts use it to watch spacewalks and robotic arms outside.\n\nBuilding the station took many years and many flights. Russian rockets launched and docked the Russian modules, and the Space Shuttle carried most of the rest. In total, 298 people from 26 countries have visited. The station is a science laboratory where crews study how living things, materials and the human body behave without gravity. It also tests the systems that future missions to the Moon and Mars will need.",
+  "scholarBody": "The International Space Station is the largest spacecraft ever built. It flies in low Earth orbit at an altitude of about 400 km. The station is a joint project of the United States, Russia, Europe, Japan and Canada. Its first module, Zarya, reached orbit in November 1998. The first crew, Expedition 1, arrived in November 2000, and people have lived there without a break ever since.\n\nThe station circles Earth roughly every 90 minutes, so the crew sees 16 sunrises and sunsets in one day. Astronauts sleep in bags strapped to the wall and drink water from a bag or a tube. They must exercise hard every day, because their legs and muscles get weak when they float. The Cupola has seven windows, and its central window is 80 cm wide. Astronauts use it to watch spacewalks and robotic arms outside.\n\nBuilding the station took many years and many flights. Russian rockets launched and docked the Russian modules, and the Space Shuttle carried most of the rest. In total, 298 people from 26 countries have visited. The station is a science laboratory where crews study how living things, materials and the human body behave when everything floats. It also tests the systems that future missions to the Moon and Mars will need.",
   "facts": [
     "People on the station see the Sun rise and set 16 times a day.",
     "The station is the biggest spacecraft ever built.",
@@ -26,8 +26,8 @@
       "value": "2000"
     },
     {
-      "label": "Countries",
-      "value": "26"
+      "label": "Visitors",
+      "value": "From 26 countries"
     }
   ],
   "word_to_know": {
