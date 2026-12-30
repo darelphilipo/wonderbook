@@ -598,22 +598,22 @@ test.describe('WonderBook explore feature: story more', () => {
     await expect(lightbox).toHaveAttribute('aria-modal', 'true');
     expect(await lightbox.innerText()).not.toContain('—');
 
-    // Caption sits in dark primary ink on a solid parchment strip under the photo.
+    // Caption sits in white on the dark fade at the bottom of the black page.
     const strip = lightbox.locator('[data-lightbox-caption-wrap]');
     const caption = lightbox.locator('[data-lightbox-caption]');
     await expect(caption).toHaveText(whale.photoAlt!);
-    const inkPrimary = await computedToken(page, '--ink-primary');
-    const cardSurface = await computedToken(page, '--surface-card');
+    const inkOnHeader = await computedToken(page, '--ink-on-header');
+    const photoBg = await computedToken(page, '--photo-bg');
     const stripStyle = await strip.evaluate((node) => {
       const figcaption = node.querySelector('figcaption');
       return {
-        background: getComputedStyle(node).backgroundColor,
+        background: getComputedStyle(node).backgroundImage,
         color: figcaption ? getComputedStyle(figcaption).color : '',
       };
     });
-    expect(stripStyle.background).toBe(cardSurface);
-    expect(stripStyle.color).toBe(inkPrimary);
-    expect(contrastRatio(stripStyle.color, stripStyle.background)).toBeGreaterThanOrEqual(4.5);
+    expect(stripStyle.background).toContain('linear-gradient');
+    expect(stripStyle.color).toBe(inkOnHeader);
+    expect(contrastRatio(stripStyle.color, photoBg)).toBeGreaterThanOrEqual(4.5);
 
     // Small credit line names the author and license from the bundled credits.
     await expect(lightbox.locator('[data-lightbox-credit]')).toContainText(
@@ -835,27 +835,47 @@ test.describe('WonderBook explore feature: story more', () => {
 
     const prev = lightbox.locator('[data-lightbox-prev]');
     const next = lightbox.locator('[data-lightbox-next]');
+    const inkOnHeader = await computedToken(page, '--ink-on-header');
+    const headerInk = await computedToken(page, '--bg-header');
     for (const arrow of [prev, next]) {
       const box = await arrow.boundingBox();
       expect(box).not.toBeNull();
       expect(box!.width).toBeGreaterThanOrEqual(56);
       expect(box!.height).toBeGreaterThanOrEqual(56);
+      const look = await arrow.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return {
+          background: style.backgroundColor,
+          color: style.color,
+          radius: style.borderRadius,
+          border: parseFloat(style.borderTopWidth),
+        };
+      });
+      expect(look.background).toBe(inkOnHeader);
+      expect(look.color).toBe(headerInk);
+      expect(parseFloat(look.radius)).toBeGreaterThanOrEqual(28);
+      expect(look.border).toBe(0);
     }
     await expect(prev).toHaveAccessibleName(copy.explore.photoPrevious);
     await expect(next).toHaveAccessibleName(copy.explore.photoNext);
 
     // The arrows stay under the finger however many lines the words need.
-    const arrowTop = async () => Math.round((await next.boundingBox())!.y);
-    const steady = await arrowTop();
+    const arrowSpot = async (arrow: Locator) => {
+      const box = (await arrow.boundingBox())!;
+      return { x: Math.round(box.x), y: Math.round(box.y) };
+    };
+    const steadyPrev = await arrowSpot(prev);
+    const steadyNext = await arrowSpot(next);
+    const steady = steadyNext.y;
     await credit.evaluate((node) => {
       node.style.display = 'none';
     });
-    expect(await arrowTop()).toBe(steady);
+    expect((await arrowSpot(next)).y).toBe(steady);
     await credit.evaluate((node) => {
       node.style.display = '';
       node.style.minHeight = '80px';
     });
-    expect(await arrowTop()).toBe(steady);
+    expect((await arrowSpot(next)).y).toBe(steady);
     await credit.evaluate((node) => {
       node.style.minHeight = '';
     });
@@ -870,6 +890,9 @@ test.describe('WonderBook explore feature: story more', () => {
       extras[0].alt,
     );
     await expect(credit).toContainText('Shulman');
+    // The round arrows stay in the same place on every photo.
+    expect(await arrowSpot(prev)).toEqual(steadyPrev);
+    expect(await arrowSpot(next)).toEqual(steadyNext);
 
     // Swiping left at 1x moves to the next photo.
     const stage = lightbox.locator('[data-lightbox-stage]');
@@ -916,6 +939,8 @@ test.describe('WonderBook explore feature: story more', () => {
     await expect(credit).toContainText(
       'NMFS Northeast Fisheries Science Center (NOAA)',
     );
+    expect(await arrowSpot(prev)).toEqual(steadyPrev);
+    expect(await arrowSpot(next)).toEqual(steadyNext);
 
     // While zoomed, a swipe pans and never changes the photo.
     await stage.dblclick();

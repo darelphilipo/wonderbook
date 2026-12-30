@@ -111,14 +111,14 @@ function photoKey(file: string): string {
 
 /**
  * Kid-friendly photo zoom lightbox (T5b-2). Tapping the reader photo opens the
- * plate on a dark stage with a solid parchment caption strip below. Kids can
- * double-tap (or double-click) for 2.5x and pinch up to 4x; panning stays
- * inside the photo edges, and every open starts again at 1x. T-PHOTO1b adds the
- * story's extra photos: two 56px arrows and a swipe at 1x move through the
- * main photo and its extras, each with its own caption, count and credit. The
- * 56px X and Android/browser Back close only the lightbox, leaving the story
- * underneath. Tapping the dark area never closes it, so a pinch cannot drop
- * the photo.
+ * plate on a black page with a white caption on the dark fade and a reserved
+ * caption area below. Kids can double-tap (or double-click) for 2.5x and pinch
+ * up to 4x; panning stays inside the photo edges, and every open starts again
+ * at 1x. T-PHOTO1b adds the story's extra photos: two 56px round arrows and a
+ * swipe at 1x move through the main photo and its extras, each with its own
+ * caption, count and credit. The 56px round X and Android/browser Back close
+ * only the lightbox, leaving the story underneath. Tapping the black area never
+ * closes it, so a pinch cannot drop the photo.
  */
 export function PhotoLightbox({
   article,
@@ -469,46 +469,49 @@ export function PhotoLightbox({
           />
         </button>
 
+        {photos.length > 1 && (
+          <div className="lightbox__nav" data-lightbox-nav>
+            <button
+              type="button"
+              className="lightbox__arrow"
+              data-lightbox-prev
+              aria-label={copy.explore.photoPrevious}
+              onClick={() => goToPhoto(index - 1)}
+            >
+              <CaretLeft
+                weight="bold"
+                aria-hidden="true"
+                focusable="false"
+              />
+            </button>
+            <button
+              type="button"
+              className="lightbox__arrow"
+              data-lightbox-next
+              aria-label={copy.explore.photoNext}
+              onClick={() => goToPhoto(index + 1)}
+            >
+              <CaretRight
+                weight="bold"
+                aria-hidden="true"
+                focusable="false"
+              />
+            </button>
+          </div>
+        )}
+
         <figure className="lightbox__caption" data-lightbox-caption-wrap>
           {photos.length > 1 && (
-            <div className="lightbox__nav" data-lightbox-nav>
-              <button
-                type="button"
-                className="lightbox__arrow"
-                data-lightbox-prev
-                aria-label={copy.explore.photoPrevious}
-                onClick={() => goToPhoto(index - 1)}
-              >
-                <CaretLeft
-                  weight="bold"
-                  aria-hidden="true"
-                  focusable="false"
-                />
-              </button>
-              <span
-                className="lightbox__count"
-                data-lightbox-count
-                aria-live="polite"
-              >
-                {format(copy.explore.photoCount, {
-                  current: index + 1,
-                  total: photos.length,
-                })}
-              </span>
-              <button
-                type="button"
-                className="lightbox__arrow"
-                data-lightbox-next
-                aria-label={copy.explore.photoNext}
-                onClick={() => goToPhoto(index + 1)}
-              >
-                <CaretRight
-                  weight="bold"
-                  aria-hidden="true"
-                  focusable="false"
-                />
-              </button>
-            </div>
+            <span
+              className="lightbox__count"
+              data-lightbox-count
+              aria-live="polite"
+            >
+              {format(copy.explore.photoCount, {
+                current: index + 1,
+                total: photos.length,
+              })}
+            </span>
           )}
           <figcaption id="photo-lightbox-caption" data-lightbox-caption>
             {current.caption}

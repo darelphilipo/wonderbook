@@ -241,6 +241,55 @@ test('the opened photo fits above its caption on short tablet screens', async ({
   await expect(page.locator('[data-reader-body]')).toBeVisible();
 });
 
+test('a tall photo stays whole above its caption and arrows stay put at 1200x640 and after turning', async ({
+  page,
+}) => {
+  await page.route('**/blue-whale.webp', async (route) => {
+    await route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="800"><rect width="400" height="800" fill="#2b6cb0"/></svg>',
+    });
+  });
+  await page.setViewportSize(SHORT);
+  await page.goto('/');
+  await openAllStories(page);
+  await page.locator('[data-article-open="blue-whale"]').click();
+  await page.locator('[data-reader-photo-open]').click();
+  const lightbox = page.locator('.overlay__panel--lightbox');
+  await expect(lightbox).toBeVisible();
+
+  const checkFits = async (size: { width: number; height: number }) => {
+    const photo = await box(page, '.lightbox__img');
+    const caption = await box(page, '.lightbox__caption');
+    expect(photo.width / photo.height).toBeCloseTo(0.5, 1);
+    expect(photo.x).toBeGreaterThanOrEqual(-1);
+    expect(photo.x + photo.width).toBeLessThanOrEqual(size.width + 1);
+    expect(photo.y).toBeGreaterThanOrEqual(STATUS_BAR - 1);
+    expect(photo.y + photo.height).toBeLessThanOrEqual(caption.y + 1);
+    const prev = await box(page, '[data-lightbox-prev]');
+    const next = await box(page, '[data-lightbox-next]');
+    for (const arrow of [prev, next]) {
+      expect(arrow.width).toBeGreaterThanOrEqual(56);
+      expect(arrow.height).toBeGreaterThanOrEqual(56);
+      expect(arrow.x).toBeGreaterThanOrEqual(0);
+      expect(arrow.x + arrow.width).toBeLessThanOrEqual(size.width + 1);
+      expect(arrow.y).toBeGreaterThanOrEqual(STATUS_BAR - 1);
+    }
+  };
+
+  await checkFits(SHORT);
+
+  await page.setViewportSize(UPRIGHT);
+  await expect
+    .poll(async () => Math.round((await box(page, '.lightbox__img')).height))
+    .toBeGreaterThan(0);
+  await checkFits(UPRIGHT);
+
+  await page.goBack();
+  await expect(lightbox).toBeHidden();
+  await expect(page.locator('[data-reader-body]')).toBeVisible();
+});
+
 test('there is no header, the rail picture clears the clock and the four tab names stay on one line at 640px height', async ({
   page,
 }) => {

@@ -1610,9 +1610,9 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
         };
       });
     expect(lightboxLook).toEqual({
-      background: 'rgb(28, 21, 18)',
+      background: 'rgb(0, 0, 0)',
       radius: '0px',
-      stageBackground: 'rgb(28, 21, 18)',
+      stageBackground: 'rgb(0, 0, 0)',
       stageDisplay: 'grid',
     });
 

@@ -400,3 +400,4 @@
 - [x] **T-NEW24a (New Look: The Solar System Page):** Night-sky page in both looks: round white Back, white title and intro, white sheet with Pause/Play, speeds and scrolling planet names.
 - [x] **T-NEW24b (New Look: Planet Cards):** Planet cards reuse the story page look: edge-to-edge photo, white title on Space color, white sheet with three stat boxes, story and credit on phone and tablet.
 - [x] **T-NEW25a (New Look: The Notebook on Phones):** Phone Notebook now has one row of round pale top buttons, tall paper, and a dark blue tool box above the tab bar.
+- [x] **T-NEW25b (New Look: Tools and Their Choices):** Phone Notebook now has six round tool tabs in the dark box with a yellow picked tool, one white choice row showing only that tool's colors, brush sizes behind a size button, papers or stamp plus Change, keeping last choices and size checks.

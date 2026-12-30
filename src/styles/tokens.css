@@ -29,6 +29,8 @@
   --danger-ink: #b42318;
   /* Dark ink for icons/labels that sit on a solid brass fill (9.8:1). */
   --ink-on-gold: #10203f;
+  /* Photo viewer page. */
+  --photo-bg: #000;
 
   /* Brand buttons (forest) */
   --brand: #24467f;

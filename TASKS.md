@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-NEW28c (New Look: The Photo Viewer):** After T-NEW28b. `PhotoLightbox.tsx` and `lightbox.css`: a black page, a round X and round arrows as elsewhere, and the caption in white on the dark fade. Room for the caption is kept from the start, so the arrows never jump when it arrives. Zoom, swipe and credits stay. Every feature, word, `data-` name, handler and saved value stays unless this task says so. Colors, sizes and moves come from tokens, in both looks. Tests: arrows stay in the same place on every photo of a story, first and last photo, a tall photo is never cut, 390x844, 1200x640 and turning, and Back closes only the viewer.
 - [ ] **T-NEW29a (New Look: Clean the Styles):** After T-NEW28c. Nothing looks different after this task. Delete tokens, classes and CSS lines nothing uses any more (gold edges, `--lip-*`, `--edge*` at 0, glossy medallion parts, old header rests). Look for each name in `src/` and `e2e/` before it goes, one CSS file at a time, and save after each. Stop when time runs short and write what is left in the Handoff line. Then set the CSS limit in `.size-limit.json` to the real size plus 1 KB, never higher than today. Every feature, word, `data-` name, handler and saved value stays unless this task says so. Colors, sizes and moves come from tokens, in both looks. Tests: take pictures of Explore, a story, My Trophies, Sound Lab, Top 10 and the Notebook at 390x844 and 1024x768 before and after, in both looks, and compare them: no difference.
 - [ ] **T-NEW29b (New Look: Clean the Rules):** After T-NEW29a. Words only, no app code. DESIGN_SYSTEM.md says how the app looks now: join section 0 with the rest, delete lines about the old look, keep every lesson paid for on a real phone or tablet, and keep it shorter than today. In AGENTS.md drop the lines that only spoke about doing the redesign (T-NEW, T-PREP and T-SFX) and fix places that moved. CONTEXT.md loses `Moved so far` and `Still old` and stays under 80 lines and 6 KB. Check that README.md tells the truth. `npm run build` passes.
 
@@ -20,6 +19,7 @@
 
 ## Done
 
+- [x] **T-NEW28c (New Look: The Photo Viewer):** Photo viewer now has a black page, flat round white X and arrows, white caption on the dark fade and steady arrows on every photo.
 - [x] **T-NEW28b (New Look: Time's Up and Who Is Reading?):** Time's Up is one calm flat color with sleepy Rex and a yellow next step; the reader picker has flat white tiles with each reader's round picture and level ring.
 - [x] **T-NEW28a (New Look: First Setup and the Parent Gate):** Parent Setup and the Parent Gate use the flat white look with round switches, a pinned Hand to Kid button and Rex waving.
 - [x] **T-NEW27c (New Look: Parents' Corner Rows, Part 2):** Reading log, Privacy and photo credits, Rate on Google Play and red Reset this device now open as rows/pages, with `ParentsGate.tsx` under 400 lines.
@@ -27,7 +27,6 @@
 - [x] **T-NEW27a (New Look: The Top of Parents' Corner):** Week chart shared with the reading log, plus reading level and timer as wide round switches with a dark blue picked part.
 - [x] **T-NEW26b (New Look: Fact Cards and My Saves):** Fact card form, My saves (`DrawingViewer` split out) and stamp picker now use the flat white look with rounded photos, round choices and drawing mascot.
 - [x] **T-NEW26a (New Look: The Notebook on Tablets):** Tablet tools now fill one dark blue panel beside the page, all groups open, round buttons and fixed actions.
-- [x] **T-NEW25b (New Look: Tools and Their Choices):** Phone Notebook now has six round tool tabs in the dark box with a yellow picked tool, one white choice row showing only that tool's colors, brush sizes behind a size button, papers or stamp plus Change, keeping last choices and size checks.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)
