@@ -116,7 +116,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
   test('first launch lets a grown-up pick a reading level, then hands to kid', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.goto('/?setup=1');
 
     const setup = page.locator('[data-parent-setup]');
@@ -129,6 +129,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       page.getByRole('navigation', { name: copy.tabs.label }),
     ).toHaveCount(0);
     await expect(page.getByText(copy.setup.trust)).toBeVisible();
+    await expect(page.locator('[data-rex-pose="waving"]')).toBeVisible();
 
     const cta = page.getByRole('button', { name: copy.setup.cta });
     const ctaBox = await cta.boundingBox();
@@ -142,18 +143,11 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(explorerBox).not.toBeNull();
     expect(scholarBox).not.toBeNull();
 
-    if (testInfo.project.name === 'tablet') {
-      // Tablet lays the two reading levels side by side in the wide card.
-      expect(Math.abs(scholarBox!.y - explorerBox!.y)).toBeLessThan(4);
-      expect(scholarBox!.x).toBeGreaterThanOrEqual(
-        explorerBox!.x + explorerBox!.width,
-      );
-    } else {
-      // Phone stacks them in a single readable column.
-      expect(scholarBox!.y).toBeGreaterThanOrEqual(
-        explorerBox!.y + explorerBox!.height,
-      );
-    }
+    // The two reading levels share one round switch besides each other.
+    expect(Math.abs(scholarBox!.y - explorerBox!.y)).toBeLessThan(4);
+    expect(scholarBox!.x).toBeGreaterThanOrEqual(
+      explorerBox!.x + explorerBox!.width,
+    );
 
     await scholar.click();
     await expect(
@@ -207,17 +201,13 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       await page.goto('/?setup=1');
       await expect(page.locator('[data-parent-setup]')).toBeVisible();
 
-      // The tall phone setup screen must scroll to reach Hand to Kid; on a
-      // 1024x768 tablet the closed PIN block keeps it in view without scrolling.
+      // Hand to Kid stays pinned at the bottom of the page at every size.
       const cta = page.getByRole('button', { name: copy.setup.cta });
-      await cta.scrollIntoViewIfNeeded();
-      if (testInfo.project.name === 'tablet') {
-        expect(await page.evaluate(() => window.scrollY)).toBe(0);
-        const ctaBox = (await cta.boundingBox())!;
-        expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(size.height + 0.5);
-      } else {
-        expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
-      }
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      await expect(cta).toBeInViewport({ ratio: 1 });
+      const ctaBox = (await cta.boundingBox())!;
+      expect(ctaBox.y).toBeGreaterThanOrEqual(0);
+      expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(size.height + 0.5);
       await cta.click();
       await expect(
         page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
@@ -1200,6 +1190,42 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('the parent gate fits a 390x500 screen with the keyboard open', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
+    await page.setViewportSize({ width: 390, height: 500 });
+    await page.goto('/');
+    await openParentsGate(page);
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    await expect(dialog).toBeVisible();
+    const panelBox = (await dialog.boundingBox())!;
+    expect(panelBox.y).toBeGreaterThanOrEqual(0);
+    expect(panelBox.y + panelBox.height).toBeLessThanOrEqual(500.5);
+
+    const input = dialog.getByRole('textbox');
+    const submit = dialog.getByRole('button', { name: copy.parents.submit });
+    await input.scrollIntoViewIfNeeded();
+    const inputBox = (await input.boundingBox())!;
+    expect(inputBox.y).toBeGreaterThanOrEqual(panelBox.y);
+    expect(inputBox.y + inputBox.height).toBeLessThanOrEqual(
+      Math.min(500, panelBox.y + panelBox.height) + 0.5,
+    );
+
+    const question = await dialog.locator('.gate__label').innerText();
+    const numbers = question.match(/(\d+)\s*×\s*(\d+)/)!;
+    await input.fill(String(Number(numbers[1]) * Number(numbers[2])));
+    await submit.scrollIntoViewIfNeeded();
+    const submitBox = (await submit.boundingBox())!;
+    expect(submitBox.y).toBeGreaterThanOrEqual(0);
+    expect(submitBox.y + submitBox.height).toBeLessThanOrEqual(500.5);
+    await submit.click();
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
   });
 
   test('gate closes from the shared X or a backdrop tap before unlock', async ({

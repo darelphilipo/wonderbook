@@ -1,25 +1,42 @@
-/* ---------- First-launch grown-up setup ---------- */
+/* ---------- First-launch grown-up setup and the parent gate (T-NEW28a) ---------- */
 
 .setup {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  min-height: 100dvh;
-  padding: calc(20px + env(safe-area-inset-top)) 16px
-    calc(20px + env(safe-area-inset-bottom));
+  height: 100dvh;
+  overflow: hidden;
+  padding-top: calc(18px + var(--wb-safe-top));
+  background: var(--surface-card);
+  color: var(--ink-primary);
 }
 
 .setup__card {
-  width: min(560px, 100%);
+  flex: 1;
+  min-height: 0;
+  width: min(640px, calc(100% - 32px));
   min-width: 0;
-  padding: 24px 22px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  background: var(--surface-card);
-  box-shadow:
-    0 var(--edge) 0 var(--lip-card),
-    var(--shadow-card);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-bottom: 20px;
+}
+
+.setup__hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.setup__mascot {
+  width: 88px;
+  height: 88px;
+  flex: none;
+  object-fit: contain;
+}
+
+.setup__intro {
+  min-width: 0;
 }
 
 .setup__eyebrow {
@@ -33,7 +50,8 @@
 .setup__title {
   margin-top: 4px;
   color: var(--ink-primary);
-  font-size: clamp(var(--text-lg), 5vw, var(--text-xl));
+  font-family: var(--font-head);
+  font-size: clamp(var(--text-lg), 6vw, var(--text-xl));
   line-height: 1.08;
   letter-spacing: -0.01em;
 }
@@ -42,67 +60,66 @@
   margin-top: 8px;
   color: var(--ink-secondary);
   font-size: var(--text-base);
+  line-height: 1.45;
 }
 
-.setup__levels {
+.setup__legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--ink-primary);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.setup .setup__legend {
+  font-size: var(--text-md);
+  letter-spacing: -0.01em;
+}
+
+.setup__levels,
+.setup__sizes,
+.setup__sounds,
+.setup__pin {
   margin: 18px 0 0;
   padding: 0;
   border: 0;
   min-width: 0;
 }
 
+.setup__pin[data-pin-open='false'] {
+  margin-top: 8px;
+}
+
 .setup__options {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
-.setup__legend {
-  margin-bottom: 8px;
-  padding: 0;
-  color: var(--ink-secondary);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.setup__size-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 
-.setup__level {
-  --level-light: var(--jewel-explore-light);
-  --level-dark: var(--jewel-explore-dark);
-  --level-lip: var(--jewel-explore-lip);
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: var(--tap);
-  padding: 12px 14px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-md);
-  background: var(--surface-raised);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
-  cursor: pointer;
-  transition:
-    border-color 160ms ease,
-    background-color 160ms ease,
-    box-shadow 160ms ease;
+.setup__sound-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
-.setup__level[data-level='scholar'] {
-  --level-light: var(--jewel-notebook-light);
-  --level-dark: var(--jewel-notebook-dark);
-  --level-lip: var(--jewel-notebook-lip);
+/* Round switches shared with Parents' Corner (T-NEW27a). */
+.setup__switch {
+  flex-direction: row;
+  margin-top: 10px;
 }
 
-.setup__level[data-selected='true'] {
-  border-color: var(--level-dark);
-  background: color-mix(in srgb, var(--level-light) 12%, var(--surface-card));
-  box-shadow: 0 var(--edge-mid) 0 var(--level-lip);
-}
-
-.setup__level:focus-within {
-  outline: 3px solid var(--accent-brass);
-  outline-offset: 3px;
+.setup__switch .parents-switch__option {
+  padding: 8px 10px;
 }
 
 .setup__radio {
@@ -116,10 +133,34 @@
   border: 0;
 }
 
-.setup__level-mark {
-  --medallion-light: var(--level-light);
-  --medallion-dark: var(--level-dark);
-  --medallion-lip: var(--level-lip);
+.setup__level {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 12px 14px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: none;
+  cursor: pointer;
+  transition:
+    border-color var(--move-fast) ease,
+    background-color var(--move-fast) ease;
+}
+
+.setup__level[data-selected='true'] {
+  border-color: var(--ink-primary);
+  background: color-mix(in srgb, var(--ink-primary) 6%, var(--surface-card));
+}
+
+.setup__level:focus-within,
+.setup__size:focus-within,
+.setup__sound:focus-within {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
 }
 
 .setup__level-text {
@@ -138,6 +179,7 @@
 
 .setup__level-name {
   color: var(--ink-primary);
+  font-family: var(--font-head);
   font-size: var(--text-base);
   font-weight: 700;
 }
@@ -145,8 +187,8 @@
 .setup__level-age {
   padding: 2px 9px;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--level-light) 16%, var(--surface-card));
-  color: color-mix(in srgb, var(--level-lip), var(--ink-on-jewel) var(--ink-lift));
+  background: var(--surface-sunk);
+  color: var(--ink-secondary);
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -156,19 +198,7 @@
   color: var(--ink-secondary);
   font-size: var(--text-sm);
   line-height: 1.35;
-}
-
-.setup__sizes {
-  margin: 18px 0 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-.setup__size-options {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  text-align: center;
 }
 
 .setup__size,
@@ -179,87 +209,24 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
+  min-width: 0;
   min-height: var(--tap);
   padding: 10px 6px;
-  border: 2px solid var(--border-card);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
-  background: var(--surface-raised);
-  box-shadow: 0 var(--edge-mid) 0 var(--lip-card);
+  background: var(--surface-card);
+  box-shadow: none;
   cursor: pointer;
   text-align: center;
   transition:
-    border-color 160ms ease,
-    background-color 160ms ease,
-    box-shadow 160ms ease;
+    border-color var(--move-fast) ease,
+    background-color var(--move-fast) ease;
 }
 
 .setup__size[data-selected='true'],
 .setup__sound[data-selected='true'] {
-  border-color: var(--brand);
-  background: color-mix(in srgb, var(--brand) 10%, var(--surface-card));
-  box-shadow: 0 var(--edge-mid) 0 var(--brand-lip);
-}
-
-.setup__size:focus-within,
-.setup__sound:focus-within {
-  outline: 3px solid var(--accent-brass);
-  outline-offset: 3px;
-}
-
-.setup__sounds {
-  margin: 18px 0 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-.setup__pin {
-  margin: 18px 0 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-.setup__pin[data-pin-open='false'] {
-  margin-top: 8px;
-}
-
-.wb-btn.setup__pin-toggle {
-  width: 100%;
-  padding: 10px 12px;
-  font-size: var(--text-sm);
-  line-height: 1.25;
-}
-
-.setup__pin[data-pin-open='true'] .setup__pin-toggle {
-  margin-top: 10px;
-}
-
-.setup__pin-hint {
-  margin: 0 0 10px;
-  color: var(--ink-secondary);
-  font-size: var(--text-sm);
-  line-height: 1.4;
-}
-
-.setup__pin-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.setup__pin-message {
-  margin-top: 8px;
-  color: var(--danger-ink);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.setup__sound-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  border-color: var(--ink-primary);
+  background: color-mix(in srgb, var(--ink-primary) 6%, var(--surface-card));
 }
 
 .setup__sound-mark {
@@ -271,10 +238,6 @@
 .setup__sound-mark svg {
   width: 22px;
   height: 22px;
-}
-
-.setup__sound[data-selected='true'] .setup__sound-mark {
-  color: var(--brand-ink);
 }
 
 .setup__size-sample {
@@ -303,25 +266,78 @@
   line-height: 1.2;
 }
 
-.setup__size[data-selected='true'] .setup__size-name,
-.setup__sound[data-selected='true'] .setup__sound-name {
-  color: var(--brand-ink);
+/* Inside a round switch the picked option is dark blue with white words. */
+.setup__switch .parents-switch__option[data-selected='true'] .setup__level-note,
+.setup__switch .parents-switch__option[data-selected='true'] .setup__size-sample,
+.setup__switch .parents-switch__option[data-selected='true'] .setup__size-name,
+.setup__switch .parents-switch__option[data-selected='true'] .setup__sound-mark,
+.setup__switch .parents-switch__option[data-selected='true'] .setup__sound-name {
+  color: var(--ink-on-header);
 }
 
-.setup__trust {
-  margin-top: 16px;
-  padding: 10px 14px;
-  border: 1.5px dashed var(--border-card);
-  border-radius: var(--radius-md);
-  background: var(--surface-sunk);
+.setup__pin-hint {
+  margin: 0 0 10px;
   color: var(--ink-secondary);
   font-size: var(--text-sm);
   line-height: 1.4;
 }
 
-.setup__cta {
+.setup__pin-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.setup__pin-message {
+  margin-top: 8px;
+  color: var(--danger-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.wb-btn.setup__pin-toggle {
   width: 100%;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  font-size: var(--text-sm);
+  line-height: 1.25;
+}
+
+.setup__pin[data-pin-open='true'] .setup__pin-toggle {
+  margin-top: 10px;
+}
+
+.setup__trust {
   margin-top: 16px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.setup__footer {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 12px calc(16px + var(--wb-safe-right))
+    calc(12px + var(--wb-safe-bottom)) calc(16px + var(--wb-safe-left));
+  border-top: 1px solid var(--border-card);
+  background: var(--surface-card);
+}
+
+.setup__footer[data-repaint='b'] {
+  background: color-mix(in srgb, var(--surface-card) 99%, var(--ink-primary));
+}
+
+.wb-btn.setup__cta {
+  width: min(640px, 100%);
+  min-height: 60px;
+  margin-top: 0;
 }
 
 .setup__cta svg {
@@ -329,16 +345,97 @@
   height: 20px;
 }
 
-/* ---------- Tablet: two-up grown-up setup ---------- */
+/* ---------- Parent gate dialog: flat white card and round fields ---------- */
+
+.overlay__panel--gate {
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-float);
+}
+
+.overlay__panel--gate > .overlay__close {
+  border: 0;
+  background: var(--surface-sunk);
+  box-shadow: none;
+  color: var(--ink-primary);
+}
+
+.overlay__panel--gate > .overlay__close:active {
+  transform: var(--press);
+  box-shadow: none;
+}
+
+.gate {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.gate__label {
+  color: var(--ink-primary);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.gate__input {
+  min-height: var(--tap);
+  padding: 10px 16px;
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: none;
+}
+
+.gate__input:focus {
+  border-color: var(--ink-primary);
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.gate__error {
+  color: var(--danger-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.wb-btn.gate__submit {
+  width: 100%;
+  min-height: 60px;
+}
+
+/* ---------- Tablet: roomier setup column and gate ---------- */
 
 @media (min-width: 900px) {
   .setup {
-    padding: 40px 32px;
+    padding-top: calc(32px + var(--wb-safe-top));
   }
 
   .setup__card {
+    width: min(680px, calc(100% - 64px));
+  }
+
+  .setup__footer {
+    padding-inline: calc(32px + var(--wb-safe-left))
+      calc(32px + var(--wb-safe-right));
+  }
+
+  .setup__mascot {
+    width: 112px;
+    height: 112px;
+  }
+
+  .wb-btn.setup__cta {
     width: min(680px, 100%);
-    padding: 32px;
   }
 
   /* Two-up reading levels: setup card and Parents' Corner both use this. */

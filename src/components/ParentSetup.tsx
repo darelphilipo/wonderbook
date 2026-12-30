@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowRight,
-  BookOpenText,
-  Compass,
   SpeakerHigh,
   SpeakerSlash,
 } from '@phosphor-icons/react';
@@ -16,12 +14,9 @@ import {
 } from '../storage/preferences';
 import { applySoundMuted, type SoundState } from '../storage/sound';
 import { savePin } from '../storage/gate';
+import { useBarTint } from '../hooks/barTint';
 import { PinFields, pinPairStatus } from './PinFields';
-
-const LEVEL_ICONS = {
-  explorer: Compass,
-  scholar: BookOpenText,
-} as const;
+import { RexMascot } from './RexMascot';
 
 const SOUND_STATES: SoundState[] = ['on', 'off'];
 
@@ -65,6 +60,7 @@ export function ParentSetup({
   const [confirmPin, setConfirmPin] = useState('');
   const [savingPin, setSavingPin] = useState(false);
   const [pinSaveError, setPinSaveError] = useState(false);
+  const tint = useBarTint();
   const pinStatus = pinOpen ? pinPairStatus(pin, confirmPin) : 'empty';
   const pinMessage = !pinOpen
     ? null
@@ -111,24 +107,28 @@ export function ParentSetup({
   return (
     <main className="setup" data-parent-setup>
       <section className="setup__card" aria-labelledby="setup-title">
-        <p className="setup__eyebrow">{copy.setup.eyebrow}</p>
-        <h1 className="setup__title" id="setup-title">
-          {copy.setup.title}
-        </h1>
-        <p className="setup__subtitle">{copy.setup.subtitle}</p>
+        <div className="setup__hero">
+          <RexMascot pose="waving" className="setup__mascot" />
+          <div className="setup__intro">
+            <p className="setup__eyebrow">{copy.setup.eyebrow}</p>
+            <h1 className="setup__title" id="setup-title">
+              {copy.setup.title}
+            </h1>
+            <p className="setup__subtitle">{copy.setup.subtitle}</p>
+          </div>
+        </div>
 
         <fieldset className="setup__levels">
           <legend className="setup__legend">{copy.setup.levelsLabel}</legend>
-          <div className="setup__options">
+          <div className="setup__options parents-switch setup__switch">
             {READING_LEVELS.map((level) => {
-              const Icon = LEVEL_ICONS[level];
               const levelCopy = copy.setup.levels[level];
               const isSelected = readingLevel === level;
 
               return (
                 <label
                   key={level}
-                  className="setup__level"
+                  className="setup__level parents-switch__option"
                   data-level={level}
                   data-selected={isSelected}
                 >
@@ -140,12 +140,6 @@ export function ParentSetup({
                     checked={isSelected}
                     onChange={() => setReadingLevel(level)}
                   />
-                  <span
-                    className="wb-medallion setup__level-mark"
-                    aria-hidden="true"
-                  >
-                    <Icon weight="duotone" focusable="false" />
-                  </span>
                   <span className="setup__level-text">
                     <span className="setup__level-head">
                       <span className="setup__level-name">
@@ -167,14 +161,14 @@ export function ParentSetup({
 
         <fieldset className="setup__sizes">
           <legend className="setup__legend">{copy.setup.textSizeLabel}</legend>
-          <div className="setup__size-options">
+          <div className="setup__size-options parents-switch setup__switch">
             {TEXT_SIZES.map((size) => {
               const isSelected = textSize === size;
 
               return (
                 <label
                   key={size}
-                  className="setup__size"
+                  className="setup__size parents-switch__option"
                   data-size={size}
                   data-selected={isSelected}
                 >
@@ -200,7 +194,7 @@ export function ParentSetup({
 
         <fieldset className="setup__sounds">
           <legend className="setup__legend">{copy.setup.soundLabel}</legend>
-          <div className="setup__sound-options">
+          <div className="setup__sound-options parents-switch setup__switch">
             {SOUND_STATES.map((state) => {
               const Icon = SOUND_ICONS[state];
               const isSelected = soundState === state;
@@ -208,7 +202,7 @@ export function ParentSetup({
               return (
                 <label
                   key={state}
-                  className="setup__sound"
+                  className="setup__sound parents-switch__option"
                   data-sound-option={state}
                   data-selected={isSelected}
                 >
@@ -303,7 +297,8 @@ export function ParentSetup({
         </fieldset>
 
         <p className="setup__trust">{copy.setup.trust}</p>
-
+      </section>
+      <footer className="setup__footer" data-repaint={tint}>
         <button
           type="button"
           className="wb-btn wb-btn--gold setup__cta"
@@ -313,7 +308,7 @@ export function ParentSetup({
           {copy.setup.cta}
           <ArrowRight weight="bold" aria-hidden="true" />
         </button>
-      </section>
+      </footer>
     </main>
   );
 }
