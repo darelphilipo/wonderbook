@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import en from '../src/i18n/en.json' with { type: 'json' };
 import type { Copy } from '../src/i18n';
 import { STARTER_ARTICLES, type ExploreArticle } from '../src/content/explore';
-import { BADGE_IDS } from '../src/content/progress';
+import { BADGE_IDS, BADGE_RULES } from '../src/content/progress';
 import {
   mapStoryBody,
   type StoryBodySource,
@@ -248,6 +248,25 @@ export async function barsAreQuiet(page: Page): Promise<void> {
   );
 }
 
+/** Every badge the app has today, with the ones it makes as stories grow. */
+export const ALL_BADGE_IDS: string[] = BADGE_RULES.map((rule) => rule.id);
+
+/**
+ * Badge medals in My Trophies with an icon of their own. Growing badges such
+ * as `stories-300` share one seal, so they are left out.
+ */
+export async function ownBadgeIcons(dialog: Locator): Promise<string[]> {
+  return dialog.locator('[data-trophy-medallion]').evaluateAll(
+    (nodes, own) =>
+      nodes
+        .filter((node) =>
+          own.includes((node as HTMLElement).dataset.trophyMedallion ?? ''),
+        )
+        .map((node) => node.innerHTML),
+    [...BADGE_IDS] as string[],
+  );
+}
+
 /**
  * Marks every badge card as already seen, before the app opens. Use it in a
  * test that starts with stories read, so a late card never covers a button.
@@ -261,7 +280,7 @@ export async function seedSeenBadges(page: Page): Promise<void> {
       key,
       JSON.stringify({ version: 1, earned: {}, celebrated: ids }),
     );
-  }, [...BADGE_IDS]);
+  }, ALL_BADGE_IDS);
 }
 
 /**

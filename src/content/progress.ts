@@ -100,6 +100,8 @@ export const BADGE_IDS = [
   'stories-25',
   'stories-50',
   'stories-100',
+  'stories-150',
+  'stories-200',
   'stories-250',
   'animals-expert',
   'space-expert',
@@ -111,7 +113,13 @@ export const BADGE_IDS = [
   'world-expert',
   'first-star',
   'stars-10',
+  'stars-25',
+  'stars-50',
+  'stars-100',
   'deep-diver',
+  'longer-10',
+  'longer-25',
+  'longer-50',
   'first-drawing',
   'first-card',
   'days-3',
@@ -128,13 +136,21 @@ const CORE_BADGE_RULES_BEFORE_SHELVES: readonly BadgeRule[] = [
   { id: 'stories-25', metric: 'stories', goal: 25 },
   { id: 'stories-50', metric: 'stories', goal: 50 },
   { id: 'stories-100', metric: 'stories', goal: 100 },
+  { id: 'stories-150', metric: 'stories', goal: 150 },
+  { id: 'stories-200', metric: 'stories', goal: 200 },
   { id: 'stories-250', metric: 'stories', goal: 250 },
 ];
 
 const CORE_BADGE_RULES_AFTER_SHELVES: readonly BadgeRule[] = [
   { id: 'first-star', metric: 'stars', goal: 1 },
   { id: 'stars-10', metric: 'stars', goal: 10 },
+  { id: 'stars-25', metric: 'stars', goal: 25 },
+  { id: 'stars-50', metric: 'stars', goal: 50 },
+  { id: 'stars-100', metric: 'stars', goal: 100 },
   { id: 'deep-diver', metric: 'scholar', goal: 3 },
+  { id: 'longer-10', metric: 'scholar', goal: 10 },
+  { id: 'longer-25', metric: 'scholar', goal: 25 },
+  { id: 'longer-50', metric: 'scholar', goal: 50 },
   { id: 'first-drawing', metric: 'drawings', goal: 1 },
   { id: 'first-card', metric: 'cards', goal: 1 },
   { id: 'days-3', metric: 'days', goal: 3 },
@@ -142,9 +158,33 @@ const CORE_BADGE_RULES_AFTER_SHELVES: readonly BadgeRule[] = [
   { id: 'days-14', metric: 'days', goal: 14 },
 ];
 
-/** Build the badge rules from a shelf list, one Expert badge per shelf. */
+/** Badges the app makes by itself once it has enough stories. */
+const GROWING_BADGES = [
+  { prefix: 'stories', metric: 'stories', after: 250 },
+  { prefix: 'stars', metric: 'stars', after: 100 },
+  { prefix: 'longer', metric: 'scholar', after: 50 },
+] as const;
+
+/**
+ * One more badge at every full 100 the bundled stories reach, so a kid never
+ * runs out as the library grows: 300 stories bring `stories-300`, 200 bring
+ * `stars-200`. Their words come from `progress.growingBadges`.
+ */
+export function growingBadgeRules(storyTotal: number): BadgeRule[] {
+  return GROWING_BADGES.flatMap(({ prefix, metric, after }) => {
+    const rules: BadgeRule[] = [];
+    for (let goal = 100; goal <= storyTotal; goal += 100) {
+      if (goal <= after) continue;
+      rules.push({ id: `${prefix}-${goal}` as BadgeId, metric, goal });
+    }
+    return rules;
+  });
+}
+
+/** Build the badge rules: one Expert badge per shelf, more as stories grow. */
 export function badgeRulesForShelves(
   shelves: readonly ShelfDefinition[] = SHELVES,
+  storyTotal: number = STARTER_ARTICLES.length,
 ): BadgeRule[] {
   const shelfRules: BadgeRule[] = shelves.map((shelf) => ({
     id: `${shelf.id}-expert` as BadgeId,
@@ -155,10 +195,11 @@ export function badgeRulesForShelves(
     ...CORE_BADGE_RULES_BEFORE_SHELVES,
     ...shelfRules,
     ...CORE_BADGE_RULES_AFTER_SHELVES,
+    ...growingBadgeRules(storyTotal),
   ];
 }
 
-/** About 15 calm milestones, ordered from first steps to long adventures. */
+/** Calm milestones, ordered from first steps to long adventures. */
 export const BADGE_RULES: readonly BadgeRule[] = badgeRulesForShelves();
 
 export type BadgeStatus = {
@@ -229,6 +270,18 @@ function badgeCopyFor(
       praise: format(copy.progress.shelfBadges.allPraise, { shelf: lower }),
     };
   }
+  const growing = /^(stories|stars|longer)-(\d+)$/.exec(id);
+  if (growing) {
+    const words =
+      copy.progress.growingBadges[growing[1] as 'stories' | 'stars' | 'longer'];
+    const count = { count: growing[2] };
+    return {
+      ...words,
+      title: format(words.title, count),
+      hint: format(words.hint, count),
+      praise: format(words.praise, count),
+    };
+  }
   const label = shelf ? shelfLabel(shelf) : id;
   const lower = label.toLowerCase();
   const ten = (goal ?? 0) >= SHELF_BADGE_GOAL;
@@ -249,6 +302,18 @@ function badgeCopyFor(
     unitOne: 'story',
     unitMany: 'stories',
   };
+}
+
+/**
+ * Words for any badge id, for screens. A new shelf or a growing badge with no
+ * words of its own in `en.json` still gets a title and never breaks a screen.
+ */
+export function badgeWords(id: string): BadgeCopy {
+  return badgeCopyFor(
+    id,
+    SHELVES.find((shelf) => `${shelf.id}-expert` === id),
+    SHELF_BADGE_GOAL,
+  );
 }
 
 function shelfForRule(
@@ -410,15 +475,19 @@ export type VisibleBadges = {
 
 /**
  * A badge the kid can actually reach with the stories the app ships today.
- * Empty shelves (a future pack) stay hidden, and a story-count badge above the
- * bundled story total stays hidden too, so a kid who read everything never
+ * Empty shelves (a future pack) stay hidden, and a badge that counts stories,
+ * quiz stars or longer stories above the bundled total stays hidden too, so a kid who read everything never
  * sees `13 more stories to go` (T-POLISH15). Earned badges always stay.
  */
 function isBadgeReachable(badge: BadgeStatus, storyTotal: number): boolean {
   if (badge.earned) return true;
   if (badge.goal <= 0) return false;
   const rule = BADGE_RULES.find((item) => item.id === badge.id);
-  if (rule?.metric === 'stories' && storyTotal < badge.goal) return false;
+  const oncePerStory =
+    rule?.metric === 'stories' ||
+    rule?.metric === 'stars' ||
+    rule?.metric === 'scholar';
+  if (oncePerStory && storyTotal < badge.goal) return false;
   return true;
 }
 

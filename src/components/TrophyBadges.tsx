@@ -9,23 +9,34 @@ import {
   CastleTurret,
   Compass,
   Crown,
+  Fish,
+  Flag,
   Footprints,
   Gear,
   Globe,
+  GraduationCap,
   Heartbeat,
   Leaf,
+  Lightbulb,
+  Lighthouse,
+  Mountains,
   NotePencil,
   PaintBrush,
   PawPrint,
   Rocket,
+  SealCheck,
   ShootingStar,
   Sparkle,
   Star,
+  StarFour,
   Sun,
   Trophy,
+  Waves,
+  type Icon as BadgeIcon,
 } from '@phosphor-icons/react';
 import {
   BADGE_RULES,
+  badgeWords,
   type BadgeId,
   type ProgressReport,
 } from '../content/progress';
@@ -59,6 +70,8 @@ const BADGE_ICONS = {
   'stories-25': Sparkle,
   'stories-50': Trophy,
   'stories-100': Crown,
+  'stories-150': Mountains,
+  'stories-200': Flag,
   'stories-250': Binoculars,
   'animals-expert': PawPrint,
   'space-expert': Rocket,
@@ -70,13 +83,24 @@ const BADGE_ICONS = {
   'world-expert': Globe,
   'first-star': Star,
   'stars-10': ShootingStar,
+  'stars-25': StarFour,
+  'stars-50': Lightbulb,
+  'stars-100': GraduationCap,
   'deep-diver': Anchor,
+  'longer-10': Fish,
+  'longer-25': Waves,
+  'longer-50': Lighthouse,
   'first-drawing': PaintBrush,
   'first-card': NotePencil,
   'days-3': Sun,
   'days-7': CalendarDots,
   'days-14': CalendarCheck,
 } as const satisfies Record<BadgeId, unknown>;
+
+/** A new shelf or a growing badge (`stories-300`) with no icon of its own. */
+function badgeIcon(id: string): BadgeIcon {
+  return (BADGE_ICONS as Partial<Record<string, BadgeIcon>>)[id] ?? SealCheck;
+}
 
 type BadgeKind = 'shelf' | 'reading' | 'quiz' | 'notebook' | 'day';
 
@@ -185,11 +209,11 @@ export function TrophyBadges({
 
       <ul className="trophies__grid">
         {sorted.map((badge) => {
-          const Icon = BADGE_ICONS[badge.id];
+          const Icon = badgeIcon(badge.id);
           const kind = badgeKind(badge.id);
           const shelf = badgeShelf(badge.id);
           const earnedDate = friendlyDate(badge.earnedDate);
-          const unitCopy = copy.progress.badges[badge.id];
+          const unitCopy = badgeWords(badge.id);
           const unit =
             badge.remaining === 1 ? unitCopy.unitOne : unitCopy.unitMany;
           const target = badge.earned ? null : badgeTarget(badge.id);

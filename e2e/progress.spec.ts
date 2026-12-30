@@ -5,8 +5,11 @@ import {
   BADGES_KEY,
   BADGE_RULES,
   SHELF_BADGE_GOAL,
+  badgeRulesForShelves,
+  badgeWords,
   calculateProgress,
   evaluateBadges,
+  growingBadgeRules,
   nextBadge,
   shelfBadgeGoal,
   uncelebratedBadges,
@@ -150,6 +153,52 @@ test.describe('WonderBook progress model', () => {
     expect(testBadge).toBeDefined();
     expect(testBadge?.goal).toBe(0);
     expect(testBadge?.earned).toBe(false);
+  });
+
+  test('new badges come by themselves as the library grows', () => {
+    const ids = (total: number) =>
+      growingBadgeRules(total).map((rule) => String(rule.id));
+    expect(ids(199)).toEqual(['longer-100']);
+    expect(ids(200)).toEqual(['stars-200', 'longer-100', 'longer-200']);
+    expect(ids(300)).toContain('stories-300');
+
+    // Whatever the size, a kid who does everything has a badge in the last
+    // 100 stories, and no badge asks for more stories than the app has.
+    for (const total of [300, 450, 1000]) {
+      const rules = badgeRulesForShelves(SHELVES, total);
+      expect(new Set(rules.map((rule) => rule.id)).size).toBe(rules.length);
+      for (const metric of ['stories', 'stars', 'scholar']) {
+        const goals = rules
+          .filter((rule) => rule.metric === metric)
+          .map((rule) => rule.goal ?? 0);
+        expect(Math.max(...goals), metric).toBeGreaterThan(total - 100);
+        expect(Math.max(...goals), metric).toBeLessThanOrEqual(total);
+      }
+    }
+  });
+
+  test('a badge with no words of its own still has a title, praise and unit', () => {
+    expect(badgeWords('stories-300')).toEqual({
+      title: '300 Stories',
+      hint: 'Read 300 stories',
+      praise: 'You read 300 stories!',
+      unitOne: 'story',
+      unitMany: 'stories',
+    });
+    expect(badgeWords('stars-200').title).toBe('200 Stars');
+    expect(badgeWords('longer-100').title).toBe('100 Long Stories');
+    for (const text of Object.values(badgeWords('test-shelf-expert'))) {
+      expect(text.length).toBeGreaterThan(0);
+    }
+  });
+
+  test('star and longer story badges wait until the app has enough stories', () => {
+    const report = evaluateBadges(calculateProgress(EMPTY));
+    const shown = visibleBadges(report, 40).badges.map((badge) => badge.id);
+    expect(shown).toContain('stars-25');
+    expect(shown).not.toContain('stars-50');
+    expect(shown).toContain('longer-25');
+    expect(shown).not.toContain('longer-50');
   });
 
   test('a saved star for an unknown story id does not count (T-FIX41a)', () => {
@@ -407,7 +456,7 @@ test.describe('WonderBook progress model', () => {
       const reachableTotal = Math.max(FULL_STORIES.length, target!.goal);
       const line = nextBadge(onlyTargetLeft, reachableTotal);
       expect(line?.id, rule.id).toBe(rule.id);
-      const badgeCopy = copy.progress.badges[rule.id];
+      const badgeCopy = badgeWords(rule.id);
       const unit =
         target!.remaining === 1 ? badgeCopy.unitOne : badgeCopy.unitMany;
       expect(line?.message).toBe(
@@ -1829,6 +1878,32 @@ test.describe('WonderBook progress model', () => {
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
   });
 
+  test('a day counts when a story is open, and the third one shows its badge', async ({
+    page,
+  }) => {
+    expect(copy.progress.badges['days-3'].hint).toBe('Read on 3 different days');
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.days.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.days.v1',
+        JSON.stringify({ version: 1, days: ['2026-01-01', '2026-01-02'] }),
+      );
+    });
+    await page.goto('/');
+    const card = page.locator('[data-badge-celebration="days-3"]');
+    await expect(page.locator('[data-discovery-hero]')).toBeVisible();
+    await page.waitForTimeout(500);
+    await expect(card).toHaveCount(0);
+    await page
+      .locator('[data-discovery-hero]')
+      .click({ position: { x: 60, y: 160 } });
+    await expect(page.locator('.reader')).toBeVisible();
+    await page.waitForTimeout(500);
+    await page.goBack();
+    await expect(card).toBeVisible();
+  });
+
   test('badge card stays fixed in view and First Drawing and First Card show in the Notebook (T-FIX26b/T-FIX59)', async ({
     page,
   }, testInfo) => {
@@ -2282,7 +2357,7 @@ test.describe('WonderBook progress model', () => {
 
   test('badge copy is short, simple and free of em dashes', () => {
     for (const rule of BADGE_RULES) {
-      const badge = copy.progress.badges[rule.id];
+      const badge = badgeWords(rule.id);
       expect(badge.title.length).toBeGreaterThan(0);
       expect(badge.hint.length).toBeGreaterThan(0);
       expect(badge.praise.length).toBeGreaterThan(0);

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import type { Celebration } from '../content/celebrations';
+import { badgeWords } from '../content/progress';
 import { useCelebrationConfetti } from '../hooks/useCelebrationConfetti';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy } from '../i18n';
@@ -36,8 +37,7 @@ export function BadgeCelebration({
   );
 
   const eyebrow = copy.progress.celebration.eyebrow;
-  const title = copy.progress.badges[celebration.badgeId].title;
-  const praise = copy.progress.badges[celebration.badgeId].praise;
+  const { title, praise } = badgeWords(celebration.badgeId);
 
   const close = () => {
     playSound('tap');

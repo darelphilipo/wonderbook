@@ -14,8 +14,9 @@ import {
   XP_PER_LONGER_STORY,
   XP_PER_STAR,
 } from '../src/content/levels';
-import { BADGE_IDS } from '../src/content/progress';
 import {
+  ALL_BADGE_IDS,
+  ownBadgeIcons,
   FULL_STORIES,
   copy,
   reloadSettled,
@@ -461,7 +462,7 @@ async function seedLevelPage(
       readIds: seed.readIds,
       starIds: seed.starIds ?? [],
       scholarReadIds: seed.scholarReadIds ?? [],
-      badgeIds: [...BADGE_IDS],
+      badgeIds: ALL_BADGE_IDS,
     },
   );
 }
@@ -1231,9 +1232,7 @@ test.describe('Level up card and header level (T-LEVEL1c)', () => {
       '[data-trophy-medallion="stars-10"]',
     );
     await expect(starCollector).toBeVisible();
-    const icons = await dialog
-      .locator('[data-trophy-medallion]')
-      .evaluateAll((nodes) => nodes.map((node) => node.innerHTML));
+    const icons = await ownBadgeIcons(dialog);
     expect(new Set(icons).size).toBe(icons.length);
     const starCollectorIcon = await starCollector.evaluate(
       (node) => node.innerHTML,

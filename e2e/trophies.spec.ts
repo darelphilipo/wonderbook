@@ -1,4 +1,6 @@
 /* My Trophies. */
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test, type Page } from '@playwright/test';
 import sharp from 'sharp';
 import {
@@ -7,12 +9,16 @@ import {
   todaysDiscovery,
 } from '../src/content/explore';
 import {
-  BADGE_IDS,
   BADGES_KEY,
   SHELF_BADGE_GOAL,
+  badgeWords,
+  type BadgeId,
 } from '../src/content/progress';
+import { TrophyBadges } from '../src/components/TrophyBadges';
 import { SHELVES } from '../src/content/shelves';
 import {
+  ALL_BADGE_IDS,
+  ownBadgeIcons,
   FULL_STORIES,
   copy,
   seedKidMode,
@@ -414,9 +420,7 @@ test.describe('My Trophies (T-PROG2)', () => {
 
     // Every visible badge has its own icon, so Star Collector and Two Weeks
     // no longer share one medal.
-    const icons = await dialog
-      .locator('[data-trophy-medallion]')
-      .evaluateAll((nodes) => nodes.map((node) => node.innerHTML));
+    const icons = await ownBadgeIcons(dialog);
     expect(new Set(icons).size).toBe(icons.length);
 
     await expect(dialog).not.toContainText('Lock');
@@ -1359,19 +1363,19 @@ test.describe('My Trophies (T-PROG2)', () => {
         'wonderbook.badges.v1',
         JSON.stringify({ version: 1, earned, celebrated: ids }),
       );
-    }, [...BADGE_IDS]);
+    }, ALL_BADGE_IDS);
     await page.goto('/');
 
     await goToTrophies(page);
     const dialog = page.getByRole('dialog', { name: copy.trophies.title });
     await expect(dialog).toBeVisible();
     const badges = dialog.locator('[data-trophy-badge]');
-    await expect(badges).toHaveCount(BADGE_IDS.length);
+    await expect(badges).toHaveCount(ALL_BADGE_IDS.length);
     await expect(
       dialog.locator('[data-trophy-badge][data-earned="true"]'),
-    ).toHaveCount(BADGE_IDS.length);
+    ).toHaveCount(ALL_BADGE_IDS.length);
     await expect(dialog.locator('[data-trophy-earned-count]')).toHaveText(
-      `${BADGE_IDS.length} of ${BADGE_IDS.length}`,
+      `${ALL_BADGE_IDS.length} of ${ALL_BADGE_IDS.length}`,
     );
     await expect(dialog.locator('[data-trophy-next]')).toHaveCount(0);
     await expect(dialog.locator('[data-trophy-open]')).toHaveCount(0);
@@ -1383,6 +1387,30 @@ test.describe('My Trophies (T-PROG2)', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test('a badge with no icon or words of its own still shows (new shelf, 300 stories)', () => {
+    const badges = ['test-shelf-expert', 'stories-300'].map((id) => ({
+      id: id as BadgeId,
+      title: badgeWords(id).title,
+      hint: '',
+      current: 0,
+      goal: 10,
+      remaining: 10,
+      earned: false,
+      earnedDate: null,
+    }));
+    const markup = renderToStaticMarkup(
+      createElement(TrophyBadges, {
+        badges,
+        earnedCount: 0,
+        nextBadge: null,
+        onOpenTarget: () => {},
+      }),
+    );
+    expect(markup.match(/<svg/g)?.length).toBeGreaterThanOrEqual(2);
+    expect(markup).toContain('300 Stories');
+    expect(markup).toContain('10 more stories to go');
   });
 
   test('every stamp opens its story, earned or not, and closes My Trophies', async ({

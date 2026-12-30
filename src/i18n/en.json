@@ -152,7 +152,11 @@
       "title": "Explore",
       "kicker": "Field Guide",
       "blurb": "Pick a shelf. Read real stories about animals, space, history and dinosaurs.",
-      "chips": ["Search every story", "Save favorites", "Quick facts"],
+      "chips": [
+        "Search every story",
+        "Save favorites",
+        "Quick facts"
+      ],
       "card": {
         "badge": "Fresh stories on the way",
         "note": "New photos and true tales are being packed for this shelf. Come back soon!"
@@ -164,7 +168,12 @@
       "title": "Wild Sound Lab",
       "kicker": "Sound Room",
       "blurb": "Tap a card to hear a real sound. Tap it again to stop.",
-      "chips": ["Ocean", "Jungle", "Savanna", "Woodland"],
+      "chips": [
+        "Ocean",
+        "Jungle",
+        "Savanna",
+        "Woodland"
+      ],
       "card": {
         "badge": "Real sounds",
         "note": "Tap a card to hear a real sound."
@@ -183,7 +192,11 @@
       "title": "Field Notebook",
       "kicker": "Draw and Save",
       "blurb": "Draw what you see.",
-      "chips": ["Draw", "Fact cards", "My saves"],
+      "chips": [
+        "Draw",
+        "Fact cards",
+        "My saves"
+      ],
       "card": {
         "badge": "New pages coming",
         "note": "Colors, fact cards and stamps are on the way."
@@ -432,6 +445,29 @@
       "allHint": "Read every {shelf} story",
       "allPraise": "You read every {shelf} story!"
     },
+    "growingBadges": {
+      "stories": {
+        "title": "{count} Stories",
+        "hint": "Read {count} stories",
+        "praise": "You read {count} stories!",
+        "unitOne": "story",
+        "unitMany": "stories"
+      },
+      "stars": {
+        "title": "{count} Stars",
+        "hint": "Earn {count} quiz stars",
+        "praise": "You earned {count} quiz stars!",
+        "unitOne": "star",
+        "unitMany": "stars"
+      },
+      "longer": {
+        "title": "{count} Long Stories",
+        "hint": "Read {count} longer stories",
+        "praise": "You read {count} longer stories!",
+        "unitOne": "long story",
+        "unitMany": "long stories"
+      }
+    },
     "badges": {
       "first-story": {
         "title": "First Story",
@@ -472,6 +508,20 @@
         "title": "Hundred Stories",
         "hint": "Read 100 stories",
         "praise": "You read 100 stories!",
+        "unitOne": "story",
+        "unitMany": "stories"
+      },
+      "stories-150": {
+        "title": "Story Hero",
+        "hint": "Read 150 stories",
+        "praise": "You read 150 stories!",
+        "unitOne": "story",
+        "unitMany": "stories"
+      },
+      "stories-200": {
+        "title": "Story Champion",
+        "hint": "Read 200 stories",
+        "praise": "You read 200 stories!",
         "unitOne": "story",
         "unitMany": "stories"
       },
@@ -552,10 +602,52 @@
         "unitOne": "star",
         "unitMany": "stars"
       },
+      "stars-25": {
+        "title": "Star Catcher",
+        "hint": "Earn 25 quiz stars",
+        "praise": "You earned 25 quiz stars!",
+        "unitOne": "star",
+        "unitMany": "stars"
+      },
+      "stars-50": {
+        "title": "Bright Thinker",
+        "hint": "Earn 50 quiz stars",
+        "praise": "You earned 50 quiz stars!",
+        "unitOne": "star",
+        "unitMany": "stars"
+      },
+      "stars-100": {
+        "title": "Quiz Champion",
+        "hint": "Earn 100 quiz stars",
+        "praise": "You earned 100 quiz stars!",
+        "unitOne": "star",
+        "unitMany": "stars"
+      },
       "deep-diver": {
         "title": "Deep Diver",
         "hint": "Read 3 longer stories",
         "praise": "You read 3 longer stories!",
+        "unitOne": "long story",
+        "unitMany": "long stories"
+      },
+      "longer-10": {
+        "title": "Deep Swimmer",
+        "hint": "Read 10 longer stories",
+        "praise": "You read 10 longer stories!",
+        "unitOne": "long story",
+        "unitMany": "long stories"
+      },
+      "longer-25": {
+        "title": "Deep Explorer",
+        "hint": "Read 25 longer stories",
+        "praise": "You read 25 longer stories!",
+        "unitOne": "long story",
+        "unitMany": "long stories"
+      },
+      "longer-50": {
+        "title": "Deep Sea Hero",
+        "hint": "Read 50 longer stories",
+        "praise": "You read 50 longer stories!",
         "unitOne": "long story",
         "unitMany": "long stories"
       },
@@ -575,22 +667,22 @@
       },
       "days-3": {
         "title": "Three Days",
-        "hint": "Visit on 3 different days",
-        "praise": "You visited on 3 different days!",
+        "hint": "Read on 3 different days",
+        "praise": "You read on 3 different days!",
         "unitOne": "day",
         "unitMany": "days"
       },
       "days-7": {
         "title": "Seven Days",
-        "hint": "Visit on 7 different days",
-        "praise": "You visited on 7 different days!",
+        "hint": "Read on 7 different days",
+        "praise": "You read on 7 different days!",
         "unitOne": "day",
         "unitMany": "days"
       },
       "days-14": {
         "title": "Two Weeks",
-        "hint": "Visit on 14 different days",
-        "praise": "You visited on 14 different days!",
+        "hint": "Read on 14 different days",
+        "praise": "You read on 14 different days!",
         "unitOne": "day",
         "unitMany": "days"
       }
