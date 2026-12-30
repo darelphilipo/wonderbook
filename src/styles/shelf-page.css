@@ -381,6 +381,33 @@
   margin-top: 22px;
 }
 
+/* T-TOPICS: tap a topic when no words are typed. Round chips wrap onto
+   as many lines as they need, never cut a word and stay 56px high. */
+.search-topics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search-topics__title {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-family: var(--font-head);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.search-topics__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search-topics__chips .wb-btn {
+  max-width: 100%;
+}
+
 /* T-NEW10b: search results are tall rows on the white page. The whole row is
    one button, the photo sits on the left, and the shelf name carries the
    shelf color with an ink token that clears 4.5:1 in both looks. */

@@ -201,6 +201,17 @@
     "searchLabel": "Search stories",
     "searchPlaceholder": "Search",
     "clearSearch": "Clear search",
+    "topicsTitle": "Or tap a topic",
+    "topics": [
+      "Volcanoes",
+      "Sharks",
+      "Planets",
+      "Dinosaurs",
+      "Brain",
+      "Whales",
+      "Robots",
+      "Castles"
+    ],
     "categoriesLabel": "Pick a subject",
     "pickShelf": "Pick a shelf",
     "allSubjects": "All",

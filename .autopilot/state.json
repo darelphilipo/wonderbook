@@ -1,13 +1,10 @@
 {
   "paused": false,
   "pause_reason": "",
-  "cooldown_until": "2026-12-30T06:10:30.987Z",
-  "last_run_at": "2026-12-30T06:05:30.987Z",
+  "cooldown_until": "2026-12-30T07:44:17.995Z",
+  "last_run_at": "2026-12-30T07:39:17.995Z",
   "last_outcome": "main",
   "consecutive_failures": 0,
-  "commits_since_regression": 3,
-  "regression_fix_attempts": 1,
-  "regression_strikes": {
-    "readers.spec.ts :: a stroke drawn just before switching stays with the reader who drew it": 1
-  }
+  "commits_since_regression": 4,
+  "regression_fix_attempts": 0
 }

@@ -38,7 +38,7 @@
 - **Errors:** `ErrorBoundary` for app, story, part and sheet; `lazyPart` + `warm()` for late screens.
 - **Explore (`ExploreShelf`, `SearchPage`, `useExploreList`):** `view` is `home`, `shelf` or `search`; full list + Show more only on shelf/search; 24 cards + Show more; 8 shelves (hidden below 10 stories).
 - **Picks (`recommend.ts`):** Picked for you needs a read or heart; Surprise me takes unread first; reasons true.
-- **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; tall rows with shelf ink, matched sentence third line.
+- **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; tall rows with shelf ink, matched sentence third line; no words shows 8 topic chips under `Cannot pick?`.
 - **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two levels, `photoFocus` photos, `I read it!`, stamp, 3 next cards; from 900px fixed left photo/title pane, right sheet scrolls, fixed bar, zoom tap clears nav, turn keeps place.
 - **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
 - **Quiz:** yellow card opens shelf-dark quiz page (top bars, photo ring, rising sheet); keeps place; 3 questions, star, `I read it!`, `Play again`.

@@ -4,6 +4,8 @@ import type { TrailSignals } from '../content/recommend';
 import { copy, format } from '../i18n';
 import { useExploreList } from '../hooks/useExploreList';
 import { useKeepScrollOnResize } from '../hooks/useKeepScrollOnResize';
+import { hapticTap } from '../platform/haptics';
+import { playSound } from '../platform/sound';
 import type { ReadingLevel } from '../storage/preferences';
 import { ExploreEmptySearch, ExploreSearch } from './ExploreSearch';
 import { SearchResults } from './SearchResults';
@@ -104,6 +106,12 @@ export function SearchPage({
     keepScrollRef.current = window.scrollY;
     list.showMore();
   };
+  const pickTopic = (topic: string) => {
+    playSound('tap');
+    void hapticTap();
+    onQueryChange(topic);
+    window.scrollTo(0, 0);
+  };
 
   return (
     <div className="search-page" data-explore-shelf data-search-page>
@@ -162,6 +170,30 @@ export function SearchPage({
           hidden={queryOn && (list.loading || list.total > 0)}
           onSurprise={onSurpriseMe}
         />
+        {!queryOn && (
+          <section
+            className="search-topics"
+            data-search-topics
+            aria-labelledby="search-topics-title"
+          >
+            <h2 className="search-topics__title" id="search-topics-title">
+              {copy.explore.topicsTitle}
+            </h2>
+            <div className="search-topics__chips">
+              {copy.explore.topics.map((topic) => (
+                <button
+                  key={topic}
+                  type="button"
+                  className="wb-btn wb-btn--ghost"
+                  data-search-topic={topic}
+                  onClick={() => pickTopic(topic)}
+                >
+                  {topic}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

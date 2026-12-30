@@ -403,3 +403,4 @@
 - [x] **T-NEW25b (New Look: Tools and Their Choices):** Phone Notebook now has six round tool tabs in the dark box with a yellow picked tool, one white choice row showing only that tool's colors, brush sizes behind a size button, papers or stamp plus Change, keeping last choices and size checks.
 - [x] **T-NEW26a (New Look: The Notebook on Tablets):** Tablet tools now fill one dark blue panel beside the page, all groups open, round buttons and fixed actions.
 - [x] **T-NEW26b (New Look: Fact Cards and My Saves):** Fact card form, My saves (`DrawingViewer` split out) and stamp picker now use the flat white look with rounded photos, round choices and drawing mascot.
+- [x] **T-NEW27a (New Look: The Top of Parents' Corner):** Week chart shared with the reading log, plus reading level and timer as wide round switches with a dark blue picked part.

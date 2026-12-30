@@ -1,12 +1,13 @@
 /* Search and empty search. */
 import { expect, test, type Locator } from '@playwright/test';
-import { titleHasWord } from '../src/content/explore';
+import { filterArticleMatches, titleHasWord } from '../src/content/explore';
 import { recommendStories } from '../src/content/recommend';
 import {
   isStoryTextOnlyMatch,
   matchingStorySentence,
   sentenceWithMatch,
 } from '../src/content/searchMatch';
+import { buildStorySearch } from '../src/content/storySearch';
 import { shelfById } from '../src/content/shelves';
 import {
   FULL_STORIES,
@@ -742,6 +743,196 @@ test.describe('WonderBook explore feature: search', () => {
     await page.locator('[data-search-open]').click();
     await expect(page.locator('#explore-search')).toHaveValue('');
     await expect(page.locator('[data-search-page] [data-surprise-card]')).toBeVisible();
+  });
+
+  test('topic chips fill the box and find stories, clear and come back, and Back leaves Search in one step', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const search = await searchBox(page);
+    const searchPage = page.locator('[data-search-page]');
+    await expect(searchPage).toBeVisible();
+
+    const topics = copy.explore.topics;
+    expect(topics).toHaveLength(8);
+    const section = searchPage.locator('[data-search-topics]');
+    const title = section.locator('.search-topics__title');
+    await expect(title).toHaveText(copy.explore.topicsTitle);
+    const chips = section.locator('[data-search-topic]');
+    await expect(chips).toHaveCount(topics.length);
+    await expect(chips).toHaveText(topics);
+
+    // The chips sit under the yellow Cannot pick? card.
+    const card = searchPage.locator('[data-surprise-card]');
+    await expect(card).toBeVisible();
+    const cardBox = await card.boundingBox();
+    const sectionBox = await section.boundingBox();
+    expect(sectionBox!.y).toBeGreaterThanOrEqual(
+      cardBox!.y + cardBox!.height - 1,
+    );
+
+    for (let i = 0; i < topics.length; i++) {
+      const box = await chips.nth(i).boundingBox();
+      expect(box!.height, topics[i]).toBeGreaterThanOrEqual(56);
+    }
+
+    const searchableText = (story: (typeof FULL_STORIES)[number]) =>
+      [
+        story.title,
+        story.hook,
+        ...story.facts,
+        ...(story.tags ?? []),
+        ...(story.search_words ?? []),
+        ...(story.glossary ?? []).map(
+          (entry) => `${entry.word} ${entry.meaning}`,
+        ),
+        story.body,
+      ].join(' ');
+    const wordStart = (topic: string) => {
+      const lower = topic.toLowerCase();
+      const stem = lower.endsWith('oes')
+        ? lower.slice(0, -2)
+        : lower.replace(/s$/, '');
+      return new RegExp(`\\b${stem}`, 'i');
+    };
+
+    const cards = searchPage.locator('[data-article-card]');
+    const resultsLine = searchPage.locator('[data-shelf-results]');
+    const explorerIndex = buildStorySearch(FULL_STORIES, (story) => story.body);
+
+    for (let i = 0; i < topics.length; i++) {
+      const topic = topics[i];
+      // Every topic has at least 3 stories in the encyclopedia and a real
+      // search result worked out from the stories, never a fixed total.
+      const inStories = FULL_STORIES.filter((story) =>
+        wordStart(topic).test(searchableText(story)),
+      ).length;
+      expect(inStories, topic).toBeGreaterThanOrEqual(3);
+      const expectedResults = filterArticleMatches({
+        query: topic,
+        category: 'all',
+        favoritesOnly: false,
+        favorites: [],
+        readingLevel: 'explorer',
+        searchIndex: explorerIndex,
+      }).length;
+      expect(expectedResults, topic).toBeGreaterThan(0);
+
+      await tapInView(chips.nth(i));
+      await expect(search).toHaveValue(topic);
+      await expect(section).toHaveCount(0);
+      await expect(cards.first()).toBeVisible();
+      await expect(resultsLine).toBeVisible();
+      await expect
+        .poll(async () =>
+          Number((await resultsLine.textContent())?.match(/\d+/)?.[0]),
+        )
+        .toBe(expectedResults);
+
+      // Results start from the top and the keyboard does not open.
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+      await expect(search).not.toBeFocused();
+
+      // Clearing the box brings the chips back.
+      await searchPage
+        .getByRole('button', { name: copy.explore.clearSearch })
+        .click();
+      await expect(search).toHaveValue('');
+      await expect(section).toBeVisible();
+      await expect(cards).toHaveCount(0);
+    }
+
+    // Typing hides the chips; clearing brings them back.
+    await search.fill('whale');
+    await expect(section).toHaveCount(0);
+    await search.fill('');
+    await expect(section).toBeVisible();
+
+    // A topic tap then Back returns to Explore home in one step.
+    await tapInView(chips.first());
+    await expect(cards.first()).toBeVisible();
+    await page.goBack();
+    await expect(searchPage).toHaveCount(0);
+    await expect(page.locator('[data-explore-home]')).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+    await searchBox(page);
+    await expect(search).toHaveValue('');
+    await expect(section).toBeVisible();
+  });
+
+  test('topic chips fit at 360x740 with Extra large text and scroll clear of the bottom bar', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'sets its own size');
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await searchBox(page);
+    const section = page.locator('[data-search-page] [data-search-topics]');
+    await expect(section).toBeVisible();
+    await section.evaluate((node) =>
+      node.scrollIntoView({ block: 'start', inline: 'nearest' }),
+    );
+
+    const report = await section.evaluate((node) => {
+      const heading = node.querySelector<HTMLElement>('.search-topics__title')!;
+      const chips = [
+        ...node.querySelectorAll<HTMLElement>('[data-search-topic]'),
+      ];
+      return {
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        headingClipped:
+          heading.scrollWidth > heading.clientWidth + 1 ||
+          heading.scrollHeight > heading.clientHeight + 1,
+        chips: chips.map((chip) => {
+          const box = chip.getBoundingClientRect();
+          return {
+            text: chip.textContent ?? '',
+            top: box.top,
+            left: box.left,
+            right: box.right,
+            height: box.height,
+            clipped:
+              chip.scrollWidth > chip.clientWidth + 1 ||
+              chip.scrollHeight > chip.clientHeight + 1,
+          };
+        }),
+      };
+    });
+    expect(report.overflow).toBeLessThanOrEqual(0);
+    expect(report.headingClipped).toBe(false);
+    expect(report.chips).toHaveLength(copy.explore.topics.length);
+    for (const chip of report.chips) {
+      expect(chip.height, chip.text).toBeGreaterThanOrEqual(56);
+      expect(chip.left, chip.text).toBeGreaterThanOrEqual(-0.5);
+      expect(chip.right, chip.text).toBeLessThanOrEqual(360.5);
+      expect(chip.clipped, chip.text).toBe(false);
+    }
+    const rows = new Set(report.chips.map((chip) => Math.round(chip.top)));
+    expect(rows.size).toBeGreaterThan(1);
+
+    // The last chip scrolls clear above the bottom bar.
+    await page.evaluate(() =>
+      window.scrollTo(0, document.documentElement.scrollHeight),
+    );
+    const lastBottom = await section
+      .locator('[data-search-topic]')
+      .last()
+      .evaluate((node) => node.getBoundingClientRect().bottom);
+    const tabbar = (await page.locator('.tabbar').boundingBox())!;
+    expect(lastBottom).toBeLessThanOrEqual(tabbar.y);
   });
 });
 
