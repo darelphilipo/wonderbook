@@ -423,3 +423,4 @@
 - [x] **T-REVIEW1 (Start and Hand Over):** Report in `.autopilot/review/T-REVIEW1.md`.
 - [x] **T-REVIEW2 (Explore, Shelves and Search):** Report in `.autopilot/review/T-REVIEW2.md`.
 - [x] **T-REVIEW3 (The Story Page):** Report in `.autopilot/review/T-REVIEW3.md`.
+- [x] **T-REVIEW4 (Quiz, Points and Badges):** Report in `.autopilot/review/T-REVIEW4.md`.
