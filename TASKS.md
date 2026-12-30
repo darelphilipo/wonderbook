@@ -5,6 +5,7 @@
 ## In Progress
 
 ## Queue
+- [ ] **T-TOPICS (Search: Topics to Tap):** The plan is approved. A kid who cannot spell yet can tap a topic on the Search page. In `src/components/SearchPage.tsx`, when no words are typed, show a small heading `Or tap a topic` and 8 round chips under the yellow `Cannot pick?` card: Volcanoes, Sharks, Planets, Dinosaurs, Brain, Whales, Robots, Castles. The words live in `src/i18n/en.json`. A tap plays the usual tap sound, puts the word in the search box through `onQueryChange` and shows the results from the top, without opening the keyboard. The chips hide while words are typed and come back when the box is cleared. Back still leaves Search in one step. Reuse a chip or round button style we have, at least 56px high, wrapping onto new lines with no word cut. No new search code. Tests in `e2e/search.spec.ts` on phone and tablet: every topic finds at least 3 stories (worked out from the stories, no fixed totals), a tap fills the box and shows results, clearing brings the chips back, Back works, and all chips fit at 360x740 with Extra large text and can be scrolled clear of the bottom bar. Add one line to the Search part of `DESIGN_SYSTEM.md`.
 
 ## Waiting for a Story Check (Do Not Pick)
 > The owner moves the next one to `## Queue` after the stories before it are checked, with no blank line under that heading.
