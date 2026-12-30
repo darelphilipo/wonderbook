@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-NEW29b (New Look: Clean the Rules):** After T-NEW29a. Words only, no app code. DESIGN_SYSTEM.md says how the app looks now: join section 0 with the rest, delete lines about the old look, keep every lesson paid for on a real phone or tablet, and keep it shorter than today. In AGENTS.md drop the lines that only spoke about doing the redesign (T-NEW, T-PREP and T-SFX) and fix places that moved. CONTEXT.md loses `Moved so far` and `Still old` and stays under 80 lines and 6 KB. Check that README.md tells the truth. `npm run build` passes.
 
 ## Waiting for a Story Check (Do Not Pick)
 > The owner moves the next one to `## Queue` after the stories before it are checked, with no blank line under that heading.
@@ -18,6 +17,7 @@
 
 ## Done
 
+- [x] **T-NEW29b (New Look: Clean the Rules):** Merged section 0 into DESIGN_SYSTEM.md, removed old-look and redesign process lines, synced AGENTS/CONTEXT/README, build passes.
 - [x] **T-NEW29a (New Look: Clean the Styles):** Removed dead edge/lip/old-alias tokens, glossy medallion vars, unused classes (old buttons, header rests, reader scholar/fact-card) and zero-shadow lines; CSS stays 30.25 KB gzip, nothing changes visually.
 - [x] **T-NEW28c (New Look: The Photo Viewer):** Photo viewer now has a black page, flat round white X and arrows, white caption on the dark fade and steady arrows on every photo.
 - [x] **T-NEW28b (New Look: Time's Up and Who Is Reading?):** Time's Up is one calm flat color with sleepy Rex and a yellow next step; the reader picker has flat white tiles with each reader's round picture and level ring.
@@ -25,7 +25,6 @@
 - [x] **T-NEW27c (New Look: Parents' Corner Rows, Part 2):** Reading log, Privacy and photo credits, Rate on Google Play and red Reset this device now open as rows/pages, with `ParentsGate.tsx` under 400 lines.
 - [x] **T-NEW27b (New Look: Parents' Corner Rows, Part 1):** Readers, text/sound/voice and Parent PIN open in shared rows with live setting lines and Back-aware full pages.
 - [x] **T-NEW27a (New Look: The Top of Parents' Corner):** Week chart shared with the reading log, plus reading level and timer as wide round switches with a dark blue picked part.
-- [x] **T-NEW26b (New Look: Fact Cards and My Saves):** Fact card form, My saves (`DrawingViewer` split out) and stamp picker now use the flat white look with rounded photos, round choices and drawing mascot.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)

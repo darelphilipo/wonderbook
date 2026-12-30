@@ -2,34 +2,29 @@
 
 > **Goal:** Feel like a treasured, richly illustrated museum encyclopedia (classic Encarta / DK Eyewitness / NatGeo Kids), **never** a flat AI-generated SaaS template or a toddler cartoon app.
 
-## 0. The New Look (Read First)
-The app is moving to a new look, one small task at a time. The plan, the order and the mockups are in `design/redesign/PLAN.md` and `design/redesign/screens/`.
-- **Which rules count:** a screen or part that has moved follows this section and its mockup. The look changes, the lessons stay: sections 5 to 11 still count for a moved part, except the lines listed under `Old rules that change` in the plan. Read `Lessons we keep` and `Android rules we follow` there before you touch a bar, a Back button or a full page. A part that has not moved keeps every old line. Each T-NEW task updates the lines below that spoke about the old look of its part.
-- **Never half a part:** one part (all story cards, both bars, one whole screen) moves in one task on phone and tablet and in both looks. No screen ever shows two styles of the same thing.
-- **Photos lead:** real photos go edge to edge at the top of a screen and fill story cards. Text on a photo sits on a dark fade and passes 4.5 to 1 against the real pixels. The fade starts just above the first line of text and the part of the photo above it stays clear, so the picture is always easy to see (the first Discovery photo was dark all over and still passed the contrast test). On wide screens the words sit left and the clear photo right. The white sheet never covers a button: leave 52px under the last one.
-- **One flat color per shelf:** shelf color with white text on tiles and page tops. No gloss, 3D lips, brown wood, parchment or gold frames.
+## 1. Core Look & Visual Grammar
+- **Photos lead:** real photos go edge to edge at the top of a screen and fill story cards. Text on a photo sits on a dark fade and passes 4.5 to 1 against the real pixels. The fade starts just above the first line of text and the part of the photo above it stays clear. On wide screens the words sit left and the clear photo right. The white sheet never covers a button: leave 52px under the last one.
+- **One flat color per shelf:** shelf color with white text on tiles and page tops.
 - **One main button color:** yellow with dark blue text, round ends, flat, shrinks a little when pressed. Other buttons are white or pale blue. Dark blue is only for a button on yellow or a bar over the page. `I read it!` in the story and at the end of the quiz is the one green button (`--jewel-explore-dark` with white words and icon, at least 60px high).
-- **Rings mean progress:** a yellow ring around a round photo shows how much is done. Never use a ring as decoration. Every bit of progress shows: when part of the circle is off the screen or under a sheet, the yellow runs only along the part a kid can see (`seenArc` in `RingPhoto`), and all done is the full circle. The first shelf ring looked the same from 10% to 40% read, because that part was off the screen.
+- **Rings mean progress:** a yellow ring around a round photo shows how much is done. Never use a ring as decoration. Every bit of progress shows: when part of the circle is off the screen or under a sheet, the yellow runs only along the part a kid can see (`seenArc` in `RingPhoto`), and all done is the full circle.
 - **My Trophies Top:** My Trophies opens edge to edge on `--jewel-notebook-dark` with a round white arrow-only Back button (named for screen readers) and the level in the middle: the reader's picture in a 128px circle with a yellow ring that fills once (`--move-win`, off with reduced motion), the level title in white at `--text-xl`, and one line such as `Level 5. 3 more stories to Level 6.` from the same `LevelCard` words. At the highest level the ring is full and the line has no next level. A `--surface-card` sheet with `--radius-sheet` top corners rises 32px over the dark part and holds the three counts in one row with no boxes. White words on the dark part clear 4.5:1, and the longest level title wraps only between words.
-- **Movement is small and has a reason:** it answers a tap or shows something earned. Only the moves listed under `Movement` in the plan, plain CSS, 120 to 600ms, never on a bar or a parent of a bar, and none under reduced motion.
-- **Sounds are soft and mean something:** follow `Sounds` in the plan. Clapping only for a badge or a level, one sound per moment, nothing loops, and the reading voice always comes first.
-- **Two fonts:** `--font-head` (Lexend) for titles, buttons, labels and big numbers. `--font-body` (Atkinson Hyperlegible with the plain 0) for everything a kid reads as sentences.
-- **What never changes:** section 5, the text sizes in section 6, section 10, 56px touch size, one exit, Back closes one level, nothing cut or overlapping at 360px with Extra large text, drawings keep their colors.
+- **Movement is small and has a reason:** it answers a tap or shows something earned. Only the moves listed under `Movement` in `design/redesign/PLAN.md`, plain CSS, 120 to 600ms, never on a bar or a parent of a bar, and none under reduced motion.
+- **Sounds are soft and mean something:** follow `Sounds` in `design/redesign/PLAN.md`. Clapping only for a badge or a level, one sound per moment, nothing loops, and the reading voice always comes first.
+- **Two fonts:** `--font-head` (Lexend) for titles, buttons, labels and big numbers. `--font-body` (Atkinson Hyperlegible with the plain 0) for every sentence a kid reads.
+- **Never changes:** the text sizes in section 6, section 10, 56px touch size, one exit, Back closes one level, nothing cut or overlapping at 360px with Extra large text, drawings keep their colors.
 - **Names:** the two looks are called `Day` and `Space`. The saved id of Day stays `storybook`, so nobody loses their choice.
-
-## 1. Core Visual Grammar
 - **Zero Parent Copy in Kid Mode:** Never display parent-facing claims on kid screens: marketing ("100% offline", "No ads, no accounts", "Offline Field Guide", "Shelf being stocked") and privacy or storage reassurance ("Saved on this device", "Your page stays on this device", "Nothing is saved"). Those belong in Parent Setup, Parents' Corner and the Play Store listing only.
 - **Discovery-of-the-Day Hero (Top of Explore):** Lead with a big edge-to-edge real photograph, with a dark bottom fade, *"Today's Discovery"* in yellow, the white title and curiosity hook, a gold *"Read story"* primary button (the one primary button in that part, see section 7), and a white 56px heart that shares saved stories with its card. There is no header, so the photo starts at the very top under the clock with a soft dark fade behind the clock icons; buttons and words stay below `--wb-safe-top`. The rest of Explore sits on a `--surface-card` sheet with round top corners that slides 32px over the bottom of the photo. On tablets (900px and up) Explore splits into two sides: the Discovery photo is one tall sticky photo on the left, 320 to 392px wide and the full height of the screen, with no round sheet, and the shelf column scrolls beside it on the right.
-- **Flat Jewel Medallions:** Primary category cards sit inside circular medallions with one flat jewel fill, no gloss highlight, ring border or drop shadow, never thin monochrome wireframes. Bottom and side navigation tabs use flat bold icons with a yellow round-ended pill behind the picked tab.
-- **Flat Round Press States (.wb-btn):** Primary kid buttons and cards use a solid fill or 1px `--border-card` line, `border-radius: var(--radius-pill)`, no bottom lip or shadow, `>= 56x56 px` touch targets, and shrink a little (`scale(0.97)`) on `:active`. Disabled buttons still fade to 55% and stay flat; picked chips keep their own fill or 2px jewel border in both looks.
+- **Flat Jewel Medallions:** Primary category cards sit inside circular medallions with one flat jewel fill. Bottom and side navigation tabs use flat bold icons with a yellow round-ended pill behind the picked tab.
+- **Flat Round Press States (.wb-btn):** Primary kid buttons and cards use a solid fill or 1px `--border-card` line, `border-radius: var(--radius-pill)`, `>= 56x56 px` touch targets, and shrink a little (`scale(0.97)`) on `:active`. Disabled buttons still fade to 55% and stay flat; picked chips keep their own fill or 2px jewel border in both looks.
 
 ## 2. Color Tokens (src/styles/tokens.css)
 
 ### Default Theme: Day (Pale Blue Page + White Cards + Dark Blue Ink)
-- `--bg-canvas`: `#EEF2FA` (pale blue page, solid with no radial vignette)
+- `--bg-canvas`: `#EEF2FA` (pale blue page)
 - `--bg-header`: `#10203F` (dark blue Day chrome for the story bar and shelf tops, with white text `#FFFFFF`, soft `#C9D2F2` and yellow accent `#FFC72E`)
-- `--surface-card`: `#FFFFFF` with `#CDD6E6` border and `#B9C5DA` lip
-- `--surface-raised`: `#F7F9FD` | `--surface-sunk`: `#E4EAF5` | `--border-card`: `#CDD6E6` | `--lip-card`: `#B9C5DA`
+- `--surface-card`: `#FFFFFF` with `#CDD6E6` border
+- `--surface-raised`: `#F7F9FD` | `--surface-sunk`: `#E4EAF5` | `--border-card`: `#CDD6E6`
 - `--ink-primary`: `#10203F` | `--ink-secondary`: `#43516F` | `--ink-faint`: `#5A6785`
 - `--accent-gold`: `#FFC72E` (section eyebrows, quick-fact labels, main button fill with dark blue ink `#10203F`)
 
@@ -45,21 +40,20 @@ The app is moving to a new look, one small task at a time. The plan, the order a
 - **Drawings Never Change:** The drawing page, paints, papers and stamp rings keep the same colors in every theme. Brush dots and paints sit on light paper (`--paper-well`), picked or not.
 - **Colored Text Uses the Lift:** Text in a shelf or tab color is mixed with `--ink-lift`, never a plain `-dark` or `-lip` token. Text and icons on a jewel color use `--ink-on-jewel`, never `--surface-card`.
 - **Check Both Themes:** Every new or changed screen is checked in Day and Space on phone and tablet. Text is 4.5 to 1 against the real pixels behind it (3 to 1 for large text). The axe check alone is not enough.
-- **Reading Page Stays Calm:** Any later theme with a light page keeps warm cream story cards and puts its color in the chrome and edges.
 
 ### Category & Tab Jewel Accents (Used Consistently Everywhere)
-1. **Wild Animals & Ocean / Explore:** `#157347` -> `#22915F` (lip `#0D4F30`)
-2. **Wild Sound Lab / Amber:** `#A94B08` -> `#CF6418` (lip `#773405`)
-3. **Top 10 / Royal Gold:** `#8F5A00` -> `#B87A08` (lip `#633E00`)
-4. **Space & Earth / Field Notebook:** `#3A41C6` -> `#5A61E0` (lip `#262B8C`)
-5. **Dinosaurs & Prehistoric:** `#0A7470` -> `#12948E` (lip `#07524F`)
-6. **World Wonders & Inventions:** `#B8372D` -> `#D6554A` (lip `#82241C`)
-7. **My Body:** `#7440C4` -> `#935FE0` (lip `#50298C`)
-8. **Wild Earth:** `#A94B08` -> `#CF6418` (lip `#773405`)
-9. **How It Works:** `#3B566E` -> `#5A7A96` (lip `#273A4B`)
-10. **Kids Around the World:** `#B52A79` -> `#D24A96` (lip `#7F1B54`)
+1. **Wild Animals & Ocean / Explore:** `#157347` -> `#22915F`
+2. **Wild Sound Lab / Amber:** `#A94B08` -> `#CF6418`
+3. **Top 10 / Royal Gold:** `#8F5A00` -> `#B87A08`
+4. **Space & Earth / Field Notebook:** `#3A41C6` -> `#5A61E0`
+5. **Dinosaurs & Prehistoric:** `#0A7470` -> `#12948E`
+6. **World Wonders & Inventions:** `#B8372D` -> `#D6554A`
+7. **My Body:** `#7440C4` -> `#935FE0`
+8. **Wild Earth:** `#A94B08` -> `#CF6418`
+9. **How It Works:** `#3B566E` -> `#5A7A96`
+10. **Kids Around the World:** `#B52A79` -> `#D24A96`
 
-## 3. Medallion & Framed Photo CSS Pattern
+## 3. Medallion CSS Pattern
 
     .wb-medallion {
       width: 56px;
@@ -71,14 +65,6 @@ The app is moving to a new look, one small task at a time. The plan, the order a
       border: 0;
       background: var(--medallion-dark);
       box-shadow: none;
-    }
-
-    .wb-hero-frame {
-      border-radius: 50%;
-      border: 4px solid #FFFDF7;
-      outline: 3px solid #D99B26;
-      box-shadow: 0 10px 24px rgba(31, 26, 23, 0.22);
-      object-fit: cover;
     }
 
 ## 4. Commercial-Safe Open-Source Asset Rules (Strict License Allowlist)
@@ -138,7 +124,6 @@ The app is moving to a new look, one small task at a time. The plan, the order a
 - **Even Gaps Come From the Parent:** Stacked parts (story parts, photo strips, panels) get their space from the parent (`display: flex` or `grid` with one `gap`), never from `a + b` margins, which break when a new block goes in between. Two blocks never touch.
 - **No Header Anywhere:** Pages, photos and story pages start at the very top under the clock on phones and tablets, and every button and word starts below `--wb-safe-top`. On tablets the side rail runs the full height with the reader's picture on top. Sound, the lock and the reader picker live in My Trophies. Pale-page tabs get one thin fixed strip in the page color (`data-repaint` from `useBarTint()`) over the clock area when cards scroll under it.
 - **Check a Real Tablet:** Also look at 1200x680 sideways and 750x1130 upright, both with a 36px status bar (the owner's tablet), and turn the screen while the page is open. All drawing tools fit sideways without scrolling. Nothing is cut, stretched or lost after a turn.
-- **Header Buttons Stay Inside (Tablets):** Header buttons end above the yellow line, flat, with no lip and no soft shadow, so nothing hangs over the page.
 - **The Photo Wins:** In the photo viewer the whole photo is always visible above its caption. On tablets the arrows sit at the two ends of the caption, so the strip stays short. The arrows are pinned from the bottom, so they never move when a caption or credit changes length.
 - **Check Three Sizes:** Every UI change is looked at on a small phone (360x740), a phone (390x844) and a tablet (1024x768) before it ships. Many Android phones are 360px wide, and a larger display size in Android settings makes them narrower still, so nothing may overlap or be cut at 345px either. Do the 360x740 check again with text size set to Extra large in Parents' Corner: labels, titles and search hints still fit, with nothing cut or overlapping. Also check 383x716, the owner's real phone in Chrome: a layout that only just fits at 390px breaks there.
 
@@ -164,7 +149,7 @@ The app is moving to a new look, one small task at a time. The plan, the order a
 - **Plain Zero:** `--font-body` starts with `WonderBook Zero`, a tiny font that draws 0 with no line through it. Keep it first, and never set another font by name.
 - **Buttons Stay Button Size:** On tablets a button inside a message box or empty screen is at most 320px wide and centered, never a bar across the whole page. A round icon button inside a field has no border of its own, so it never draws over the field's edge.
 - **Stack Before You Squeeze:** Below 400px wide, a row with text and a button stacks (text on top, full-width button below). Never shrink text or crush a photo to keep things side by side.
-- **Never Cut Off Kid Text:** No `...` on kid labels, titles or buttons. Let the text wrap, or hide text that is not needed on small screens. `Find a story` also shows in full at 360px by tightening the search padding. A row that scrolls sideways gets a soft parchment fade only on an edge that has more chips past it, and none at the end. A word never splits in the middle: give it more room, or leave the label out of a small preview.
+- **Never Cut Off Kid Text:** No `...` on kid labels, titles or buttons. Let the text wrap, or hide text that is not needed on small screens. `Find a story` also shows in full at 360px by tightening the search padding. A row that scrolls sideways gets a soft edge fade only on an edge that has more chips past it, and none at the end. A word never splits in the middle: give it more room, or leave the label out of a small preview.
 - **One Left Edge:** Inside a view, every block of text (title, story, facts, quiz, links) starts at the same left edge. Only photos may be wider than the text column. Tiles, cards and rows in one column also share their left and right edges: the column has the side room, and a row inside it adds none of its own.
 - **Touch First:** Hover styles only go inside `@media (hover: hover) and (pointer: fine)`. On touch screens the small `:active` press (`--press`) is the feedback.
 - **Clear the System Bars:** Every scrolling area and pinned bar pads itself with `--wb-safe-*` on every layout, so no card, button or text ever sits under the Android status bar, taskbar or gesture bar. When a tap makes a next step appear (such as the quiz Next button), scroll it into view above the bottom bar.
