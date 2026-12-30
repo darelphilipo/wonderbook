@@ -395,3 +395,4 @@
 - [x] **T-NEW22b (New Look: Now Playing):** Added the portal Now playing card for far sounds with name, fact and Stop, both viewports, tested at 360 xlarge.
 - [x] **T-NEW22c (New Look: Round Sound Buttons):** Sound cards are round photos with pale and yellow rings, Play and Stop marks, centered last rows, focus points and long-name checks.
 - [x] **T-NEW22d (New Look: Guess the Sound):** Game now uses a flat orange page with round X, round Listen button, white photo answer cards and quiz-style right/wrong sheets with icons.
+- [x] **T-NEW23a (New Look: Top 10 on Phones):** Phone Top 10 now leads with a full-bleed rank 1 photo, overlaid list buttons, white sheet rows 2 to 10, contrast and geometry tests.

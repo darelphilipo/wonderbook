@@ -2,6 +2,7 @@ import {
   Suspense,
   lazy,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type FormEvent,
@@ -29,7 +30,9 @@ import { ParentPinPanel } from './ParentPinPanel';
 import { ParentsNotices } from './ParentsNotices';
 import { RatePanel } from './RatePanel';
 import { ReadingLogPanel } from './ReadingLogPanel';
+import { ReadingWeekChart } from './ReadingWeekChart';
 import { ScreenTimePanel } from './ScreenTimePanel';
+import { readingLogLastDays } from '../storage/readingLog';
 import {
   READING_LEVELS,
   TEXT_SIZES,
@@ -200,6 +203,7 @@ export function ParentsGate({
   const activeReader =
     activeIndex >= 0 ? readerName(profiles[activeIndex], activeIndex) : '';
   const manyReaders = profiles.length >= 2 && activeIndex >= 0;
+  const weekDays = useMemo(() => readingLogLastDays(7), []);
 
   // Count down the short rest after repeated wrong answers, then let the
   // grown-up try a fresh sum.
@@ -357,26 +361,25 @@ export function ParentsGate({
             </p>
             <p className="overlay__body">{copy.parents.settingsBody}</p>
 
-            <ErrorBoundary variant="part">
-              <ReadersPanel
-                profiles={profiles}
-                activeId={activeId}
-                readingLevel={readingLevel}
-                onProfilesChange={onProfilesChange}
-              />
-            </ErrorBoundary>
+            <ReadingWeekChart
+              days={weekDays}
+              title={copy.parents.weekMinutesTitle}
+            />
 
-            <div className="parents-prefs" data-parents-prefs>
+            <div className="parents-top">
               {manyReaders && (
                 <p className="parents-prefs__reader" data-parents-settings-for>
                   {format(copy.readers.settingsFor, { name: activeReader })}
                 </p>
               )}
-              <fieldset className="setup__levels">
+              <fieldset
+                className="setup__levels parents-levels"
+                data-parents-levels
+              >
                 <legend className="setup__legend">
                   {copy.parents.readingLevelLabel}
                 </legend>
-                <div className="setup__options">
+                <div className="parents-switch">
                   {READING_LEVELS.map((level) => {
                     const levelCopy = copy.setup.levels[level];
                     const isSelected = readingLevel === level;
@@ -384,7 +387,7 @@ export function ParentsGate({
                     return (
                       <label
                         key={level}
-                        className="setup__level"
+                        className="setup__level parents-switch__option"
                         data-level={level}
                         data-selected={isSelected}
                       >
@@ -414,6 +417,23 @@ export function ParentsGate({
                 </div>
               </fieldset>
 
+              <ScreenTimePanel
+                screenLimit={screenLimit}
+                usedSeconds={usedSeconds}
+                onScreenLimitChange={onScreenLimitChange}
+              />
+            </div>
+
+            <ErrorBoundary variant="part">
+              <ReadersPanel
+                profiles={profiles}
+                activeId={activeId}
+                readingLevel={readingLevel}
+                onProfilesChange={onProfilesChange}
+              />
+            </ErrorBoundary>
+
+            <div className="parents-prefs" data-parents-prefs>
               <fieldset className="setup__sizes">
                 <legend className="setup__legend">
                   {copy.parents.textSizeLabel}
@@ -541,12 +561,6 @@ export function ParentsGate({
 
             <ReadingLogPanel
               readerName={manyReaders ? activeReader : undefined}
-            />
-
-            <ScreenTimePanel
-              screenLimit={screenLimit}
-              usedSeconds={usedSeconds}
-              onScreenLimitChange={onScreenLimitChange}
             />
 
             <ErrorBoundary variant="part">

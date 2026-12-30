@@ -1231,7 +1231,7 @@ test.describe('WonderBook themes (T10b)', () => {
     const dialog = await unlockParents(page);
     const prefs = dialog.locator('[data-parents-prefs]');
     await expect(
-      prefs.locator('.setup__level[data-level="scholar"]'),
+      dialog.locator('.setup__level[data-level="scholar"]'),
     ).toHaveAttribute('data-selected', 'true');
     await expect(prefs.locator('.setup__size[data-size="large"]')).toHaveAttribute(
       'data-selected',

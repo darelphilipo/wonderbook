@@ -1839,7 +1839,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
   test('grown-ups re-edit reading level and text size behind the gate', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.goto('/');
 
     // Kid Mode never shows a purchase, upgrade or padlock prompt.
@@ -1864,11 +1864,13 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await unlockParents(page, { gateOpen: true });
 
     const prefs = page.locator('[data-parents-prefs]');
+    const levels = page.locator('[data-parents-levels]');
     await expect(prefs).toBeVisible();
+    await expect(levels).toBeVisible();
 
     // Current values are pre-selected, and every control is a 56px+ target.
     await expect(
-      prefs.getByRole('radio', {
+      levels.getByRole('radio', {
         name: new RegExp(copy.setup.levels.explorer.label),
       }),
     ).toBeChecked();
@@ -1884,25 +1886,20 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       expect(box!.height).toBeGreaterThanOrEqual(56);
     }
 
-    const explorerBox = await prefs
+    const explorerBox = await levels
       .locator('.setup__level[data-level="explorer"]')
       .boundingBox();
-    const scholarBox = await prefs
+    const scholarBox = await levels
       .locator('.setup__level[data-level="scholar"]')
       .boundingBox();
     expect(explorerBox).not.toBeNull();
     expect(scholarBox).not.toBeNull();
-
-    if (testInfo.project.name === 'tablet') {
-      expect(Math.abs(scholarBox!.y - explorerBox!.y)).toBeLessThan(4);
-      expect(scholarBox!.x).toBeGreaterThanOrEqual(
-        explorerBox!.x + explorerBox!.width,
-      );
-    } else {
-      expect(scholarBox!.y).toBeGreaterThanOrEqual(
-        explorerBox!.y + explorerBox!.height,
-      );
-    }
+    expect(explorerBox!.height).toBeGreaterThanOrEqual(56);
+    expect(scholarBox!.height).toBeGreaterThanOrEqual(56);
+    expect(Math.abs(scholarBox!.y - explorerBox!.y)).toBeLessThan(4);
+    expect(scholarBox!.x).toBeGreaterThanOrEqual(
+      explorerBox!.x + explorerBox!.width,
+    );
 
     // Edits apply instantly to Kid Mode and persist locally.
     await prefs.locator('.setup__size[data-size="xlarge"]').click();
@@ -1910,9 +1907,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       'data-text-size',
       'xlarge',
     );
-    await prefs.locator('.setup__level[data-level="scholar"]').click();
+    await levels.locator('.setup__level[data-level="scholar"]').click();
     await expect(
-      prefs.getByRole('radio', {
+      levels.getByRole('radio', {
         name: new RegExp(copy.setup.levels.scholar.label),
       }),
     ).toBeChecked();
@@ -1971,7 +1968,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await unlockParents(page, { gateOpen: true });
     await expect(
       page
-        .locator('[data-parents-prefs]')
+        .locator('[data-parents-levels]')
         .getByRole('radio', {
           name: new RegExp(copy.setup.levels.scholar.label),
         }),
@@ -2058,6 +2055,209 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await page.goBack();
     await expect(dialog).toBeHidden();
+  });
+
+  test("Parents' Corner starts with week minutes and round level and timer switches", async ({
+    page,
+  }) => {
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    await page.addInitScript(() => {
+      const now = new Date();
+      const pad = (value: number) => String(value).padStart(2, '0');
+      const dayKey = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(
+        now.getDate(),
+      )}`;
+      window.localStorage.setItem(
+        'wonderbook.readinglog.v1',
+        JSON.stringify({
+          version: 1,
+          profiles: { default: { [dayKey]: 180 * 60 } },
+        }),
+      );
+    });
+    await page.goto('/');
+
+    const dialog = await unlockParents(page);
+    const week = page.locator('[data-parents-week]');
+    const levels = page.locator('[data-parents-levels]');
+    const timer = page.locator('[data-parents-timer]');
+
+    // The week chart opens the page, then reading level, then the timer.
+    await expect(week).toBeVisible();
+    await expect(
+      week.getByRole('heading', { name: copy.parents.weekMinutesTitle }),
+    ).toBeVisible();
+    await expect(week.locator('[data-parents-week-total]')).toHaveText('180 in all');
+    const weekBars = week.locator('[data-log-bar]');
+    await expect(weekBars).toHaveCount(7);
+    await expect(weekBars.last()).toHaveAttribute('data-minutes', '180');
+    await expect(page.locator('[data-parents-log] [data-log-bar]')).toHaveCount(7);
+    expect(
+      await page.evaluate(() => {
+        const weekChart = document.querySelector('[data-parents-week]');
+        const levelGroup = document.querySelector('[data-parents-levels]');
+        const timerGroup = document.querySelector('[data-parents-timer]');
+        if (!weekChart || !levelGroup || !timerGroup) return false;
+        return Boolean(
+          weekChart.compareDocumentPosition(levelGroup) &
+            Node.DOCUMENT_POSITION_FOLLOWING &&
+            levelGroup.compareDocumentPosition(timerGroup) &
+              Node.DOCUMENT_POSITION_FOLLOWING,
+        );
+      }),
+    ).toBe(true);
+    await expect(page.locator('[data-parents-settings-for]')).toHaveCount(0);
+
+    // Both switches are wide round rows of 56px+ choices.
+    const levelOptions = levels.locator('.setup__level');
+    await expect(levelOptions).toHaveCount(2);
+    const levelBoxes = await levelOptions.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const rect = node.getBoundingClientRect();
+        return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+      }),
+    );
+    for (const box of levelBoxes) expect(box.height).toBeGreaterThanOrEqual(56);
+    expect(Math.abs(levelBoxes[1].y - levelBoxes[0].y)).toBeLessThan(4);
+    expect(levelBoxes[1].x).toBeGreaterThan(levelBoxes[0].x);
+
+    const timerOptions = timer.locator('[data-parents-limit]');
+    await expect(timerOptions).toHaveCount(4);
+    const timerBoxes = await timerOptions.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const rect = node.getBoundingClientRect();
+        return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+      }),
+    );
+    for (const box of timerBoxes) expect(box.height).toBeGreaterThanOrEqual(56);
+    for (let index = 1; index < timerBoxes.length; index += 1) {
+      expect(Math.abs(timerBoxes[index].y - timerBoxes[0].y)).toBeLessThan(4);
+      expect(timerBoxes[index].x).toBeGreaterThan(timerBoxes[index - 1].x);
+    }
+
+    // Both switches save and stay after a reload.
+    await levels.locator('.setup__level[data-level="scholar"]').click();
+    await expect(
+      levels.getByRole('radio', {
+        name: new RegExp(copy.setup.levels.scholar.label),
+      }),
+    ).toBeChecked();
+    await timer.locator('[data-parents-limit="15"]').click();
+    await expect(timer.locator('[data-parents-limit="15"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(timer.locator('[data-parents-timer-status]')).toContainText(
+      copy.parents.screenTimeRemaining.replace('{minutes}', '15'),
+    );
+
+    await reloadSettled(page);
+    const reopened = await unlockParents(page);
+    await expect(
+      reopened
+        .locator('[data-parents-levels]')
+        .getByRole('radio', {
+          name: new RegExp(copy.setup.levels.scholar.label),
+        }),
+    ).toBeChecked();
+    await expect(
+      reopened.locator('[data-parents-limit="15"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      reopened.locator('[data-parents-timer-status]'),
+    ).toContainText(copy.parents.screenTimeRemaining.replace('{minutes}', '15'));
+    await expect(
+      reopened.locator('[data-parents-week-total]'),
+    ).toHaveText('180 in all');
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test("Parents' Corner top fits a zero-minute week at 360x740 with Extra large text and four readers", async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.profiles.v1',
+        JSON.stringify({
+          version: 1,
+          active: 'p1',
+          nextId: 5,
+          profiles: [
+            { id: 'p1', name: 'Alexandria', avatar: 'paw' },
+            { id: 'p2', name: 'Mia', avatar: 'fish' },
+            { id: 'p3', name: 'Leo', avatar: 'rocket' },
+            { id: 'p4', name: 'Zoe', avatar: 'bird' },
+          ],
+        }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-text-size',
+      'xlarge',
+    );
+
+    const dialog = await unlockParents(page);
+    const week = page.locator('[data-parents-week]');
+    await expect(week).toBeVisible();
+    await expect(week.locator('[data-parents-week-total]')).toHaveText('0 in all');
+    const weekBars = week.locator('[data-log-bar]');
+    await expect(weekBars).toHaveCount(7);
+    await expect(weekBars.first()).toHaveAttribute('data-minutes', '0');
+    await expect(weekBars.last()).toHaveAttribute('data-minutes', '0');
+    await expect(week.locator('.parents-week__bar').first()).toBeVisible();
+
+    await expect(page.locator('[data-parents-settings-for]')).toHaveText(
+      copy.readers.settingsFor.replace('{name}', 'Alexandria'),
+    );
+
+    const body = dialog.locator('.modal__body');
+    const fit = await body.evaluate((node) => ({
+      scrollWidth: node.scrollWidth,
+      clientWidth: node.clientWidth,
+    }));
+    expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
+
+    const dialogBox = (await dialog.boundingBox())!;
+    const boxes = await dialog
+      .locator(
+        '[data-parents-week], [data-parents-levels] .setup__level, [data-parents-timer] [data-parents-limit]',
+      )
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const rect = node.getBoundingClientRect();
+          return {
+            left: rect.left,
+            right: rect.right,
+            top: rect.top,
+            bottom: rect.bottom,
+            height: rect.height,
+            passes: node.scrollWidth <= node.clientWidth + 1,
+          };
+        }),
+      );
+    for (const box of boxes) {
+      expect(box.left).toBeGreaterThanOrEqual(dialogBox.x - 1);
+      expect(box.right).toBeLessThanOrEqual(dialogBox.x + dialogBox.width + 1);
+      expect(box.passes).toBe(true);
+    }
+    for (const box of boxes.slice(1)) {
+      expect(box.height).toBeGreaterThanOrEqual(56);
+    }
   });
 
   test('daily reading log shows a badges and stats summary behind the gate', async ({

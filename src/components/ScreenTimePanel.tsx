@@ -32,7 +32,7 @@ export function ScreenTimePanel({
       </h3>
       <p className="parents-timer__body">{copy.parents.screenTimeBody}</p>
       <div
-        className="parents-timer__options"
+        className="parents-switch parents-timer__options"
         role="group"
         aria-label={copy.parents.screenTimeTitle}
       >

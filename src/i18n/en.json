@@ -819,6 +819,8 @@
     "readAloudOn": "Read to me",
     "readMyselfOnly": "Read myself only",
     "saved": "Saved on this device only. No accounts, no cloud, no tracking.",
+    "weekMinutesTitle": "Minutes this week",
+    "weekMinutesTotal": "{minutes} in all",
     "readingLogTitle": "Daily Reading Log",
     "readingLogBody": "Minutes read while a story is open, for the last 7 days on this device.",
     "readingLogToday": "Today: {minutes} min",

@@ -8,6 +8,7 @@ import {
   visibleBadges,
 } from '../content/progress';
 import { readingLogLastDays } from '../storage/readingLog';
+import { ReadingWeekChart } from './ReadingWeekChart';
 
 type ParentsSummary = {
   badgesEarned: number;
@@ -51,7 +52,6 @@ export function ReadingLogPanel({ readerName }: { readerName?: string }) {
   }, []);
 
   const logToday = logDays.length > 0 ? logDays[logDays.length - 1] : null;
-  const logMaxMinutes = Math.max(1, ...logDays.map((day) => day.minutes));
 
   return (
     <section
@@ -70,42 +70,7 @@ export function ReadingLogPanel({ readerName }: { readerName?: string }) {
           minutes: logToday?.minutes ?? 0,
         })}
       </p>
-      <ul className="parents-log__bars">
-        {logDays.map((day) => {
-          const dayName = copy.parents.readingLogDays[day.dayIndex];
-          const height =
-            day.minutes > 0
-              ? Math.max(8, Math.round((day.minutes / logMaxMinutes) * 100))
-              : 4;
-          return (
-            <li
-              key={day.dateKey}
-              className="parents-log__day"
-              data-log-bar={day.dateKey}
-              data-minutes={day.minutes}
-            >
-              <span className="parents-log__track" aria-hidden="true">
-                <span
-                  className="parents-log__fill"
-                  style={{ height: `${height}%` }}
-                />
-              </span>
-              <span className="parents-log__count" aria-hidden="true">
-                {day.minutes}
-              </span>
-              <span className="parents-log__label" aria-hidden="true">
-                {dayName}
-              </span>
-              <span className="sr-only">
-                {format(copy.parents.readingLogBar, {
-                  day: dayName,
-                  minutes: day.minutes,
-                })}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
+      <ReadingWeekChart days={logDays} />
       {summary && (
         <div className="parents-log__summary" data-parents-summary>
           <h4 className="parents-log__summary-title">
