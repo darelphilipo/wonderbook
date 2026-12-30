@@ -797,3 +797,61 @@
   gap: 10px;
   margin-top: 12px;
 }
+
+/* ---------- Parents' Corner: one calm support card (T12a) ---------- */
+
+.parents-support {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 16px 14px;
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+}
+
+.parents-support__title {
+  margin: 0;
+  color: var(--ink-primary);
+  font-family: var(--font-head);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.parents-support__body {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.parents-support__buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.parents-support__button {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.parents-support__message {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+@media (min-width: 900px) {
+  .parents-support__buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

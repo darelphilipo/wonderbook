@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T12a (Support Card, Part 1: The Card and Its Rules):** The plan is approved, see `.autopilot/research/T12a.md` and follow it. No plugin and no Android change in this task. (1) `src/content/store.ts`: the product list and plain rules (kinds `support` and `extra`, `isUnlocked`). (2) `src/platform/purchases.ts`: one small adapter for prices, buying and restoring that finds no store yet, so nothing shows in the app. (3) `SupportCard` in Parents' Corner, between `Rate on Google Play` and `Privacy and photo credits`, shown only when the store gives at least one price. Never in Kid Mode or setup. (4) Every message in the plan, all words in `src/i18n/en.json`. Tests with a pretend store, phone and tablet, also at 360x740 with Extra large text: no store shows no card; three prices show three buttons; bought, cancelled, waiting and failed each show their message; two fast taps buy once; Kid Mode never shows a price. Add the card to `MORE_SCREENS` in `scripts/app-screens.mjs` only if it can be shown there without a real store.
 - [ ] **T12b (Support Card, Part 2: Google Play):** Do after T12a. The plan is approved, see `.autopilot/research/T12a.md`, so the new plugin needs no `PLAN_REQUEST.md`. Add `@capgo/native-purchases` pinned to exactly `8.11.2` (made for our Capacitor 8, uses Billing Library 9.1.0; version 9 needs Capacitor 9) and connect it in `src/platform/purchases.ts` only, loaded with a dynamic import when Parents' Corner is opened, never at app start. Support is bought as `isConsumable: true`, so a family can support again. When Parents' Corner opens, finish any support purchase left over from before. Check that the merged Android manifest has the billing permission and still no `AD_ID`. In the same run update section 3 and the Effective Date of `public/privacy.html`, the in-app privacy points, the licenses list (MPL-2.0) and README. Add a script test that the plugin is imported in that one file only. Offline, on the website and before the products exist in Play Console, the card stays hidden and nothing breaks.
 
 ## Waiting for a Story Check (Do Not Pick)
@@ -18,6 +17,7 @@
 
 ## Done
 
+- [x] **T12a (Support Card, Part 1: The Card and Its Rules):** Added `store.ts` rules, never-throwing `purchases.ts` adapter, hidden-until-priced `SupportCard` in Parents' Corner, copy, and phone/tablet tests.
 - [x] **T-LAYOUT (Fix What the App Pictures Show):** Guess Sound is centered vertically; phone story text scrolls above the fixed bar; notebook swatch row is clear (8px gap) and recorded in `pictures-fine.txt`.
 - [x] **T-TOPICS (Search: Topics to Tap):** Search shows `Or tap a topic` with 8 round chips that fill the box and show results from the top without opening the keyboard; phone and tablet tests pass.
 - [x] **T-NEW29b (New Look: Clean the Rules):** Merged section 0 into DESIGN_SYSTEM.md, removed old-look and redesign process lines, synced AGENTS/CONTEXT/README, build passes.
@@ -25,7 +25,6 @@
 - [x] **T-NEW28c (New Look: The Photo Viewer):** Photo viewer now has a black page, flat round white X and arrows, white caption on the dark fade and steady arrows on every photo.
 - [x] **T-NEW28b (New Look: Time's Up and Who Is Reading?):** Time's Up is one calm flat color with sleepy Rex and a yellow next step; the reader picker has flat white tiles with each reader's round picture and level ring.
 - [x] **T-NEW28a (New Look: First Setup and the Parent Gate):** Parent Setup and the Parent Gate use the flat white look with round switches, a pinned Hand to Kid button and Rex waving.
-- [x] **T-NEW27c (New Look: Parents' Corner Rows, Part 2):** Reading log, Privacy and photo credits, Rate on Google Play and red Reset this device now open as rows/pages, with `ParentsGate.tsx` under 400 lines.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)

@@ -29,6 +29,7 @@ import { ParentsTextPanel } from './ParentsTextPanel';
 import { ReadingLogPanel } from './ReadingLogPanel';
 import { ReadingWeekChart } from './ReadingWeekChart';
 import { ScreenTimePanel } from './ScreenTimePanel';
+import { SupportCard } from './SupportCard';
 
 // T-FIX50: the story source list stays out of the main JS file until a
 // grown-up unlocks Parents' Corner.
@@ -238,6 +239,7 @@ export function ParentsHome({
             onOpen={openPlayPage}
           />
         )}
+        <SupportCard />
         <ParentsRow
           id="privacy"
           icon={<ShieldCheck weight="bold" />}

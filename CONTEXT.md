@@ -3,7 +3,7 @@
 ## Product Lock
 - **Target:** ages 6 to 12 (Play Families), phones and tablets. Store: `Ad-Free Offline Kids Encyclopedia`.
 - **4 tabs (`src/tabs.ts`):** Explore, Sound Lab, Top 10, Notebook, plus Parents' Corner behind the lock.
-- **Money:** all free, one support card in Parents' Corner (T12a, T12b); only new things may be paid later.
+- **Money:** free today, support card in Parents' Corner; `store.ts` rules, `purchases.ts` adapter; later extras may be paid.
 - **Copy and media:** US kid English, no em dashes; CC0/PD/CC BY/CC BY-SA only.
 
 ## Look & Parts
@@ -12,7 +12,7 @@
 - **Explore tablet (>=900px, sideways):** sticky tall photo left; right shelf with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
 - **Looks:** Day (`storybook`) and Space in `content/themes.ts`; tokens only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--press*`, `--move-fast`, `--wb-safe-*`.
-- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `StoryReaderOverlay`, `useStoryReader`, `ReadingWeekChart`, `ParentsRow`, `ParentsRowPage`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`.
+- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `StoryReaderOverlay`, `useStoryReader`, `ReadingWeekChart`, `ParentsRow`, `ParentsRowPage`, `SupportCard`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`.
 - **Shelf photos:** each shelf names a real `photoStory` (`scripts/test-shelves.mjs`).
 - **Sizes:** phone below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 XL, 750x1130, 1024.
 - **Bars:** `useBarRepaint`/`useBarTint` stop blank bars; fixed, `[data-repaint]`.

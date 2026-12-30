@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { calculateLevel, xpFromRecords } from '../src/content/levels';
 import {
   ACTIVE_PROGRESS_SHELVES,
@@ -72,6 +72,41 @@ async function pinRecord(pin: string): Promise<string> {
     byte.toString(16).padStart(2, '0'),
   ).join('');
   return JSON.stringify({ salt, hash });
+}
+
+type SupportResult = 'bought' | 'cancelled' | 'waiting' | 'failed';
+
+/** Puts a pretend store in the page before the app loads (dev build only). */
+async function seedSupportStore(
+  page: Page,
+  options: {
+    prices: Record<string, string>;
+    results?: SupportResult[];
+    delayMs?: number;
+  },
+): Promise<void> {
+  await page.addInitScript((opts) => {
+    const calls: string[] = [];
+    let resultIndex = 0;
+    const win = window as unknown as {
+      __wonderbookStore?: unknown;
+      __supportStoreCalls?: string[];
+    };
+    win.__supportStoreCalls = calls;
+    win.__wonderbookStore = {
+      prices: opts.prices,
+      buy: async (id: string) => {
+        calls.push(id);
+        const result = opts.results?.[resultIndex] ?? 'bought';
+        resultIndex += 1;
+        if (opts.delayMs) {
+          await new Promise((resolve) => setTimeout(resolve, opts.delayMs));
+        }
+        return result;
+      },
+      restore: async () => [],
+    };
+  }, options);
 }
 
 /** Checks the rendered heading text clears the pinned round close X by 12px. */
@@ -4155,5 +4190,169 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toEqual(
       JSON.parse(fixtureStorage['wonderbook.preferences.v1']) as unknown,
     );
+  });
+
+  test('support card stays hidden with no store and Kid Mode never shows a price', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-support-card]')).toHaveCount(0);
+    await expect(page.locator('[data-support-buy]')).toHaveCount(0);
+    await expect(page.getByText(copy.parents.supportTitle)).toHaveCount(0);
+
+    const dialog = await unlockParents(page);
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
+    await expect(page.locator('[data-support-card]')).toHaveCount(0);
+    await expect(page.locator('[data-support-buy]')).toHaveCount(0);
+    await expect(dialog).not.toContainText(copy.parents.supportTitle);
+  });
+
+  test('support card shows store prices and answers each payment result', async ({
+    page,
+  }, testInfo) => {
+    await seedSupportStore(page, {
+      prices: {
+        support_small: '$1.99',
+        support_medium: '$4.99',
+        support_large: '$9.99',
+      },
+      results: ['bought', 'cancelled', 'waiting', 'failed'],
+    });
+    await page.goto('/');
+    const dialog = await unlockParents(page);
+    const card = page.locator('[data-support-card]');
+    await expect(card).toBeVisible();
+    await expect(card).toContainText(copy.parents.supportTitle);
+    await expect(card).toContainText(copy.parents.supportBody);
+    expect(copy.parents.supportBody).not.toContain('—');
+
+    const buttons = card.locator('[data-support-buy]');
+    await expect(buttons).toHaveCount(3);
+    expect(await buttons.allTextContents()).toEqual([
+      format(copy.parents.supportButton, { price: '$1.99' }),
+      format(copy.parents.supportButton, { price: '$4.99' }),
+      format(copy.parents.supportButton, { price: '$9.99' }),
+    ]);
+    const order = await page.evaluate(() => {
+      const log = document.querySelector('[data-parents-row="log"]')!;
+      const cardNode = document.querySelector('[data-support-card]')!;
+      const privacy = document.querySelector('[data-parents-row="privacy"]')!;
+      return {
+        afterLog: Boolean(
+          log.compareDocumentPosition(cardNode) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ),
+        beforePrivacy: Boolean(
+          cardNode.compareDocumentPosition(privacy) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ),
+      };
+    });
+    expect(order).toEqual({ afterLog: true, beforePrivacy: true });
+    for (const button of await buttons.all()) {
+      const box = (await button.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(56);
+    }
+
+    const snapshotStorage = () =>
+      page.evaluate(() =>
+        Object.fromEntries(
+          Object.keys(window.localStorage)
+            .filter((key) => key.startsWith('wonderbook.'))
+            .sort()
+            .map((key) => [key, window.localStorage.getItem(key)]),
+        ),
+      );
+    const beforeStorage = await snapshotStorage();
+
+    const messages = [
+      copy.parents.supportBought,
+      copy.parents.supportCancelled,
+      copy.parents.supportWaiting,
+      copy.parents.supportFailed,
+    ];
+    for (const text of messages) {
+      const button = buttons.first();
+      await button.scrollIntoViewIfNeeded();
+      await button.click();
+      const message = card.locator('[data-support-message]');
+      await expect(message).toHaveAttribute('role', 'status');
+      await expect(message).toHaveText(text);
+      await expect(message).toBeInViewport();
+      await expect(button).toBeEnabled();
+    }
+    expect(await snapshotStorage()).toEqual(beforeStorage);
+
+    if (testInfo.project.name === 'phone') {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await page.evaluate(() => {
+        document.documentElement.dataset.textSize = 'xlarge';
+      });
+      await card.scrollIntoViewIfNeeded();
+      await expect(card).toBeVisible();
+      const fit = await card.evaluate((node) => ({
+        scrollWidth: node.scrollWidth,
+        clientWidth: node.clientWidth,
+      }));
+      expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
+      const cardBox = (await card.boundingBox())!;
+      expect(cardBox.x).toBeGreaterThanOrEqual(0);
+      expect(cardBox.x + cardBox.width).toBeLessThanOrEqual(360.5);
+      for (const button of await buttons.all()) {
+        const box = (await button.boundingBox())!;
+        expect(box.height).toBeGreaterThanOrEqual(56);
+        const fits = await button.evaluate(
+          (node) => node.scrollWidth <= node.clientWidth + 1,
+        );
+        expect(fits).toBe(true);
+      }
+    }
+
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('two fast taps on a support button buy once and buttons stay off while the store is open', async ({
+    page,
+  }) => {
+    await seedSupportStore(page, {
+      prices: { support_small: '$1.99', support_medium: '$4.99' },
+      results: ['bought'],
+      delayMs: 500,
+    });
+    await page.goto('/');
+    await unlockParents(page);
+    const card = page.locator('[data-support-card]');
+    await expect(card).toBeVisible();
+    const buttons = card.locator('[data-support-buy]');
+    await expect(buttons).toHaveCount(2);
+    const first = buttons.first();
+    await first.evaluate((node) =>
+      node.scrollIntoView({ block: 'center', inline: 'nearest' }),
+    );
+    const box = (await first.boundingBox())!;
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await Promise.all([
+      page.touchscreen.tap(x, y),
+      page.touchscreen.tap(x, y),
+    ]);
+    await expect(first).toBeDisabled();
+    await expect(buttons.last()).toBeDisabled();
+    const opacity = Number(
+      await first.evaluate((node) => getComputedStyle(node).opacity),
+    );
+    expect(opacity).toBeLessThan(0.8);
+    await expect(card.locator('[data-support-message]')).toHaveText(
+      copy.parents.supportBought,
+    );
+    await expect(first).toBeEnabled();
+    await expect(buttons.last()).toBeEnabled();
+    const calls = await page.evaluate(
+      () =>
+        (window as unknown as { __supportStoreCalls?: string[] })
+          .__supportStoreCalls ?? [],
+    );
+    expect(calls).toEqual(['support_small']);
   });
 });
