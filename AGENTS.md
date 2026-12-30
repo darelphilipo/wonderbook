@@ -40,6 +40,12 @@ You are building **WonderBook**, a calm, ad-free, 100% offline text-and-photo di
 
 ---
 
+## Review Runs (`T-REVIEW` Tasks)
+
+A task called `T-REVIEW` with a number only looks. Follow `.autopilot/review/README.md` and write one report, `.autopilot/review/<task id>.md`. Fix nothing, not even a failed check: the save step puts back every other file. The steps below are for all other tasks. A finding there becomes a task only after the owner or Claude has checked it, so never fix something from a report by yourself.
+
+---
+
 ## Mandatory 6-Step Execution Protocol (Every Run)
 
 ### Step 0 — Priority #0 & Audit (Prevent Duplicate Effort)

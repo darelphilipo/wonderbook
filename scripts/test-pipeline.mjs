@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { countStrike, failingTests, queueFix, readHalves, updateFailures } from '../.github/scripts/failures.mjs';
 import { nextStep } from '../.github/scripts/queue-layout-fix.mjs';
+import { finish, reviewTask } from '../.github/scripts/review-run.mjs';
 import { apkTime, findProblems, takenTime } from '../.github/scripts/picture-problems.mjs';
 
 const script = path.resolve('.github/scripts/ci-push.sh');
@@ -81,6 +82,72 @@ try {
   assert.equal(git(r.a, 'status', '--porcelain'), '');
 } finally {
   fs.rmSync(root, { recursive: true, force: true });
+}
+
+// A review run keeps its report and nothing else, whatever the model did.
+{
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-review-'));
+  try {
+    const list = '## In Progress\n\n## Queue\n- [ ] **T-REVIEW1 (Start):** Look.\n- [ ] **T-REVIEW2 (Story):** Look.\n\n## Later\n\n## Done\n\n- [x] **T1:** Old.\n';
+    git(dir, 'init', '-q', '-b', 'main');
+    commit(dir, { 'TASKS.md': list, 'src/a.ts': 'good\n', '.gitignore': 'node_modules\n' }, 'start');
+    write(dir, 'node_modules/x', 'x');
+    const start = git(dir, 'rev-parse', 'HEAD');
+    const report = '.autopilot/review/T-REVIEW1.md';
+    const tasks = () => fs.readFileSync(path.join(dir, 'TASKS.md'), 'utf8');
+    const state = () => git(dir, 'status', '--porcelain', '-uall').split('\n').map((line) => line.trim().split(' ').pop()).join(' ');
+    const fresh = () => { git(dir, 'reset', '-q', '--hard', start); git(dir, 'clean', '-fdq'); };
+    assert.equal(reviewTask(list), 'T-REVIEW1');
+    assert.equal(reviewTask(list.replace('T-REVIEW1 ', 'T9 ')), '', 'a normal task first is a normal run');
+    assert.equal(reviewTask(list.replace('## In Progress\n', '## In Progress\n- [ ] **T8 (Now):** x\n')), '');
+
+    write(dir, 'src/a.ts', 'changed\n');
+    write(dir, 'e2e/zz.spec.ts', 'x');
+    commit(dir, { 'src/b.ts': 'even a commit' }, 'sneaky');
+    write(dir, report, '# One\n\n## Finished\n');
+    write(dir, 'PLAN_REQUEST.md', 'x');
+    finish('T-REVIEW1', start, false, dir);
+    assert.equal(git(dir, 'rev-parse', 'HEAD'), start);
+    assert.equal(state(), `TASKS.md ${report}`);
+    assert.equal(fs.readFileSync(path.join(dir, 'src/a.ts'), 'utf8'), 'good\n');
+    assert.ok(fs.existsSync(path.join(dir, 'node_modules/x')));
+    assert.equal(reviewTask(tasks()), 'T-REVIEW2');
+    assert.match(tasks(), /## Done\n\n- \[x\] \*\*T-REVIEW1 \(Start\):\*\* Report in/);
+    // The last lock looks at the finished commit, so a change made on the way is caught too.
+    const allowed = path.resolve('.github/scripts/review-allowed.sh');
+    const check = () => spawnSync('bash', [allowed, 'T-REVIEW1', start], { cwd: dir, env }).status;
+    commit(dir, {}, 'report');
+    assert.equal(check(), 0);
+    commit(dir, { 'src/a.ts': 'late\n' }, 'late');
+    assert.equal(check(), 1);
+
+    fresh();
+    write(dir, report, '# Half\n');
+    finish('T-REVIEW1', start, false, dir);
+    assert.equal(tasks(), list, 'half a report gets one more run');
+    commit(dir, {}, 'half');
+    const half = git(dir, 'rev-parse', 'HEAD');
+    write(dir, report, '# Half and more\n');
+    finish('T-REVIEW1', half, false, dir);
+    assert.equal(reviewTask(tasks()), 'T-REVIEW2', 'and then the next one comes');
+
+    fresh();
+    finish('T-REVIEW1', start, true, dir);
+    assert.equal(state(), '', 'a busy model costs the task nothing');
+    finish('T-REVIEW1', start, false, dir);
+    assert.match(tasks(), /T-REVIEW2 .*\n- \[ \] \*\*T-REVIEW1 .*\(second try\)\n\n## Later/);
+    commit(dir, {}, 'moved');
+    finish('T-REVIEW1', git(dir, 'rev-parse', 'HEAD'), false, dir);
+    assert.match(tasks(), /\[x\] \*\*T-REVIEW1 .*No report/);
+
+    fresh();
+    fs.mkdirSync(path.join(dir, '.autopilot/review'), { recursive: true });
+    fs.symlinkSync('/etc/hostname', path.join(dir, report));
+    finish('T-REVIEW1', start, false, dir);
+    assert.ok(!fs.existsSync(path.join(dir, report)), 'a link is never followed');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 // The web check and the Android check never delete each other's findings.

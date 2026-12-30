@@ -62,8 +62,17 @@ jobs:
             fi
           fi
 
+      # A task called T-REVIEW only writes a report. The save step puts back
+      # every other file, so such a run cannot change the app.
+      - name: Is This a Review Run
+        id: review
+        run: |
+          node .github/scripts/review-run.mjs start | tee -a "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
       - name: Pre-Flight Feature Research (Play Store, Reddit & Web)
         id: research
+        if: steps.review.outputs.id == ''
         env:
           OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
@@ -81,6 +90,7 @@ jobs:
 
       - name: Resume Last Checkpoint (Twice at Most, Again After a Plan)
         id: resume
+        if: steps.review.outputs.id == ''
         run: |
           NOTE=""
           LAST=$(node -e "const s=require('./.autopilot/state.json');console.log((s.last_outcome||'')+' '+(s.consecutive_failures||0))")
@@ -112,7 +122,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Bring Problems From the App Pictures
-        if: steps.resume.outputs.note == ''
+        if: steps.resume.outputs.note == '' && steps.review.outputs.id == ''
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -123,6 +133,7 @@ jobs:
           fi
 
       - name: Download Story Sources Early (Content Runs Only)
+        if: steps.review.outputs.id == ''
         continue-on-error: true
         run: |
           if [ -f scripts/prefetch-content.mjs ] && [ ! -f .autopilot/regression-failures.md ]; then
@@ -137,6 +148,7 @@ jobs:
           OPENCODE_KEY: ${{ secrets.OPENCODE_KEY }}
           TASK_HINT: ${{ github.event.inputs.task_hint }}
           RESUME_NOTE: ${{ steps.resume.outputs.note }}
+          REVIEW_ID: ${{ steps.review.outputs.id }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -147,6 +159,14 @@ jobs:
           if [ -n "$RESUME_NOTE" ]; then PROMPT="$RESUME_NOTE $PROMPT"; fi
           if tail -n 1 RUN_LOG.md | grep -Eq 's [|] yes [|].*[|] no-op [|]'; then PROMPT="The last run used all its time reading and saved nothing. Read only the files this task names, and make your first file edit within 5 minutes. If the task is too big, do one small part and split the rest in TASKS.md. $PROMPT"; fi
           if [ -z "$RESUME_NOTE" ] && tail -n 1 RUN_LOG.md | grep -Eq '[|] (checkpoint|no-op) [|]$'; then PROMPT="The last run saved no work. Read .autopilot/LAST_RUN_DIGEST.md first to see why, and do not repeat what failed there. $PROMPT"; fi
+
+          if [ -n "$REVIEW_ID" ]; then
+            PROMPT=$(cat /tmp/review-prompt.txt)
+            # Lock 1: without the key in this folder the model cannot push at all
+            git config --local --unset-all http.https://github.com/.extraheader || true
+            for KEYS in $(git config --local --get-regexp '^includeif\.' | cut -d' ' -f1); do git config --local --unset-all "$KEYS" || true; done
+            git remote set-url --push origin no-push-in-a-review
+          fi
 
           set +e
           timeout --signal=INT --kill-after=60s 22m             opencode run --model opencode/deepseek-v4.1-flash-free "$PROMPT"             2>&1 | tee /tmp/opencode-run.log
@@ -187,6 +207,8 @@ jobs:
           RUN_TOKENS: ${{ steps.opencode.outputs.tokens }}
           RUN_EXIT: ${{ steps.opencode.outputs.exit_code }}
           REVIEW_VERDICT: OFF
+          REVIEW_ID: ${{ steps.review.outputs.id }}
+          REVIEW_COMMIT: ${{ steps.review.outputs.commit }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -194,6 +216,21 @@ jobs:
           # Always protect workflows
           git checkout -- .github/ 2>/dev/null || true
           git clean -fd .github/ 2>/dev/null || true
+
+          # A review run keeps its report and nothing else
+          if [ -n "$REVIEW_ID" ]; then
+            # Lock 2: a fresh git folder, then the guard as it was before the run
+            rm -rf .git/hooks .git/info .git/index
+            printf '[core]\n\trepositoryformatversion = 0\n\tbare = false\n\thooksPath = /dev/null\n[remote "origin"]\n\turl = %s\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n[user]\n\tname = github-actions[bot]\n\temail = 41898282+github-actions[bot]@users.noreply.github.com\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" > .git/config
+            git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+            REPORT=".autopilot/review/${REVIEW_ID}.md"
+            rm -f /tmp/report.md
+            if [ -f "$REPORT" ] && [ ! -L "$REPORT" ]; then cp "$REPORT" /tmp/report.md; fi
+            git checkout -q -f -B main "$REVIEW_COMMIT"
+            git clean -fdq
+            if [ -f /tmp/report.md ]; then mkdir -p .autopilot/review; cp /tmp/report.md "$REPORT"; fi
+            node .github/scripts/review-run.mjs finish "$REVIEW_ID" "$REVIEW_COMMIT" "$RUN_RATE_LIMITED"
+          fi
 
           # Handle Complexity Gate / Gemini Planning Pause
           if [ -f PLAN_REQUEST.md ]; then
@@ -220,7 +257,7 @@ jobs:
           OUTCOME="no-op"
           E2E_SECS=0
 
-          if [ "$PRE_CHANGED" -gt 0 ]; then
+          if [ "$PRE_CHANGED" -gt 0 ] && [ -z "$REVIEW_ID" ]; then
             if [ -f vite.config.ts ] || [ -f vite.config.js ]; then
               npm run build > /tmp/build.log 2>&1 && BUILD_STATUS="pass" || BUILD_STATUS="fail"
               if [ "$BUILD_STATUS" = "fail" ]; then echo "::group::Build failed: last 60 lines"; tail -n 60 /tmp/build.log; echo "::endgroup::"; fi
@@ -249,7 +286,7 @@ jobs:
           fi
 
           if [ "$PRE_CHANGED" -gt 0 ]; then
-            if [ "$BUILD_STATUS" != "fail" ] && [ "$E2E_STATUS" != "fail" ] && [ "$RUN_TIMED_OUT" = "no" ]; then
+            if [ "$BUILD_STATUS" != "fail" ] && [ "$E2E_STATUS" != "fail" ] && { [ "$RUN_TIMED_OUT" = "no" ] || [ -n "$REVIEW_ID" ]; }; then
               OUTCOME="main"
             else
               OUTCOME="checkpoint"
@@ -270,7 +307,7 @@ jobs:
             }
             if ('${OUTCOME}' === 'main') {
               s.consecutive_failures=0;
-              s.commits_since_regression=(s.commits_since_regression||0)+1;
+              if (!'${REVIEW_ID}') s.commits_since_regression=(s.commits_since_regression||0)+1;
             } else if ('${OUTCOME}' === 'checkpoint' || '${RUN_RATE_LIMITED}' !== 'yes') {
               s.consecutive_failures=(s.consecutive_failures||0)+1;
             }
@@ -299,7 +336,11 @@ jobs:
           fi
           if [ "$OUTCOME" = "main" ]; then
             git add -A
-            git commit -m "feat(opencode): autonomous run #${{ github.run_number }} (${RUN_DURATION})"
+            SUBJECT="feat(opencode): autonomous run"
+            if [ -n "$REVIEW_ID" ]; then SUBJECT="docs(review): ${REVIEW_ID} report, run"; fi
+            git commit -m "${SUBJECT} #${{ github.run_number }} (${RUN_DURATION})"
+            # Lock 3: look at the finished commit itself
+            if [ -n "$REVIEW_ID" ]; then bash .github/scripts/review-allowed.sh "$REVIEW_ID" "$REVIEW_COMMIT"; fi
             if ! bash .github/scripts/ci-push.sh; then
               # Someone changed the same lines on main. Keep this work as a
               # checkpoint, so the next run puts it back and finishes the save.
@@ -322,7 +363,9 @@ jobs:
               bash .github/scripts/ci-push.sh
               exit 1
             fi
-            echo "pushed=true" >> "$GITHUB_OUTPUT"
+            # A report changes nothing in the app: no new website, APK or full check
+            if [ -n "$REVIEW_ID" ]; then PUSHED=false; RUN_REG=false; else PUSHED=true; fi
+            echo "pushed=${PUSHED}" >> "$GITHUB_OUTPUT"
             echo "run_regression=${RUN_REG}" >> "$GITHUB_OUTPUT"
             echo "native_changed=${NATIVE_CHANGED}" >> "$GITHUB_OUTPUT"
           elif [ "$OUTCOME" = "checkpoint" ]; then
