@@ -397,3 +397,4 @@
 - [x] **T-NEW22d (New Look: Guess the Sound):** Game now uses a flat orange page with round X, round Listen button, white photo answer cards and quiz-style right/wrong sheets with icons.
 - [x] **T-NEW23a (New Look: Top 10 on Phones):** Phone Top 10 now leads with a full-bleed rank 1 photo, overlaid list buttons, white sheet rows 2 to 10, contrast and geometry tests.
 - [x] **T-NEW23b (New Look: Top 10 on Tablets):** Tablet Top 10 now puts a tall rank 1 photo on the left and list buttons with rows 2 to 10 on the scrolling right side, with turn, size and Back tests.
+- [x] **T-NEW24a (New Look: The Solar System Page):** Night-sky page in both looks: round white Back, white title and intro, white sheet with Pause/Play, speeds and scrolling planet names.

@@ -609,9 +609,6 @@ test('add, edit and delete readers updates My Trophies at once', async ({
   await expect(page.locator('[data-parents-settings-for]')).toHaveText(
     format(copy.readers.settingsFor, { name: 'Reader 1' }),
   );
-  await expect(page.locator('#parents-log-title')).toHaveText(
-    format(copy.readers.logTitle, { name: 'Reader 1' }),
-  );
 
   // Edit changes nickname and picture only. Leaving without saving changes nothing.
   await panel.locator('[data-reader-edit="p2"]').click();
@@ -673,12 +670,15 @@ test('add, edit and delete readers updates My Trophies at once', async ({
     ),
   ).toEqual(['p1']);
   await expect(page.locator('[data-parents-settings-for]')).toHaveCount(0);
-  await expect(page.locator('#parents-log-title')).toHaveText(
-    copy.parents.readingLogTitle,
-  );
 
   await page.goBack();
   await expect(rowDialog).toBeHidden();
+  const logRow = await openParentsRow(page, 'log');
+  await expect(logRow.locator('#parents-log-title')).toHaveText(
+    copy.parents.readingLogTitle,
+  );
+  await page.goBack();
+  await expect(logRow).toBeHidden();
   await expect(page.locator('[data-parents-row="readers"]')).toContainText(
     format(copy.parents.rowReadersLine, { count: 1, max: 4 }),
   );
@@ -735,21 +735,29 @@ test('the reader who is reading now cannot be deleted, and two-reader copy names
   await expect(page.locator('[data-parents-settings-for]')).toHaveText(
     format(copy.readers.settingsFor, { name: 'Mia' }),
   );
-  await expect(page.locator('#parents-log-title')).toHaveText(
-    format(copy.readers.logTitle, { name: 'Mia' }),
-  );
   await page.goBack();
   await expect(rowDialog).toBeHidden();
 
-  const reset = page.locator('[data-parents-reset]');
+  const logRow = await openParentsRow(page, 'log');
+  await expect(logRow.locator('#parents-log-title')).toHaveText(
+    format(copy.readers.logTitle, { name: 'Mia' }),
+  );
+  await page.goBack();
+  await expect(logRow).toBeHidden();
+
+  const resetRow = await openParentsRow(page, 'reset');
+  const reset = resetRow.locator('[data-parents-reset]');
   await expect(reset).toContainText(copy.readers.resetBodyMany);
   await reset.locator('[data-parents-reset-button]').click();
   await expect(
     reset.locator('[data-parents-reset-confirm]'),
   ).toContainText(copy.readers.resetConfirmMany);
   await reset.locator('[data-parents-reset-cancel]').click();
+  await page.goBack();
+  await expect(resetRow).toBeHidden();
 
-  await page.locator('[data-parents-privacy-button]').click();
+  const privacyRow = await openParentsRow(page, 'privacy');
+  await privacyRow.locator('[data-parents-privacy-button]').click();
   const privacy = page.getByRole('dialog', {
     name: copy.parents.privacyTitle,
   });
@@ -758,6 +766,8 @@ test('the reader who is reading now cannot be deleted, and two-reader copy names
   );
   await page.goBack();
   await expect(privacy).toHaveCount(0);
+  await page.goBack();
+  await expect(privacyRow).toBeHidden();
   await page.goBack();
   await expect(dialog).toBeHidden();
 });

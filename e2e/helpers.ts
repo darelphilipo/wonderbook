@@ -183,7 +183,7 @@ export async function unlockParents(
 /** Open one of the settings rows in Parents' Corner and return its dialog. */
 export async function openParentsRow(
   page: Page,
-  row: 'readers' | 'text' | 'pin',
+  row: 'readers' | 'text' | 'pin' | 'log' | 'privacy' | 'reset',
 ): Promise<Locator> {
   await page.locator(`[data-parents-row="${row}"]`).click();
   const title =
@@ -191,7 +191,13 @@ export async function openParentsRow(
       ? copy.readers.sectionTitle
       : row === 'text'
         ? copy.parents.rowText
-        : copy.parents.pinTitle;
+        : row === 'pin'
+          ? copy.parents.pinTitle
+          : row === 'log'
+            ? copy.parents.rowLog
+            : row === 'privacy'
+              ? copy.parents.rowPrivacy
+              : copy.parents.resetTitle;
   const dialog = page.getByRole('dialog', { name: title });
   await expect(dialog).toBeVisible();
   return dialog;

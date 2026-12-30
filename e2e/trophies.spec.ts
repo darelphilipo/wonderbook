@@ -26,6 +26,7 @@ import {
   trophiesParentsButton,
   trophiesReadersButton,
   unlockParents,
+  openParentsRow,
 } from './helpers';
 
 const animals = FULL_STORIES.filter(
@@ -1699,13 +1700,20 @@ test.describe('My Trophies (T-PROG2)', () => {
     await trophiesParentsButton(page).click();
     await unlockParents(page, { gateOpen: true });
     await expect(page.locator('[data-parents-rows]')).toBeVisible();
-    await page.locator('[data-parents-privacy-button]').click();
+    const privacyRow = await openParentsRow(page, 'privacy');
+    await privacyRow.locator('[data-parents-privacy-button]').click();
     const privacy = page.getByRole('dialog', { name: copy.parents.privacyTitle });
     await expect(privacy).toBeVisible();
 
-    // Layer 3 closes: Privacy back to Parents' Corner.
+    // Layer 4 closes: Privacy back to the privacy row page.
     await page.goBack();
     await expect(privacy).toBeHidden();
+    await expect(privacyRow).toBeVisible();
+    await expect(trophies).toBeVisible();
+
+    // Layer 3 closes: privacy row page back to Parents' Corner.
+    await page.goBack();
+    await expect(privacyRow).toBeHidden();
     await expect(page.locator('[data-parents-rows]')).toBeVisible();
     await expect(trophies).toBeVisible();
 

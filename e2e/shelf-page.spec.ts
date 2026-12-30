@@ -14,6 +14,7 @@ import {
   openAllStories,
   showAllCards,
   unlockParents,
+  openParentsRow,
   seedSeenBadges,
   goToTrophies,
   pickShelf,
@@ -1382,8 +1383,9 @@ test.describe('WonderBook explore feature: shelf page', () => {
     // A local reset forgets every remembered filter and opens on the home
     // part with no picked chip.
     await unlockParents(page);
-    await page.locator('[data-parents-reset-button]').click();
-    await page.locator('[data-parents-reset-confirm-button]').click();
+    const resetRow = await openParentsRow(page, 'reset');
+    await resetRow.locator('[data-parents-reset-button]').click();
+    await resetRow.locator('[data-parents-reset-confirm-button]').click();
     await expect(page.locator('[data-parent-setup]')).toBeVisible();
     await page.getByRole('button', { name: copy.setup.cta }).click();
     await expect(home).toBeVisible();

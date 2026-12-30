@@ -2382,7 +2382,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     page,
   }) => {
     const parents = await unlockParents(page);
-    for (const row of ['readers', 'text', 'pin'] as const) {
+    for (const row of ['readers', 'text', 'pin', 'log', 'privacy', 'reset'] as const) {
       const rowPage = await openParentsRow(page, row);
       const result = await scan(page, '[role="dialog"][aria-modal="true"]');
       expect
@@ -2488,13 +2488,14 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
   }) => {
     const parents = await unlockParents(page);
     await expect(parents.locator('[data-parents-rows]')).toBeVisible();
+    const privacyRow = await openParentsRow(page, 'privacy');
 
     for (const kind of ['attribution', 'privacy'] as const) {
       const title =
         kind === 'attribution'
           ? copy.parents.attributionTitle
           : copy.parents.privacyTitle;
-      const section = page.locator(`[data-parents-${kind}]`);
+      const section = privacyRow.locator(`[data-parents-${kind}]`);
       await section.locator(`[data-parents-${kind}-button]`).click();
       const popup = page.getByRole('dialog', { name: title });
       await expect(popup).toBeVisible();
@@ -2529,9 +2530,12 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
       await page.goBack();
       await expect(popup).toHaveCount(0);
-      await expect(parents).toBeVisible();
+      await expect(privacyRow).toBeVisible();
     }
 
+    await page.goBack();
+    await expect(privacyRow).toBeHidden();
+    await expect(parents).toBeVisible();
     await page.goBack();
     await expect(parents).toBeHidden();
   });

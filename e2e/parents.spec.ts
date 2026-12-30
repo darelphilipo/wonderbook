@@ -29,6 +29,7 @@ import {
   openQuiz,
   unlockParents,
   openParentsRow,
+  computedToken,
   seedSeenBadges,
   trophiesButton,
   goToTrophies,
@@ -239,8 +240,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         )
         .toBeGreaterThan(0);
       await unlockParents(page);
-      await page.locator('[data-parents-reset-button]').click();
-      await page.locator('[data-parents-reset-confirm-button]').click();
+      const resetRow = await openParentsRow(page, 'reset');
+      await resetRow.locator('[data-parents-reset-button]').click();
+      await resetRow.locator('[data-parents-reset-confirm-button]').click();
       await expect(page.locator('[data-parent-setup]')).toBeVisible();
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     }
@@ -922,7 +924,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       expect(column!.width).toBeLessThanOrEqual(700);
     }
 
-    const credits = page.locator('[data-parents-credits]');
+    const privacyRow = await openParentsRow(page, 'privacy');
+    const credits = privacyRow.locator('[data-parents-credits]');
     await expect(credits).toBeVisible();
     const summary = credits.locator('[data-parents-credits-summary]');
     await expect(summary).toContainText(copy.parents.creditsTitle);
@@ -1049,9 +1052,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     // Scrolling the credits body keeps the pinned top bar and its single Back
     // exit clear of the credit list, even at the very bottom of the long list.
-    await expect(dialog.locator('[data-overlay-close]')).toHaveCount(0);
-    const dialogBody = dialog.locator('[data-modal-body]');
-    const dialogBar = dialog.locator('[data-modal-bar]');
+    await expect(privacyRow.locator('[data-overlay-close]')).toHaveCount(0);
+    const dialogBody = privacyRow.locator('[data-modal-body]');
+    const dialogBar = privacyRow.locator('[data-modal-bar]');
     await dialogBody.evaluate((body) => {
       body.scrollTop = body.scrollHeight;
     });
@@ -1060,7 +1063,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
     const barBox = await dialogBar.boundingBox();
     const bodyBox = await dialogBody.boundingBox();
-    const backBox = await dialog.locator('[data-parents-back]').boundingBox();
+    const backBox = await privacyRow
+      .locator('[data-parents-row-back]')
+      .boundingBox();
     const lastCreditBox = await items.last().boundingBox();
     expect(barBox).not.toBeNull();
     expect(bodyBox).not.toBeNull();
@@ -1078,7 +1083,10 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(overlaps(backBox!, lastCreditBox!)).toBe(false);
     await expect(items.last()).toBeVisible();
 
-    // Android / browser Back still closes the unlocked Parents' Corner.
+    // Android / browser Back closes one layer at a time.
+    await page.goBack();
+    await expect(privacyRow).toBeHidden();
+    await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
   });
@@ -1092,8 +1100,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.locator('[data-parents-story-credits]')).toHaveCount(0);
 
     const dialog = await unlockParents(page);
+    const privacyRow = await openParentsRow(page, 'privacy');
 
-    const credits = dialog.locator('[data-parents-credits]');
+    const credits = privacyRow.locator('[data-parents-credits]');
     await expect(credits).toBeVisible();
     const storyGroup = credits.locator('[data-parents-story-credits]');
     await expect(storyGroup).toHaveCount(1);
@@ -1142,7 +1151,10 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(secondBox).not.toBeNull();
     expect(secondBox!.y).toBeGreaterThanOrEqual(firstBox!.y + firstBox!.height);
 
-    // Android / browser Back still closes the unlocked Parents' Corner.
+    // Android / browser Back closes one layer at a time.
+    await page.goBack();
+    await expect(privacyRow).toBeHidden();
+    await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
   });
@@ -1163,8 +1175,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await page.goto('/');
     const dialog = await unlockParents(page);
+    const privacyRow = await openParentsRow(page, 'privacy');
 
-    const credits = page.locator('[data-parents-credits]');
+    const credits = privacyRow.locator('[data-parents-credits]');
     await expect(credits).toBeVisible();
     await credits.locator('[data-parents-credits-summary]').click();
     const items = credits.locator('[data-photo-credit]');
@@ -1182,6 +1195,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     }));
     expect(fit.scrollWidth).toBeLessThanOrEqual(fit.clientWidth + 1);
 
+    await page.goBack();
+    await expect(privacyRow).toBeHidden();
+    await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
   });
@@ -1723,11 +1739,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       copy.parents.rowPinSet,
     );
 
-    await page.locator('[data-parents-reset-button]').click();
+    const resetRow = await openParentsRow(page, 'reset');
+    await resetRow.locator('[data-parents-reset-button]').click();
     await expect(
-      page.locator('[data-parents-reset-confirm-button]'),
+      resetRow.locator('[data-parents-reset-confirm-button]'),
     ).toBeInViewport({ ratio: 1 });
-    await page.locator('[data-parents-reset-confirm-button]').click();
+    await resetRow.locator('[data-parents-reset-confirm-button]').click();
     await expect(page.locator('[data-parent-setup]')).toBeVisible();
     expect(
       await page.evaluate(() =>
@@ -1827,9 +1844,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.goto('/');
     const dialog = await unlockParents(page);
     await expect(page.locator('[data-parents-rows]')).toBeVisible();
-    await expect(dialog.locator('[data-error-part]')).toHaveText(
+    const privacyRow = await openParentsRow(page, 'privacy');
+    await expect(privacyRow.locator('[data-error-part]')).toHaveText(
       copy.error.partMessage,
     );
+    await page.goBack();
+    await expect(privacyRow).toBeHidden();
 
     // The rest of Parents' Corner still works.
     const textRow = await openParentsRow(page, 'text');
@@ -1840,7 +1860,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
     await page.goBack();
     await expect(textRow).toBeHidden();
-    await expect(page.locator('[data-parents-reset-button]')).toBeVisible();
+    await expect(page.locator('[data-parents-row="reset"]')).toBeVisible();
 
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -2047,7 +2067,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.locator('[data-parents-timer]')).toHaveCount(0);
     await unlockParents(page, { gateOpen: true });
 
-    const log = page.locator('[data-parents-log]');
+    const logRow = await openParentsRow(page, 'log');
+    const log = logRow.locator('[data-parents-log]');
     await expect(log).toBeVisible();
     await expect(log).toContainText(copy.parents.readingLogTitle);
     await expect(page.locator('[data-parents-log-today]')).toHaveText(
@@ -2095,6 +2116,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(timer).not.toContainText('—');
 
     await page.goBack();
+    await expect(logRow).toBeHidden();
+    await expect(dialog).toBeVisible();
+    await page.goBack();
     await expect(dialog).toBeHidden();
   });
 
@@ -2132,7 +2156,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const weekBars = week.locator('[data-log-bar]');
     await expect(weekBars).toHaveCount(7);
     await expect(weekBars.last()).toHaveAttribute('data-minutes', '180');
-    await expect(page.locator('[data-parents-log] [data-log-bar]')).toHaveCount(7);
+    const logRow = await openParentsRow(page, 'log');
+    await expect(
+      logRow.locator('[data-parents-log] [data-log-bar]'),
+    ).toHaveCount(7);
+    await page.goBack();
+    await expect(logRow).toBeHidden();
     expect(
       await page.evaluate(() => {
         const weekChart = document.querySelector('[data-parents-week]');
@@ -2396,8 +2425,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await openParentsGate(page);
     await expect(page.locator('[data-parents-summary]')).toHaveCount(0);
     await unlockParents(page, { gateOpen: true });
+    const logRow = await openParentsRow(page, 'log');
 
-    const summary = page.locator('[data-parents-summary]');
+    const summary = logRow.locator('[data-parents-summary]');
     await expect(summary).toBeVisible();
     await expect(summary).toContainText(copy.parents.summaryTitle);
     // T-FIX23: the count uses the same visible badge list as My Trophies,
@@ -2476,6 +2506,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(summary).not.toContainText('—');
 
     await page.goBack();
+    await expect(logRow).toBeHidden();
+    await page.goBack();
     await expect(
       page.getByRole('dialog', { name: copy.parents.title }),
     ).toBeHidden();
@@ -2504,8 +2536,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.goto('/');
     await openParentsGate(page);
     await unlockParents(page, { gateOpen: true });
+    const logRow = await openParentsRow(page, 'log');
 
-    const summary = page.locator('[data-parents-summary]');
+    const summary = logRow.locator('[data-parents-summary]');
     await expect(summary).toBeVisible();
     const expected: Record<string, [string, string]> = {
       stories: [copy.parents.statStoriesOne, '1'],
@@ -2523,6 +2556,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(copy.parents.statStarsOne).toBe('Quiz star');
     expect(copy.parents.statDaysOne).toBe('Day read');
 
+    await page.goBack();
+    await expect(logRow).toBeHidden();
     await page.goBack();
     await expect(
       page.getByRole('dialog', { name: copy.parents.title }),
@@ -2566,14 +2601,17 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     // Grown-ups see the same `X of Y` for the same visible badge list.
     await unlockParents(page);
+    const logRow = await openParentsRow(page, 'log');
     await expect(
-      page.locator('[data-parents-summary-badges]'),
+      logRow.locator('[data-parents-summary-badges]'),
     ).toHaveText(
       copy.parents.summaryBadges
         .replace('{earned}', earnedText)
         .replace('{total}', totalText),
     );
 
+    await page.goBack();
+    await expect(logRow).toBeHidden();
     await page.goBack();
     await expect(
       page.getByRole('dialog', { name: copy.parents.title }),
@@ -3075,7 +3113,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         await expectTitleClearsClose(gate, `${size.width} ${textSize} gate`);
 
         await unlockParents(page, { gateOpen: true });
-        await page.locator('[data-parents-attribution-button]').click();
+        const privacyRow = await openParentsRow(page, 'privacy');
+        await privacyRow.locator('[data-parents-attribution-button]').click();
         const attribution = page.getByRole('dialog', {
           name: copy.parents.attributionTitle,
         });
@@ -3087,7 +3126,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         await page.goBack();
         await expect(attribution).toHaveCount(0);
 
-        await page.locator('[data-parents-privacy-button]').click();
+        await privacyRow.locator('[data-parents-privacy-button]').click();
         const privacy = page.getByRole('dialog', {
           name: copy.parents.privacyTitle,
         });
@@ -3099,6 +3138,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         await page.goBack();
         await expect(privacy).toHaveCount(0);
 
+        await page.goBack();
+        await expect(privacyRow).toBeHidden();
         await page.goBack();
         await expect(gate).toBeHidden();
         await closeTrophies(page);
@@ -3127,8 +3168,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.locator('[data-parents-attribution]')).toHaveCount(0);
 
     const dialog = await unlockParents(page);
+    const privacyRow = await openParentsRow(page, 'privacy');
 
-    const section = page.locator('[data-parents-attribution]');
+    const section = privacyRow.locator('[data-parents-attribution]');
     await expect(section).toBeVisible();
     await expect(section).toContainText(copy.parents.attributionTitle);
     await expect(section).toContainText(copy.parents.attributionBody);
@@ -3151,12 +3193,14 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(attribution).toHaveAttribute('data-modal-variant', 'dialog');
 
     // Only the top dialog stays modal while Parents' Corner is covered.
-    // My Trophies, Parents' Corner and this page are stacked.
+    // My Trophies, Parents' Corner, the privacy page and this dialog stack.
     const overlays = page.locator('.overlay');
-    await expect(overlays).toHaveCount(3);
+    await expect(overlays).toHaveCount(4);
     await expect(page.getByRole('dialog')).toHaveCount(1);
     await expect(overlays.nth(1)).toHaveAttribute('aria-hidden', 'true');
     await expect(overlays.nth(1)).toHaveAttribute('inert');
+    await expect(overlays.nth(2)).toHaveAttribute('aria-hidden', 'true');
+    await expect(overlays.nth(2)).toHaveAttribute('inert');
     await expect(attribution).toHaveAttribute('aria-modal', 'true');
 
     // Every license group and point is present, including Wikipedia CC BY-SA.
@@ -3230,13 +3274,13 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(closeBox).not.toBeNull();
     expect(closeBox!.height).toBeGreaterThanOrEqual(56);
 
-    // Back closes the credit list only, leaving Parents' Corner open.
+    // Back closes the credit list only, leaving the privacy page open.
     await page.goBack();
     await expect(attribution).toHaveCount(0);
-    await expect(overlays).toHaveCount(2);
-    await expect(overlays.nth(1)).not.toHaveAttribute('aria-hidden');
-    await expect(overlays.nth(1)).not.toHaveAttribute('inert');
-    await expect(dialog).toHaveAttribute('aria-modal', 'true');
+    await expect(overlays).toHaveCount(3);
+    await expect(overlays.nth(2)).not.toHaveAttribute('aria-hidden');
+    await expect(overlays.nth(2)).not.toHaveAttribute('inert');
+    await expect(privacyRow).toHaveAttribute('aria-modal', 'true');
     await expect(dialog).toBeVisible();
     await expect(section).toBeVisible();
 
@@ -3247,6 +3291,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(attribution).toHaveCount(0);
     await expect(dialog).toBeVisible();
 
+    await page.goBack();
+    await expect(privacyRow).toBeHidden();
+    await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
     await closeTrophies(page);
@@ -3294,36 +3341,28 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     const section = page.locator('[data-parents-rate]');
     await expect(section).toBeVisible();
-    await expect(section).toContainText(copy.parents.rateTitle);
-    await expect(section).toContainText(copy.parents.rateBody);
+    await expect(section).toContainText(copy.parents.rowRate);
+    await expect(section).toContainText(copy.parents.rowRateLine);
     await expect(section).not.toContainText('—');
-    const button = section.locator('[data-parents-rate-button]');
-    await expect(button).toHaveText(copy.parents.rateButton);
+    const button = page.locator('[data-parents-rate-button]');
+    await expect(button).toHaveCount(1);
+    await expect(section).toHaveAttribute('data-parents-rate-button', '');
     const buttonBox = (await button.boundingBox())!;
     expect(buttonBox.height).toBeGreaterThanOrEqual(56);
 
-    // The section sits right above reset with the same gap as its neighbors.
-    await section.scrollIntoViewIfNeeded();
-    const attribution = page.locator('[data-parents-attribution]');
-    const privacy = page.locator('[data-parents-privacy]');
-    const reset = page.locator('[data-parents-reset]');
-    const [attributionBox, privacyBox, rateBox, resetBox] = await Promise.all([
-      attribution.boundingBox(),
-      privacy.boundingBox(),
-      section.boundingBox(),
-      reset.boundingBox(),
-    ]);
-    expect(attributionBox).not.toBeNull();
-    expect(privacyBox).not.toBeNull();
-    expect(rateBox).not.toBeNull();
-    expect(resetBox).not.toBeNull();
-    const neighborGap =
-      privacyBox!.y - (attributionBox!.y + attributionBox!.height);
-    const gapAbove = rateBox!.y - (privacyBox!.y + privacyBox!.height);
-    const gapBelow = resetBox!.y - (rateBox!.y + rateBox!.height);
-    expect(gapAbove).toBeGreaterThan(0);
-    expect(Math.abs(gapAbove - gapBelow)).toBeLessThan(1);
-    expect(Math.abs(gapAbove - neighborGap)).toBeLessThan(1);
+    // Rows run in order with reset last and its words in red.
+    const rowIds = await page
+      .locator('[data-parents-rows] [data-parents-row]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-parents-row')),
+      );
+    expect(rowIds.slice(-4)).toEqual(['log', 'rate', 'privacy', 'reset']);
+    const resetRow = page.locator('[data-parents-row="reset"]');
+    const dangerColor = await computedToken(page, '--danger-ink');
+    const resetLabelColor = await resetRow
+      .locator('.parents-row__label')
+      .evaluate((node) => getComputedStyle(node).color);
+    expect(resetLabelColor).toBe(dangerColor);
 
     if (testInfo.project.name === 'phone') {
       await page.setViewportSize({ width: 360, height: 740 });
@@ -3366,8 +3405,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.locator('[data-parents-privacy]')).toHaveCount(0);
 
     const dialog = await unlockParents(page);
+    const privacyRow = await openParentsRow(page, 'privacy');
 
-    const section = page.locator('[data-parents-privacy]');
+    const section = privacyRow.locator('[data-parents-privacy]');
     await expect(section).toBeVisible();
     await expect(section).toContainText(copy.parents.privacyTitle);
     await expect(section).not.toContainText('—');
@@ -3387,14 +3427,16 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     // Only the top dialog stays modal: the covered Parents panel is inert and
     // hidden from TalkBack so a screen reader cannot wander underneath.
-    // My Trophies, Parents' Corner and this page are stacked.
+    // My Trophies, Parents' Corner, the privacy page and this dialog stack.
     const overlays = page.locator('.overlay');
-    await expect(overlays).toHaveCount(3);
+    await expect(overlays).toHaveCount(4);
     await expect(page.getByRole('dialog')).toHaveCount(1);
     await expect(overlays.nth(1)).toHaveAttribute('aria-hidden', 'true');
     await expect(overlays.nth(1)).toHaveAttribute('inert');
+    await expect(overlays.nth(2)).toHaveAttribute('aria-hidden', 'true');
+    await expect(overlays.nth(2)).toHaveAttribute('inert');
     await expect(
-      overlays.nth(1).locator('[role="dialog"]'),
+      overlays.nth(2).locator('[role="dialog"]'),
     ).not.toHaveAttribute('aria-modal', 'true');
     await expect(privacy).toHaveAttribute('aria-modal', 'true');
     const points = privacy.locator('[data-parents-privacy-points] > li');
@@ -3423,13 +3465,13 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(closeBox).not.toBeNull();
     expect(closeBox!.height).toBeGreaterThanOrEqual(56);
 
-    // Back closes the summary only, leaving Parents' Corner open.
+    // Back closes the summary only, leaving the privacy page open.
     await page.goBack();
     await expect(privacy).toHaveCount(0);
-    await expect(overlays).toHaveCount(2);
-    await expect(overlays.nth(1)).not.toHaveAttribute('aria-hidden');
-    await expect(overlays.nth(1)).not.toHaveAttribute('inert');
-    await expect(dialog).toHaveAttribute('aria-modal', 'true');
+    await expect(overlays).toHaveCount(3);
+    await expect(overlays.nth(2)).not.toHaveAttribute('aria-hidden');
+    await expect(overlays.nth(2)).not.toHaveAttribute('inert');
+    await expect(privacyRow).toHaveAttribute('aria-modal', 'true');
     await expect(dialog).toBeVisible();
     await expect(section).toBeVisible();
 
@@ -3440,6 +3482,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(privacy).toHaveCount(0);
     await expect(dialog).toBeVisible();
 
+    await page.goBack();
+    await expect(privacyRow).toBeHidden();
+    await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
     await closeTrophies(page);
@@ -3479,18 +3524,21 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     await unlockParents(page);
     const dialog = page.getByRole('dialog', { name: copy.parents.title });
-    await page.locator('[data-parents-reset-button]').click();
-    await expect(page.locator('[data-parents-reset-confirm]')).toBeVisible();
-    await page.locator('[data-parents-reset-confirm-button]').click();
+    const resetRow = await openParentsRow(page, 'reset');
+    await resetRow.locator('[data-parents-reset-button]').click();
+    await expect(
+      resetRow.locator('[data-parents-reset-confirm]'),
+    ).toBeVisible();
+    await resetRow.locator('[data-parents-reset-confirm-button]').click();
 
-    const error = page.locator('[data-parents-reset-error]');
+    const error = resetRow.locator('[data-parents-reset-error]');
     await expect(error).toBeVisible();
     await expect(error).toHaveAttribute('role', 'alert');
     await expect(error).toHaveText(copy.parents.resetError);
-    await expect(page.locator('[data-parents-reset-confirm]')).toHaveCount(0);
-    await expect(page.locator('[data-parents-reset-button]')).toBeVisible();
+    await expect(resetRow.locator('[data-parents-reset-confirm]')).toHaveCount(0);
+    await expect(resetRow.locator('[data-parents-reset-button]')).toBeVisible();
     await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
-    await expect(dialog).toBeVisible();
+    await expect(resetRow).toBeVisible();
     expect(
       await page.evaluate(() => ({
         read: window.localStorage.getItem('wonderbook.read.v1'),
@@ -3504,6 +3552,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
 
     // Back on Explore the kid's read stamp and heart are still there.
+    await page.goBack();
+    await expect(resetRow).toBeHidden();
     await page.goBack();
     await expect(dialog).toBeHidden();
     await closeTrophies(page);
@@ -3571,13 +3621,14 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       );
 
     await unlockParents(page);
+    const resetRow = await openParentsRow(page, 'reset');
 
-    const reset = page.locator('[data-parents-reset]');
+    const reset = resetRow.locator('[data-parents-reset]');
     await expect(reset).toBeVisible();
     await expect(reset).not.toContainText('—');
     await expect(reset).toContainText(copy.parents.resetBody);
 
-    const resetButton = page.locator('[data-parents-reset-button]');
+    const resetButton = resetRow.locator('[data-parents-reset-button]');
     const buttonBox = await resetButton.boundingBox();
     expect(buttonBox).not.toBeNull();
     expect(buttonBox!.height).toBeGreaterThanOrEqual(56);
@@ -3588,19 +3639,19 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(resetBox!.x).toBeGreaterThanOrEqual(0);
     expect(resetBox!.x + resetBox!.width).toBeLessThanOrEqual(viewport!.width);
     expect(
-      await dialog
+      await resetRow
         .locator('[data-modal-body]')
         .evaluate((node) => node.scrollWidth - node.clientWidth),
     ).toBeLessThanOrEqual(1);
 
     // First tap only asks; cancel keeps every saved key in place.
     await resetButton.click();
-    const confirm = page.locator('[data-parents-reset-confirm]');
+    const confirm = resetRow.locator('[data-parents-reset-confirm]');
     await expect(confirm).toBeVisible();
     await expect(confirm).toContainText(copy.parents.resetConfirm);
-    await expect(page.locator('[data-parents-reset-cancel]')).toBeFocused();
-    const cancel = page.locator('[data-parents-reset-cancel]');
-    const confirmButton = page.locator('[data-parents-reset-confirm-button]');
+    await expect(resetRow.locator('[data-parents-reset-cancel]')).toBeFocused();
+    const cancel = resetRow.locator('[data-parents-reset-cancel]');
+    const confirmButton = resetRow.locator('[data-parents-reset-confirm-button]');
     for (const control of [cancel, confirmButton]) {
       const box = await control.boundingBox();
       expect(box).not.toBeNull();
@@ -3615,9 +3666,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       expect.arrayContaining(seededKeys),
     );
 
-    // Arming the reset and pressing Back closes Parents' Corner, never deletes.
+    // Arming the reset then pressing Back closes the row page only, never deletes.
     await resetButton.click();
     await expect(confirm).toBeVisible();
+    await page.goBack();
+    await expect(resetRow).toBeHidden();
+    await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
     await closeTrophies(page);
@@ -3630,8 +3684,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     // Reopen behind the gate, confirm, and every WonderBook key is cleared.
     await unlockParents(page);
-    await resetButton.click();
-    await confirmButton.click();
+    const resetRowAgain = await openParentsRow(page, 'reset');
+    await resetRowAgain.locator('[data-parents-reset-button]').click();
+    await resetRowAgain.locator('[data-parents-reset-confirm-button]').click();
 
     await expect(page.locator('[data-parent-setup]')).toBeVisible();
     await expect(dialog).toHaveCount(0);
@@ -3725,8 +3780,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     // Reset from Parents' Corner: the saved drawing is gone before the app
     // returns to setup, so First Drawing can never be re-awarded from it.
     await unlockParents(page);
-    await page.locator('[data-parents-reset-button]').click();
-    await page.locator('[data-parents-reset-confirm-button]').click();
+    const resetRow = await openParentsRow(page, 'reset');
+    await resetRow.locator('[data-parents-reset-button]').click();
+    await resetRow.locator('[data-parents-reset-confirm-button]').click();
     await expect(page.locator('[data-parent-setup]')).toBeVisible();
     await expect.poll(savedPageCount).toBe(0);
     expect(

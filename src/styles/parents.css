@@ -238,6 +238,13 @@
   outline-offset: 2px;
 }
 
+.parents-row--danger .parents-row__icon,
+.parents-row--danger .parents-row__label,
+.parents-row--danger .parents-row__detail,
+.parents-row--danger .parents-row__arrow {
+  color: var(--danger-ink);
+}
+
 .parents-row__icon {
   display: grid;
   flex: none;
@@ -293,7 +300,12 @@
 .parents-row-page > .parents-prefs,
 .parents-row-page > .parents-readers,
 .parents-row-page > .parents-pin,
-.parents-row-page > .parents-voice {
+.parents-row-page > .parents-voice,
+.parents-row-page > .parents-log,
+.parents-row-page > .parents-privacy,
+.parents-row-page > .parents-attribution,
+.parents-row-page > .parents-credits,
+.parents-row-page > .parents-reset {
   margin-top: 0;
 }
 

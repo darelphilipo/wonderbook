@@ -11,6 +11,8 @@ type ParentsRowProps = {
   label: string;
   detail: string;
   onOpen: () => void;
+  tone?: 'danger';
+  dataAttrs?: Record<string, string>;
 };
 
 /** One grown-up settings row: icon, name, current setting and a chevron. */
@@ -20,12 +22,15 @@ export function ParentsRow({
   label,
   detail,
   onOpen,
+  tone,
+  dataAttrs,
 }: ParentsRowProps) {
   return (
     <button
       type="button"
-      className="parents-row"
+      className={`parents-row${tone === 'danger' ? ' parents-row--danger' : ''}`}
       data-parents-row={id}
+      {...dataAttrs}
       onClick={() => {
         playSound('tap');
         void hapticTap();
