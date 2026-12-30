@@ -1460,14 +1460,21 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const storedGate = () =>
       page.evaluate(() => window.localStorage.getItem('wonderbook.gate.v1'));
 
-    // Nothing typed yet: Submit is off, faded and flat.
+    // Nothing typed yet: Submit is off, so the gold is gone and it is flat grey.
     await expect(submit).toBeDisabled();
     const style = await submit.evaluate((node) => {
       const computed = getComputedStyle(node);
-      return { opacity: Number(computed.opacity), boxShadow: computed.boxShadow };
+      return {
+        background: computed.backgroundColor,
+        image: computed.backgroundImage,
+        boxShadow: computed.boxShadow,
+      };
     });
-    expect(style.opacity).toBeLessThanOrEqual(0.6);
-    expect(style.boxShadow).toBe('none');
+    expect(style).toEqual({
+      background: await computedToken(page, '--surface-sunk'),
+      image: 'none',
+      boxShadow: 'none',
+    });
 
     // Keyboard submits with an empty box never count as wrong tries.
     for (let attempt = 0; attempt < 4; attempt += 1) {
@@ -3482,6 +3489,16 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const buttonBox = await privacyButton.boundingBox();
     expect(buttonBox).not.toBeNull();
     expect(buttonBox!.height).toBeGreaterThanOrEqual(56);
+    // The button never touches the words above it, in both notice cards.
+    for (const kind of ['privacy', 'attribution']) {
+      const gap = await privacyRow
+        .locator(`[data-parents-${kind}]`)
+        .evaluate((card) => {
+          const words = card.querySelector('p')!.getBoundingClientRect();
+          return card.querySelector('button')!.getBoundingClientRect().top - words.bottom;
+        });
+      expect(gap, kind).toBeGreaterThanOrEqual(10);
+    }
 
     // A grown-up opens the short summary as a nested dialog.
     await privacyButton.click();

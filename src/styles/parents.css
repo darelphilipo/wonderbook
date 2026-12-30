@@ -325,14 +325,23 @@
   background: var(--surface-sunk);
 }
 
-.parents-pin__title {
+.parents-pin__title,
+.parents-privacy__title,
+.parents-attribution__title {
   margin: 0;
   color: var(--ink-primary);
   font-size: var(--text-sm);
   font-weight: 700;
 }
 
+.parents-privacy__button,
+.parents-attribution__button {
+  margin-top: 12px;
+}
+
 .parents-pin__body,
+.parents-privacy__body,
+.parents-attribution__body,
 .parents-pin__status,
 .parents-pin__hint {
   margin-top: 6px;

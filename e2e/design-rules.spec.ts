@@ -159,16 +159,24 @@ async function scan(page: Page, rootSelector: string): Promise<Scan> {
         .filter((el) => el.matches(exitSelector) || labels.includes((el.textContent || '').trim()))
         .map(label);
 
-      // T-QA2: disabled .wb-btn controls must look faded and flat, never
+      // T-QA2: disabled .wb-btn controls must look off and flat, never
       // tappable with a press shadow.
       const disabledLooks = new Set<string>();
+      const probe = document.createElement('span');
+      probe.style.color = 'var(--surface-sunk)';
+      root.append(probe);
+      const offGrey = getComputedStyle(probe).color;
+      probe.remove();
       for (const el of root.querySelectorAll(
         '.wb-btn:disabled, .wb-btn[aria-disabled="true"]',
       )) {
         if (!shown(el)) continue;
         const style = getComputedStyle(el);
         const opacity = parseFloat(style.opacity);
-        if (!(opacity <= 0.6) || style.boxShadow !== 'none') {
+        // A gold button turns flat grey with solid words instead of fading.
+        const grey =
+          style.backgroundImage === 'none' && style.backgroundColor === offGrey;
+        if (!(opacity <= 0.6 || grey) || style.boxShadow !== 'none') {
           disabledLooks.add(
             `${label(el)} opacity ${opacity} shadow ${style.boxShadow}`,
           );
