@@ -145,7 +145,7 @@ A task called `T-REVIEW` with a number only looks. Follow `.autopilot/review/REA
 
 ### Step 5 — Concise `CONTEXT.md` & `README.md` Sync
 - Keep `CONTEXT.md` **under 80 lines AND under 6 KB**: update existing bullets in place (1 line, <= 160 chars) instead of appending per-task history paragraphs; prune obsolete notes. It says where things are and what to reuse, in plain words, never task history or exact sizes that the code already holds. Every new shared component or helper joins `Shared parts` or `Tests`.
-- Update `README.md` (`## What WonderBook Does`) when shipping user-facing features.
+- `README.md` is for parents and visitors: simple words, under 120 lines, no history of changes. Edit the one line that is no longer true, or add one short line for a big new feature under `What kids can do` or `What parents should know`. Never add a line for a fix, a layout change or a test. Owner setup steps go in `docs/SETUP.md`.
 
 ### Step 6 — Close Out Task
 - If `npm run build`, `npm run typecheck`, and targeted Playwright spec(s) pass, move the task to `Done` in `TASKS.md` with a 1-sentence summary (<= 180 chars).
