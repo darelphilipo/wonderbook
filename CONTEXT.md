@@ -8,9 +8,9 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, moves, sounds), `screens/`, DESIGN_SYSTEM 0.
-- **Moved so far:** colors, clock, buttons, bars, Explore, story parts/cards/top/quiz/bar, tablet story, badge card, `LevelPage`, My Trophies, reader trigger, shelf bars, badges, Days Old, no header, Sound Lab + Guess, Top 10, Solar System, planet cards, Notebook phones (top row, tall paper, dark tool box).
+- **Moved so far:** colors, clock, buttons, bars, Explore, story parts/cards/top/quiz/bar, tablet story, badge card, `LevelPage`, My Trophies, reader trigger, shelf bars, badges, Days Old, no header, Sound Lab + Guess, Top 10, Solar System, planet cards, Notebook phones (top row, tall paper, dark tool box, tool tabs and one picked-tool choice row).
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
-- **Still old:** Notebook tools/tablets, Parents' Corner.
+- **Still old:** Notebook tablets, Parents' Corner.
 - **Looks:** Day (`storybook`) and Space in `content/themes.ts`; tokens only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--wb-safe-*`.
 - **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `StoryReaderOverlay`, `useStoryReader`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.

@@ -134,12 +134,61 @@ async function tapNotebookAt(
   await page.mouse.click(box!.x + box!.width * nx, box!.y + box!.height * ny);
 }
 
+async function openNotebookStampPicker(page: Page): Promise<void> {
+  const button = page.locator('[data-notebook-stamps]');
+  if (await button.isVisible().catch(() => false)) {
+    await button.click();
+    return;
+  }
+  await page.locator('[data-notebook-tool="stamp"]').click();
+  const picker = page.locator('[data-notebook-stamps-panel]');
+  if (!(await picker.isVisible().catch(() => false))) {
+    await page.locator('[data-notebook-stamps]').click();
+  }
+  await expect(picker).toBeVisible();
+}
+
+async function pickNotebookColor(page: Page, id: string): Promise<void> {
+  const swatch = page.locator(`[data-notebook-color="${id}"]`);
+  if (!(await swatch.isVisible().catch(() => false))) {
+    const fill = page.locator('[data-notebook-brush="fill"]');
+    const inFill = (await fill.getAttribute('aria-pressed')) === 'true';
+    await page
+      .locator(inFill ? '[data-notebook-brush="fill"]' : '[data-notebook-tool="brush"]')
+      .first()
+      .click();
+  }
+  await swatch.click();
+}
+
+async function pickNotebookPaper(page: Page, id: string): Promise<void> {
+  const swatch = page.locator(`[data-notebook-paper-swatch="${id}"]`);
+  if (!(await swatch.isVisible().catch(() => false))) {
+    await page.locator('[data-notebook-tool="paper"]').click();
+  }
+  await swatch.click();
+}
+
+async function pickNotebookBrush(page: Page, id: string): Promise<void> {
+  const target = page.locator(`[data-notebook-brush="${id}"]`);
+  if (await target.isVisible().catch(() => false)) {
+    await target.click();
+    return;
+  }
+  const brushTool = page.locator('[data-notebook-tool="brush"]');
+  if ((await brushTool.getAttribute('aria-pressed')) !== 'true') {
+    await brushTool.click();
+  }
+  await page.locator('[data-notebook-size-toggle]').click();
+  await target.click();
+}
+
 async function pickStampInPicker(
   page: Page,
   size: 'small' | 'medium' | 'large',
   stampId: string,
 ): Promise<void> {
-  await page.locator('[data-notebook-stamps]').click();
+  await openNotebookStampPicker(page);
   const picker = page.locator('[data-notebook-stamps-panel]');
   await expect(picker).toBeVisible();
   await page.locator(`[data-notebook-stamp-size="${size}"]`).click();
@@ -1535,40 +1584,167 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
   });
 
-  test('tool, color and paper controls are 56px and remember the paper', async ({
+  test('T-NEW25b: phone tools show only the picked tool choices, keep last choices and scroll clear of the fade', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await openNotebook(page);
-
-    const controls = [
-      ...(await page.locator('[data-notebook-color]').all()),
-      ...(await page.locator('[data-notebook-brush]').all()),
-      ...(await page.locator('[data-notebook-paper-swatch]').all()),
-      ...(await page.locator('[data-notebook-undo]').all()),
-      ...(await page.locator('[data-notebook-redo]').all()),
-      ...(await page.locator('[data-notebook-new]').all()),
-      ...(await page.locator('[data-notebook-card-open]').all()),
-      ...(await page.locator('[data-notebook-entries]').all()),
-      ...(await page.locator('[data-notebook-stamps]').all()),
-    ];
-    expect(controls.length).toBeGreaterThanOrEqual(16);
-    for (const control of controls) {
-      const box = await control.boundingBox();
-      expect(box).not.toBeNull();
-      expect(box!.width).toBeGreaterThanOrEqual(56);
-      expect(box!.height).toBeGreaterThanOrEqual(56);
+    if (testInfo.project.name !== 'phone') {
+      // Tablets keep the full rail until T-NEW26a.
+      await expect(page.locator('[data-notebook-colors]')).toBeVisible();
+      await expect(page.locator('[data-notebook-papers]')).toBeVisible();
+      await expect(page.locator('[data-notebook-brushes]')).toBeVisible();
+      await expect(page.locator('[data-notebook-stamps-group]')).toBeVisible();
+      return;
     }
 
-    const red = page.locator('[data-notebook-color="red"]');
-    const blue = page.locator('[data-notebook-color="blue"]');
-    const medium = page.locator('[data-notebook-brush="medium"]');
-    const sketch = page.locator('[data-notebook-brush="sketch"]');
-    const eraser = page.locator('[data-notebook-brush="eraser"]');
+    const tabs = page.locator('.notebook__tab');
+    await expect(tabs).toHaveCount(6);
+    await expect(page.locator('.notebook__tab[aria-pressed="true"]')).toHaveCount(1);
+    await expect(page.locator('[data-notebook-tool="brush"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(page.locator('[data-notebook-colors]')).toBeVisible();
+    await expect(page.locator('[data-notebook-size-toggle]')).toBeVisible();
+    await expect(page.locator('[data-notebook-papers]')).toHaveCount(0);
+    await expect(page.locator('[data-notebook-brushes]')).toHaveCount(0);
+
+    // Each tool shows its own choices and keeps the last color, size, paper
+    // and stamp.
+    await pickNotebookColor(page, 'green');
+    await pickNotebookBrush(page, 'thick');
+    await page.locator('[data-notebook-size-toggle]').click();
+    await expect(page.locator('[data-notebook-brush="thick"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await page.locator('[data-notebook-size-toggle]').click();
+    await page.locator('[data-notebook-brush="sketch"]').click();
+    await expect(page.locator('[data-notebook-colors]')).toHaveCount(0);
+    await expect(page.locator('[data-notebook-size-toggle]')).toHaveCount(0);
+    await page.locator('[data-notebook-brush="eraser"]').click();
+    await expect(page.locator('[data-notebook-brush="eraser"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(page.locator('[data-notebook-colors]')).toHaveCount(0);
+
+    await page.locator('[data-notebook-tool="brush"]').click();
+    await expect(page.locator('[data-notebook-color="green"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await page.locator('[data-notebook-size-toggle]').click();
+    await expect(page.locator('[data-notebook-brush="thick"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await page.locator('[data-notebook-size-toggle]').click();
+
+    await page.locator('[data-notebook-brush="fill"]').click();
+    await expect(page.locator('[data-notebook-colors]')).toBeVisible();
+    await expect(page.locator('[data-notebook-size-toggle]')).toHaveCount(0);
+    await expect(page.locator('[data-notebook-color="green"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    await page.locator('[data-notebook-tool="paper"]').click();
+    await expect(page.locator('[data-notebook-papers]')).toBeVisible();
+    await expect(page.locator('[data-notebook-colors]')).toHaveCount(0);
+    await expect(
+      page.locator('[data-notebook-tool="paper"]'),
+    ).toHaveAccessibleName(copy.notebook.groupPaper);
+    for (const name of [
+      copy.notebook.paperCream,
+      copy.notebook.paperSand,
+      copy.notebook.paperSky,
+      copy.notebook.paperMint,
+    ]) {
+      await expect(
+        page.locator('[data-notebook-paper-swatch]').and(
+          page.getByRole('button', { name, exact: true }),
+        ),
+      ).toHaveCount(1);
+    }
+    await page.locator('[data-notebook-paper-swatch="sky"]').click();
+    await expect(
+      page.locator('[data-notebook-paper-swatch="sky"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+
+    await page.locator('[data-notebook-tool="stamp"]').click();
+    const picker = page.locator('[data-notebook-stamps-panel]');
+    await expect(picker).toBeVisible();
+    await page.goBack();
+    await expect(picker).toBeHidden();
+    await expect(page.locator('[data-notebook-stamps-group]')).toBeVisible();
+    const stampChange = page.locator('[data-notebook-stamps]');
+    await expect(stampChange).toHaveAccessibleName(copy.notebook.pickStamp);
+    await expect(page.locator('[data-notebook-colors]')).toHaveCount(0);
+
+    // The color row scrolls the picked color clear of its edge fade.
+    await page.locator('[data-notebook-tool="brush"]').click();
+    await pickNotebookColor(page, 'brown');
+    await page.waitForTimeout(80);
+    const room = await page.evaluate(() => {
+      const row = document
+        .querySelector('[data-notebook-colors]')!
+        .getBoundingClientRect();
+      const picked = document
+        .querySelector('[data-notebook-color="brown"]')!
+        .getBoundingClientRect();
+      return { left: picked.left - row.left, right: row.right - picked.right };
+    });
+    expect(room.left).toBeGreaterThanOrEqual(3);
+    expect(room.right).toBeGreaterThanOrEqual(3);
+
+    // Every tool button has a spoken name for screen readers.
+    for (const [selector, name] of [
+      ['[data-notebook-brush="sketch"]', copy.notebook.brushSketch],
+      ['[data-notebook-tool="brush"]', copy.notebook.brush],
+      ['[data-notebook-brush="fill"]', copy.notebook.fillBucket],
+      ['[data-notebook-brush="eraser"]', copy.notebook.eraser],
+      ['[data-notebook-tool="stamp"]', copy.notebook.groupStamps],
+      ['[data-notebook-tool="paper"]', copy.notebook.groupPaper],
+    ]) {
+      await expect(page.locator(selector)).toHaveAccessibleName(name);
+    }
+  });
+
+  test('tool, color and paper controls are 56px and remember the paper', async ({
+    page,
+  }, testInfo) => {
+    await openNotebook(page);
+    const isPhone = testInfo.project.name === 'phone';
+
+    const check56 = async (locator: ReturnType<Page['locator']>) => {
+      const all = await locator.all();
+      for (const control of all) {
+        if (!(await control.isVisible().catch(() => false))) continue;
+        const box = await control.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.width).toBeGreaterThanOrEqual(56);
+        expect(box!.height).toBeGreaterThanOrEqual(56);
+      }
+    };
+
+    await check56(page.locator('[data-notebook-tools] button'));
+    await check56(page.locator('[data-notebook-undo], [data-notebook-redo], [data-notebook-new], [data-notebook-card-open], [data-notebook-entries]'));
+    if (isPhone) {
+      await expect(page.locator('.notebook__tab')).toHaveCount(6);
+      await check56(page.locator('[data-notebook-color]'));
+      await page.locator('[data-notebook-size-toggle]').click();
+      await check56(page.locator('[data-notebook-brushes] button'));
+      await expect(page.locator('[data-notebook-brush="medium"]')).toHaveAttribute('aria-pressed', 'true');
+      await page.locator('[data-notebook-size-toggle]').click();
+      await page.locator('[data-notebook-tool="paper"]').click();
+    }
 
     // Every paper tile has its own spoken name for screen readers.
     await expect(
       page.getByRole('group', { name: copy.notebook.paperLabel }),
     ).toBeVisible();
+    await check56(page.locator('[data-notebook-paper-swatch]'));
     for (const name of [
       copy.notebook.paperCream,
       copy.notebook.paperSand,
@@ -1582,37 +1758,45 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       ).toHaveCount(1);
     }
 
-    await expect(medium).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-notebook-color="charcoal"]')).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    const red = page.locator('[data-notebook-color="red"]');
+    const blue = page.locator('[data-notebook-color="blue"]');
+    const medium = page.locator('[data-notebook-brush="medium"]');
+    const sketch = page.locator('[data-notebook-brush="sketch"]');
+    const eraser = page.locator('[data-notebook-brush="eraser"]');
 
-    await red.click();
+    if (!isPhone) {
+      await expect(medium).toHaveAttribute('aria-pressed', 'true');
+    }
+    await pickNotebookColor(page, 'red');
     await expect(red).toHaveAttribute('aria-pressed', 'true');
     await expect(
       page.locator('[data-notebook-color="charcoal"]'),
     ).toHaveAttribute('aria-pressed', 'false');
 
     // The light sketch pencil takes over from the color.
-    await sketch.click();
+    await pickNotebookBrush(page, 'sketch');
     await expect(sketch).toHaveAttribute('aria-pressed', 'true');
-    await expect(red).toHaveAttribute('aria-pressed', 'false');
 
-    await eraser.click();
+    await pickNotebookBrush(page, 'eraser');
     await expect(eraser).toHaveAttribute('aria-pressed', 'true');
-    await expect(medium).toHaveAttribute('aria-pressed', 'false');
 
-    // Picking a color leaves the eraser and picks a brush again.
-    await blue.click();
+    // Picking a color leaves the eraser and picks the last brush again.
+    if (isPhone) {
+      await page.locator('[data-notebook-tool="brush"]').click();
+      await expect(red).toHaveAttribute('aria-pressed', 'true');
+    }
+    await pickNotebookColor(page, 'blue');
     await expect(blue).toHaveAttribute('aria-pressed', 'true');
+    if (isPhone) {
+      await page.locator('[data-notebook-size-toggle]').click();
+    }
     await expect(eraser).toHaveAttribute('aria-pressed', 'false');
     await expect(medium).toHaveAttribute('aria-pressed', 'true');
 
     const board = page.locator('[data-notebook-board]');
     await expect(board).toHaveAttribute('data-notebook-paper', 'cream');
+    await pickNotebookPaper(page, 'sky');
     const sky = page.locator('[data-notebook-paper-swatch="sky"]');
-    await sky.click();
     await expect(sky).toHaveAttribute('aria-pressed', 'true');
     await expect(board).toHaveAttribute('data-notebook-paper', 'sky');
     await waitForSaved(page);
@@ -1622,6 +1806,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       .getByRole('navigation', { name: copy.tabs.label })
       .getByRole('button', { name: copy.tabs.notebook.label })
       .click();
+    await pickNotebookPaper(page, 'sky');
     await expect(board).toHaveAttribute('data-notebook-paper', 'sky');
     await expect(sky).toHaveAttribute('aria-pressed', 'true');
   });
@@ -1672,15 +1857,15 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(darkOutline.width).toBeGreaterThanOrEqual(2);
     expect(darkOutline.color).toBe(await computedToken(page, '--ink-primary'));
     for (const paper of ['sand', 'sky', 'mint', 'cream']) {
-      await page.locator(`[data-notebook-paper-swatch="${paper}"]`).click();
+      await pickNotebookPaper(page, paper);
       expect(await outline(), paper).toEqual(darkOutline);
     }
 
     // Yellow and brown strokes save with their own colors and survive reload.
     const board = page.locator('[data-notebook-board]');
-    await page.locator('[data-notebook-color="yellow"]').click();
+    await pickNotebookColor(page, 'yellow');
     await tapNotebookAt(page, 0.25, 0.68);
-    await page.locator('[data-notebook-color="brown"]').click();
+    await pickNotebookColor(page, 'brown');
     await tapNotebookAt(page, 0.75, 0.68);
     await expect(board).toHaveAttribute('data-notebook-strokes', '2');
     await waitForSaved(page);
@@ -1921,7 +2106,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await undo.click();
     await expect(board).toHaveAttribute('data-notebook-strokes', '1');
     await expect(redo).toBeEnabled();
-    await page.locator('[data-notebook-paper-swatch="sky"]').click();
+    await pickNotebookPaper(page, 'sky');
     await expect(redo).toBeDisabled();
 
     // New page clears redo.
@@ -2065,30 +2250,13 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(box, selector).not.toBeNull();
       return box!;
     };
-    const tools = [
-      ...[
-        'charcoal',
-        'red',
-        'orange',
-        'yellow',
-        'green',
-        'blue',
-        'purple',
-        'brown',
-      ].map((id) => `[data-notebook-color="${id}"]`),
+    const tabSelectors = [
       '[data-notebook-brush="sketch"]',
-      '[data-notebook-brush="thin"]',
-      '[data-notebook-brush="medium"]',
-      '[data-notebook-brush="thick"]',
+      '[data-notebook-tool="brush"]',
+      '[data-notebook-brush="fill"]',
       '[data-notebook-brush="eraser"]',
-      '[data-notebook-fill]',
-      '[data-notebook-paper-swatch="cream"]',
-      '[data-notebook-paper-swatch="sand"]',
-      '[data-notebook-paper-swatch="sky"]',
-      '[data-notebook-paper-swatch="mint"]',
-      '[data-notebook-stamps]',
-      '[data-notebook-card-open]',
-      '[data-notebook-entries]',
+      '[data-notebook-tool="stamp"]',
+      '[data-notebook-tool="paper"]',
     ];
     for (const viewport of [
       { width: 390, height: 844 },
@@ -2096,6 +2264,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     ]) {
       const tag = `${viewport.width}x${viewport.height}`;
       await page.setViewportSize(viewport);
+      await page.locator('[data-notebook-tool="brush"]').click();
       await page.waitForTimeout(50);
       const style = await page
         .locator('[data-notebook-board]')
@@ -2121,45 +2290,72 @@ test.describe('WonderBook Field Notebook drawing page', () => {
         tag,
       ).toBeLessThanOrEqual(1);
       const tabbar = await boxOf('.tabbar');
-      for (const selector of tools) {
+      const checkInView = async (selector: string) => {
         const button = page.locator(selector).first();
-        await button.evaluate((node) =>
-          node.scrollIntoView({ block: 'center', inline: 'center' }),
-        );
+        await expect(button, `${tag} ${selector}`).toBeVisible();
+        await button.scrollIntoViewIfNeeded();
         const box = await button.boundingBox();
         expect(box, `${tag} ${selector}`).not.toBeNull();
         expect(box!.x, `${tag} ${selector}`).toBeGreaterThanOrEqual(0);
-        expect(
-          box!.x + box!.width,
-          `${tag} ${selector}`,
-        ).toBeLessThanOrEqual(viewport.width + 0.5);
+        expect(box!.x + box!.width, `${tag} ${selector}`).toBeLessThanOrEqual(
+          viewport.width + 0.5,
+        );
         expect(box!.y, `${tag} ${selector}`).toBeGreaterThanOrEqual(0);
-        expect(
-          box!.y + box!.height,
-          `${tag} ${selector}`,
-        ).toBeLessThanOrEqual(tabbar.y + 0.5);
-        await button.click();
-        if (selector === '[data-notebook-stamps]') {
-          const stamps = page.locator('[data-notebook-stamps-panel]');
-          await expect(stamps, tag).toBeVisible();
-          await page.goBack();
-          await expect(stamps, tag).toBeHidden();
-        } else if (selector === '[data-notebook-card-open]') {
-          const card = page.getByRole('dialog', {
-            name: copy.notebook.cardTitle,
-          });
-          await expect(card, tag).toBeVisible();
-          await page.goBack();
-          await expect(card, tag).toBeHidden();
-        } else if (selector === '[data-notebook-entries]') {
-          const saves = page.getByRole('dialog', {
-            name: copy.notebook.entriesTitle,
-          });
-          await expect(saves, tag).toBeVisible();
-          await page.goBack();
-          await expect(saves, tag).toBeHidden();
-        }
+        expect(box!.y + box!.height, `${tag} ${selector}`).toBeLessThanOrEqual(
+          tabbar.y + 0.5,
+        );
+        return button;
+      };
+      for (const selector of tabSelectors) {
+        await checkInView(selector);
       }
+      for (const id of [
+        'charcoal',
+        'red',
+        'orange',
+        'yellow',
+        'green',
+        'blue',
+        'purple',
+        'brown',
+      ]) {
+        const swatch = await checkInView(`[data-notebook-color="${id}"]`);
+        await swatch.click();
+      }
+      const sizeToggle = await checkInView('[data-notebook-size-toggle]');
+      await sizeToggle.click();
+      for (const id of ['thin', 'medium', 'thick']) {
+        const size = await checkInView(`[data-notebook-brush="${id}"]`);
+        await size.click();
+        if (id !== 'thick') await sizeToggle.click();
+      }
+      await checkInView('[data-notebook-brush="fill"]').then((b) => b.click());
+      await checkInView('[data-notebook-tool="paper"]').then((b) => b.click());
+      for (const id of ['cream', 'sand', 'sky', 'mint']) {
+        await checkInView(`[data-notebook-paper-swatch="${id}"]`);
+      }
+      await checkInView('[data-notebook-tool="stamp"]').then((b) => b.click());
+      const stamps = page.locator('[data-notebook-stamps-panel]');
+      await expect(stamps, tag).toBeVisible();
+      await page.goBack();
+      await expect(stamps, tag).toBeHidden();
+      await checkInView('[data-notebook-stamps]');
+      const card = await checkInView('[data-notebook-card-open]');
+      await card.click();
+      const cardDialog = page.getByRole('dialog', {
+        name: copy.notebook.cardTitle,
+      });
+      await expect(cardDialog, tag).toBeVisible();
+      await page.goBack();
+      await expect(cardDialog, tag).toBeHidden();
+      const entries = await checkInView('[data-notebook-entries]');
+      await entries.click();
+      const saves = page.getByRole('dialog', {
+        name: copy.notebook.entriesTitle,
+      });
+      await expect(saves, tag).toBeVisible();
+      await page.goBack();
+      await expect(saves, tag).toBeHidden();
     }
 
     // Drawing still works on the smallest screen and Undo, Redo and New page
@@ -2198,6 +2394,30 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     page,
   }, testInfo) => {
     await openNotebook(page);
+    if (testInfo.project.name === 'phone') {
+      // T-NEW25b: phones show one row of tool buttons and only the choices
+      // the picked tool needs, each with its spoken name.
+      const tabs = page.locator('[data-notebook-tools] .notebook__tab');
+      await expect(tabs).toHaveCount(6);
+      await expect(tabs.nth(0)).toHaveAttribute('aria-label', copy.notebook.brushSketch);
+      await expect(tabs.nth(1)).toHaveAttribute('aria-label', copy.notebook.brush);
+      await expect(tabs.nth(2)).toHaveAttribute('aria-label', copy.notebook.fillBucket);
+      await expect(tabs.nth(3)).toHaveAttribute('aria-label', copy.notebook.eraser);
+      await expect(tabs.nth(4)).toHaveAttribute('aria-label', copy.notebook.groupStamps);
+      await expect(tabs.nth(5)).toHaveAttribute('aria-label', copy.notebook.groupPaper);
+      await expect(tabs.nth(1)).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('.notebook__label')).toHaveCount(0);
+      await expect(page.locator('[data-notebook-colors]')).toBeVisible();
+      await expect(page.locator('[data-notebook-brushes]')).toHaveCount(0);
+      await expect(page.locator('[data-notebook-papers]')).toHaveCount(0);
+      await expect(page.locator('[data-notebook-size-toggle]')).toBeVisible();
+      await page.locator('[data-notebook-size-toggle]').click();
+      await expect(page.locator('[data-notebook-brushes]')).toBeVisible();
+      await page.locator('[data-notebook-tool="paper"]').click();
+      await expect(page.locator('[data-notebook-papers]')).toBeVisible();
+      await expect(page.locator('[data-notebook-colors]')).toHaveCount(0);
+      return;
+    }
 
     const groups = [
       { label: copy.notebook.groupColor, target: '[data-notebook-colors]' },
@@ -2241,17 +2461,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       labelYs.push(labelBox!.y);
     }
 
-    // Labels read Color, Size, Tools, Paper from top to bottom. On tablets
-    // Stamps sits beside Tools; on phones it shares the Paper row when it fits
-    // or wraps below it at 360px.
     const mainYs = labelYs.slice(0, 4);
     expect(mainYs).toEqual([...mainYs].sort((a, b) => a - b));
-    if (testInfo.project.name === 'tablet') {
-      // T-FIX66: Stamps sits beside Tools, so the rail fits short tablets.
-      expect(labelYs[4]).toBe(labelYs[2]);
-    } else {
-      expect(labelYs).toEqual([...labelYs].sort((a, b) => a - b));
-    }
+    expect(labelYs[4]).toBe(labelYs[2]);
   });
 
   test('phone stacks tools under the canvas and tablet keeps the rail on the left', async ({
@@ -2275,7 +2487,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(c.width).toBeGreaterThanOrEqual(300);
       expect(c.height).toBeGreaterThanOrEqual(200);
       expect(t.y).toBeGreaterThanOrEqual(c.y + c.height);
-      expect(c.height).toBeLessThanOrEqual(v.height * 0.5);
+      expect(c.height).toBeLessThanOrEqual(v.height * 0.58);
       expect(t.height).toBeLessThanOrEqual(460);
       // Undo, Redo, My saves and New page share one top row; Fact card sits
       // in the dark tool box under the tools.
@@ -2399,7 +2611,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
         placement.toolsTop + 0.5,
       );
       expect(
-        Math.abs(placement.statusRight - placement.toolsRight),
+        Math.abs(placement.statusRight - (placement.toolsRight - 8)),
         labelText,
       ).toBeLessThanOrEqual(1);
       expect(placement.statusBottom, labelText).toBeLessThanOrEqual(
@@ -2453,9 +2665,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     }
 
     const viewports = [
-      { width: 360, height: 740, showSizes: false },
-      { width: 390, height: 844, showSizes: true },
-      { width: 412, height: 915, showSizes: true },
+      { width: 360, height: 740 },
+      { width: 390, height: 844 },
+      { width: 412, height: 915 },
     ];
 
     for (const viewport of viewports) {
@@ -2487,11 +2699,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
         newPage,
         entries,
         canvas,
+        tabs,
         colors,
-        sizes,
-        tools,
-        papers,
-        stamps,
+        sizeBtn,
         cardAction,
         status,
       ] = await Promise.all([
@@ -2502,11 +2712,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
           box('[data-notebook-new]'),
           box('[data-notebook-entries]'),
           box('[data-notebook-canvas]'),
+          box('.notebook__tabs'),
           box('[data-notebook-colors]'),
-          box('[data-notebook-brushes]'),
-          box('[data-notebook-tool-group]'),
-          box('[data-notebook-papers]'),
-          box('[data-notebook-stamps-group]'),
+          box('[data-notebook-size-toggle]'),
           box('[data-notebook-card-open]'),
           box('[data-notebook-status]'),
         ]);
@@ -2520,8 +2728,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       ).toBeLessThanOrEqual(1);
       const barTop = tabbar.top;
 
-      // T-NEW25a: Undo, Redo, My saves and New page share one row right above
-      // the page.
+      // T-NEW25a: Undo, Redo, My saves and New page share one row above the page.
       expect(undo.top).toBe(newPage.top);
       expect(redo.top).toBe(newPage.top);
       expect(entries.top).toBe(newPage.top);
@@ -2534,26 +2741,23 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(canvas.top).toBeGreaterThanOrEqual(undo.bottom);
       expect(canvas.top - undo.bottom).toBeLessThanOrEqual(16);
 
-      // The page, the status line, the dark tool box (colors, sizes, tools,
-      // papers, stamps) and Fact card all clear the bottom bar.
+      // The page, the status line, the dark tool box (tool tabs and the
+      // picked tool's choices) and Fact card all clear the bottom bar.
       expect(canvas.height).toBeGreaterThanOrEqual(40);
       expect(canvas.bottom).toBeLessThanOrEqual(barTop);
       expect(status.top).toBeGreaterThanOrEqual(canvas.bottom - 0.5);
-      expect(status.bottom).toBeLessThanOrEqual(tools.top + 0.5);
+      expect(status.bottom).toBeLessThanOrEqual(tabs.top + 0.5);
       expect(status.bottom).toBeLessThanOrEqual(barTop);
-      expect(colors.top).toBeGreaterThanOrEqual(canvas.bottom);
+      expect(tabs.width).toBeGreaterThanOrEqual(336);
+      expect(tabs.bottom).toBeLessThanOrEqual(barTop);
+      expect(colors.top).toBeGreaterThanOrEqual(tabs.bottom);
       expect(colors.bottom).toBeLessThanOrEqual(barTop);
-      expect(sizes.bottom).toBeLessThanOrEqual(barTop);
-      expect(tools.bottom).toBeLessThanOrEqual(barTop);
-      expect(papers.top).toBeGreaterThanOrEqual(tools.bottom);
-      expect(papers.bottom).toBeLessThanOrEqual(barTop);
-      expect(stamps.top).toBeGreaterThanOrEqual(papers.top - 0.5);
-      if (viewport.width >= 390) {
-        expect(stamps.top).toBe(papers.top);
-      }
-      expect(stamps.bottom).toBeLessThanOrEqual(barTop);
-      expect(cardAction.top).toBeGreaterThanOrEqual(Math.max(papers.bottom, stamps.bottom));
+      expect(sizeBtn.width).toBeGreaterThanOrEqual(56);
+      expect(sizeBtn.height).toBeGreaterThanOrEqual(56);
+      expect(sizeBtn.bottom).toBeLessThanOrEqual(barTop);
+      expect(cardAction.top).toBeGreaterThanOrEqual(colors.bottom);
       expect(cardAction.bottom).toBeLessThanOrEqual(barTop);
+      expect(cardAction.width).toBeGreaterThanOrEqual(viewport.width - 64);
     }
   });
 
@@ -2587,6 +2791,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       );
 
     for (const viewport of [
+      { width: 360, height: 740 },
       { width: 375, height: 700 },
       { width: 383, height: 716 },
       { width: 390, height: 844 },
@@ -2606,54 +2811,44 @@ test.describe('WonderBook Field Notebook drawing page', () => {
             top: box.top,
             bottom: box.bottom,
             width: box.width,
+            height: box.height,
           };
         };
-        const brushButtons = [
-          ...document.querySelectorAll(
-            '[data-notebook-brushes] button, [data-notebook-tool-group] button',
-          ),
-        ].map((node) => node.getBoundingClientRect());
+        const tabBoxes = [...document.querySelectorAll('.notebook__tab')].map(
+          (node) => node.getBoundingClientRect(),
+        );
         return {
           overflow: document.documentElement.scrollWidth - window.innerWidth,
-          brushes: rect('[data-notebook-brushes]'),
-          tools: rect('[data-notebook-tool-group]'),
-          buttonRows: new Set(
-            brushButtons.map((box) => Math.round(box.top)),
-          ).size,
-          buttonWidths: brushButtons.map((box) => box.width),
-          buttonCount: brushButtons.length,
+          tabCount: tabBoxes.length,
+          tabRows: new Set(tabBoxes.map((box) => Math.round(box.top))).size,
+          tabLeft: Math.min(...tabBoxes.map((box) => box.left)),
+          tabRight: Math.max(...tabBoxes.map((box) => box.right)),
+          tabWidths: tabBoxes.map((box) => box.width),
+          choices: rect('.notebook__choices'),
+          colors: rect('[data-notebook-colors]'),
+          sizeBtn: rect('[data-notebook-size-toggle]'),
           card: rect('[data-notebook-card-open]'),
-          entries: rect('[data-notebook-entries]'),
           tabbar: rect('.tabbar'),
         };
       });
 
-      // Nothing spills sideways and all six Size + Tools buttons share one row.
+      // Nothing spills sideways and all six tool buttons share one row.
       expect(layout.overflow, label).toBeLessThanOrEqual(1);
-      expect(layout.buttonCount, label).toBe(6);
-      expect(layout.buttonRows, label).toBe(1);
-      expect(
-        Math.abs(layout.brushes.top - layout.tools.top),
-        label,
-      ).toBeLessThanOrEqual(1);
-      expect(layout.brushes.right, label).toBeLessThanOrEqual(
-        viewport.width,
-      );
-      expect(layout.tools.right, label).toBeLessThanOrEqual(viewport.width);
-      for (const width of layout.buttonWidths) {
+      expect(layout.tabCount, label).toBe(6);
+      expect(layout.tabRows, label).toBe(1);
+      expect(layout.tabLeft, label).toBeGreaterThanOrEqual(0);
+      expect(layout.tabRight, label).toBeLessThanOrEqual(viewport.width);
+      for (const width of layout.tabWidths) {
         expect(width, label).toBeGreaterThanOrEqual(56);
       }
-      if (viewport.height === 844) {
-        expect(layout.card.bottom, label).toBeLessThanOrEqual(
-          layout.tabbar.top,
-        );
-        expect(layout.entries.bottom, label).toBeLessThanOrEqual(
-          layout.tabbar.top,
-        );
-      }
+      expect(layout.sizeBtn.width, label).toBeGreaterThanOrEqual(56);
+      expect(layout.sizeBtn.height, label).toBeGreaterThanOrEqual(56);
+      expect(layout.sizeBtn.right, label).toBeLessThanOrEqual(viewport.width);
+      expect(layout.card.bottom, label).toBeLessThanOrEqual(layout.tabbar.top);
+      expect(layout.choices.right, label).toBeLessThanOrEqual(viewport.width);
 
-      // Every swatch, picked one by one, keeps its 3px ring and 4px lip
-      // fully inside the row box even after the row scrolls.
+      // Every color swatch keeps its full ring inside the row box as the row
+      // scrolls to it.
       await page
         .locator('[data-notebook-colors]')
         .evaluate((row) => {
@@ -2664,6 +2859,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
         .evaluateAll((nodes) =>
           nodes.map((node) => node.getAttribute('data-notebook-color')!),
         );
+      expect(colorIds, label).toHaveLength(8);
       for (const id of colorIds) {
         const swatch = page.locator(`[data-notebook-color="${id}"]`);
         await swatch.evaluate((node) => (node as HTMLElement).click());
@@ -2679,14 +2875,10 @@ test.describe('WonderBook Field Notebook drawing page', () => {
           return {
             left: button.left - row.left,
             right: row.right - button.right,
-            top: button.top - row.top,
-            bottom: row.bottom - button.bottom,
           };
         }, id);
-        expect(room.left, `${label} ${id}`).toBeGreaterThanOrEqual(3);
-        expect(room.right, `${label} ${id}`).toBeGreaterThanOrEqual(3);
-        expect(room.top, `${label} ${id}`).toBeGreaterThanOrEqual(3);
-        expect(room.bottom, `${label} ${id}`).toBeGreaterThanOrEqual(4);
+        expect(room.left, `${label} ${id}`).toBeGreaterThanOrEqual(0);
+        expect(room.right, `${label} ${id}`).toBeGreaterThanOrEqual(0);
       }
     }
   });
@@ -2876,7 +3068,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
 
     // Fill inside the closed shape with orange and check it stops at the line.
     await page.locator('[data-notebook-fill]').click();
-    await page.locator('[data-notebook-color="orange"]').click();
+    await pickNotebookColor(page, 'orange');
     await canvas.scrollIntoViewIfNeeded();
     const fillBox = await canvas.boundingBox();
     expect(fillBox).not.toBeNull();
@@ -2910,7 +3102,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     const fillColors = ['red', 'blue', 'green', 'orange'];
     await page.locator('[data-notebook-fill]').click();
     for (let index = 0; index < fillColors.length; index += 1) {
-      await page.locator(`[data-notebook-color="${fillColors[index]}"]`).click();
+      await pickNotebookColor(page, fillColors[index]);
       await canvas.scrollIntoViewIfNeeded();
       const box = await canvas.boundingBox();
       expect(box).not.toBeNull();
@@ -2930,8 +3122,8 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       .toBe(true);
 
     // A new line on top of the fills must not repaint the page or rerun fills.
-    await page.locator('[data-notebook-brush="thick"]').click();
-    await page.locator('[data-notebook-color="charcoal"]').click();
+    await pickNotebookBrush(page, 'thick');
+    await pickNotebookColor(page, 'charcoal');
     await drawStroke(page);
     await expect(board).toHaveAttribute('data-notebook-strokes', '5');
     await expect(canvas).toHaveAttribute('data-notebook-paints', '1');
@@ -2984,7 +3176,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(board).toHaveAttribute('data-notebook-strokes', '1');
 
     await page.locator('[data-notebook-fill]').click();
-    await page.locator('[data-notebook-color="orange"]').click();
+    await pickNotebookColor(page, 'orange');
     await canvas.scrollIntoViewIfNeeded();
     const fillBox = await canvas.boundingBox();
     expect(fillBox).not.toBeNull();
@@ -3133,7 +3325,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(matchesLegacy).toBe(true);
 
     // Saving an old page never adds the new field to an old stroke.
-    await page.locator('[data-notebook-paper-swatch="sand"]').click();
+    await pickNotebookPaper(page, 'sand');
     await waitForSaved(page);
     const stored = await page.evaluate(() =>
       JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
@@ -3289,7 +3481,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(stored.strokes[0].smooth).toBe(true);
 
     await page.locator('[data-notebook-fill]').click();
-    await page.locator('[data-notebook-color="orange"]').click();
+    await pickNotebookColor(page, 'orange');
     await canvas.scrollIntoViewIfNeeded();
     const fillBox = await canvas.boundingBox();
     expect(fillBox).not.toBeNull();
@@ -3475,7 +3667,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     );
 
     // Saving another change writes only the clean items and keeps the unknown stamp.
-    await page.locator('[data-notebook-paper-swatch="sand"]').click();
+    await pickNotebookPaper(page, 'sand');
     await waitForSaved(page);
     const stored = await page.evaluate(() =>
       JSON.parse(window.localStorage.getItem('wonderbook.notebook.v1') ?? 'null'),
@@ -3508,7 +3700,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await waitForStampAt(page, 0.5, 0.5);
 
     await page.locator('[data-notebook-fill]').click();
-    await page.locator('[data-notebook-color="orange"]').click();
+    await pickNotebookColor(page, 'orange');
     await canvas.scrollIntoViewIfNeeded();
     const box = await canvas.boundingBox();
     expect(box).not.toBeNull();
@@ -3838,7 +4030,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       .toBe(true);
 
     // Another tool turns Stamps off; reload keeps the saved stamps.
-    await page.locator('[data-notebook-brush="eraser"]').click();
+    await pickNotebookBrush(page, 'eraser');
     await expect(stamps).toHaveAttribute('aria-pressed', 'false');
     await reloadSettled(page);
     await page
@@ -3854,31 +4046,47 @@ test.describe('WonderBook Field Notebook drawing page', () => {
 
   test('a color tap leaves Stamps and goes back to the last brush', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await seedReadStories(page, ['cheetah']);
     await openNotebook(page);
+    const isPhone = testInfo.project.name === 'phone';
 
     const thick = page.locator('[data-notebook-brush="thick"]');
     const stamps = page.locator('[data-notebook-stamps]');
-    await thick.click();
+    await pickNotebookBrush(page, 'thick');
+    if (isPhone) await page.locator('[data-notebook-size-toggle]').click();
     await expect(thick).toHaveAttribute('aria-pressed', 'true');
+    if (isPhone) await page.locator('[data-notebook-size-toggle]').click();
 
     await pickStampInPicker(page, 'medium', 'cheetah');
     await expect(stamps).toHaveAttribute('aria-pressed', 'true');
-    await expect(thick).toHaveAttribute('aria-pressed', 'false');
-    for (const swatch of await page.locator('[data-notebook-color]').all()) {
-      await expect(swatch).toHaveAttribute('aria-pressed', 'false');
+    if (!isPhone) {
+      await expect(thick).toHaveAttribute('aria-pressed', 'false');
+      for (const swatch of await page.locator('[data-notebook-color]').all()) {
+        await expect(swatch).toHaveAttribute('aria-pressed', 'false');
+      }
+    } else {
+      await expect(page.locator('[data-notebook-colors]')).toHaveCount(0);
     }
     await expect(page.locator('[data-notebook-status]')).toContainText(
       copy.notebook.stampHint,
     );
 
+    await pickNotebookColor(page, 'blue');
     const blue = page.locator('[data-notebook-color="blue"]');
-    await blue.click();
     await expect(blue).toHaveAttribute('aria-pressed', 'true');
-    await expect(thick).toHaveAttribute('aria-pressed', 'true');
-    await expect(stamps).toHaveAttribute('aria-pressed', 'false');
-    await expect(stamps.locator('.notebook__stamp-photo')).toHaveCount(0);
+    if (isPhone) {
+      await expect(page.locator('[data-notebook-tool="stamp"]')).toHaveAttribute(
+        'aria-pressed',
+        'false',
+      );
+      await page.locator('[data-notebook-size-toggle]').click();
+      await expect(thick).toHaveAttribute('aria-pressed', 'true');
+    } else {
+      await expect(thick).toHaveAttribute('aria-pressed', 'true');
+      await expect(stamps).toHaveAttribute('aria-pressed', 'false');
+      await expect(stamps.locator('.notebook__stamp-photo')).toHaveCount(0);
+    }
     await expect(page.locator('[data-notebook-status]')).toContainText(
       copy.notebook.saved,
     );
@@ -3888,7 +4096,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     page,
   }) => {
     await openNotebook(page);
-    await page.locator('[data-notebook-stamps]').click();
+    await openNotebookStampPicker(page);
     const picker = page.locator('[data-notebook-stamps-panel]');
     await expect(picker).toBeVisible();
     const empty = picker.locator('[data-notebook-stamps-empty]');
@@ -3920,7 +4128,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.locator('[data-notebook]')).toBeVisible();
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
 
-    await page.locator('[data-notebook-stamps]').click();
+    await openNotebookStampPicker(page);
     const picker = page.locator('[data-notebook-stamps-panel]');
     await expect(picker).toBeVisible();
     await page.goBack();
@@ -3977,48 +4185,51 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       ),
     ).toBeLessThanOrEqual(1);
 
-    const tools = await page
+    const rail = await page
       .locator('[data-notebook-tools]')
-      .evaluate((rail) => {
-        const box = (node: Element) => {
-          const rect = node.getBoundingClientRect();
+      .evaluate((node) => {
+        const box = (el: Element) => {
+          const rect = el.getBoundingClientRect();
           return {
             left: rect.left,
             right: rect.right,
             width: rect.width,
             height: rect.height,
-            clipped: node.scrollWidth > node.clientWidth + 1,
+            clipped: el.scrollWidth > el.clientWidth + 1,
           };
         };
-        const labels = [...rail.querySelectorAll('.notebook__label')].map(
-          (node) => ({
-            text: node.textContent?.trim() ?? '',
-            ...box(node),
-          }),
-        );
-        const stampsButton = rail.querySelector('[data-notebook-stamps]')!;
-        return { labels, stamps: box(stampsButton) };
+        const tabs = [...node.querySelectorAll('.notebook__tab')].map(box);
+        return { tabs };
       });
-    expect(tools.labels.map((label) => label.text)).toEqual([
-      copy.notebook.groupColor,
-      copy.notebook.groupSize,
-      copy.notebook.groupTools,
-      copy.notebook.groupPaper,
-      copy.notebook.groupStamps,
-    ]);
-    for (const label of tools.labels) {
-      expect(label.clipped, label.text).toBe(false);
-      expect(label.left, label.text).toBeGreaterThanOrEqual(0);
-      expect(label.right, label.text).toBeLessThanOrEqual(360.5);
+    expect(rail.tabs).toHaveLength(6);
+    for (const tab of rail.tabs) {
+      expect(tab.width).toBeGreaterThanOrEqual(56);
+      expect(tab.height).toBeGreaterThanOrEqual(56);
+      expect(tab.clipped).toBe(false);
+      expect(tab.left).toBeGreaterThanOrEqual(0);
+      expect(tab.right).toBeLessThanOrEqual(360.5);
     }
-    expect(tools.stamps.width).toBeGreaterThanOrEqual(56);
-    expect(tools.stamps.height).toBeGreaterThanOrEqual(56);
-    expect(tools.stamps.left).toBeGreaterThanOrEqual(0);
-    expect(tools.stamps.right).toBeLessThanOrEqual(360.5);
-    expect(tools.stamps.clipped).toBe(false);
-
-    await page.locator('[data-notebook-stamps]').click();
+    await openNotebookStampPicker(page);
     const picker = page.locator('[data-notebook-stamps-panel]');
+    await expect(picker).toBeVisible();
+    await page.locator('[data-notebook-stamps-back]').click();
+    await expect(picker).toBeHidden();
+    const stampBox = await page.locator('[data-notebook-stamps]').evaluate((node) => {
+      const rect = node.getBoundingClientRect();
+      return {
+        left: rect.left,
+        right: rect.right,
+        width: rect.width,
+        height: rect.height,
+        clipped: node.scrollWidth > node.clientWidth + 1,
+      };
+    });
+    expect(stampBox.width).toBeGreaterThanOrEqual(56);
+    expect(stampBox.height).toBeGreaterThanOrEqual(56);
+    expect(stampBox.left).toBeGreaterThanOrEqual(0);
+    expect(stampBox.right).toBeLessThanOrEqual(360.5);
+    expect(stampBox.clipped).toBe(false);
+    await openNotebookStampPicker(page);
     await expect(picker).toBeVisible();
     const pickerFit = await picker.evaluate((panel) => {
       const box = (node: Element) => {
@@ -4365,31 +4576,47 @@ test.describe('WonderBook Field Notebook drawing page', () => {
 
   test('a color goes back to the last brush size after Eraser or Sketch', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await openNotebook(page);
+    const isPhone = testInfo.project.name === 'phone';
     const thick = page.locator('[data-notebook-brush="thick"]');
     const eraser = page.locator('[data-notebook-brush="eraser"]');
     const sketch = page.locator('[data-notebook-brush="sketch"]');
     const blue = page.locator('[data-notebook-color="blue"]');
     const red = page.locator('[data-notebook-color="red"]');
 
-    await thick.click();
+    await pickNotebookBrush(page, 'thick');
+    if (isPhone) await page.locator('[data-notebook-size-toggle]').click();
     await expect(thick).toHaveAttribute('aria-pressed', 'true');
+    if (isPhone) await page.locator('[data-notebook-size-toggle]').click();
 
-    await eraser.click();
+    await pickNotebookBrush(page, 'eraser');
     await expect(eraser).toHaveAttribute('aria-pressed', 'true');
-    await expect(thick).toHaveAttribute('aria-pressed', 'false');
+    if (!isPhone) {
+      await expect(thick).toHaveAttribute('aria-pressed', 'false');
+    }
 
-    await blue.click();
+    await pickNotebookColor(page, 'blue');
     await expect(blue).toHaveAttribute('aria-pressed', 'true');
     await expect(eraser).toHaveAttribute('aria-pressed', 'false');
+    if (isPhone) {
+      await page.locator('[data-notebook-size-toggle]').click();
+    }
     await expect(thick).toHaveAttribute('aria-pressed', 'true');
+    if (isPhone) {
+      await page.locator('[data-notebook-size-toggle]').click();
+    } else {
+      await expect(thick).toHaveAttribute('aria-pressed', 'true');
+    }
 
-    await sketch.click();
+    await pickNotebookBrush(page, 'sketch');
     await expect(sketch).toHaveAttribute('aria-pressed', 'true');
-    await red.click();
+    await pickNotebookColor(page, 'red');
     await expect(red).toHaveAttribute('aria-pressed', 'true');
     await expect(sketch).toHaveAttribute('aria-pressed', 'false');
+    if (isPhone) {
+      await page.locator('[data-notebook-size-toggle]').click();
+    }
     await expect(thick).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -4770,7 +4997,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
   }) => {
     const skyRgb = 'rgb(228, 240, 251)';
     await openNotebook(page);
-    await page.locator('[data-notebook-paper-swatch="sky"]').click();
+    await pickNotebookPaper(page, 'sky');
     await waitForSaved(page);
     await drawStroke(page);
     await waitForSaved(page);

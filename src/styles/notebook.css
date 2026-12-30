@@ -1064,6 +1064,203 @@
   .notebook__field {
     gap: 2px;
   }
+
+  /* T-NEW25b: the phone tool box has one row of tool buttons, then a white
+     row showing only the choices the picked tool needs. */
+  .notebook__rail--tabs {
+    z-index: 2;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 0 -8px;
+    padding: 12px 4px 0;
+  }
+
+  .notebook__tabs {
+    display: flex;
+    justify-content: space-between;
+    gap: 0;
+    min-width: 0;
+  }
+
+  .notebook__tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--tap);
+    height: var(--tap);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--ink-on-jewel);
+  }
+
+  .notebook__tab svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .notebook__tab[aria-pressed='true'] {
+    background: var(--accent-gold);
+    color: var(--brand-lip);
+  }
+
+  .notebook__choices {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 72px;
+    padding: 8px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-card);
+  }
+
+  .notebook__choice-scroll {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .notebook__rail--tabs [data-notebook-colors] {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    margin: 0;
+    padding: 0 28px 0 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .notebook__rail--tabs [data-notebook-colors]::-webkit-scrollbar {
+    display: none;
+  }
+
+  .notebook__swatch--choice {
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .notebook__swatch--choice .notebook__swatch-dot {
+    width: 32px;
+    height: 32px;
+    box-shadow: none;
+  }
+
+  .notebook__swatch--choice[aria-pressed='true'] {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .notebook__swatch--choice[aria-pressed='true'] .notebook__swatch-dot {
+    box-shadow:
+      0 0 0 3px var(--surface-card),
+      0 0 0 6px var(--accent-gold);
+  }
+
+  .notebook__swatch--choice.notebook__swatch--paper .notebook__swatch-dot {
+    width: 34px;
+    height: 34px;
+  }
+
+  .notebook__size {
+    position: relative;
+    flex: none;
+  }
+
+  .notebook__size-btn,
+  .notebook__size-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    padding: 0;
+    border: 2px solid var(--border-card);
+    border-radius: 50%;
+    background: var(--surface-sunk);
+  }
+
+  .notebook__size-btn[aria-expanded='true'] {
+    border-color: var(--accent-gold);
+  }
+
+  .notebook__sizes-pop {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 6;
+    display: flex;
+    gap: 6px;
+    padding: 4px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-card);
+    box-shadow: 0 6px 18px rgba(16, 32, 63, 0.28);
+  }
+
+  .notebook__size-option[aria-pressed='true'] {
+    border-color: var(--accent-gold);
+  }
+
+  .notebook__choice-row--paper {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 4px;
+  }
+
+  .notebook__stamp-choice {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: var(--tap);
+    color: var(--ink-primary);
+  }
+
+  .notebook__stamp-choice > svg {
+    width: 28px;
+    height: 28px;
+    flex: none;
+  }
+
+  .notebook__stamp-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: var(--text-base);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .notebook__stamp-change {
+    flex: none;
+    min-width: 56px;
+    min-height: var(--tap);
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--surface-sunk);
+    color: var(--ink-primary);
+    font: 700 var(--text-base) / 1.2 var(--font-head);
+  }
+
+  .notebook__stamp-choice .notebook__stamp-photo {
+    flex: none;
+  }
 }
 
 @media (min-width: 900px) {

@@ -23,6 +23,7 @@ type NotebookBoardProps = {
   canvasRef: RefObject<HTMLCanvasElement | null>;
   onPickColor: (value: string) => void;
   onPickTool: (tool: Tool) => void;
+  onPickBrush: () => void;
   onPickPaper: (value: string) => void;
   onOpenStamps: () => void;
   onUndo: () => void;
@@ -47,6 +48,7 @@ export function NotebookBoard({
   canvasRef,
   onPickColor,
   onPickTool,
+  onPickBrush,
   onPickPaper,
   onOpenStamps,
   onUndo,
@@ -90,6 +92,7 @@ export function NotebookBoard({
           pickedStamp={pickedStamp}
           onPickColor={onPickColor}
           onPickTool={onPickTool}
+          onPickBrush={onPickBrush}
           onPickPaper={onPickPaper}
           onOpenStamps={onOpenStamps}
         />

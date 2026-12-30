@@ -1343,6 +1343,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
             fontSize: parseFloat(style.fontSize),
             radius: style.borderRadius,
             color: style.color,
+            background: style.backgroundColor,
             transform: style.textTransform,
             svgWidth: svg
               ? Math.round(svg.getBoundingClientRect().width)
@@ -1454,25 +1455,35 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     });
     await page.locator('[data-tab="notebook"]').first().click();
     await expect(page.locator('[data-notebook]')).toBeVisible();
-    const labels = await page.locator('.notebook__label').evaluateAll((nodes) =>
-      nodes.map((node) => {
-        const style = getComputedStyle(node);
-        return { color: style.color, transform: style.textTransform };
-      }),
-    );
-    expect(labels).toHaveLength(5);
     const phoneLabel = (page.viewportSize()?.width ?? 0) < 900;
-    // T-NEW25a: on phones the labels sit in the dark blue tool box in white;
-    // tablets keep the gold uppercase eyebrow on the light page.
-    const labelInk = await computedToken(
-      page,
-      phoneLabel ? '--ink-on-jewel' : '--accent-gold-ink',
-    );
-    for (const label of labels) {
-      expect(normalizeCssColor(label.color)).toBe(
-        normalizeCssColor(labelInk),
+    if (phoneLabel) {
+      // T-NEW25b: phone tools show one row of round tool tabs, with the
+      // picked one in the yellow accent instead of group labels.
+      await expect(page.locator('.notebook__label')).toHaveCount(0);
+      const pickedTab = await styles(
+        '.notebook__tab[aria-pressed="true"]',
       );
-      expect(label.transform).toBe('uppercase');
+      expect(normalizeCssColor(pickedTab.background)).toBe(
+        normalizeCssColor(await computedToken(page, '--accent-gold')),
+      );
+      expect(parseFloat(pickedTab.radius)).toBeGreaterThanOrEqual(16);
+    } else {
+      const labels = await page
+        .locator('.notebook__label')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => {
+            const style = getComputedStyle(node);
+            return { color: style.color, transform: style.textTransform };
+          }),
+        );
+      expect(labels).toHaveLength(5);
+      const labelInk = await computedToken(page, '--accent-gold-ink');
+      for (const label of labels) {
+        expect(normalizeCssColor(label.color)).toBe(
+          normalizeCssColor(labelInk),
+        );
+        expect(label.transform).toBe('uppercase');
+      }
     }
 
     // Labels inside fact cards in My saves share one casing (uppercase).

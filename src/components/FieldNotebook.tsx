@@ -581,6 +581,7 @@ export function FieldNotebook({
         canvasRef={canvasRef}
         onPickColor={pickColor}
         onPickTool={pickTool}
+        onPickBrush={() => pickTool(lastBrushRef.current)}
         onPickPaper={pickPaper}
         onOpenStamps={openStamps}
         onUndo={undo}
