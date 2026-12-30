@@ -171,5 +171,7 @@
 ## 12. Support and Paid Extras (Grown-Ups Only)
 - **One Calm Card:** Support is one plain card in Parents' Corner, after `Rate on Google Play`. No pop-up, no red dot, no reminder, no countdown, no picked-for-you amount and no sad mascot. The amounts are equal buttons side by side, 56px high, one per row when the text does not fit.
 - **Say What It Does:** The card says it is a one-time payment and unlocks nothing. Prices come from Google Play in the family's own currency, never typed in our files. With no price there is no card.
+- **Talk to the Grown-Up:** The card opens with what their own child has done (stories read, drawings saved) and shows only once that reader has read 10 stories. The numbers are the real saved ones. It thanks and never blames.
+- **Nicknames:** A saved nickname shows in My Trophies, the reader list and Parents' Corner only, never in Explore or stories. With none, My Trophies has no name line, the support card says `Your child` and the reader list says `Reader 1`.
 - **Every Tap Answers:** Bought, cancelled, waiting for payment and failed each get one short line in the card. While Google Play is open the buttons are off, so nobody pays twice by mistake.
 - **Kids See Nothing:** A paid extra that is not bought does not exist in Kid Mode: no lock, no price, no faded button, no gap where it would be, and no badge or hint that needs it.
