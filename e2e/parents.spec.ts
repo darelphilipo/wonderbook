@@ -97,6 +97,15 @@ async function seedStoriesRead(
   );
 }
 
+/** Makes the app think it runs inside the Android app. */
+async function pretendAndroid(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    (
+      window as unknown as { androidBridge: { postMessage: () => void } }
+    ).androidBridge = { postMessage() {} };
+  });
+}
+
 /** Seeds saved Field Notebook drawings in IndexedDB after the app opens. */
 async function seedDrawings(page: Page, count: number): Promise<void> {
   await page.evaluate(async (amount) => {
@@ -3957,11 +3966,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   test('Android Parents Corner opens the Play Store page for rating with no pop-up', async ({
     page,
   }, testInfo) => {
-    await page.addInitScript(() => {
-      (
-        window as unknown as { androidBridge: { postMessage: () => void } }
-      ).androidBridge = { postMessage() {} };
-    });
+    await pretendAndroid(page);
     const storeRequests: string[] = [];
     await page.route('https://play.google.com/**', (route) => {
       storeRequests.push(route.request().url());
@@ -5065,6 +5070,146 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.locator('[data-support-card]')).toHaveCount(0);
     await page.waitForTimeout(150);
     await expect(page.locator('[data-support-card]')).toHaveCount(0);
+  });
+
+  test('rating card asks the grown-up once, before the support card', async ({
+    page,
+  }) => {
+    await seedStoriesRead(page, 10);
+    await seedStoriesRead(page, 10, 'p2');
+    await pretendAndroid(page);
+    await seedSupportStore(page, { prices: { support_small: '$1.99' } });
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.profiles.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.profiles.v1',
+        JSON.stringify({
+          version: 1,
+          active: 'p1',
+          nextId: 3,
+          profiles: [
+            { id: 'p1', name: 'Mia', avatar: 'fish' },
+            { id: 'p2', name: 'Sam', avatar: 'fish' },
+          ],
+        }),
+      );
+    });
+    await page.goto('/');
+    const card = page.locator('[data-rate-card]');
+    await expect(page.locator('[data-discovery-hero]')).toBeVisible();
+    await expect(card).toHaveCount(0);
+
+    await unlockParents(page);
+    // Here with the page itself, so nothing is pushed down a moment later.
+    expect(await card.count()).toBe(1);
+    await expect(card.locator('[data-rate-card-title]')).toHaveText(
+      format(copy.parents.supportProgress, { name: 'Mia', stories: 10 }),
+    );
+    const cardTop = (await card.boundingBox())!.y;
+    expect(cardTop).toBeLessThan(
+      (await page.locator('[data-parents-levels]').boundingBox())!.y,
+    );
+    await expect(page.locator('[data-support-card]')).toHaveCount(0);
+
+    await card.locator('[data-rate-card-no]').click();
+    await expect(card).toHaveCount(0);
+    await expect(page.locator('[data-support-card]')).toHaveCount(0);
+    await expect(page.locator('[data-parents-rate-button]')).toHaveCount(1);
+
+    // The next visit has the support card, and never the rating card again.
+    await page.reload();
+    await unlockParents(page);
+    await expect(page.locator('[data-support-card]')).toBeVisible();
+    await expect(card).toHaveCount(0);
+
+    // One answer counts for the whole family.
+    await page.evaluate(() => {
+      const key = 'wonderbook.profiles.v1';
+      const saved = JSON.parse(window.localStorage.getItem(key)!);
+      window.localStorage.setItem(key, JSON.stringify({ ...saved, active: 'p2' }));
+    });
+    await page.reload();
+    await unlockParents(page);
+    await expect(page.locator('[data-support-card]')).toContainText('Sam');
+    await expect(card).toHaveCount(0);
+  });
+
+  test('rating card opens the store page once and is then done', async ({
+    page,
+  }) => {
+    await seedStoriesRead(page, 10);
+    await pretendAndroid(page);
+    const opened: string[] = [];
+    await page.route('https://play.google.com/**', (route) => {
+      opened.push(route.request().url());
+      return route.fulfill({ status: 204 });
+    });
+    await page.goto('/');
+    await unlockParents(page);
+    const card = page.locator('[data-rate-card]');
+    await expect(card).toContainText(copy.parents.supportChildName);
+    await card.locator('[data-rate-card-yes]').click();
+    await expect.poll(() => opened.length).toBe(1);
+    expect(opened[0]).toContain('id=com.darelphilipo.wonderbook');
+    await expect(card).toHaveCount(0);
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
+    await page.reload();
+    await unlockParents(page);
+    await expect(card).toHaveCount(0);
+  });
+
+  test('rating card waits for 10 stories', async ({ page }) => {
+    await seedStoriesRead(page, 9);
+    await pretendAndroid(page);
+    await page.goto('/');
+    await unlockParents(page);
+    await expect(page.locator('[data-parents-rate-button]')).toHaveCount(1);
+    await expect(page.locator('[data-rate-card]')).toHaveCount(0);
+  });
+
+  test('rating card never shows outside the Android app', async ({ page }) => {
+    await seedStoriesRead(page, 10);
+    await page.goto('/');
+    await unlockParents(page);
+    await expect(page.locator('[data-parents-rows]')).toBeVisible();
+    await expect(page.locator('[data-rate-card]')).toHaveCount(0);
+  });
+
+  test('rating card fits at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'sets its own size');
+    await page.setViewportSize({ width: 360, height: 740 });
+    await seedStoriesRead(page, 10);
+    await pretendAndroid(page);
+    await page.goto('/');
+    await unlockParents(page);
+    await page.evaluate(() => {
+      document.documentElement.dataset.textSize = 'xlarge';
+    });
+    const card = page.locator('[data-rate-card]');
+    const fit = await card.evaluate((node) => {
+      const above = node.previousElementSibling!.getBoundingClientRect();
+      const box = node.getBoundingClientRect();
+      const below = node.nextElementSibling!.getBoundingClientRect();
+      return {
+        inside: node.scrollWidth <= node.clientWidth && box.right <= innerWidth,
+        above: box.top - above.bottom,
+        below: below.top - box.bottom,
+        buttons: [...node.querySelectorAll('button')].map((button) => ({
+          height: button.getBoundingClientRect().height,
+          inside: button.scrollWidth <= button.clientWidth,
+        })),
+      };
+    });
+    expect(fit.inside).toBe(true);
+    expect(fit.above).toBeGreaterThanOrEqual(12);
+    expect(fit.below).toBeGreaterThanOrEqual(12);
+    expect(fit.buttons).toHaveLength(2);
+    for (const button of fit.buttons) {
+      expect(button.height).toBeGreaterThanOrEqual(56);
+      expect(button.inside).toBe(true);
+    }
   });
 
   test('support card fits a 12 letter name at 360x740 with Extra large text', async ({

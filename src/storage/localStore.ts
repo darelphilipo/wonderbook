@@ -24,6 +24,7 @@ const SHARED_KEYS = new Set([
   'wonderbook.gate.v1',
   'wonderbook.sound.v1',
   'wonderbook.voice.v1',
+  'wonderbook.rateasked.v1',
 ]);
 
 const KID_KEY_RE = /^wonderbook\.(p[1-9]\d*)\./;

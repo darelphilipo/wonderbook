@@ -6,6 +6,7 @@ import {
   type FormEvent,
 } from 'react';
 import { ArrowLeft } from '@phosphor-icons/react';
+import { loadReaderSummary, type ReaderSummary } from '../content/readerSummary';
 import { copy } from '../i18n';
 import { hapticSuccess, hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -89,6 +90,7 @@ export function ParentsGate({
       : 0;
   });
   const [unlocked, setUnlocked] = useState(false);
+  const [summary, setSummary] = useState<ReaderSummary | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const verifyingRef = useRef(false);
   const modeRef = useRef<GateMode>(mode);
@@ -157,8 +159,12 @@ export function ParentsGate({
       setWrongTries(0);
       clearGateState();
       setLockedUntil(null);
-      await preloadParentsPanels();
+      const [loaded] = await Promise.all([
+        loadReaderSummary(),
+        preloadParentsPanels(),
+      ]);
       if (!openRef.current || modeRef.current !== mode) return;
+      setSummary(loaded);
       setUnlocked(true);
       playSound('gate-unlock');
       void hapticSuccess();
@@ -243,6 +249,7 @@ export function ParentsGate({
             onScreenLimitChange={onScreenLimitChange}
             onLocalReset={onLocalReset}
             onProfilesChange={onProfilesChange}
+            summary={summary}
           />
         </Suspense>
       ) : (

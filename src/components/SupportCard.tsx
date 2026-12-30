@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  calculateProgress,
-  loadProgressSnapshot,
-} from '../content/progress';
+import type { ReaderSummary } from '../content/readerSummary';
 import { PRODUCTS, SUPPORT_CARD_STORIES } from '../content/store';
 import { copy, format } from '../i18n';
 import {
@@ -19,20 +16,15 @@ const RESULT_COPY: Record<BuyResult, string> = {
   failed: copy.parents.supportFailed,
 };
 
-type SupportSummary = {
-  stories: number;
-  drawings: number;
-};
-
 type SupportCardProps = {
   nickname: string;
+  summary: ReaderSummary | null;
 };
 
 /** One calm support card in Parents' Corner. Hidden until a store has a price
  * and the reader in use has finished enough stories. */
-export function SupportCard({ nickname }: SupportCardProps) {
+export function SupportCard({ nickname, summary }: SupportCardProps) {
   const [prices, setPrices] = useState<StorePrice[]>([]);
-  const [summary, setSummary] = useState<SupportSummary | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const busyRef = useRef(false);
@@ -48,24 +40,6 @@ export function SupportCard({ nickname }: SupportCardProps) {
     return () => {
       live = false;
       aliveRef.current = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    let live = true;
-    const loadCounts = async () => {
-      const stats = calculateProgress(await loadProgressSnapshot());
-      if (!live) return;
-      setSummary({
-        stories: stats.stories.total,
-        drawings: stats.drawings,
-      });
-    };
-    void loadCounts().catch(() => {
-      if (live) setSummary(null);
-    });
-    return () => {
-      live = false;
     };
   }, []);
 

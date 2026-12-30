@@ -1,4 +1,4 @@
-import { Suspense, lazy, useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useRef, useState } from 'react';
 import {
   BookOpenText,
   LockKey,
@@ -9,6 +9,8 @@ import {
   Users,
 } from '@phosphor-icons/react';
 import { readerName } from '../content/readers';
+import type { ReaderSummary } from '../content/readerSummary';
+import { SUPPORT_CARD_STORIES } from '../content/store';
 import { copy, format } from '../i18n';
 import { canRateApp, openPlayPage } from '../platform/rateApp';
 import { readingLogLastDays } from '../storage/readingLog';
@@ -18,6 +20,7 @@ import {
   type TextSize,
 } from '../storage/preferences';
 import { hasPin } from '../storage/gate';
+import { markRateAsked, wasRateAsked } from '../storage/rateAsked';
 import type { ScreenTimeLimit } from '../storage/screenTime';
 import { MAX_PROFILES, type Profile } from '../storage/profiles';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -26,6 +29,7 @@ import { ParentsNotices } from './ParentsNotices';
 import { ParentsResetPanel } from './ParentsResetPanel';
 import { ParentsRow, ParentsRowPage } from './ParentsRows';
 import { ParentsTextPanel } from './ParentsTextPanel';
+import { RateCard } from './RateCard';
 import { ReadingLogPanel } from './ReadingLogPanel';
 import { ReadingWeekChart } from './ReadingWeekChart';
 import { ScreenTimePanel } from './ScreenTimePanel';
@@ -89,6 +93,11 @@ export type ParentsHomeProps = {
   onProfilesChange: () => void;
 };
 
+type UnlockedProps = ParentsHomeProps & {
+  /** Loaded before the page opens, so no card pushes the page down later. */
+  summary: ReaderSummary | null;
+};
+
 /** Unlocked Parents' Corner settings, rows and their shared row pages. */
 export function ParentsHome({
   readingLevel,
@@ -104,9 +113,21 @@ export function ParentsHome({
   onScreenLimitChange,
   onLocalReset,
   onProfilesChange,
-}: ParentsHomeProps) {
+  summary,
+}: UnlockedProps) {
   const [openRow, setOpenRow] = useState<ParentsRowId | null>(null);
   const [pinSet, setPinSet] = useState(() => hasPin());
+  // One request at a time: a visit with the rating card has no support card,
+  // not even after the rating card is answered.
+  const [asksRating] = useState(
+    () =>
+      canRateApp() &&
+      !wasRateAsked() &&
+      summary !== null &&
+      summary.stories >= SUPPORT_CARD_STORIES,
+  );
+  const [rateAnswered, setRateAnswered] = useState(false);
+  const introRef = useRef<HTMLParagraphElement | null>(null);
 
   const activeIndex = profiles.findIndex((reader) => reader.id === activeId);
   const activeProfile = activeIndex >= 0 ? profiles[activeIndex] : undefined;
@@ -131,10 +152,28 @@ export function ParentsHome({
 
   return (
     <>
-      <p className="overlay__subtitle" id="parents-subtitle">
+      <p
+        className="overlay__subtitle"
+        id="parents-subtitle"
+        ref={introRef}
+        tabIndex={-1}
+      >
         {copy.parents.welcomeTitle}
       </p>
       <p className="overlay__body">{copy.parents.settingsBody}</p>
+
+      {asksRating && !rateAnswered && summary && (
+        <RateCard
+          nickname={activeProfile?.name ?? ''}
+          stories={summary.stories}
+          onAnswer={() => {
+            markRateAsked();
+            setRateAnswered(true);
+            // The tapped button is gone, so focus stays on this page.
+            introRef.current?.focus({ preventScroll: true });
+          }}
+        />
+      )}
 
       <ReadingWeekChart
         days={weekDays}
@@ -241,7 +280,12 @@ export function ParentsHome({
             onOpen={openPlayPage}
           />
         )}
-        <SupportCard nickname={activeProfile?.name ?? ''} />
+        {!asksRating && (
+          <SupportCard
+            nickname={activeProfile?.name ?? ''}
+            summary={summary}
+          />
+        )}
         <ParentsRow
           id="privacy"
           icon={<ShieldCheck weight="bold" />}

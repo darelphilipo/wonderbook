@@ -936,6 +936,8 @@
     "rowLogLine": "Minutes a day, badges and stats",
     "rowRate": "Rate on Google Play",
     "rowRateLine": "Opens the store page",
+    "rateCardBody": "If your family enjoys WonderBook, a rating helps other parents find it.",
+    "rateCardNo": "No thanks",
     "supportTitle": "Enjoying WonderBook?",
     "supportChildName": "Your child",
     "supportProgress": "{name} has read {stories} stories.",

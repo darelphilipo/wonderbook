@@ -19,7 +19,7 @@ You look for real problems and write them down so well that someone else can fix
 ## Already decided, never report
 
 - The Guess the Sound timer stays. The clapping sound will be changed later.
-- Everything is free. The support card shows only after 10 stories and only when Google Play has its products, so it is not seen in a browser.
+- Everything is free. The support card shows only after 10 stories and only when Google Play has its products, so it is not seen in a browser. The rating card shows once, in the Android app only, and never together with it.
 - The red panda and the app icon are the only AI made pictures, and that is allowed.
 - Stamps open on a page of their own on phones. Explore stays loaded under a story.
 - Phones stay upright. Rate on Google Play is the only outside link.
