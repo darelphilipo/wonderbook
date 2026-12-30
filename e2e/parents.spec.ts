@@ -2718,6 +2718,11 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.clock.runFor(960_000);
     const timeUp = page.getByRole('dialog', { name: copy.timeUp.title });
     await expect(timeUp).toBeVisible();
+    await expect(timeUp.locator('[data-rex-pose="sleepy"]')).toBeVisible();
+    await expect(timeUp).toHaveCSS(
+      'background-color',
+      await computedToken(page, '--jewel-notebook-dark'),
+    );
     await expect(timeUp.locator('[data-time-up-wins]')).toHaveText(
       copy.timeUp.winsBothOne,
     );
@@ -3307,7 +3312,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(overlays.nth(2)).not.toHaveAttribute('aria-hidden');
     await expect(overlays.nth(2)).not.toHaveAttribute('inert');
     await expect(privacyRow).toHaveAttribute('aria-modal', 'true');
-    await expect(dialog).toBeVisible();
+    await expect(dialog).toBeHidden();
     await expect(section).toBeVisible();
 
     // The in-app close button does the same, then Back leaves the area.
@@ -3315,7 +3320,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(attribution).toBeVisible();
     await close.click();
     await expect(attribution).toHaveCount(0);
-    await expect(dialog).toBeVisible();
+    await expect(dialog).toBeHidden();
 
     await page.goBack();
     await expect(privacyRow).toBeHidden();
@@ -3498,7 +3503,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(overlays.nth(2)).not.toHaveAttribute('aria-hidden');
     await expect(overlays.nth(2)).not.toHaveAttribute('inert');
     await expect(privacyRow).toHaveAttribute('aria-modal', 'true');
-    await expect(dialog).toBeVisible();
+    await expect(dialog).toBeHidden();
     await expect(section).toBeVisible();
 
     // The in-app close button does the same, then Back leaves the area.
@@ -3506,7 +3511,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(privacy).toBeVisible();
     await close.click();
     await expect(privacy).toHaveCount(0);
-    await expect(dialog).toBeVisible();
+    await expect(dialog).toBeHidden();
 
     await page.goBack();
     await expect(privacyRow).toBeHidden();

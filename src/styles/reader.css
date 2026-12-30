@@ -1029,34 +1029,51 @@
   grid-column: auto;
 }
 
-/* Time's Up card: friendly end-of-limit note with Rex. */
+/* Time's Up card (T-NEW28b): one calm flat color with sleepy Rex, today's
+   wins and one yellow next step. */
+.timeup-panel.overlay__panel {
+  border: 0;
+  background: var(--jewel-notebook-dark);
+}
+
+.timeup-panel > .overlay__close {
+  border: 0;
+  background: var(--surface-card);
+  box-shadow: none;
+  color: var(--ink-primary);
+}
+
 .timeup {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  gap: 10px;
 }
 
 .timeup__rex {
   width: 128px;
   height: 128px;
-  margin: 2px auto 4px;
 }
 
-.timeup .overlay__eyebrow,
+.timeup .overlay__eyebrow {
+  color: var(--accent-gold);
+  text-align: center;
+}
+
 .timeup .overlay__title,
 .timeup .overlay__body {
+  color: var(--ink-on-jewel);
   text-align: center;
 }
 
 .timeup__wins {
   width: 100%;
-  margin: 0 0 14px;
+  margin: 0;
   padding: 10px 12px;
-  border: 1.5px dashed var(--border-card);
+  border: 0;
   border-radius: var(--radius-md);
-  background: var(--surface-sunk);
-  color: var(--ink-primary);
+  background: var(--jewel-notebook-lip);
+  color: var(--ink-on-jewel);
   font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.4;
@@ -1064,8 +1081,8 @@
 
 .timeup .overlay__dismiss {
   width: 100%;
+  min-height: 60px;
 }
-
 
 /* ---------- Tablet: reader layout ---------- */
 

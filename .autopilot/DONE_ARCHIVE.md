@@ -399,3 +399,4 @@
 - [x] **T-NEW23b (New Look: Top 10 on Tablets):** Tablet Top 10 now puts a tall rank 1 photo on the left and list buttons with rows 2 to 10 on the scrolling right side, with turn, size and Back tests.
 - [x] **T-NEW24a (New Look: The Solar System Page):** Night-sky page in both looks: round white Back, white title and intro, white sheet with Pause/Play, speeds and scrolling planet names.
 - [x] **T-NEW24b (New Look: Planet Cards):** Planet cards reuse the story page look: edge-to-edge photo, white title on Space color, white sheet with three stat boxes, story and credit on phone and tablet.
+- [x] **T-NEW25a (New Look: The Notebook on Phones):** Phone Notebook now has one row of round pale top buttons, tall paper, and a dark blue tool box above the tab bar.

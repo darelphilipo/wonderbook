@@ -136,7 +136,7 @@ test('two readers show the reading picture and switch there and back', async ({
   page,
 }) => {
   await addReader(page, 'Mia', 'fish', 'scholar');
-  // Mia's own look and Extra large text load when she starts reading.
+  // Mia's own look, progress and Extra large text load when she starts reading.
   await page.evaluate(() => {
     window.localStorage.setItem(
       'wonderbook.p2.preferences.v1',
@@ -146,6 +146,10 @@ test('two readers show the reading picture and switch there and back', async ({
         setupComplete: true,
         theme: 'space',
       }),
+    );
+    window.localStorage.setItem(
+      'wonderbook.p2.read.v1',
+      JSON.stringify(['blue-whale']),
     );
   });
 
@@ -177,6 +181,13 @@ test('two readers show the reading picture and switch there and back', async ({
   await expect(p2).toContainText('Mia');
   await expect(p2).not.toContainText(copy.readers.readingNow);
   await expect(p2.locator('.reader-tile__now')).toHaveCount(0);
+  // Each reader tile carries their own round picture with their level ring.
+  await expect(p1.locator('[data-ring-photo]')).toHaveCount(1);
+  await expect(p2.locator('[data-ring-photo]')).toHaveCount(1);
+  expect(Number(await p1.locator('[data-ring-photo]').getAttribute('data-ring-done'))).toBe(0);
+  expect(
+    Number(await p2.locator('[data-ring-photo]').getAttribute('data-ring-done')),
+  ).toBeGreaterThan(0);
 
   // Two in a row, picture and name, with no parent controls or hints.
   const first = (await p1.boundingBox())!;
@@ -279,6 +290,76 @@ test('an unmarked brother or sister uses the first free picture', async ({
   );
   const names = await dialog.locator('.reader-tile__name').allInnerTexts();
   expect(names).toEqual(['Reader 1', 'Leo', 'Sam', 'Ann']);
+});
+
+test('four readers with the longest names fit at 360x740 with Extra large text', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'small phone edge case');
+  await page.setViewportSize({ width: 360, height: 740 });
+  await profiles(
+    page,
+    (api, arg) => {
+      const names = JSON.parse(arg) as string[];
+      return names.map((name, index) =>
+        api.addProfile(name, ['fish', 'rocket', 'planet'][index], 'explorer'),
+      );
+    },
+    JSON.stringify(['WWWWWWWWWWWW', 'MMMMMMMMMMMM', 'WWMWMWMWMWMW']),
+  );
+  await page.evaluate(() => {
+    window.localStorage.setItem(
+      'wonderbook.preferences.v1',
+      JSON.stringify({
+        readingLevel: 'explorer',
+        textSize: 'xlarge',
+        setupComplete: true,
+      }),
+    );
+  });
+  await reloadSettled(page);
+  await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-text-size', 'xlarge');
+
+  const dialog = await openSwitcher(page);
+  const tiles = dialog.locator('[data-reader-tile]');
+  await expect(tiles).toHaveCount(4);
+  for (const tile of await tiles.all()) {
+    await expect(tile.locator('[data-ring-photo]')).toHaveCount(1);
+    const name = tile.locator('.reader-tile__name');
+    await expect(name).toBeVisible();
+    const fits = await name.evaluate((node) => ({
+      clientWidth: node.clientWidth,
+      scrollWidth: node.scrollWidth,
+    }));
+    expect(fits.scrollWidth).toBeLessThanOrEqual(fits.clientWidth + 1);
+  }
+  const layout = await page.evaluate(() => {
+    const switcher = document.querySelector<HTMLElement>('[data-reader-switcher]')!;
+    const panel = switcher.closest<HTMLElement>('.overlay__panel')!;
+    const panelBox = panel.getBoundingClientRect();
+    const tileBoxes = [
+      ...document.querySelectorAll<HTMLElement>('[data-reader-tile]'),
+    ].map((tile) => {
+      const box = tile.getBoundingClientRect();
+      return { left: box.left, right: box.right };
+    });
+    return {
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      panelLeft: panelBox.left,
+      panelRight: panelBox.right,
+      tileBoxes,
+    };
+  });
+  expect(layout.overflow).toBeLessThanOrEqual(1);
+  expect(layout.panelLeft).toBeGreaterThanOrEqual(-1);
+  expect(layout.panelRight).toBeLessThanOrEqual(361);
+  for (const box of layout.tileBoxes) {
+    expect(box.left).toBeGreaterThanOrEqual(0);
+    expect(box.right).toBeLessThanOrEqual(361);
+  }
+  await page.goBack();
+  await expect(page.locator('[data-reader-switcher]')).toBeHidden();
 });
 
 test('a stroke drawn just before switching stays with the reader who drew it', async ({

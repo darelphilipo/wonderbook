@@ -49,6 +49,7 @@ export function TimeUp({ minutes, onClose }: TimeUpProps) {
       labelledBy="timeup-title"
       describedBy="timeup-body"
       onClose={onClose}
+      panelClassName="timeup-panel"
     >
       <div className="timeup" data-time-up>
         <RexMascot pose="sleepy" className="timeup__rex" />

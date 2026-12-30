@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Bird,
   Bug,
@@ -11,13 +11,16 @@ import {
   Rocket,
 } from '@phosphor-icons/react';
 import { readerName, readerPictures, type ReaderPicture } from '../content/readers';
+import { calculateLevel, cleanLevel, levelPercent, xpFromRecords } from '../content/levels';
 import { copy } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { stop as stopReadAloud } from '../platform/readAloud';
 import { playSound } from '../platform/sound';
 import { stopSoundLab } from '../platform/soundLab';
+import { getSharedItem, savedKeyFor } from '../storage/localStore';
 import { chooseProfile, type Profile } from '../storage/profiles';
 import { Modal } from './Modal';
+import { RingPhoto } from './RingPhoto';
 
 export const REOPEN_TROPHIES_KEY = 'wonderbook.reopen-trophies.v1';
 
@@ -36,6 +39,38 @@ const READER_ICONS = {
 export function ReaderPictureMark({ picture }: { picture: ReaderPicture }) {
   const Icon = READER_ICONS[picture];
   return <Icon weight="duotone" aria-hidden="true" focusable="false" />;
+}
+
+function readIds(raw: unknown): unknown[] {
+  if (Array.isArray(raw)) return raw;
+  if (raw && typeof raw === 'object') {
+    const stars = (raw as { stars?: unknown }).stars;
+    if (Array.isArray(stars)) return stars;
+  }
+  return [];
+}
+
+function savedJson(key: string, readerId: string): unknown {
+  try {
+    return JSON.parse(getSharedItem(savedKeyFor(key, readerId)) ?? 'null');
+  } catch {
+    return null;
+  }
+}
+
+/** The reader's level ring, read from their own saved progress without writing. */
+function readerLevelPercent(readerId: string): number {
+  const records = {
+    readIds: readIds(savedJson('wonderbook.read.v1', readerId)),
+    starIds: readIds(savedJson('wonderbook.stars.v1', readerId)),
+    scholarReadIds: readIds(savedJson('wonderbook.scholar.v1', readerId)),
+  };
+  const savedLevel = savedJson('wonderbook.level.v1', readerId);
+  const highest =
+    savedLevel && typeof savedLevel === 'object' && !Array.isArray(savedLevel)
+      ? cleanLevel((savedLevel as { highest?: unknown }).highest)
+      : 1;
+  return levelPercent(calculateLevel(xpFromRecords(records), highest, records));
 }
 
 /**
@@ -57,6 +92,13 @@ export function ReaderSwitcher({
 }) {
   const pictures = readerPictures(profiles);
   const [failed, setFailed] = useState(false);
+  const ringDone = useMemo(
+    () =>
+      new Map(
+        profiles.map((reader) => [reader.id, readerLevelPercent(reader.id) / 100]),
+      ),
+    [profiles],
+  );
 
   const switchTo = (id: string) => {
     playSound('tap');
@@ -83,7 +125,12 @@ export function ReaderSwitcher({
   };
 
   return (
-    <Modal variant="dialog" labelledBy="reader-switcher-title" onClose={onClose}>
+    <Modal
+      variant="dialog"
+      labelledBy="reader-switcher-title"
+      onClose={onClose}
+      panelClassName="readers-panel"
+    >
       <div className="readers" data-reader-switcher>
         <h2 className="overlay__title" id="reader-switcher-title">
           {copy.readers.title}
@@ -104,12 +151,19 @@ export function ReaderSwitcher({
                 aria-pressed={isCurrent}
                 onClick={() => switchTo(reader.id)}
               >
-                <span
-                  className={`reader-tile__picture wb-medallion reader-picture--${picture}`}
-                  aria-hidden="true"
+                <RingPhoto
+                  size={72}
+                  done={ringDone.get(reader.id) ?? 0}
+                  animate
+                  className="reader-tile__ring"
                 >
-                  <ReaderPictureMark picture={picture} />
-                </span>
+                  <span
+                    className={`reader-tile__picture reader-picture--${picture}`}
+                    aria-hidden="true"
+                  >
+                    <ReaderPictureMark picture={picture} />
+                  </span>
+                </RingPhoto>
                 <span className="reader-tile__name">{name}</span>
                 {isCurrent && (
                   <span className="reader-tile__now">
