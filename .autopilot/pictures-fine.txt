@@ -1,0 +1,1 @@
+phone-upright-both-notebook: the round brush-size color button sits 8px beside the color scroll box (390px: swatch row ends at 306, button starts at 314); it never overlaps a swatch, and the sixth swatch is simply off the horizontal scroll row until scrolled.

@@ -1922,6 +1922,7 @@ test.describe('Guess the Sound game (T7c)', () => {
 
   for (const size of [
     { width: 390, height: 844 },
+    { width: 950, height: 1500 },
     { width: 1200, height: 640 },
   ]) {
     test(`game keeps all answers and next in view at ${size.width}x${size.height} and Back closes only the game`, async ({
@@ -1942,6 +1943,25 @@ test.describe('Guess the Sound game (T7c)', () => {
       await page.locator('[data-sound-game-open]').click();
       const game = page.locator('[data-guess-sound]');
       await expect(game).toBeVisible();
+      // The round sits centered in the tall brown page, never stuck at the top
+      // with one huge empty lower area.
+      const balance = await page.evaluate(() => {
+        const body = document
+          .querySelector('.guess-page__panel > .modal__body')!
+          .getBoundingClientRect();
+        const head = document
+          .querySelector('.guess-sound__head')!
+          .getBoundingClientRect();
+        const round = document
+          .querySelector('.guess-sound__round')!
+          .getBoundingClientRect();
+        return {
+          above: head.top - body.top,
+          below: body.bottom - round.bottom,
+        };
+      });
+      expect(balance.above).toBeGreaterThan(0);
+      expect(Math.abs(balance.above - balance.below)).toBeLessThanOrEqual(32);
       const choices = page.locator('[data-guess-choice]');
       await expect(choices).toHaveCount(3);
       for (let index = 0; index < 3; index += 1) {

@@ -232,7 +232,7 @@ export function GuessSound({
       labelledBy="guess-sound-title"
       onClose={onClose}
       barClassName="quiz-page__bar"
-      panelClassName="quiz-page__panel"
+      panelClassName="quiz-page__panel guess-page__panel"
       style={{ '--cat-dark': 'var(--jewel-sounds-dark)' } as CSSProperties}
       topBar={
         <div className="guess-page__top">

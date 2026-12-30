@@ -264,6 +264,16 @@ export const CHECK = `(() => {
     if (box.bottom > bottom + 1) found.add('"' + name(node) + '" is under the Android buttons');
     if (box.left < -1 || box.right > innerWidth + 1) found.add('"' + name(node) + '" is off the side');
   }
+  // On phones the story words scroll only above the fixed bottom story bar.
+  if (innerWidth < 900) {
+    const bar = document.querySelector('.story-bar');
+    const body = document.querySelector('.reader-page > .modal__body');
+    if (bar && body) {
+      const barBox = bar.getBoundingClientRect();
+      const bodyBox = body.getBoundingClientRect();
+      if (bodyBox.bottom > barBox.top + 1) found.add('the story text runs under the story bar');
+    }
+  }
   // Words that run out of the box that holds them, like a long name on a card.
   const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const range = document.createRange();

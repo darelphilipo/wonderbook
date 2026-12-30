@@ -1402,9 +1402,14 @@
   left: 0;
 }
 
-.overlay__panel--page.reader-page > .modal__body {
-  padding-bottom: calc(108px + var(--wb-safe-bottom));
-  scroll-padding-bottom: calc(104px + var(--wb-safe-bottom));
+@media (max-width: 899px) {
+  /* The story body ends at the fixed bar on phones, so story words never sit
+     behind it. The bottom strip is the panel's own card color. */
+  .overlay__panel--page.reader-page > .modal__body {
+    margin-bottom: calc(84px + var(--wb-safe-bottom));
+    padding-bottom: 28px;
+    scroll-padding-bottom: 28px;
+  }
 }
 
 @media (max-width: 899px) {

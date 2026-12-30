@@ -2926,6 +2926,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       expect(layout.sizeBtn.width, label).toBeGreaterThanOrEqual(56);
       expect(layout.sizeBtn.height, label).toBeGreaterThanOrEqual(56);
       expect(layout.sizeBtn.right, label).toBeLessThanOrEqual(viewport.width);
+      expect(layout.sizeBtn.left, label).toBeGreaterThanOrEqual(
+        layout.colors.right - 1,
+      );
       expect(layout.card.bottom, label).toBeLessThanOrEqual(layout.tabbar.top);
       expect(layout.choices.right, label).toBeLessThanOrEqual(viewport.width);
 

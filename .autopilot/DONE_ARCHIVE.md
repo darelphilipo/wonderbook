@@ -404,3 +404,4 @@
 - [x] **T-NEW26a (New Look: The Notebook on Tablets):** Tablet tools now fill one dark blue panel beside the page, all groups open, round buttons and fixed actions.
 - [x] **T-NEW26b (New Look: Fact Cards and My Saves):** Fact card form, My saves (`DrawingViewer` split out) and stamp picker now use the flat white look with rounded photos, round choices and drawing mascot.
 - [x] **T-NEW27a (New Look: The Top of Parents' Corner):** Week chart shared with the reading log, plus reading level and timer as wide round switches with a dark blue picked part.
+- [x] **T-NEW27b (New Look: Parents' Corner Rows, Part 1):** Readers, text/sound/voice and Parent PIN open in shared rows with live setting lines and Back-aware full pages.

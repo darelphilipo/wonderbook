@@ -685,9 +685,16 @@
   white-space: nowrap;
 }
 
-.guess-sound {
+.overlay__panel--fullscreen.guess-page__panel > .modal__body {
   display: flex;
   flex-direction: column;
+}
+
+.guess-sound {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: center;
   gap: 16px;
   width: 100%;
   max-width: 980px;
