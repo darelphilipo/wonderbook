@@ -1,9 +1,9 @@
 # WonderBook: Architecture & Context
 
 ## Product Lock
-- **Target:** ages 6 to 12 (Play Families), phones and tablets. Store: `Ad-Free Offline Kids Encyclopedia`.
+- **Target:** ages 6 to 12 (Play Families), phone and tablet. Store: `Ad-Free Offline Kids Encyclopedia`.
 - **4 tabs (`src/tabs.ts`):** Explore, Sound Lab, Top 10, Notebook, plus Parents' Corner behind the lock.
-- **Money:** free today, support card in Parents' Corner; `store.ts` rules, `purchases.ts` adapter; later extras may be paid.
+- **Money:** free today, support card in Parents' Corner; `store.ts` rules, `purchases.ts` dynamic Play adapter; extras may be paid.
 - **Copy and media:** US kid English, no em dashes; CC0/PD/CC BY/CC BY-SA only.
 
 ## Look & Parts
@@ -22,7 +22,7 @@
 
 ## Tech Stack & Gates
 - **Web:** Vite 7, React 19, TS (`base: './'`, no StrictMode), Phosphor icons. Body font Atkinson with a plain 0.
-- **Native:** Capacitor 8.4.0 (SDK 36, AGP 8.13.0), sqlite 8.1.1 (lazy, 16 KB), haptics, app, tts. No `AD_ID`, backup off.
+- **Native:** Capacitor 8.4.0 (SDK 36, AGP 8.13.0), sqlite 8.1.1 (lazy, 16 KB), haptics, app, tts, native-purchases 8.11.2 (dynamic). BILLING permission, no `AD_ID`, backup off.
 - **Build gates:** content, script tests, tokens, madge, jscpd <1%, size limits.
 - **Every screen, 8 sizes:** listed once in `scripts/app-screens.mjs`, used by `e2e/all-layouts.spec.ts` and the emulator pictures.
 - **Checks:** smoke each run; full + APK every 5; Lighthouse >=90; `saved-data.json` proves old saves open.

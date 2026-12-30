@@ -1,21 +1,23 @@
-# WonderBook Last Run Digest — Run #611
-- **Timestamp (UTC):** 2026-12-30T09:26:34.873Z
-- **Outcome:** `main` | **Duration:** 529s | **Exit:** 0
+# WonderBook Last Run Digest — Run #612
+- **Timestamp (UTC):** 2026-12-30T09:52:31.796Z
+- **Outcome:** `main` | **Duration:** 263s | **Exit:** 0
 - **Timeout:** no | **Rate Limited:** no | **Tokens:** 75 tokens
 - **Review:** OFF | **Build:** pass | **Smoke E2E:** pass
 
 ## Changed Files
 ```
 M .autopilot/DONE_ARCHIVE.md
- M .autopilot/pictures-fine.txt
- M .autopilot/pictures-read.txt
  M .autopilot/state.json
  M CONTEXT.md
+ M README.md
  M TASKS.md
- M e2e/notebook.spec.ts
- M e2e/quiz.spec.ts
- M e2e/tablet-wide.spec.ts
- M src/styles/quiz.css
- M src/styles/reader-tablet.css
- M src/styles/theme.css
+ M android/app/capacitor.build.gradle
+ M android/app/src/main/AndroidManifest.xml
+ M android/capacitor.settings.gradle
+ M package-lock.json
+ M package.json
+ M public/privacy.html
+ M src/i18n/en.json
+ M src/platform/purchases.ts
+?? scripts/test-purchases-plugin.mjs
 ```

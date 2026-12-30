@@ -1018,6 +1018,7 @@
           "Atkinson Hyperlegible font is used under the SIL Open Font License 1.1. Our plain 0 is made from it under the same license. Lexend, the title font, uses the same license.",
           "Phosphor Icons is used under the MIT License.",
           "React, Capacitor and its community plugins, MiniSearch and AutoAnimate are used under the MIT License. canvas-confetti is used under the ISC License.",
+          "The Google Play support purchase plugin is used under the Mozilla Public License 2.0 (MPL-2.0).",
           "WonderBook works fully offline with no ads and no accounts."
         ]
       }
@@ -1031,6 +1032,7 @@
       "Reading level, text size, favorites, drawings, fact cards, the reading log and the reading timer stay on this device only.",
       "Reader nicknames stay on this device only.",
       "Kid Mode has no sign in, no buy buttons and no links to other sites.",
+      "Optional support purchases happen only in Parents' Corner and are handled by Google Play. WonderBook does not store payment details.",
       "Reset this device in Parents' Corner deletes every saved WonderBook record on this device.",
       "Story text is written for WonderBook. Photos are CC0, Public Domain, CC BY or CC BY-SA. Photo credits are listed above."
     ],

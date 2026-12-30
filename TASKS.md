@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T12b (Support Card, Part 2: Google Play):** Do after T12a. The plan is approved, see `.autopilot/research/T12a.md`, so the new plugin needs no `PLAN_REQUEST.md`. Add `@capgo/native-purchases` pinned to exactly `8.11.2` (made for our Capacitor 8, uses Billing Library 9.1.0; version 9 needs Capacitor 9) and connect it in `src/platform/purchases.ts` only, loaded with a dynamic import when Parents' Corner is opened, never at app start. Support is bought as `isConsumable: true`, so a family can support again. When Parents' Corner opens, finish any support purchase left over from before. Check that the merged Android manifest has the billing permission and still no `AD_ID`. In the same run update section 3 and the Effective Date of `public/privacy.html`, the in-app privacy points, the licenses list (MPL-2.0) and README. Add a script test that the plugin is imported in that one file only. Offline, on the website and before the products exist in Play Console, the card stays hidden and nothing breaks.
 
 ## Waiting for a Story Check (Do Not Pick)
 > The owner moves the next one to `## Queue` after the stories before it are checked, with no blank line under that heading.
@@ -17,6 +16,7 @@
 
 ## Done
 
+- [x] **T12b (Support Card, Part 2: Google Play):** Pinned native-purchases 8.11.2, dynamic-loaded only in purchases.ts on Parents' Corner, Billing permission added, privacy/docs synced.
 - [x] **T-PICTURES (Fix Newest App Pictures):** Tablet story sheet stops above the floating bar; starred quiz answer keeps its reward and answers whole; readable disabled Save card; fine items logged.
 - [x] **T12a (Support Card, Part 1: The Card and Its Rules):** Added `store.ts` rules, never-throwing `purchases.ts` adapter, hidden-until-priced `SupportCard` in Parents' Corner, copy, and phone/tablet tests.
 - [x] **T-LAYOUT (Fix What the App Pictures Show):** Guess Sound is centered vertically; phone story text scrolls above the fixed bar; notebook swatch row is clear (8px gap) and recorded in `pictures-fine.txt`.
@@ -24,7 +24,6 @@
 - [x] **T-NEW29b (New Look: Clean the Rules):** Merged section 0 into DESIGN_SYSTEM.md, removed old-look and redesign process lines, synced AGENTS/CONTEXT/README, build passes.
 - [x] **T-NEW29a (New Look: Clean the Styles):** Removed dead edge/lip/old-alias tokens, glossy medallion vars, unused classes (old buttons, header rests, reader scholar/fact-card) and zero-shadow lines; CSS stays 30.25 KB gzip, nothing changes visually.
 - [x] **T-NEW28c (New Look: The Photo Viewer):** Photo viewer now has a black page, flat round white X and arrows, white caption on the dark fade and steady arrows on every photo.
-- [x] **T-NEW28b (New Look: Time's Up and Who Is Reading?):** Time's Up is one calm flat color with sleepy Rex and a yellow next step; the reader picker has flat white tiles with each reader's round picture and level ring.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)
