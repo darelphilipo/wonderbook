@@ -15,6 +15,7 @@ import {
   ORRERY_PLANETS,
   ORRERY_SPEEDS,
   nearestPlanet,
+  orbitAngle,
   orbitPosition,
   planetById,
   planetStyle,
@@ -38,6 +39,9 @@ type OrreryProps = {
 
 /** Half of the 56px tap circle around each planet. */
 const TAP_REACH = 28;
+
+/** Quarter pixels: smooth on phones, and boxes still measure exactly 56px. */
+const quarter = (value: number) => Math.round(value * 4) / 4;
 
 function prefersReducedMotion(): boolean {
   return (
@@ -71,6 +75,7 @@ export function Orrery({ onClose }: OrreryProps) {
   const [cardId, setCardId] = useState<string | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const planetRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const shadeRefs = useRef<Record<string, HTMLSpanElement | null>>({});
   const elapsedRef = useRef(0);
   const { wrapRef, rowRef } = useScrollFade<HTMLDivElement>(true, []);
   const isPhone = usePhoneLayout();
@@ -87,7 +92,12 @@ export function Orrery({ onClose }: OrreryProps) {
       const node = planetRefs.current[planet.id];
       if (!node) continue;
       const point = orbitPosition(planet, elapsedRef.current, size);
-      node.style.transform = `translate(${Math.round(point.x)}px, ${Math.round(point.y)}px)`;
+      node.style.transform = `translate(${quarter(point.x)}px, ${quarter(point.y)}px)`;
+      // The dark half always faces away from the Sun.
+      const shade = shadeRefs.current[planet.id];
+      if (shade) {
+        shade.style.transform = `rotate(${orbitAngle(planet, elapsedRef.current).toFixed(3)}rad)`;
+      }
     }
     stage.dataset.orreryElapsed = elapsedRef.current.toFixed(3);
   }, []);
@@ -145,11 +155,11 @@ export function Orrery({ onClose }: OrreryProps) {
     };
   }, [paint]);
 
-  // Tap circles overlap near the Sun, so a finger tap opens the planet whose
-  // center is nearest, not whichever button happens to be on top. Keyboard and
-  // screen reader clicks (detail 0) already name the exact planet.
-  const tapPlanet = (planet: OrreryPlanet, event: MouseEvent) => {
-    if (event.detail === 0) return openPlanet(planet);
+  // Tap circles overlap near the Sun, so the whole sky takes the tap and opens
+  // the planet whose center is nearest, up to 28px away. Keyboard and screen
+  // reader clicks (detail 0) name the exact planet and go to its own button.
+  const tapSky = (event: MouseEvent) => {
+    if (event.detail === 0) return;
     const centers = ORRERY_PLANETS.flatMap(({ id }) => {
       const box = planetRefs.current[id]?.getBoundingClientRect();
       return box
@@ -157,7 +167,8 @@ export function Orrery({ onClose }: OrreryProps) {
         : [];
     });
     const id = nearestPlanet(centers, event.clientX, event.clientY, TAP_REACH);
-    openPlanet((id && planetById(id)) || planet);
+    const planet = id && planetById(id);
+    if (planet) openPlanet(planet);
   };
 
   const openPlanet = (planet: OrreryPlanet) => {
@@ -223,7 +234,7 @@ export function Orrery({ onClose }: OrreryProps) {
               onClick={leaveOrrery}
             >
               <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
-              <span>{copy.explore.readerBack}</span>
+              <span className="sr-only">{copy.explore.readerBack}</span>
             </button>
             <div className="orrery__heading">
               <p className="sr-only" style={shelfColorStyle('space')}>
@@ -244,10 +255,12 @@ export function Orrery({ onClose }: OrreryProps) {
             ref={stageRef}
             data-orrery-stage
             data-orrery-playing={playing}
+            data-orrery-spinning={playing && cardId === null}
             data-orrery-speed={speed}
             data-orrery-focused={focusedId ?? 'sun'}
             role="group"
             aria-label={copy.orrery.stageLabel}
+            onClick={tapSky}
           >
             <div className="orrery__system">
               <svg
@@ -283,11 +296,34 @@ export function Orrery({ onClose }: OrreryProps) {
                   aria-label={format(copy.orrery.planetAria, {
                     name: planet.name,
                   })}
-                  onClick={(event) => tapPlanet(planet, event)}
+                  onClick={(event) => {
+                    if (event.detail === 0) openPlanet(planet);
+                  }}
                 >
-                  <span className="orrery__body" aria-hidden="true" />
                   {planet.ring && (
                     <span className="orrery__ring" aria-hidden="true" />
+                  )}
+                  <span className="orrery__body" aria-hidden="true">
+                    {planet.spin && (
+                      <span
+                        className="orrery__map"
+                        data-backwards={planet.spin < 0 ? 'true' : undefined}
+                      />
+                    )}
+                    {planet.kind !== 'star' && (
+                      <span
+                        className="orrery__shade"
+                        ref={(node) => {
+                          shadeRefs.current[planet.id] = node;
+                        }}
+                      />
+                    )}
+                  </span>
+                  {planet.ring && (
+                    <span
+                      className="orrery__ring orrery__ring--front"
+                      aria-hidden="true"
+                    />
                   )}
                 </button>
               ))}

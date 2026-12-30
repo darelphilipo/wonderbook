@@ -1,8 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
   ORRERY_PLANETS,
+  RING_WIDTH,
   nearestPlanet,
   orbitPosition,
+  planetReach,
 } from '../src/content/orrery';
 import {
   computedToken,
@@ -21,7 +23,7 @@ async function skipReload(page: Page): Promise<void> {
   );
 }
 
-const ORRERY_REQUEST_RE = /Orrery|orrery\.ts/;
+const ORRERY_REQUEST_RE = /Orrery|orrery\.ts|media\/planets\//;
 
 async function openOrrery(page: Page): Promise<void> {
   await pickShelf(page, 'space');
@@ -142,8 +144,9 @@ test.describe('Solar System Orrery', () => {
         copy.orrery.planetAria.replace('{name}', planet.name),
       );
       const box = (await button.boundingBox())!;
-      expect(box.width).toBeGreaterThanOrEqual(56);
-      expect(box.height).toBeGreaterThanOrEqual(56);
+      // A moving button measures 55.99998 at some places.
+      expect(box.width).toBeGreaterThan(55.99);
+      expect(box.height).toBeGreaterThan(55.99);
       const cx = box.x + box.width / 2;
       const cy = box.y + box.height / 2;
       expect(cx).toBeGreaterThan(stageBox.x);
@@ -475,6 +478,101 @@ test.describe('Solar System Orrery', () => {
     await expect(page.locator('[data-orrery-entry]')).toBeVisible();
   });
 
+  test('planets can never touch each other, whatever the time', () => {
+    for (let i = 1; i < ORRERY_PLANETS.length; i += 1) {
+      const inner = ORRERY_PLANETS[i - 1];
+      const outer = ORRERY_PLANETS[i];
+      expect(
+        outer.orbit - inner.orbit,
+        `${inner.id} and ${outer.id}`,
+      ).toBeGreaterThan(planetReach(inner) + planetReach(outer));
+    }
+    const last = ORRERY_PLANETS[ORRERY_PLANETS.length - 1];
+    expect(last.orbit + planetReach(last)).toBeLessThanOrEqual(1);
+  });
+
+  for (const [width, height] of [
+    [360, 740],
+    [390, 844],
+    [1200, 640],
+    [950, 1500],
+  ]) {
+    test(`planets are drawn clear of each other and on their orbits at ${width}x${height}`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'phone', 'sets its own size');
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/');
+      await openOrrery(page);
+      const drawn = await page.locator('[data-orrery-stage]').evaluate((stage) => {
+        const s = stage.getBoundingClientRect();
+        return {
+          half: s.width / 2,
+          planets: [
+            ...stage.querySelectorAll<HTMLElement>('[data-orrery-planet]'),
+          ].map((node) => {
+            const b = node.querySelector('.orrery__body')!.getBoundingClientRect();
+            const ring = node.querySelector<HTMLElement>('.orrery__ring');
+            return {
+              id: node.dataset.orreryPlanet!,
+              x: b.x + b.width / 2 - s.x - s.width / 2,
+              y: b.y + b.height / 2 - s.y - s.height / 2,
+              ball: b.width,
+              reach: Math.max(b.width, ring?.offsetWidth ?? 0) / 2,
+            };
+          }),
+        };
+      });
+      for (const [i, planet] of ORRERY_PLANETS.entries()) {
+        const seen = drawn.planets[i];
+        const place = orbitPosition(planet, 0, drawn.half * 2);
+        expect(Math.hypot(seen.x - place.x, seen.y - place.y), planet.id).toBeLessThan(1.5);
+        expect(seen.reach, planet.id).toBeLessThan(planetReach(planet) * drawn.half + 1);
+        if (planet.ring) expect(seen.reach / (seen.ball / 2)).toBeCloseTo(RING_WIDTH, 1);
+        for (const other of drawn.planets.slice(0, i)) {
+          expect(
+            Math.hypot(seen.x - other.x, seen.y - other.y),
+            `${planet.id} and ${other.id}`,
+          ).toBeGreaterThan(seen.reach + other.reach);
+        }
+      }
+    });
+  }
+
+  test('planets show their real maps and turn only while playing', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+    await openOrrery(page);
+    const mapped = ORRERY_PLANETS.filter((planet) => planet.spin);
+    await expect(page.locator('.orrery__map')).toHaveCount(mapped.length);
+    for (const { id } of mapped) {
+      const width = await page
+        .locator(`[data-orrery-planet="${id}"] .orrery__map`)
+        .evaluate(async (node) => {
+          const image = new Image();
+          image.src = getComputedStyle(node).backgroundImage.slice(5, -2);
+          await image.decode();
+          return image.naturalWidth;
+        });
+      expect(width, id).toBeGreaterThan(300);
+    }
+    const turn = () =>
+      page
+        .locator('[data-orrery-planet="jupiter"] .orrery__map')
+        .evaluate((node) => getComputedStyle(node).transform);
+    const start = await turn();
+    await expect.poll(turn).not.toBe(start);
+    await page.locator('[data-orrery-play]').click();
+    await expect(page.locator('[data-orrery-stage]')).toHaveAttribute(
+      'data-orrery-spinning',
+      'false',
+    );
+    const held = await turn();
+    await page.waitForTimeout(300);
+    expect(await turn()).toBe(held);
+  });
+
   test('a tap in the middle of any planet opens that planet, not its neighbour', async ({
     page,
   }) => {
@@ -509,6 +607,22 @@ test.describe('Solar System Orrery', () => {
       await page.goBack();
       await expect(page.locator('[data-orrery-card]')).toHaveCount(0);
     }
+  });
+
+  test('a tap beside a tiny planet still opens it, and empty sky opens nothing', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await openOrrery(page);
+    const box = (await page
+      .locator('[data-orrery-planet="eris"] .orrery__body')
+      .boundingBox())!;
+    const stage = (await page.locator('[data-orrery-stage]').boundingBox())!;
+    await page.mouse.click(stage.x + stage.width - 4, stage.y + stage.height - 4);
+    await expect(page.locator('[data-orrery-card]')).toHaveCount(0);
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2 + 24);
+    await expect(page.locator('[data-orrery-card="eris"]')).toBeVisible();
   });
 
   test('Back from a planet card returns to the moving planets with the speed kept', async ({
@@ -792,7 +906,9 @@ test.describe('Solar System Orrery', () => {
         stageHeight: stage.getBoundingClientRect().height,
         controls: controls.map((button) => {
           const box = button.getBoundingClientRect();
-          const text = button.querySelector<HTMLElement>('span');
+          const text = button.querySelector<HTMLElement>(
+            'span:not([aria-hidden])',
+          );
           return {
             width: box.width,
             height: box.height,
@@ -924,7 +1040,9 @@ test.describe('Solar System Orrery', () => {
             ...document.querySelectorAll<HTMLElement>('[data-orrery-planet]'),
           ].map((node) => ({
             id: node.dataset.orreryPlanet,
-            box: boxOf(node),
+            // The whole ball stays in view. Its bigger tap circle may be cut
+            // off at the edge of the stage.
+            box: boxOf(node.querySelector('.orrery__body')!),
           })),
           controls: [
             ...document.querySelectorAll<HTMLElement>(

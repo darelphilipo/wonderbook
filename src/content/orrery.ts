@@ -2,7 +2,8 @@ import type { CSSProperties } from 'react';
 
 export type OrreryKind = 'star' | 'planet' | 'dwarf';
 
-export type OrreryPlanet = {
+/** What each planet is written with. Its orbit is worked out from the sizes. */
+type OrreryEntry = {
   id: string;
   name: string;
   kind: OrreryKind;
@@ -17,31 +18,64 @@ export type OrreryPlanet = {
     year: string;
   };
   story: readonly [string, string, string];
-  /** Orbit radius as a fraction of half the stage width. Zero keeps the Sun
-      in the middle. */
-  orbit: number;
   /** Seconds for one full orbit at speed 1. */
   period: number;
   /** Starting angle in radians. */
   phase: number;
-  /** Size of the visible planet inside its 56px tap target. */
-  visualSize: number;
-  /** CSS background that paints the little planet. */
+  /** Width of the ball as a share of half the stage. */
+  size: number;
+  /** Seconds for one turn of the planet's map; below zero turns backwards.
+      Left out when no spacecraft has made a map (Eris). */
+  spin?: number;
+  /** CSS background under the map, and all of a planet with no map. */
   color: string;
   ring?: boolean;
 };
 
-export type OrreryPlanetStyle = CSSProperties & {
-  '--planet-size': string;
-  '--planet-color': string;
+export type OrreryPlanet = OrreryEntry & {
+  /** Orbit radius as a share of half the stage. Zero keeps the Sun in the
+      middle. */
+  orbit: number;
 };
 
-/** Spread starting phases so neighbour tap circles stay clear when paused. */
+export type OrreryPlanetStyle = CSSProperties & {
+  '--planet-share': number;
+  '--planet-color': string;
+  '--planet-map'?: string;
+  '--planet-turn'?: string;
+};
+
+/** How much wider Saturn's rings are than its ball. */
+export const RING_WIDTH = 1.5;
+
+/** Clear sky between two planets that pass, as a share of half the stage. */
+const PASSING_GAP = 0.006;
+
+/** Room a planet needs from its center outwards, rings included. */
+export function planetReach(planet: Pick<OrreryEntry, 'size' | 'ring'>): number {
+  return (planet.size * (planet.ring ? RING_WIDTH : 1)) / 2;
+}
+
+/**
+ * Places every orbit just far enough out that a planet can never touch its
+ * neighbours, whatever their sizes. Change a size and the orbits follow.
+ */
+function withOrbits(entries: readonly OrreryEntry[]): OrreryPlanet[] {
+  let edge = 0;
+  return entries.map((entry, index) => {
+    const reach = planetReach(entry);
+    const orbit = index === 0 ? 0 : edge + PASSING_GAP + reach;
+    edge = orbit + reach;
+    return { ...entry, orbit };
+  });
+}
+
+/** Spread the starting places around the Sun. */
 function deg(degrees: number): number {
   return (degrees * Math.PI) / 180;
 }
 
-export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
+export const ORRERY_PLANETS: readonly OrreryPlanet[] = withOrbits([
   {
     id: 'sun',
     name: 'Sun',
@@ -61,10 +95,10 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'The Sun is so big that about 1 million Earths could fit inside it. It gives our planet light and warmth. Without the Sun, Earth would be dark and frozen.',
       'Never look straight at the Sun. Its light is far too bright for your eyes. At night, you can see the Sun\'s light again in the shine of the Moon.',
     ],
-    orbit: 0,
     period: 1,
     phase: 0,
-    visualSize: 50,
+    size: 0.14,
+    spin: 60,
     color:
       'radial-gradient(circle at 35% 30%, rgb(255, 247, 194), rgb(255, 211, 77) 48%, rgb(240, 140, 0))',
   },
@@ -87,10 +121,10 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'With almost no air, Mercury swings from very hot days to very cold nights. One day on Mercury lasts about 59 Earth days. Its year is much shorter: Mercury zips around the Sun in 88 Earth days.',
       'NASA\'s MESSENGER spacecraft flew past and orbited Mercury. It took close photos and showed us a gray, cratered surface. Mercury has no moons.',
     ],
-    orbit: 0.29,
     period: 7,
     phase: deg(16),
-    visualSize: 20,
+    size: 0.052,
+    spin: 48,
     color:
       'radial-gradient(circle at 35% 30%, rgb(217, 212, 203), rgb(155, 151, 143) 55%, rgb(94, 90, 85))',
   },
@@ -113,10 +147,10 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'Venus turns the opposite way from most planets. It spins very slowly, so one day on Venus lasts longer than its whole year. Its clouds are made of acid and help make the sky yellow.',
       'NASA\'s Magellan spacecraft used radar to see through the clouds. It found volcanoes, mountains and flat plains on the surface. Venus is sometimes called Earth\'s twin because they are so close in size.',
     ],
-    orbit: 0.36,
     period: 10,
     phase: deg(52),
-    visualSize: 26,
+    size: 0.078,
+    spin: -70,
     color:
       'radial-gradient(circle at 35% 30%, rgb(255, 233, 166), rgb(217, 164, 65) 55%, rgb(143, 95, 27))',
   },
@@ -139,10 +173,10 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'Earth spins once every 24 hours, which gives us day and night. It goes around the Sun once every 365 days, which makes one year. Its tilt brings us the seasons.',
       'Earth has one large Moon. The Moon\'s gravity pulls on our oceans and makes the tides. Earth\'s air holds oxygen for us to breathe and helps keep the planet warm.',
     ],
-    orbit: 0.43,
     period: 13,
     phase: deg(88),
-    visualSize: 26,
+    size: 0.08,
+    spin: 16,
     color:
       'radial-gradient(circle at 35% 30%, rgb(127, 208, 255), rgb(37, 99, 235) 55%, rgb(15, 59, 138))',
   },
@@ -165,10 +199,10 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'The tallest volcano on Mars is Olympus Mons. It is about two and a half times as tall as Mount Everest. Mars spins in about 24.6 hours, almost like Earth, but its year is longer: 687 Earth days.',
       'NASA has sent many robots to Mars. Rovers like Perseverance drive over the rocks and take photos. They are looking for signs of ancient water and tiny life from long ago.',
     ],
-    orbit: 0.5,
     period: 17,
     phase: deg(124),
-    visualSize: 21,
+    size: 0.062,
+    spin: 17,
     color:
       'radial-gradient(circle at 35% 30%, rgb(255, 176, 122), rgb(211, 84, 42) 55%, rgb(124, 45, 18))',
   },
@@ -191,10 +225,10 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'The Great Red Spot is a giant storm on Jupiter. It is wider than Earth and has been watched for hundreds of years. Jupiter spins fast, so one day there lasts only about 10 hours.',
       'Jupiter has many moons. Some are small and rocky, and some may hide oceans under ice, like Europa. Jupiter\'s strong gravity helps keep asteroids and comets on safer paths.',
     ],
-    orbit: 0.575,
     period: 23,
     phase: deg(160),
-    visualSize: 42,
+    size: 0.16,
+    spin: 9,
     color:
       'radial-gradient(circle at 35% 30%, rgb(244, 214, 176), rgb(201, 138, 82) 42%, rgb(160, 105, 60) 62%, rgb(235, 208, 173) 82%, rgb(176, 109, 60))',
   },
@@ -217,10 +251,10 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'Saturn is a gas giant, the second biggest planet. It spins so fast that it bulges at the middle. One day on Saturn lasts about 10.7 hours, and its year takes about 29 Earth years.',
       'Saturn has more than 100 known moons. Its largest moon is Titan, which has thick air and lakes of liquid methane. NASA\'s Cassini spacecraft studied Saturn and its rings for 13 years.',
     ],
-    orbit: 0.655,
     period: 29,
     phase: deg(196),
-    visualSize: 36,
+    size: 0.112,
+    spin: 10,
     ring: true,
     color:
       'radial-gradient(circle at 35% 30%, rgb(255, 224, 163), rgb(216, 163, 74) 55%, rgb(140, 90, 26))',
@@ -244,10 +278,10 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'Uranus is tipped on its side. It rolls around the Sun like a ball on its side, and each pole gets many years of sunlight then many years of darkness. One day lasts about 17 hours and one year lasts 84 Earth years.',
       'Uranus has faint dark rings and many small moons. Only one spacecraft has visited it: NASA\'s Voyager 2 flew past in 1986. It sent back the first close photos of this strange, tilted world.',
     ],
-    orbit: 0.725,
     period: 36,
     phase: deg(232),
-    visualSize: 28,
+    size: 0.092,
+    spin: -13,
     color:
       'radial-gradient(circle at 35% 30%, rgb(201, 247, 245), rgb(103, 215, 218) 55%, rgb(31, 138, 156))',
   },
@@ -270,10 +304,10 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'Neptune has the fastest winds in our solar system. They can blow faster than 2,000 km per hour. One day on Neptune lasts about 16 hours, and one year takes about 165 Earth years.',
       'Neptune has one large moon called Triton. Triton orbits backwards and may be a captured world from the Kuiper Belt. NASA\'s Voyager 2 flew past Neptune in 1989 and is still the only spacecraft to visit it.',
     ],
-    orbit: 0.79,
     period: 43,
     phase: deg(268),
-    visualSize: 28,
+    size: 0.092,
+    spin: 12,
     color:
       'radial-gradient(circle at 35% 30%, rgb(143, 183, 255), rgb(43, 95, 217) 55%, rgb(18, 45, 122))',
   },
@@ -296,10 +330,10 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'Pluto takes 248 Earth years to go around the Sun. It spins once every 6.4 Earth days. Its surface is very cold, with frozen nitrogen, methane and water ice.',
       'NASA\'s New Horizons spacecraft flew past Pluto in 2015. It showed us a huge heart-shaped plain of ice and tall mountains of water ice. Before that flyby, no one knew what Pluto looked like up close.',
     ],
-    orbit: 0.85,
     period: 50,
     phase: deg(304),
-    visualSize: 15,
+    size: 0.042,
+    spin: 36,
     color:
       'radial-gradient(circle at 35% 30%, rgb(241, 220, 195), rgb(184, 145, 109) 55%, rgb(107, 79, 58))',
   },
@@ -322,14 +356,13 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = [
       'Eris takes about 558 Earth years to go around the Sun. It spins once every 15.8 Earth days. Sunlight there is very dim and weak.',
       'Astronomers found Eris in 2005. The discovery made scientists rethink what counts as a planet, and Pluto was later reclassified as a dwarf planet. No spacecraft has visited Eris yet.',
     ],
-    orbit: 0.91,
     period: 58,
     phase: deg(340),
-    visualSize: 13,
+    size: 0.036,
     color:
       'radial-gradient(circle at 35% 30%, rgb(255, 255, 255), rgb(207, 211, 220) 55%, rgb(138, 143, 153))',
   },
-];
+]);
 
 export const ORRERY_SPEEDS = [1, 2, 3] as const;
 export type OrrerySpeed = (typeof ORRERY_SPEEDS)[number];
@@ -338,10 +371,19 @@ export function planetById(id: string): OrreryPlanet | undefined {
   return ORRERY_PLANETS.find((planet) => planet.id === id);
 }
 
+/** Flat map of a planet's whole surface, 384x192 (public/media/planets). */
+function planetMapSrc(id: string): string {
+  return `${import.meta.env?.BASE_URL ?? '/'}media/planets/${id}.webp`;
+}
+
 export function planetStyle(planet: OrreryPlanet): OrreryPlanetStyle {
   return {
-    '--planet-size': `${planet.visualSize}px`,
+    '--planet-share': planet.size / 2,
     '--planet-color': planet.color,
+    ...(planet.spin && {
+      '--planet-map': `url("${planetMapSrc(planet.id)}")`,
+      '--planet-turn': `${Math.abs(planet.spin)}s`,
+    }),
   };
 }
 

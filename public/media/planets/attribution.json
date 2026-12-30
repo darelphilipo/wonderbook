@@ -1,0 +1,82 @@
+[
+  {
+    "file": "public/media/planets/sun.webp",
+    "title": "Solarsystemscope texture 2k sun.jpg",
+    "author": "Solar System Scope, based on NASA data",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_sun.jpg",
+    "notes": "Flat map of the whole surface, 384x192 WebP."
+  },
+  {
+    "file": "public/media/planets/mercury.webp",
+    "title": "Solarsystemscope texture 2k mercury.jpg",
+    "author": "Solar System Scope, based on NASA data",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mercury.jpg",
+    "notes": "Flat map of the whole surface, 384x192 WebP. Contrast raised a little."
+  },
+  {
+    "file": "public/media/planets/venus.webp",
+    "title": "Solarsystemscope texture 2k venus atmosphere.jpg",
+    "author": "Solar System Scope, based on NASA data",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_venus_atmosphere.jpg",
+    "notes": "Flat map of the whole surface, 384x192 WebP."
+  },
+  {
+    "file": "public/media/planets/earth.webp",
+    "title": "Solarsystemscope texture 2k earth daymap.jpg",
+    "author": "Solar System Scope, based on NASA data",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_earth_daymap.jpg",
+    "notes": "Flat map of the whole surface, 384x192 WebP."
+  },
+  {
+    "file": "public/media/planets/mars.webp",
+    "title": "Solarsystemscope texture 2k mars.jpg",
+    "author": "Solar System Scope, based on NASA data",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mars.jpg",
+    "notes": "Flat map of the whole surface, 384x192 WebP."
+  },
+  {
+    "file": "public/media/planets/jupiter.webp",
+    "title": "Solarsystemscope texture 2k jupiter.jpg",
+    "author": "Solar System Scope, based on NASA data",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_jupiter.jpg",
+    "notes": "Flat map of the whole surface, 384x192 WebP. Contrast raised a little."
+  },
+  {
+    "file": "public/media/planets/saturn.webp",
+    "title": "Solarsystemscope texture 2k saturn.jpg",
+    "author": "Solar System Scope, based on NASA data",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_saturn.jpg",
+    "notes": "Flat map of the whole surface, 384x192 WebP."
+  },
+  {
+    "file": "public/media/planets/uranus.webp",
+    "title": "Solarsystemscope texture 2k uranus.jpg",
+    "author": "Solar System Scope, based on NASA data",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_uranus.jpg",
+    "notes": "Flat map of the whole surface, 384x192 WebP."
+  },
+  {
+    "file": "public/media/planets/neptune.webp",
+    "title": "Solarsystemscope texture 2k neptune.jpg",
+    "author": "Solar System Scope, based on NASA data",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_neptune.jpg",
+    "notes": "Flat map of the whole surface, 384x192 WebP. Colors made paler, closer to the real planet."
+  },
+  {
+    "file": "public/media/planets/pluto.webp",
+    "title": "Pluto-map-sept-16-2015.jpg",
+    "author": "snowfall-the-cat, from NASA/JPL/SwRI pictures",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pluto-map-sept-16-2015.jpg",
+    "notes": "Flat map of the whole surface, 384x192 WebP. Contrast raised a little."
+  }
+]
