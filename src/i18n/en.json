@@ -238,7 +238,6 @@
     ],
     "categoriesLabel": "Pick a subject",
     "pickShelf": "Pick a shelf",
-    "allSubjects": "All",
     "allStories": "All stories",
     "back": "Back",
     "shelfReadCount": "{current} of {total} read",
@@ -445,7 +444,6 @@
   "progress": {
     "moreToGo": "{count} more {unit} to go",
     "nextUp": "Next: {title}. {message}.",
-    "allDone": "Every badge earned. Great exploring!",
     "celebration": {
       "eyebrow": "New badge",
       "dismiss": "Got it"
@@ -902,7 +900,6 @@
     "title": "Parents' Corner",
     "subtitle": "A quick check so only grown-ups open this area.",
     "question": "What is {a} × {b}?",
-    "answerLabel": "Your answer",
     "answerPlaceholder": "Type the answer",
     "submit": "Open Parents' Corner",
     "wrong": "That answer isn't right. Here's a new one.",

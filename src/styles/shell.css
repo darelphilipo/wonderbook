@@ -188,64 +188,6 @@
   font-size: var(--text-base);
 }
 
-.panel__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border: 1.5px solid color-mix(in srgb, var(--tab-dark) 28%, var(--border-card));
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--tab-light) 10%, var(--surface-card));
-  color: color-mix(in srgb, var(--tab-dark), var(--ink-on-jewel) var(--ink-lift));
-  font-size: var(--text-sm);
-  font-weight: 700;
-  /* Read-only preview pill: flat tint, never a tappable 3D bevel. */
-  box-shadow: none;
-}
-
-.chip::before {
-  content: '';
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  /* Flat jewel dot: no gloss lip so the pill never looks pressable. */
-  background: var(--tab-dark);
-  box-shadow: none;
-}
-
-/* ---------- Tactile parchment card ---------- */
-
-.panel__card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  background: var(--surface-card);
-  /* Read-only preview card: soft elevation only, no pressable bottom lip. */
-  box-shadow: var(--shadow-card);
-}
-
-.panel__card-badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--tab-light) 14%, var(--surface-raised));
-  color: color-mix(in srgb, var(--tab-dark), var(--ink-on-jewel) var(--ink-lift));
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
 /* ---------- Flat bottom navigation and tablet rail ---------- */
 
 .tabbar {
@@ -712,10 +654,6 @@
 
   .panel__blurb {
     font-size: var(--text-base);
-  }
-
-  .panel__card {
-    max-width: 680px;
   }
 
   .tabbar {

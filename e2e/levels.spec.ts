@@ -106,19 +106,21 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
     ).toBe(0);
   });
 
-  test('gives the right title for each ten-level band', () => {
+  test('gives the right title for each five-level band', () => {
     expect(copy.levels.titles).toEqual(TITLES);
     expect(TITLES.join(' ')).not.toMatch(/Explorer|Scholar|\u2014/);
 
     TITLES.forEach((title, index) => {
-      const first = index * 10 + 1;
-      const last = first + 9;
+      const first = index * LEVELS_PER_TITLE + 1;
+      const last = first + LEVELS_PER_TITLE - 1;
       expect(levelTitle(first)).toBe(title);
       expect(levelTitle(last)).toBe(title);
       if (index > 0) expect(levelTitle(first - 1)).toBe(TITLES[index - 1]);
     });
     expect(levelTitle(0)).toBe(TITLES[0]);
     expect(levelTitle(150)).toBe(TITLES[9]);
+    // A kid who does everything in the app today has the last title.
+    expect(levelTitle(ALL_STORY_LEVEL)).toBe(TITLES[9]);
   });
 
   test('reports XP into this level, next level XP and stories to next', () => {
@@ -142,7 +144,7 @@ test.describe('WonderBook level model (T-LEVEL1a)', () => {
 
     const levelTen = calculateLevel(325);
     expect(levelTen.level).toBe(10);
-    expect(levelTen.title).toBe('Curious Cub');
+    expect(levelTen.title).toBe('Trail Finder');
     expect(levelTen.xpIntoLevel).toBe(0);
     expect(levelTen.xpForNextLevel).toBe(377);
     expect(levelTen.xpToNextLevel).toBe(52);
@@ -1081,7 +1083,7 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
       0,
     );
     const longest = copy.levels.titles[longestIndex];
-    const level = Math.min(MAX_LEVEL, longestIndex * 10 + 1);
+    const level = Math.min(MAX_LEVEL, longestIndex * LEVELS_PER_TITLE + 1);
     await page.addInitScript(
       ({ setupKey, levelKey, highest }) => {
         window.localStorage.setItem(

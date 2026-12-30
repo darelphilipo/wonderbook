@@ -25,15 +25,11 @@ import {
 } from './explore';
 import {
   MIN_SHELF_STORIES,
-  SHELF_IDS,
   SHELVES,
   shelfIsOpen,
   type ShelfDefinition,
   type ShelfId,
 } from './shelves';
-
-/** Shelves that can earn an Expert badge, read from the one shelf list. */
-export const PROGRESS_SHELVES = SHELF_IDS;
 
 export type ProgressShelf = ShelfId;
 

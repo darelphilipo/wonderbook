@@ -15,7 +15,8 @@ export const MAX_LEVEL = 100;
 export const XP_PER_STORY = 10;
 export const XP_PER_STAR = 5;
 export const XP_PER_LONGER_STORY = 5;
-export const LEVELS_PER_TITLE = 10;
+/** Short enough that the stories in the app today can reach every title. */
+export const LEVELS_PER_TITLE = 5;
 
 const STARTER_IDS = new Set(STARTER_ARTICLES.map((article) => article.id));
 
@@ -115,7 +116,7 @@ function titleBand(level: number): number {
   );
 }
 
-/** One of ten kid titles, one for every ten levels. */
+/** One of ten kid titles, one for every five levels. */
 export function levelTitle(level: number): string {
   const titles = copy.levels.titles;
   return titles[titleBand(level)] ?? titles[0];

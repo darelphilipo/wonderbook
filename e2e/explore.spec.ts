@@ -2310,32 +2310,6 @@ test.describe('WonderBook explore feature', () => {
     await allPage.locator('[data-shelf-back]').click();
     await expect(allPage).toHaveCount(0);
 
-    // Placeholder preview chips and cards bundled for later rooms are flat
-    // too, so only real tap targets carry the pressable bevel.
-    const preview = await page.evaluate(() => {
-      const host = document.createElement('div');
-      host.className = 'panel';
-      host.innerHTML =
-        '<ul class="panel__chips"><li class="chip">Search every story</li></ul>' +
-        '<div class="panel__card"><p class="panel__card-badge">Soon</p></div>';
-      document.body.append(host);
-      const chip = host.querySelector('.chip')!;
-      const dot = getComputedStyle(chip, '::before');
-      const card = host.querySelector('.panel__card')!;
-      const styles = {
-        chipShadow: getComputedStyle(chip).boxShadow,
-        chipDotShadow: dot.boxShadow,
-        chipDotBackground: dot.backgroundImage,
-        cardShadow: getComputedStyle(card).boxShadow,
-      };
-      host.remove();
-      return styles;
-    });
-    expect(preview.chipShadow).toBe('none');
-    expect(preview.chipDotShadow).toBe('none');
-    expect(preview.chipDotBackground).toBe('none');
-    expect(preview.cardShadow).not.toMatch(/0px 4px 0px/);
-
     // Tappable controls are flat with a fill of their own.
     for (const selector of [
       '.shelf-rows [data-category="all"]',

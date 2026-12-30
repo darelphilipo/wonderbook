@@ -361,10 +361,6 @@ body {
   max-width: 520px;
 }
 
-.trophies .overlay__body {
-  margin-top: 0;
-}
-
 /* T-NEW18b: Pick a look sits right under the three counts, two flat cards
    side by side, each with a small picture of that look. */
 .trophies__look {

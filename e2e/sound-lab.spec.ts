@@ -117,7 +117,6 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
       page.getByRole('heading', { level: 1, name: copy.tabs.sounds.title }),
     ).toBeVisible();
     await expect(page.getByText(copy.tabs.sounds.blurb)).toBeVisible();
-    await expect(page.locator('.panel__chips')).toHaveCount(0);
 
     // Habitat groups first, then shelf groups that have sounds, in a stable
     // order, with every clip placed in its group.
@@ -296,14 +295,10 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     expect(
       await blueTile.locator('.sound-tile__action').innerHTML(),
     ).not.toBe(idleMark);
-    await expect(blueTile.locator('.sound-tile__stop-word')).toHaveText(
-      copy.soundsLab.stop,
-    );
     await expect(blueTile).toHaveAttribute(
       'aria-label',
       format(copy.soundsLab.stopLabel, { name: 'Blue Whale' }),
     );
-    await expect(blueTile).toContainText(copy.soundsLab.stop);
     await expect(page.locator('[data-sound-lab]')).toHaveAttribute(
       'data-sound-active',
       'blue-whale',
@@ -1196,6 +1191,88 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
     await expect
       .poll(async () => (await labAudio(page)).pauses.length)
       .toBeGreaterThan(pausesBeforeTab);
+  });
+
+  test('starting a sound moves no other tile, and the room under the page follows the card', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own sizes, so once is enough',
+    );
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await page
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .first()
+      .click();
+    const tiles = page.locator('[data-sound-tile]');
+    await expect(tiles).toHaveCount(SOUNDS.length);
+    const tileTops = () =>
+      tiles.evaluateAll((nodes) =>
+        nodes.map((node) =>
+          Math.round(node.getBoundingClientRect().top + window.scrollY),
+        ),
+      );
+    const before = await tileTops();
+    await tiles.first().click();
+    await expect(tiles.first()).toHaveAttribute('data-sound-playing', 'true');
+    expect(await tileTops()).toEqual(before);
+
+    await tiles.last().click();
+    await expect(page.locator('[data-sound-now]')).toBeVisible();
+    for (const width of [360, 320, 390]) {
+      await page.setViewportSize({ width, height: 740 });
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            const card = document.querySelector<HTMLElement>('[data-sound-now]')!;
+            const room =
+              document.documentElement.style.getPropertyValue('--sound-now-space');
+            return parseFloat(room) - card.offsetHeight;
+          }),
+        )
+        .toBe(12);
+    }
+  });
+
+  test('rings around a sound at the right edge never widen the page or move the card', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'phone',
+      'sets its own size, so once is enough',
+    );
+    // Tests run with motion off, which hides the rings.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await page
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .first()
+      .click();
+    const tile = page.locator('[data-sound-tile="wind-turbine"]');
+    await tile.click();
+    await expect(page.locator('[data-sound-now]')).toBeVisible();
+    await expect(tile.locator('.sound-tile__wave')).toBeVisible();
+
+    // One round of the rings takes 1.1 seconds, plus 0.6 for the last ring.
+    const seen = await page.evaluate(async () => {
+      const root = document.documentElement;
+      const card = document.querySelector('[data-sound-now]')!;
+      const widths = new Set<number>();
+      const tops = new Set<number>();
+      const start = performance.now();
+      while (performance.now() - start < 1900) {
+        await new Promise((next) => requestAnimationFrame(next));
+        widths.add(root.scrollWidth);
+        if (card.isConnected) {
+          tops.add(Math.round(card.getBoundingClientRect().top));
+        }
+      }
+      return { widths: [...widths], tops: tops.size };
+    });
+    expect(seen).toEqual({ widths: [360], tops: 1 });
   });
 
   test('Now playing card shows its name, fact and Stop whole at 360x740 Extra large text', async ({

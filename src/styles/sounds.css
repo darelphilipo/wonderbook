@@ -303,6 +303,8 @@
   gap: 24px;
   min-height: 40vh;
   margin-top: -32px;
+  /* The rings of a playing sound never make the page wider. */
+  overflow-x: clip;
   padding: 24px calc(20px + var(--wb-safe-right))
     calc(24px + var(--wb-safe-bottom)) calc(20px + var(--wb-safe-left));
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
@@ -515,17 +517,6 @@
   word-break: normal;
   hyphens: none;
   text-wrap: balance;
-}
-
-.sound-tile__stop-word {
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-gold);
-  color: var(--ink-on-gold);
-  font-family: var(--font-head);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  line-height: 1.2;
 }
 
 @media (min-width: 900px) {

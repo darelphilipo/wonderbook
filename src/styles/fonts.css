@@ -1,3 +1,21 @@
+/* The reading font. Only the small modern file type, which every Android web
+   view we support can open. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2?no-inline')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2?no-inline')
+    format('woff2');
+}
+
 /* The app font draws 0 with a line through it, which new readers can take for
    another sign. These two small files hold only its 0, with no line. They are
    made from Atkinson Hyperlegible under the SIL Open Font License (OFL.txt). */

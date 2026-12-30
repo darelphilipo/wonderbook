@@ -568,10 +568,6 @@
   margin: 0 auto;
 }
 
-.entries .overlay__body {
-  margin-top: 0;
-}
-
 .entries__empty {
   margin: 0;
   padding: 18px;

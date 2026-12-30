@@ -216,10 +216,17 @@ export function SoundLab({
     }
     const card = nowRef.current;
     if (!card) return;
-    root.style.setProperty(
-      '--sound-now-space',
-      `${card.offsetHeight + 12}px`,
-    );
+    // The card gets taller when its words wrap (a turned tablet, a narrow
+    // screen), so the room under the page follows its real height.
+    const measure = () =>
+      root.style.setProperty(
+        '--sound-now-space',
+        `${card.offsetHeight + 12}px`,
+      );
+    measure();
+    const watcher =
+      typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
+    watcher?.observe(card);
     if (clearTileRef.current === playingId) {
       clearTileRef.current = null;
       const tile = document.querySelector<HTMLElement>(
@@ -236,6 +243,7 @@ export function SoundLab({
       }
     }
     return () => {
+      watcher?.disconnect();
       root.style.removeProperty('--sound-now-space');
     };
   }, [showNowPlaying, playingId]);
@@ -544,14 +552,6 @@ export function SoundLab({
                           <span className="sound-tile__name">
                             {sound.name}
                           </span>
-                          {isPlaying && (
-                            <span
-                              className="sound-tile__stop-word"
-                              aria-hidden="true"
-                            >
-                              {copy.soundsLab.stop}
-                            </span>
-                          )}
                           <span
                             className="sr-only sound-tile__fact"
                             id={`sound-fact-${sound.id}`}
