@@ -17,7 +17,7 @@
 - **Bars:** `useBarRepaint`/`useBarTint` stop blank bars; fixed, `[data-repaint]`.
 - **Clock icons:** `systemBars.ts` reads top-left color; `page` modals cover.
 - **CSS from `main.tsx`:** shell, setup, explore, reader, reader-tablet, quiz, lightbox, notebook, trophies, level-page, days-old, stamps, parents, readers.
-- **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places; run `affected-tests.mjs`.
+- **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places; run `affected-tests.mjs`. Reader-switch tests with reloads use `test.slow()`.
 
 ## Tech Stack & Gates
 - **Web:** Vite 7, React 19, TS (`base: './'`, no StrictMode), Phosphor icons. Body font Atkinson with a plain 0.

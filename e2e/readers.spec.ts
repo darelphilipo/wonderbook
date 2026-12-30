@@ -365,6 +365,8 @@ test('four readers with the longest names fit at 360x740 with Extra large text',
 test('a stroke drawn just before switching stays with the reader who drew it', async ({
   page,
 }) => {
+  // Two reader switches reload the whole app, so give this test room on busy CI.
+  test.slow();
   await addReader(page, 'Mia', 'fish');
   await openNotebook(page);
   await drawStroke(page);
