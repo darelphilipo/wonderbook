@@ -1,6 +1,8 @@
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { useEffect, useState } from 'react';
 import { ArrowLeft, NotePencil, Trash } from '@phosphor-icons/react';
+import { DrawingViewer } from './DrawingViewer';
+import { RexMascot } from './RexMascot';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -235,8 +237,8 @@ export function MyEntries({
         variant="fullscreen"
         labelledBy="notebook-entries-title"
         onClose={close}
-        barClassName="reader__bar"
-        panelClassName="overlay__panel--reader"
+        barClassName="reader__bar entries__top-bar"
+        panelClassName="overlay__panel--reader entries-page"
         topBar={
           <div className="reader__nav">
             <button
@@ -283,12 +285,13 @@ export function MyEntries({
             </p>
           ) : entries.length === 0 ? (
             <div className="entries__blank">
+              <RexMascot pose="drawing" />
               <p className="entries__empty" data-notebook-entries-empty>
                 {copy.notebook.entriesEmpty}
               </p>
               <button
                 type="button"
-                className="wb-btn entries__start"
+                className="wb-btn wb-btn--gold entries__start"
                 data-notebook-entries-start
                 onClick={startDrawing}
               >
@@ -514,110 +517,16 @@ export function MyEntries({
       </Modal>
 
       {viewerPage && (
-        <Modal
-          variant="fullscreen"
-          labelledBy="notebook-drawing-title"
-          describedBy="notebook-drawing-date"
-          onClose={closeViewer}
-          barClassName="reader__bar"
-          panelClassName="overlay__panel--reader"
-          topBar={
-            <div className="reader__nav">
-              <button
-                type="button"
-                className="wb-btn wb-btn--ghost reader__back"
-                data-notebook-drawing-back
-                onClick={goViewerBack}
-              >
-                <ArrowLeft
-                  weight="bold"
-                  aria-hidden="true"
-                  focusable="false"
-                />
-                <span>{copy.notebook.entriesBack}</span>
-              </button>
-            </div>
-          }
-        >
-          <div className="drawing-viewer" data-notebook-drawing-viewer>
-            <p className="overlay__eyebrow">{copy.tabs.notebook.label}</p>
-            <h2 className="overlay__title" id="notebook-drawing-title">
-              {copy.notebook.drawingViewerTitle}
-            </h2>
-            <p className="overlay__body" id="notebook-drawing-date">
-              {format(copy.notebook.drawingViewerDate, { date: viewerDate })}
-            </p>
-
-            {viewerPage.thumbnail ? (
-              <img
-                className="drawing-viewer__image"
-                data-notebook-drawing-image
-                src={viewerPage.thumbnail}
-                alt={copy.notebook.drawingAlt}
-                style={{ background: viewerPage.paper }}
-              />
-            ) : (
-              <div
-                className="drawing-viewer__image drawing-viewer__image--blank"
-                aria-hidden="true"
-                style={{ background: viewerPage.paper }}
-              />
-            )}
-
-            {viewerError && (
-              <p
-                className="notebook__card-error"
-                role="alert"
-                data-notebook-drawing-error={viewerError}
-              >
-                {viewerError === 'keep'
-                  ? copy.notebook.keepDrawingFailed
-                  : copy.notebook.drawingDeleteFailed}
-              </p>
-            )}
-
-            {viewerLinked && viewerArmed && (
-              <p
-                className="notebook__card-error"
-                role="status"
-                data-notebook-drawing-linked-warning
-              >
-                {copy.notebook.deleteDrawingUsed}
-              </p>
-            )}
-
-            <div className="drawing-viewer__actions">
-              <button
-                type="button"
-                className="wb-btn wb-btn--gold drawing-viewer__btn"
-                data-notebook-keep-drawing
-                onClick={() => void keepDrawing()}
-              >
-                {copy.notebook.keepDrawing}
-              </button>
-              <button
-                type="button"
-                className="wb-btn wb-btn--ghost drawing-viewer__btn drawing-viewer__delete"
-                data-notebook-drawing-delete
-                data-armed={viewerArmed}
-                onClick={() => void deleteDrawing()}
-              >
-                <Trash
-                  weight="duotone"
-                  aria-hidden="true"
-                  focusable="false"
-                />
-                <span>
-                  {viewerArmed
-                    ? viewerLinked
-                      ? copy.notebook.deleteDrawingUsedConfirm
-                      : copy.notebook.deleteDrawingConfirm
-                    : copy.notebook.deleteDrawing}
-                </span>
-              </button>
-            </div>
-          </div>
-        </Modal>
+        <DrawingViewer
+          page={viewerPage}
+          date={viewerDate}
+          linked={viewerLinked}
+          armed={viewerArmed}
+          error={viewerError}
+          onBack={goViewerBack}
+          onDelete={() => void deleteDrawing()}
+          onKeep={() => void keepDrawing()}
+        />
       )}
     </>
   );

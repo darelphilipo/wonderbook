@@ -8,18 +8,18 @@
 
 ## New Look (rebuild in progress)
 - **Read:** `design/redesign/PLAN.md` (order, lessons, moves, sounds), `screens/`, DESIGN_SYSTEM 0.
-- **Moved so far:** colors, clock, buttons, bars, Explore, story parts/cards/top/quiz/bar, tablet story, badge card, `LevelPage`, My Trophies, reader trigger, shelf bars, badges, Days Old, Sound Lab + Guess, Top 10, Solar System, Notebook phones (top row, tall paper, dark tool box, tool tabs and one picked-tool choice row), tablet Notebook dark tool panel.
+- **Moved so far:** colors, clock, buttons, bars, Explore, story parts/cards/top/quiz/bar, tablet story, badge card, `LevelPage`, My Trophies, reader trigger, shelf bars, badges, Days Old, Sound Lab + Guess, Top 10, Solar System, Notebook phones (picked-tool row, tall paper, dark tool box), tablet tool panel, fact card form, My saves (`DrawingViewer`), stamp picker.
 - **Explore tablet (>=900px):** sticky tall photo left; right shelf with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
 - **Still old:** Parents' Corner.
 - **Looks:** Day (`storybook`) and Space in `content/themes.ts`; tokens only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--edge*` (0), `--press*`, `--move-fast`, `--wb-safe-*`.
 - **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `StoryReaderOverlay`, `useStoryReader`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`. Reuse, never copy.
-- **Shelf photos:** each shelf names a real `photoStory`, checked by `scripts/test-shelves.mjs`.
+- **Shelf photos:** each shelf names a real `photoStory` (`scripts/test-shelves.mjs`).
 - **Sizes:** phone below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 XL, 750x1130, 1024.
-- **Bars:** `useBarRepaint` and `useBarTint` stop blank bars on phones. Phones: `position: fixed`, `[data-repaint]`.
-- **Clock icons:** `systemBars.ts` `refreshStatusBar` reads the color at the top left, under the clock; `page` modals cover.
+- **Bars:** `useBarRepaint`/`useBarTint` stop blank bars on phones; fixed, `[data-repaint]`.
+- **Clock icons:** `systemBars.ts` reads top-left color; `page` modals cover.
 - **CSS from `main.tsx`:** shell, setup, explore, reader, reader-tablet, quiz, lightbox, notebook, trophies, level-page, days-old, stamps, parents, readers.
-- **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places (shelf, story, quiz, level page, tap, search, tokens); run `affected-tests.mjs`.
+- **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places; run `affected-tests.mjs`.
 
 ## Tech Stack & Gates
 - **Web:** Vite 7, React 19, TS (`base: './'`, no StrictMode), Phosphor icons. Body font Atkinson with a plain 0.

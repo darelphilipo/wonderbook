@@ -394,3 +394,4 @@
 - [x] **T-NEW22a (New Look: The Sound Lab Player):** Sound Lab gained its orange player with filling ring, waves, Play/Stop, fact and Read story; Guess the Sound is now a dark blue card.
 - [x] **T-NEW22b (New Look: Now Playing):** Added the portal Now playing card for far sounds with name, fact and Stop, both viewports, tested at 360 xlarge.
 - [x] **T-NEW22c (New Look: Round Sound Buttons):** Sound cards are round photos with pale and yellow rings, Play and Stop marks, centered last rows, focus points and long-name checks.
+- [x] **T-NEW22d (New Look: Guess the Sound):** Game now uses a flat orange page with round X, round Listen button, white photo answer cards and quiz-style right/wrong sheets with icons.

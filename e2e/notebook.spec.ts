@@ -6,6 +6,7 @@ import {
   seedKidMode,
   seedSeenBadges,
   computedToken,
+  normalizeCssColor,
 } from './helpers';
 
 /**
@@ -5642,6 +5643,8 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.locator('[data-notebook-entries-empty]')).toHaveText(
       copy.notebook.entriesEmpty,
     );
+    const mascot = dialog.locator('[data-rex-pose="drawing"]');
+    await expect(mascot).toBeVisible();
 
     expect(copy.notebook.entriesStart).toBe('Start drawing');
     const start = dialog.locator('[data-notebook-entries-start]');
@@ -5655,6 +5658,128 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(dialog).toBeHidden();
     await expect(notebook).toBeVisible();
     await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
+  });
+
+  test('T-NEW26b: My saves, fact card and stamp picker use the flat look with 20 saves', async ({
+    page,
+  }) => {
+    await seedSeenBadges(page);
+    await seedReadStories(page, ['blue-whale', 'cheetah']);
+    await seedNotebookKidMode(page);
+    const manyCards = Array.from({ length: 20 }, (_, index) => ({
+      id: `many-${index + 1}`,
+      title: `Fact ${index + 1}`,
+      size: (index % 5) + 1,
+      habitat: 'Somewhere',
+      funFact: 'A short fact.',
+      createdAt: 1000 + index,
+      ...(index % 4 === 0 ? { photo: 'blue-whale.webp' } : {}),
+    }));
+    await page.addInitScript((cards) => {
+      if (window.localStorage.getItem('wonderbook.cards.v1') !== null) return;
+      window.localStorage.setItem(
+        'wonderbook.cards.v1',
+        JSON.stringify({ version: 1, cards }),
+      );
+    }, manyCards);
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+
+    const surfaceCard = normalizeCssColor(
+      await computedToken(page, '--surface-card'),
+    );
+    const gold = normalizeCssColor(await computedToken(page, '--accent-gold'));
+
+    // Fact card form: round stat choices, one yellow Save, white sheet.
+    await page.locator('[data-notebook-card-open]').click();
+    const form = page.locator('.overlay__panel--sheet');
+    await expect(form).toBeVisible();
+    const sheetBg = await form.evaluate(
+      (node) => getComputedStyle(node).backgroundColor,
+    );
+    expect(normalizeCssColor(sheetBg)).toBe(surfaceCard);
+    const pip = page.locator('[data-notebook-size="3"]');
+    expect(
+      await pip.evaluate((node) => getComputedStyle(node).borderTopLeftRadius),
+    ).toBe('50%');
+    const save = page.locator('[data-notebook-card-save]');
+    const saveStyle = await save.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { fill: style.backgroundImage, border: style.borderTopColor };
+    });
+    expect(saveStyle.fill).toContain(gold);
+    expect(normalizeCssColor(saveStyle.border)).toBe(gold);
+    await expect(save).toBeDisabled();
+    await page.goBack();
+    await expect(form).toBeHidden();
+
+    // Stamp picker: white page, solid top bar, round size choices flat picked.
+    await openNotebookStampPicker(page);
+    const picker = page.locator('[data-notebook-stamps-panel]');
+    await expect(picker).toBeVisible();
+    const pickerBodyBg = await page
+      .locator('[data-notebook-stamps-panel]')
+      .evaluate((node) => {
+        const body = node.closest('.modal__body');
+        return body ? getComputedStyle(body).backgroundColor : '';
+      });
+    expect(normalizeCssColor(pickerBodyBg)).toBe(surfaceCard);
+    const pickerBar = await page.locator('.stamps__top-bar').evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { bg: style.backgroundColor, border: style.borderBottomWidth };
+    });
+    expect(normalizeCssColor(pickerBar.bg)).toBe(surfaceCard);
+    expect(pickerBar.border).toBe('0px');
+    const pickedSize = page.locator('[data-notebook-stamp-size="medium"]');
+    const pickedStyle = await pickedSize.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        radius: parseFloat(style.borderTopLeftRadius),
+        shadow: style.boxShadow,
+      };
+    });
+    expect(pickedStyle.radius).toBeGreaterThanOrEqual(999);
+    expect(pickedStyle.shadow).toBe('none');
+    await page.goBack();
+    await expect(picker).toBeHidden();
+
+    // My saves: 20 cards, white page, solid top bar, rounded photos and cards.
+    await page.locator('[data-notebook-entries]').click();
+    const entries = page.locator('[data-notebook-entries-panel]');
+    await expect(entries).toBeVisible();
+    await expect(page.locator('[data-entry-card]')).toHaveCount(20);
+    await expect(page.locator('[data-entry-card="many-20"]')).toBeVisible();
+    const entriesBodyBg = await entries.evaluate((node) => {
+      const body = node.closest('.modal__body');
+      return body ? getComputedStyle(body).backgroundColor : '';
+    });
+    expect(normalizeCssColor(entriesBodyBg)).toBe(surfaceCard);
+    const entriesBar = await page
+      .locator('.entries__top-bar')
+      .evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { bg: style.backgroundColor, border: style.borderBottomWidth };
+      });
+    expect(normalizeCssColor(entriesBar.bg)).toBe(surfaceCard);
+    expect(entriesBar.border).toBe('0px');
+    const cardRadius = parseFloat(
+      await page
+        .locator('[data-entry-card="many-20"]')
+        .evaluate((node) => getComputedStyle(node).borderTopLeftRadius),
+    );
+    expect(cardRadius).toBeGreaterThanOrEqual(20);
+    const photo = page.locator('[data-entry-card-picture="many-1"]');
+    const photoRadius = parseFloat(
+      await photo.evaluate((node) => getComputedStyle(node).borderTopLeftRadius),
+    );
+    expect(photoRadius).toBeGreaterThanOrEqual(20);
+    await page.goBack();
+    await expect(entries).toBeHidden();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
   });
 
   test('notebook copy stays kid-simple with zero em dashes', () => {

@@ -59,8 +59,8 @@ export function NotebookStampPicker({
       variant="fullscreen"
       labelledBy="notebook-stamps-title"
       onClose={close}
-      barClassName="reader__bar"
-      panelClassName="overlay__panel--reader"
+      barClassName="reader__bar stamps__top-bar"
+      panelClassName="overlay__panel--reader stamps-page"
       topBar={
         <div className="reader__nav">
           <button

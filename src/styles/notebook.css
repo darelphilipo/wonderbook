@@ -358,11 +358,11 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: 190px;
+  max-height: 240px;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-sm);
+  border: 0;
+  border-radius: var(--radius-md);
   background: var(--surface-sunk);
 }
 
@@ -381,10 +381,10 @@
   gap: 10px;
   width: 100%;
   min-height: var(--tap);
-  padding: 8px 12px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-sm);
-  background: var(--surface-raised);
+  padding: 8px 14px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
   color: var(--ink-primary);
   font: inherit;
   font-size: var(--text-base);
@@ -460,9 +460,9 @@
   box-sizing: border-box;
   width: 100%;
   min-height: var(--tap);
-  padding: 10px 12px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
   background: var(--surface-raised);
   color: var(--ink-primary);
   font: inherit;
@@ -512,9 +512,9 @@
   width: var(--tap);
   height: var(--tap);
   padding: 7px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-sm);
-  background: var(--surface-raised);
+  border: 1px solid var(--border-card);
+  border-radius: 50%;
+  background: var(--surface-card);
   cursor: pointer;
 }
 
@@ -522,23 +522,19 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: var(--radius-mark);
+  border-radius: 50%;
   background: var(--surface-sunk);
-  box-shadow: inset 0 2px 3px rgba(16, 32, 63, 0.1);
+  box-shadow: none;
   transition: background 120ms ease;
 }
 
 .notebook__stat-pip[data-filled='true'] .notebook__stat-mark {
-  background: linear-gradient(
-    180deg,
-    var(--accent-brass),
-    var(--accent-gold)
-  );
+  background: var(--accent-gold);
 }
 
 .notebook__stat-pip[aria-pressed='true'] {
-  border-color: var(--accent-gold-ink);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-gold) 45%, transparent);
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 2px var(--brand);
 }
 
 .notebook__stat-pip:focus-visible {
@@ -548,10 +544,24 @@
 
 /* ---------- My Entries saved Fact Cards (T9b-2) ---------- */
 
+.overlay__panel--fullscreen.entries-page,
+.entries-page > .modal__body {
+  background: var(--surface-card);
+}
+
+.modal__bar.entries__top-bar,
+.modal__bar.entries__top-bar[data-repaint] {
+  border-bottom: 0;
+  background: var(--surface-card);
+}
+
 .entries {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
 }
 
 .entries .overlay__body {
@@ -561,8 +571,8 @@
 .entries__empty {
   margin: 0;
   padding: 18px;
-  border: 2px dashed var(--border-card);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
   background: var(--surface-raised);
   color: var(--ink-secondary);
   font-weight: 700;
@@ -575,6 +585,11 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
+}
+
+.entries__blank .rex {
+  width: 168px;
+  max-width: 55%;
 }
 
 .entries__start {
@@ -603,10 +618,10 @@
   gap: 10px;
   min-width: 0;
   padding: 14px;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
   background: var(--surface-raised);
-  box-shadow: 0 var(--edge) 0 var(--lip-card);
+  box-shadow: none;
 }
 
 .entries__card-title {
@@ -624,8 +639,8 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-sm);
+  border: 0;
+  border-radius: var(--radius-md);
   background: var(--surface-sunk);
 }
 
@@ -635,9 +650,9 @@
 
 .entries__card-medallion {
   align-self: flex-start;
-  width: 48px;
-  height: 48px;
-  border: 2px solid var(--border-card);
+  width: 56px;
+  height: 56px;
+  border: 0;
   color: var(--ink-secondary);
   background: var(--surface-sunk);
   box-shadow: none;
@@ -758,8 +773,8 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-sm);
+  border: 0;
+  border-radius: var(--radius-md);
   background: var(--surface-sunk);
 }
 
@@ -801,10 +816,10 @@
   width: 100%;
   max-height: min(52vh, 520px);
   object-fit: contain;
-  border: 2px solid var(--border-card);
-  border-radius: var(--radius-md);
+  border: 0;
+  border-radius: var(--radius-lg);
   background: var(--surface-sunk);
-  box-shadow: 0 var(--edge) 0 var(--lip-card);
+  box-shadow: none;
 }
 
 .drawing-viewer__image--blank {
@@ -1394,12 +1409,10 @@
 }
 
 .notebook__stamp-size[aria-pressed='true'] {
-  border-color: var(--accent-gold-ink);
-  background: color-mix(in srgb, var(--accent-gold) 20%, var(--surface-card));
-  color: var(--accent-gold-ink);
-  box-shadow:
-    0 var(--edge) 0 var(--lip-card),
-    0 0 0 3px color-mix(in srgb, var(--accent-gold) 50%, transparent);
+  border-color: var(--accent-gold);
+  background: color-mix(in srgb, var(--accent-gold) 22%, var(--surface-card));
+  color: var(--ink-primary);
+  box-shadow: none;
 }
 
 .notebook__stamp-picker .stamps__list {
