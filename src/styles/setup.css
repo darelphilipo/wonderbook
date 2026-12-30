@@ -21,6 +21,8 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  /* Room under the PIN boxes for their ring and message. */
+  scroll-padding-bottom: 72px;
   padding: 0 6px 20px;
 }
 
@@ -216,6 +218,23 @@
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+
+/* The last size is wider, so its longer name stays inside the round shape. */
+.setup .setup__size-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.35fr);
+}
+
+/* Nothing is picked at first, so both ages look like buttons and start level. */
+.setup .setup__levels .setup__level {
+  align-items: flex-start;
+  padding-block: 12px;
+  border-radius: var(--radius-md);
+}
+
+.setup .setup__levels .setup__level[data-selected='false'] {
+  background: var(--surface-card);
 }
 
 /* Setup age tiles lead with the age; Parents' Corner keeps its own tag. */

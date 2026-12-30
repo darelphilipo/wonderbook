@@ -1093,6 +1093,79 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toBeNull();
   });
 
+  test('setup keeps a finished PIN when More choices closes and clears a half typed one', async ({
+    page,
+  }) => {
+    await page.goto('/?setup=1');
+    const toggle = page.locator('[data-setup-choices-toggle]');
+    const first = page.locator('#setup-pin-new');
+    const second = page.locator('#setup-pin-confirm');
+    await page.locator('.setup__level[data-level="explorer"]').click();
+    await toggle.click();
+    await page.locator('[data-setup-pin-toggle]').click();
+
+    // The second box and a line of text under it are above the bottom button.
+    await expect
+      .poll(async () => {
+        const box = (await second.boundingBox())!;
+        const footer = (await page.locator('.setup__footer').boundingBox())!;
+        return footer.y - (box.y + box.height);
+      })
+      .toBeGreaterThanOrEqual(40);
+
+    await first.fill('48');
+    await toggle.click();
+    await toggle.click();
+    await expect(first).toHaveCount(0);
+
+    await page.locator('[data-setup-pin-toggle]').click();
+    await first.fill('4826');
+    await second.fill('4826');
+    await toggle.click();
+    await expect(first).toHaveCount(0);
+    await toggle.click();
+    await expect(first).toHaveValue('4826');
+    await expect(second).toHaveValue('4826');
+    await toggle.click();
+    await finishSetup(page);
+    await expect(
+      page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() =>
+        window.localStorage.getItem('wonderbook.pin.v1'),
+      ),
+    ).not.toBeNull();
+  });
+
+  test('setup ages look alike and size names stay inside their shape at 360x740 with Extra large text', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'sets its own screen size');
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto('/?setup=1');
+    const tops = await page
+      .locator('.setup__level-age')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => Math.round(node.getBoundingClientRect().top)),
+      );
+    expect(tops[0]).toBe(tops[1]);
+
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.locator('[data-setup-choices-toggle]').click();
+    await page.locator('.setup__size[data-size="xlarge"]').click();
+    const room = await page
+      .locator('.setup__size[data-size="xlarge"]')
+      .evaluate((node) => {
+        const range = document.createRange();
+        range.selectNodeContents(node.querySelector('.setup__size-name')!);
+        const words = range.getBoundingClientRect();
+        const pill = node.getBoundingClientRect();
+        return Math.min(words.left - pill.left, pill.right - words.right);
+      });
+    expect(room).toBeGreaterThanOrEqual(8);
+  });
+
   test('setup without a PIN keeps the math gate (T-PIN1b)', async ({
     page,
   }) => {

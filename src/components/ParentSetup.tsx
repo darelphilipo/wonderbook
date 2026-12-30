@@ -114,7 +114,8 @@ export function ParentSetup({
   const toggleChoices = () => {
     if (choicesOpen) {
       setChoicesOpen(false);
-      closePinFields();
+      // A finished PIN is kept like every other choice; a half-typed one goes.
+      if (pinStatus !== 'ready') closePinFields();
     } else {
       setChoicesOpen(true);
     }
@@ -137,6 +138,7 @@ export function ParentSetup({
       setSavingPin(false);
       if (!saved) {
         setPinSaveError(true);
+        setChoicesOpen(true);
         setHandoffOpen(false);
         return;
       }
