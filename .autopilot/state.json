@@ -5,10 +5,6 @@
   "last_run_at": "2026-12-30T12:22:22.776Z",
   "last_outcome": "main",
   "consecutive_failures": 0,
-  "commits_since_regression": 6,
-  "regression_fix_attempts": 2,
-  "regression_strikes": {
-    "parents.spec.ts :: parents corner lists bundled photo credits as plain text": 1,
-    "readers.spec.ts :: a family of four: reads, stars, badges, levels, looks and drawings never mix": 1
-  }
+  "commits_since_regression": 0,
+  "regression_fix_attempts": 0
 }
