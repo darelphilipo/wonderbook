@@ -40,9 +40,9 @@
 - **Explore (`ExploreShelf`, `SearchPage`, `useExploreList`):** `view` is `home`, `shelf` or `search`; full list + Show more only on shelf/search; 24 cards + Show more; 8 shelves (hidden below 10 stories).
 - **Picks (`recommend.ts`):** Picked for you needs a read or heart; Surprise me takes unread first; reasons true.
 - **Search:** index loads on first tap; 1 typo from 4 letters; title start first, then shelf; tall rows with shelf ink, matched sentence third line; no words shows 8 topic chips under `Cannot pick?`.
-- **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two levels, `photoFocus` photos, `I read it!`, stamp, 3 next cards; phone body ends above fixed bar; from 900px fixed left photo/title pane, right sheet scrolls, fixed bar, zoom clears nav, turn keeps place.
+- **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two levels, `photoFocus` photos, `I read it!`, stamp, 3 next cards; phone body ends above fixed bar; from 900px fixed left photo/title pane, right sheet scrolls above fixed bar, zoom clears nav, turn keeps place.
 - **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
-- **Quiz:** yellow card opens shelf-dark quiz page (top bars, photo ring, rising sheet); keeps place; 3 questions, star, `I read it!`, `Play again`.
+- **Quiz:** yellow card opens shelf-dark quiz page (top bars, photo ring, rising sheet); keeps place; 3 questions, star, `I read it!`, `Play again`; phone answer hides the ring so saved star and answers stay whole.
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.
 - **Sound Lab:** lazy; orange player (ring, waves, Play/Stop, fact, Read story via shared hook); 4 habitats + shelf groups; Guess the Sound dark card (yellow Play), 3 fair choices, no repeats; Steam Train photo matches clip.
 - **Sounds:** 24 clips (8 animal, 6 body, 5 earth, 5 machines); Back plays `back`; Solar System plays `space-open`/`planet` (stops on close/mute); only wins play over voice/Sound Lab at 0.35.

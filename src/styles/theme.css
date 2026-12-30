@@ -138,6 +138,16 @@ button {
   box-shadow: none;
 }
 
+/* A disabled gold button keeps solid neutral ink so its label stays easy to
+   read and never looks doubled by a faded layer (T-PICTURES). */
+.wb-btn.wb-btn--gold:disabled,
+.wb-btn.wb-btn--gold[aria-disabled='true'] {
+  opacity: 1;
+  border-color: var(--border-card);
+  background: var(--surface-sunk);
+  color: var(--ink-secondary);
+}
+
 .wb-btn--ghost {
   display: inline-flex;
   align-items: center;

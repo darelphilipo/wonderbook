@@ -164,9 +164,11 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
+    /* The floating story bar is fixed at the bottom, so the scrolling sheet
+       stops above it and no word ever sits behind the bar (T-PICTURES). */
+    margin-bottom: calc(108px + var(--wb-safe-bottom));
     padding: calc(40px + var(--wb-safe-top)) calc(40px + var(--wb-safe-right))
-      calc(130px + var(--wb-safe-bottom))
-      calc(40px + var(--wb-safe-left));
+      32px calc(40px + var(--wb-safe-left));
     background: var(--surface-card);
   }
 

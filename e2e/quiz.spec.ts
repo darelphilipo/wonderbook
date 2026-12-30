@@ -1503,4 +1503,69 @@ for (const look of ['day', 'space'] as const) {
   });
 }
 
+  test('a starred quiz replay keeps Star earned! and all answers whole above the answer sheet on a phone with Android safe areas', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'custom phone viewport runs once');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript((starsKey) => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          textSize: 'xlarge',
+          setupComplete: true,
+        }),
+      );
+      window.localStorage.setItem(
+        starsKey,
+        JSON.stringify({ version: 1, stars: ['blue-whale'] }),
+      );
+    }, STARS_KEY);
+    await page.goto('/');
+    await page.addStyleTag({
+      content:
+        ':root { --safe-area-inset-top: 24px; --safe-area-inset-bottom: 48px; }',
+    });
+    await searchFor(page, 'Blue Whale');
+    await page.locator('[data-article-open="blue-whale"]').first().click();
+    const quiz = await openQuiz(page);
+    const saved = quiz.locator('[data-quiz-saved]');
+    await expect(saved).toBeVisible();
+    await quiz.locator('[data-quiz-choice]').first().click();
+    const sheet = quiz.locator('[data-quiz-sheet]');
+    await expect(sheet).toBeVisible();
+    await expect
+      .poll(async () => {
+        const bar = (await page.locator('.quiz-page__bar').boundingBox())!;
+        const cover = (await sheet.boundingBox())!;
+        const boxes = await Promise.all(
+          (await quiz.locator('[data-quiz-choice]').all()).map((choice) =>
+            choice.boundingBox(),
+          ),
+        );
+        return (
+          boxes.every(
+            (box) =>
+              box &&
+              box.y >= bar.y + bar.height - 1 &&
+              box.y + box.height <= cover.y + 1,
+          ) && (await saved.isVisible())
+        );
+      })
+      .toBe(true);
+    const geometry = await page.evaluate(() => {
+      const scroller = document
+        .querySelector('.quiz-page__panel > .modal__body')!
+        .getBoundingClientRect();
+      const star = document.querySelector('[data-quiz-saved]')!.getBoundingClientRect();
+      const cover = document.querySelector('[data-quiz-sheet]')!.getBoundingClientRect();
+      return { scrollerTop: scroller.top, starTop: star.top, starBottom: star.bottom, coverTop: cover.top };
+    });
+    expect(geometry.starTop).toBeGreaterThanOrEqual(geometry.scrollerTop - 1);
+    expect(geometry.starBottom).toBeLessThanOrEqual(geometry.coverTop - 1);
+    // The cut photo ring and peeking thinking Rex are gone once the sheet rises.
+    await expect(quiz.locator('[data-quiz-photo]')).toBeHidden();
+    await expect(quiz.locator('[data-rex-pose="thinking"]')).toBeHidden();
+  });
 });

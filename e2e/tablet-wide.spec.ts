@@ -347,6 +347,27 @@ for (const size of [
       expect(Math.abs(covered.left - covered.edge)).toBeLessThanOrEqual(2);
     });
 
+    test('a story sheet stops above the floating bar so no words hide behind it', async ({
+      page,
+    }) => {
+      await pickShelf(page, 'animals');
+      await page.locator('[data-article-open="blue-whale"]').first().click();
+      const reader = page.locator('.reader-page');
+      const sheet = reader.locator('.reader__sheet');
+      await expect(sheet).toBeVisible();
+      await expect(reader.locator('[data-reader-body]')).toBeVisible();
+      const sheetBox = (await sheet.boundingBox())!;
+      const barBox = (await reader.locator('.story-bar').boundingBox())!;
+      // T-PICTURES: the scrolling sheet ends above the fixed bar, so a
+      // heading like "A huge dip" can never be cut off behind it.
+      expect(sheetBox.y + sheetBox.height).toBeLessThanOrEqual(barBox.y - 1);
+      expect(barBox.y + barBox.height).toBeLessThanOrEqual(size.height - 64 + 1);
+      await sheet.evaluate((node) => {
+        node.scrollTop = node.scrollHeight;
+      });
+      expect(await sheet.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+    });
+
     test('the big photo is never a thin slice on Explore, a story and Top 10', async ({
       page,
     }) => {

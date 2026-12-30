@@ -17,6 +17,7 @@
 
 ## Done
 
+- [x] **T-PICTURES (Fix Newest App Pictures):** Tablet story sheet stops above the floating bar; starred quiz answer keeps its reward and answers whole; readable disabled Save card; fine items logged.
 - [x] **T12a (Support Card, Part 1: The Card and Its Rules):** Added `store.ts` rules, never-throwing `purchases.ts` adapter, hidden-until-priced `SupportCard` in Parents' Corner, copy, and phone/tablet tests.
 - [x] **T-LAYOUT (Fix What the App Pictures Show):** Guess Sound is centered vertically; phone story text scrolls above the fixed bar; notebook swatch row is clear (8px gap) and recorded in `pictures-fine.txt`.
 - [x] **T-TOPICS (Search: Topics to Tap):** Search shows `Or tap a topic` with 8 round chips that fill the box and show results from the top without opening the keyboard; phone and tablet tests pass.
@@ -24,7 +25,6 @@
 - [x] **T-NEW29a (New Look: Clean the Styles):** Removed dead edge/lip/old-alias tokens, glossy medallion vars, unused classes (old buttons, header rests, reader scholar/fact-card) and zero-shadow lines; CSS stays 30.25 KB gzip, nothing changes visually.
 - [x] **T-NEW28c (New Look: The Photo Viewer):** Photo viewer now has a black page, flat round white X and arrows, white caption on the dark fade and steady arrows on every photo.
 - [x] **T-NEW28b (New Look: Time's Up and Who Is Reading?):** Time's Up is one calm flat color with sleepy Rex and a yellow next step; the reader picker has flat white tiles with each reader's round picture and level ring.
-- [x] **T-NEW28a (New Look: First Setup and the Parent Gate):** Parent Setup and the Parent Gate use the flat white look with round switches, a pinned Hand to Kid button and Rex waving.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)

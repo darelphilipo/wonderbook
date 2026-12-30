@@ -1,1 +1,5 @@
 phone-upright-both-notebook: the round brush-size color button sits 8px beside the color scroll box (390px: swatch row ends at 306, button starts at 314); it never overlaps a swatch, and the sixth swatch is simply off the horizontal scroll row until scrolled.
+phone-upright-both-guess: the Guess the Sound round is centered vertically in the brown page, with balanced space above and below (run #609); measured 277px above and 193px below at 390x844.
+largetablet-upright-both-guess: same centered Guess the Sound round at 950x1500 with 32px/64px insets; no blank lower area.
+phone-upright-both-story: the story body now ends above the fixed story bar (body bottom 712, bar top 712 at 390x844 with 48px bottom inset); fixed in run #609.
+phone-upright-both-search: the white page below the topic chips is just empty page below the last topic; every chip and card is fully visible and nothing is cut or hidden.

@@ -6,6 +6,7 @@ import {
   seedKidMode,
   seedSeenBadges,
   computedToken,
+  contrastRatio,
   normalizeCssColor,
 } from './helpers';
 
@@ -4604,10 +4605,23 @@ test.describe('WonderBook Field Notebook drawing page', () => {
 
     const look = await save.evaluate((node) => {
       const style = getComputedStyle(node);
-      return { opacity: Number(style.opacity), shadow: style.boxShadow };
+      return {
+        opacity: Number(style.opacity),
+        shadow: style.boxShadow,
+        color: style.color,
+        background: style.backgroundColor,
+      };
     });
-    expect(look.opacity).toBeLessThanOrEqual(0.6);
+    // T-PICTURES: the disabled gold button is solid neutral with readable ink
+    // instead of a faded layer that made the label look doubled and pale.
+    expect(look.opacity).toBe(1);
     expect(look.shadow).toBe('none');
+    expect(normalizeCssColor(look.background)).toBe(
+      normalizeCssColor(await computedToken(page, '--surface-sunk')),
+    );
+    expect(contrastRatio(look.color, look.background)).toBeGreaterThanOrEqual(
+      4.5,
+    );
 
     const form = page.locator('[data-notebook-card-form]');
     const name = page.locator('[data-notebook-card-name]');

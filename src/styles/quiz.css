@@ -503,6 +503,14 @@
   .reader__quiz-rex {
     order: 1;
   }
+
+  /* Once the answer sheet rises, the photo and thinking Rex would be cut
+     halfway under the bar or the sheet. Hide them so the saved star line,
+     question and all three answers stay whole (T-PICTURES). */
+  .reader__quiz:has(.reader__quiz-sheet) .reader__quiz-photo-ring,
+  .reader__quiz:has(.reader__quiz-sheet) .reader__quiz-rex {
+    display: none;
+  }
 }
 
 @media (max-height: 720px) {
