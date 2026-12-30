@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   SpeakerHigh,
   SpeakerSlash,
 } from '@phosphor-icons/react';
 import { copy } from '../i18n';
+import { STARTER_ARTICLES } from '../content/explore';
 import {
   applyTextSize,
   READING_LEVELS,
@@ -28,7 +29,6 @@ const SOUND_ICONS = {
 
 type ParentSetupProps = {
   initialNickname: string;
-  initialReadingLevel: ReadingLevel;
   initialTextSize: TextSize;
   initialSoundMuted: boolean;
   onComplete: (
@@ -47,20 +47,21 @@ type ParentSetupProps = {
  */
 export function ParentSetup({
   initialNickname,
-  initialReadingLevel,
   initialTextSize,
   initialSoundMuted,
   onComplete,
 }: ParentSetupProps) {
   const [nickname, setNickname] = useState(initialNickname);
-  const [readingLevel, setReadingLevel] =
-    useState<ReadingLevel>(initialReadingLevel);
+  const [readingLevel, setReadingLevel] = useState<ReadingLevel | null>(null);
   const [textSize, setTextSize] = useState<TextSize>(initialTextSize);
   const [soundState, setSoundState] = useState<SoundState>(
     initialSoundMuted ? 'off' : 'on',
   );
   const soundMuted = soundState === 'off';
+  const [choicesOpen, setChoicesOpen] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
+  const choicesRef = useRef<HTMLDivElement>(null);
+  const pinFieldsRef = useRef<HTMLDivElement>(null);
   const [pin, setPin] = useState('');
   const [confirmPin, setConfirmPin] = useState('');
   const [savingPin, setSavingPin] = useState(false);
@@ -94,8 +95,29 @@ export function ParentSetup({
     applySoundMuted(soundMuted);
   }, [soundMuted]);
 
+  // Opening More choices or the PIN boxes brings them above the fixed bottom
+  // button without focusing an input, so no keyboard pops up by itself.
+  useEffect(() => {
+    if (!choicesOpen) return;
+    const target = pinOpen ? pinFieldsRef.current : choicesRef.current;
+    if (!target) return;
+    const frame = requestAnimationFrame(() => {
+      target.scrollIntoView({ block: pinOpen ? 'nearest' : 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [choicesOpen, pinOpen]);
+
+  const toggleChoices = () => {
+    if (choicesOpen) {
+      setChoicesOpen(false);
+      closePinFields();
+    } else {
+      setChoicesOpen(true);
+    }
+  };
+
   const handleComplete = async () => {
-    if (pinBlocked || savingPin) return;
+    if (!readingLevel || pinBlocked || savingPin) return;
     if (pinOpen && pinStatus === 'ready') {
       setSavingPin(true);
       setPinSaveError(false);
@@ -119,29 +141,16 @@ export function ParentSetup({
             <h1 className="setup__title" id="setup-title">
               {copy.setup.title}
             </h1>
-            <p className="setup__subtitle">{copy.setup.subtitle}</p>
+            <div className="setup__facts">
+              <p className="setup__fact">
+                {copy.setup.stories.replace(
+                  '{count}',
+                  String(STARTER_ARTICLES.length),
+                )}
+              </p>
+              <p className="setup__fact">{copy.setup.safe}</p>
+            </div>
           </div>
-        </div>
-
-        <div className="setup__who">
-          <h2 className="setup__legend">{copy.readers.title}</h2>
-          <label className="reader-form__label" htmlFor="setup-nickname">
-            {copy.setup.nicknameLabel}
-          </label>
-          <input
-            id="setup-nickname"
-            className="reader-form__input"
-            data-setup-nickname
-            type="text"
-            value={nickname}
-            maxLength={MAX_NAME_LENGTH}
-            autoComplete="off"
-            aria-describedby="setup-nickname-hint"
-            onChange={(event) => setNickname(event.target.value)}
-          />
-          <p className="reader-form__hint" id="setup-nickname-hint">
-            {copy.readers.nameHint}
-          </p>
         </div>
 
         <fieldset className="setup__levels">
@@ -167,13 +176,11 @@ export function ParentSetup({
                     onChange={() => setReadingLevel(level)}
                   />
                   <span className="setup__level-text">
-                    <span className="setup__level-head">
-                      <span className="setup__level-name">
-                        {levelCopy.label}
-                      </span>
-                      <span className="setup__level-age">
-                        {levelCopy.age}
-                      </span>
+                    <span className="setup__level-age">
+                      {levelCopy.age}
+                    </span>
+                    <span className="setup__level-name">
+                      {levelCopy.label}
                     </span>
                     <span className="setup__level-note">
                       {levelCopy.note}
@@ -185,150 +192,201 @@ export function ParentSetup({
           </div>
         </fieldset>
 
-        <fieldset className="setup__sizes">
-          <legend className="setup__legend">{copy.setup.textSizeLabel}</legend>
-          <div className="setup__size-options parents-switch setup__switch">
-            {TEXT_SIZES.map((size) => {
-              const isSelected = textSize === size;
+        <div className="setup__who">
+          <h2 className="setup__legend">{copy.readers.title}</h2>
+          <label className="reader-form__label" htmlFor="setup-nickname">
+            {copy.setup.nicknameLabel}
+          </label>
+          <input
+            id="setup-nickname"
+            className="reader-form__input"
+            data-setup-nickname
+            type="text"
+            value={nickname}
+            maxLength={MAX_NAME_LENGTH}
+            autoComplete="off"
+            aria-describedby="setup-nickname-hint"
+            onChange={(event) => setNickname(event.target.value)}
+          />
+          <p className="reader-form__hint" id="setup-nickname-hint">
+            {copy.readers.nameHint}
+          </p>
+        </div>
 
-              return (
-                <label
-                  key={size}
-                  className="setup__size parents-switch__option"
-                  data-size={size}
-                  data-selected={isSelected}
-                >
-                  <input
-                    className="setup__radio"
-                    type="radio"
-                    name="text-size"
-                    value={size}
-                    checked={isSelected}
-                    onChange={() => setTextSize(size)}
-                  />
-                  <span className="setup__size-sample" aria-hidden="true">
-                    Aa
-                  </span>
-                  <span className="setup__size-name">
-                    {copy.setup.textSizes[size]}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
-
-        <fieldset className="setup__sounds">
-          <legend className="setup__legend">{copy.setup.soundLabel}</legend>
-          <div className="setup__sound-options parents-switch setup__switch">
-            {SOUND_STATES.map((state) => {
-              const Icon = SOUND_ICONS[state];
-              const isSelected = soundState === state;
-
-              return (
-                <label
-                  key={state}
-                  className="setup__sound parents-switch__option"
-                  data-sound-option={state}
-                  data-selected={isSelected}
-                >
-                  <input
-                    className="setup__radio"
-                    type="radio"
-                    name="sound-effects"
-                    value={state}
-                    checked={isSelected}
-                    onChange={() => setSoundState(state)}
-                  />
-                  <span className="setup__sound-mark" aria-hidden="true">
-                    <Icon weight="duotone" focusable="false" />
-                  </span>
-                  <span className="setup__sound-name">
-                    {copy.setup.sounds[state]}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
-
-        <fieldset
-          className="setup__pin"
-          data-setup-pin
-          data-pin-open={pinOpen}
+        <div
+          className="setup__choices"
+          data-setup-choices
+          data-choices-open={choicesOpen}
+          ref={choicesRef}
         >
-          {pinOpen ? (
-            <>
-              <legend className="setup__legend">{copy.setup.pinLabel}</legend>
-              <p className="setup__pin-hint" id={`${pinBaseId}-hint`}>
-                {copy.setup.pinHint}
-              </p>
-              <div className="setup__pin-fields">
-                <PinFields
-                  idPrefix={pinBaseId}
-                  pin={pin}
-                  confirm={confirmPin}
-                  newLabel={copy.setup.pinNewLabel}
-                  confirmLabel={copy.parents.pinConfirmLabel}
-                  describedBy={
-                    pinMessage
-                      ? `${pinBaseId}-message`
-                      : `${pinBaseId}-hint`
-                  }
-                  onPinChange={(next) => {
-                    setPin(next);
-                    setPinSaveError(false);
-                  }}
-                  onConfirmChange={(next) => {
-                    setConfirmPin(next);
-                    setPinSaveError(false);
-                  }}
-                />
-              </div>
-              {pinMessage && (
-                <p
-                  className="setup__pin-message"
-                  id={`${pinBaseId}-message`}
-                  role="status"
-                >
-                  {pinMessage}
-                </p>
-              )}
-              {pinSaveError && (
-                <p className="setup__pin-message" role="alert">
-                  {copy.parents.pinError}
-                </p>
-              )}
-              <button
-                type="button"
-                className="wb-btn wb-btn--ghost setup__pin-toggle"
-                data-setup-pin-toggle
-                aria-expanded="true"
-                onClick={closePinFields}
-              >
-                {copy.setup.pinClose}
-              </button>
-            </>
-          ) : (
-            <button
-              type="button"
-              className="wb-btn wb-btn--ghost setup__pin-toggle"
-              data-setup-pin-toggle
-              aria-expanded="false"
-              onClick={() => setPinOpen(true)}
-            >
-              {copy.setup.pinAdd}
-            </button>
-          )}
-        </fieldset>
+          <button
+            type="button"
+            className="wb-btn wb-btn--ghost setup__choices-toggle"
+            data-setup-choices-toggle
+            aria-expanded={choicesOpen}
+            aria-controls="setup-choices"
+            onClick={toggleChoices}
+          >
+            {choicesOpen ? copy.setup.choicesClose : copy.setup.choicesOpen}
+          </button>
+          {choicesOpen && (
+            <div className="setup__choices-body" id="setup-choices">
+              <fieldset className="setup__sizes">
+                <legend className="setup__legend">
+                  {copy.setup.textSizeLabel}
+                </legend>
+                <div className="setup__size-options parents-switch setup__switch">
+                  {TEXT_SIZES.map((size) => {
+                    const isSelected = textSize === size;
 
-        <p className="setup__trust">{copy.setup.trust}</p>
+                    return (
+                      <label
+                        key={size}
+                        className="setup__size parents-switch__option"
+                        data-size={size}
+                        data-selected={isSelected}
+                      >
+                        <input
+                          className="setup__radio"
+                          type="radio"
+                          name="text-size"
+                          value={size}
+                          checked={isSelected}
+                          onChange={() => setTextSize(size)}
+                        />
+                        <span className="setup__size-sample" aria-hidden="true">
+                          Aa
+                        </span>
+                        <span className="setup__size-name">
+                          {copy.setup.textSizes[size]}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset className="setup__sounds">
+                <legend className="setup__legend">
+                  {copy.setup.soundLabel}
+                </legend>
+                <div className="setup__sound-options parents-switch setup__switch">
+                  {SOUND_STATES.map((state) => {
+                    const Icon = SOUND_ICONS[state];
+                    const isSelected = soundState === state;
+
+                    return (
+                      <label
+                        key={state}
+                        className="setup__sound parents-switch__option"
+                        data-sound-option={state}
+                        data-selected={isSelected}
+                      >
+                        <input
+                          className="setup__radio"
+                          type="radio"
+                          name="sound-effects"
+                          value={state}
+                          checked={isSelected}
+                          onChange={() => setSoundState(state)}
+                        />
+                        <span className="setup__sound-mark" aria-hidden="true">
+                          <Icon weight="duotone" focusable="false" />
+                        </span>
+                        <span className="setup__sound-name">
+                          {copy.setup.sounds[state]}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset
+                className="setup__pin"
+                data-setup-pin
+                data-pin-open={pinOpen}
+              >
+                {pinOpen ? (
+                  <>
+                    <legend className="setup__legend">
+                      {copy.setup.pinLabel}
+                    </legend>
+                    <p className="setup__pin-hint" id={`${pinBaseId}-hint`}>
+                      {copy.setup.pinHint}
+                    </p>
+                    <div className="setup__pin-fields" ref={pinFieldsRef}>
+                      <PinFields
+                        idPrefix={pinBaseId}
+                        pin={pin}
+                        confirm={confirmPin}
+                        newLabel={copy.setup.pinNewLabel}
+                        confirmLabel={copy.parents.pinConfirmLabel}
+                        describedBy={
+                          pinMessage
+                            ? `${pinBaseId}-message`
+                            : `${pinBaseId}-hint`
+                        }
+                        onPinChange={(next) => {
+                          setPin(next);
+                          setPinSaveError(false);
+                        }}
+                        onConfirmChange={(next) => {
+                          setConfirmPin(next);
+                          setPinSaveError(false);
+                        }}
+                      />
+                    </div>
+                    {pinMessage && (
+                      <p
+                        className="setup__pin-message"
+                        id={`${pinBaseId}-message`}
+                        role="status"
+                      >
+                        {pinMessage}
+                      </p>
+                    )}
+                    {pinSaveError && (
+                      <p className="setup__pin-message" role="alert">
+                        {copy.parents.pinError}
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      className="wb-btn wb-btn--ghost setup__pin-toggle"
+                      data-setup-pin-toggle
+                      aria-expanded="true"
+                      onClick={closePinFields}
+                    >
+                      {copy.setup.pinClose}
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    className="wb-btn wb-btn--ghost setup__pin-toggle"
+                    data-setup-pin-toggle
+                    aria-expanded="false"
+                    onClick={() => setPinOpen(true)}
+                  >
+                    {copy.setup.pinAdd}
+                  </button>
+                )}
+              </fieldset>
+            </div>
+          )}
+        </div>
       </section>
       <footer className="setup__footer" data-repaint={tint}>
+        {!readingLevel && (
+          <p className="setup__age-hint" data-setup-age-hint>
+            {copy.setup.pickAge}
+          </p>
+        )}
         <button
           type="button"
           className="wb-btn wb-btn--gold setup__cta"
-          disabled={pinBlocked || savingPin}
+          disabled={!readingLevel || pinBlocked || savingPin}
           onClick={() => void handleComplete()}
         >
           {copy.setup.cta}

@@ -59,6 +59,15 @@ export const PHONE = { width: 390, height: 844 };
 export const TABLET = { width: 1024, height: 768 };
 export const SETUP_KEY = 'wonderbook.preferences.v1';
 
+/** Pick an age on first-launch setup and hand the device to the kid. */
+export async function finishSetup(
+  page: Page,
+  level: 'explorer' | 'scholar' = 'explorer',
+): Promise<void> {
+  await page.locator(`.setup__level[data-level="${level}"]`).click();
+  await page.getByRole('button', { name: copy.setup.cta }).click();
+}
+
 /**
  * Seed an already-completed grown-up setup so feature tests start in Kid Mode.
  * The setup spec opts out with ?setup=1 and keeps its own storage writes.

@@ -39,6 +39,7 @@ import {
   openParentsGate,
   closeTrophies,
   expectSound,
+  finishSetup,
   tapSoundSwitch,
 } from './helpers';
 
@@ -222,13 +223,37 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(
       page.getByRole('navigation', { name: copy.tabs.label }),
     ).toHaveCount(0);
-    await expect(page.getByText(copy.setup.trust)).toBeVisible();
+    await expect(
+      page.getByText(
+        copy.setup.stories.replace('{count}', String(FULL_STORIES.length)),
+      ),
+    ).toBeVisible();
+    await expect(page.getByText(copy.setup.safe)).toBeVisible();
     await expect(page.locator('[data-rex-pose="waving"]')).toBeVisible();
+    await expect(
+      page.getByText(copy.setup.levelsLabel, { exact: true }),
+    ).toBeVisible();
+    await expect(page.locator('.setup__level-age').first()).toHaveText(
+      copy.setup.levels.explorer.age,
+    );
 
     const cta = page.getByRole('button', { name: copy.setup.cta });
     const ctaBox = await cta.boundingBox();
     expect(ctaBox).not.toBeNull();
     expect(ctaBox!.height).toBeGreaterThanOrEqual(56);
+
+    // Nothing is picked at first and the hand-off waits for an age.
+    await expect(cta).toBeDisabled();
+    await expect(page.getByText(copy.setup.pickAge)).toBeVisible();
+    await expect(
+      setup.locator('.setup__level[data-selected="true"]'),
+    ).toHaveCount(0);
+
+    const choicesToggle = page.locator('[data-setup-choices-toggle]');
+    await expect(choicesToggle).toHaveText(copy.setup.choicesOpen);
+    await expect(choicesToggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(setup.locator('.setup__size')).toHaveCount(0);
+    await expect(setup.locator('.setup__sound')).toHaveCount(0);
 
     const explorer = page.locator('.setup__level[data-level="explorer"]');
     const scholar = page.locator('.setup__level[data-level="scholar"]');
@@ -249,6 +274,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
         name: new RegExp(copy.setup.levels.scholar.label),
       }),
     ).toBeChecked();
+    await expect(cta).toBeEnabled();
+    await expect(page.getByText(copy.setup.pickAge)).toHaveCount(0);
 
     await cta.click();
     await expect(
@@ -270,12 +297,14 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       (key) => window.localStorage.getItem(key),
       SETUP_KEY,
     );
-    expect(JSON.parse(stored ?? '{}')).toMatchObject({
+    const saved = JSON.parse(stored ?? '{}');
+    expect(saved).toMatchObject({
       readingLevel: 'scholar',
       textSize: 'regular',
       setupComplete: true,
       theme: 'storybook',
     });
+    expect(saved).not.toHaveProperty('age');
   });
 
   test('Hand to Kid and a local data reset both land at the top of the page (T-POLISH25)', async ({
@@ -302,11 +331,26 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
       const ctaBox = (await cta.boundingBox())!;
       expect(ctaBox.y).toBeGreaterThanOrEqual(0);
       expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(size.height + 0.5);
-      await cta.click();
+      if (size.width === 390) {
+        const fits = await page
+          .locator('.setup__card')
+          .evaluate((node) => node.scrollHeight <= node.clientHeight + 1);
+        expect(fits).toBe(true);
+        await expect(page.getByText(copy.setup.pickAge)).toBeInViewport();
+      }
+      await finishSetup(page);
       await expect(
         page.getByRole('heading', { level: 1, name: copy.tabs.explore.title }),
       ).toBeVisible();
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+      expect(
+        JSON.parse(
+          (await page.evaluate(
+            (key) => window.localStorage.getItem(key),
+            SETUP_KEY,
+          )) ?? '{}',
+        ),
+      ).toMatchObject({ readingLevel: 'explorer' });
 
       // Reset from a scrolled Explore page returns to Setup at scroll 0.
       await expect
@@ -336,6 +380,10 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     page,
   }) => {
     await page.goto('/?setup=1');
+    await page.locator('[data-setup-choices-toggle]').click();
+    await expect(page.locator('[data-setup-choices-toggle]')).toHaveText(
+      copy.setup.choicesClose,
+    );
 
     await expect(page.locator('.setup__size')).toHaveCount(TEXT_SIZES.length);
 
@@ -378,7 +426,15 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
     expect(await titleFontSize()).toBeGreaterThan(regularTitleSize);
 
-    await page.getByRole('button', { name: copy.setup.cta }).click();
+    // Closing More choices keeps the text size that was picked.
+    await page.locator('[data-setup-choices-toggle]').click();
+    await expect(page.locator('.setup__size')).toHaveCount(0);
+    await page.locator('[data-setup-choices-toggle]').click();
+    await expect(
+      page.getByRole('radio', { name: copy.setup.textSizes.xlarge }),
+    ).toBeChecked();
+
+    await finishSetup(page);
     await expect(
       page.getByRole('navigation', { name: copy.tabs.label }),
     ).toBeVisible();
@@ -427,7 +483,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
 
     await input.fill('Mia');
-    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await finishSetup(page);
     await expect(setup).toHaveCount(0);
 
     await goToTrophies(page);
@@ -465,7 +521,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const input = page.locator('[data-setup-nickname]');
     await expect(input).toHaveValue('');
     await expect(input).not.toBeFocused();
-    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await finishSetup(page);
     await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
 
     await goToTrophies(page);
@@ -478,7 +534,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   }) => {
     await page.goto('/?setup=1');
     await page.locator('[data-setup-nickname]').fill('   ');
-    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await finishSetup(page);
     await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
     await goToTrophies(page);
     await expect(page.locator('[data-level-title]')).toBeVisible();
@@ -500,7 +556,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     const input = page.locator('[data-setup-nickname]');
     await expect(input).toHaveValue('Mia');
     await input.fill('   ');
-    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await finishSetup(page);
     await goToTrophies(page);
     await expect(page.locator('[data-level-reader]')).toHaveText(
       format(copy.trophies.namedTitle, { name: 'Mia' }),
@@ -512,7 +568,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
   }) => {
     await page.goto('/?setup=1');
     await page.locator('[data-setup-nickname]').fill('Mia');
-    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await finishSetup(page);
     await expect(page.locator('[data-parent-setup]')).toHaveCount(0);
 
     await unlockParents(page);
@@ -532,7 +588,9 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/?setup=1');
+    await page.locator('[data-setup-choices-toggle]').click();
     await page.locator('.setup__size[data-size="xlarge"]').click();
+    await page.locator('[data-setup-choices-toggle]').click();
     await expect(page.locator('html')).toHaveAttribute(
       'data-text-size',
       'xlarge',
@@ -565,12 +623,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
 
     const card = page.locator('.setup__card');
     await card.evaluate((node) => node.scrollTo(0, node.scrollHeight));
-    await expect(page.getByText(copy.setup.trust)).toBeInViewport();
+    await expect(page.locator('[data-setup-choices-toggle]')).toBeInViewport();
     const cta = page.getByRole('button', { name: copy.setup.cta });
     const ctaBox = (await cta.boundingBox())!;
     expect(ctaBox.y).toBeGreaterThanOrEqual(0);
     expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(740.5);
-    await cta.click();
+    await finishSetup(page);
 
     await goToTrophies(page);
     const nameLine = page.locator('[data-level-reader]');
@@ -596,9 +654,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     page,
   }) => {
     await page.goto('/?setup=1');
-    await expect(
-      page.getByText(/set a daily reading limit there/),
-    ).toBeVisible();
+    await expect(page.getByText(copy.setup.safe)).toBeVisible();
+    await page.locator('[data-setup-choices-toggle]').click();
 
     const soundOptions = page.locator('.setup__sound');
     await expect(soundOptions).toHaveCount(2);
@@ -630,7 +687,15 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toBeChecked();
     await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
 
-    await page.getByRole('button', { name: copy.setup.cta }).click();
+    // Closing and reopening More choices keeps the sound choice.
+    await page.locator('[data-setup-choices-toggle]').click();
+    await expect(page.locator('.setup__sound')).toHaveCount(0);
+    await page.locator('[data-setup-choices-toggle]').click();
+    await expect(
+      page.getByRole('radio', { name: copy.setup.sounds.off, exact: true }),
+    ).toBeChecked();
+
+    await finishSetup(page);
     await expect(
       page.getByRole('navigation', { name: copy.tabs.label }),
     ).toBeVisible();
@@ -719,6 +784,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.goto('/?setup=1');
 
     const setup = page.locator('[data-parent-setup]');
+    await page.locator('.setup__level[data-level="explorer"]').click();
+    await page.locator('[data-setup-choices-toggle]').click();
     const pinSection = setup.locator('[data-setup-pin]');
     await expect(pinSection).toBeVisible();
     const pinToggle = pinSection.locator('[data-setup-pin-toggle]');
@@ -729,7 +796,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     expect(toggleBox).not.toBeNull();
     expect(toggleBox!.height).toBeGreaterThanOrEqual(56);
 
-    // Opening the button shows the same fields and hint.
+    // Opening the button shows the same fields and hint above the button.
     await pinToggle.click();
     await expect(pinToggle).toHaveAttribute('aria-expanded', 'true');
     await expect(pinSection.locator('legend')).toHaveText(
@@ -745,6 +812,19 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(confirmPin).toHaveAttribute('type', 'password');
     expect((await newPin.boundingBox())!.height).toBeGreaterThanOrEqual(56);
     expect((await confirmPin.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+    await expect(newPin).not.toBeFocused();
+    await expect
+      .poll(async () => {
+        const ctaBox = (await cta.boundingBox())!;
+        const first = (await newPin.boundingBox())!;
+        const second = (await confirmPin.boundingBox())!;
+        return (
+          first.y >= 0 &&
+          first.y + first.height <= ctaBox.y &&
+          second.y + second.height <= ctaBox.y
+        );
+      })
+      .toBe(true);
 
     // PIN is optional: empty keeps Hand to Kid working.
     await expect(cta).toBeEnabled();
@@ -806,6 +886,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.goto('/?setup=1');
 
     const setup = page.locator('[data-parent-setup]');
+    await page.locator('.setup__level[data-level="explorer"]').click();
+    await page.locator('[data-setup-choices-toggle]').click();
     const pinSection = setup.locator('[data-setup-pin]');
     const toggle = pinSection.locator('[data-setup-pin-toggle]');
     const cta = page.getByRole('button', { name: copy.setup.cta });
@@ -866,9 +948,12 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await page.goto('/?setup=1');
 
     const setup = page.locator('[data-parent-setup]');
+    await page.locator('[data-setup-choices-toggle]').click();
     await expect(setup.locator('[data-setup-pin]')).toBeVisible();
     await expect(setup).not.toContainText(copy.setup.pinIncomplete);
     const cta = page.getByRole('button', { name: copy.setup.cta });
+    await expect(cta).toBeDisabled();
+    await setup.locator('.setup__level[data-level="explorer"]').click();
     await expect(cta).toBeEnabled();
     await cta.click();
     await expect(
@@ -902,6 +987,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/?setup=1');
+    await page.locator('.setup__level[data-level="explorer"]').click();
+    await page.locator('[data-setup-choices-toggle]').click();
     await page.locator('.setup__size[data-size="xlarge"]').click();
     await expect(page.locator('html')).toHaveAttribute(
       'data-text-size',
@@ -4022,6 +4109,15 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await resetRowAgain.locator('[data-parents-reset-confirm-button]').click();
 
     await expect(page.locator('[data-parent-setup]')).toBeVisible();
+    await expect(page.locator('[data-setup-age-hint]')).toHaveText(
+      copy.setup.pickAge,
+    );
+    await expect(
+      page.getByRole('button', { name: copy.setup.cta }),
+    ).toBeDisabled();
+    await expect(
+      page.locator('.setup__level[data-selected="true"]'),
+    ).toHaveCount(0);
     await expect(dialog).toHaveCount(0);
     await expect(page.locator('html')).toHaveAttribute(
       'data-text-size',
@@ -4125,7 +4221,7 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toBeNull();
 
     // Hand back to the kid: no First Drawing card from the old drawing.
-    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await finishSetup(page);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await reloadSettled(page);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();

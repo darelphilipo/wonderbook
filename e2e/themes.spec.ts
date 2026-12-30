@@ -18,6 +18,7 @@ import {
   unlockParents,
   openParentsRow,
   seedSeenBadges,
+  finishSetup,
   computedToken,
   goToTrophies,
   openAllStories,
@@ -1649,7 +1650,7 @@ test.describe('WonderBook themes (T10b)', () => {
     await page.goto('/');
     await expect(page.locator('.setup')).toBeVisible();
     await expect.poll(() => barStyle(page, 'StatusBar')).toBe('LIGHT');
-    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await finishSetup(page);
     await expect(page.locator('[data-explore-shelf]')).toBeVisible();
     await expect
       .poll(() => barStyle(page, 'StatusBar'))

@@ -645,7 +645,6 @@ export default function App() {
           readerList.profiles.find((kid) => kid.id === readerList.active)
             ?.name ?? ''
         }
-        initialReadingLevel={preferences.readingLevel}
         initialTextSize={preferences.textSize}
         initialSoundMuted={soundMuted}
         onComplete={completeSetup}

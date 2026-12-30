@@ -110,9 +110,13 @@
   "setup": {
     "eyebrow": "Grown-ups' setup",
     "title": "Welcome to WonderBook",
-    "subtitle": "Choose a starting reading level, text size and sound. You can change them any time in Parents' Corner, and set a daily reading limit there. To open it, tap the round badge on Explore, then the lock.",
+    "stories": "{count} true stories with real photos.",
+    "safe": "No ads, no accounts, works offline.",
     "nicknameLabel": "Nickname (you can skip this)",
-    "levelsLabel": "Reading level",
+    "levelsLabel": "How old is your child?",
+    "pickAge": "Pick an age first.",
+    "choicesOpen": "More choices",
+    "choicesClose": "Close choices",
     "textSizeLabel": "Text size",
     "soundLabel": "Sound effects",
     "pinLabel": "Parent PIN",
@@ -142,7 +146,6 @@
         "note": "Longer stories and richer words for confident readers."
       }
     },
-    "trust": "Works fully offline. No ads, no accounts, no tracking. Everything stays on this device.",
     "cta": "Hand to Kid"
   },
   "tabs": {

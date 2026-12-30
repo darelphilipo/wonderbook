@@ -49,7 +49,7 @@
 - **Top 10:** lazy, 9 lists; phone rank 1 hero + sheet rows 2 to 10; tablet tall rank 1 photo left, lists + rows 2 to 10 scroll right.
 - **Notebook:** strokes replay; `notebookCanvas`, `floodFill`; page shape keeps pixels; phone tools and saved note clear; stamps, cards, My saves.
 - **My Trophies:** `MyTrophies` loads progress; `LevelCard` (`{name}'s trophies` with nickname), `TrophyLooks`, `TrophyBadges`, stamps, Days Old; levels in `levels.ts` never go down.
-- **Parents' Corner:** `ParentSetup` first (optional nickname via `editProfile`), then PIN or sum gate; lazy readers/voice/credits preload before unlock; log, timer, reset, privacy; `SupportCard` after 10 stories shows nickname/`Your child`, stories and drawings.
+- **Parents' Corner:** `ParentSetup` first (age tile picks reading level, optional nickname, closed `More choices` for text/sound/PIN), then PIN or sum gate; lazy readers/voice/credits preload before unlock; log, timer, reset, privacy; `SupportCard` after 10 stories shows nickname/`Your child`, stories and drawings.
 - **Timer:** `useReadingTime` counts only with a story open; `TimeUp` Back closes.
 
 ## Content

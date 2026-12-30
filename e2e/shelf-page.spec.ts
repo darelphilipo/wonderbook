@@ -16,6 +16,7 @@ import {
   unlockParents,
   openParentsRow,
   seedSeenBadges,
+  finishSetup,
   goToTrophies,
   pickShelf,
   searchBox,
@@ -1387,7 +1388,7 @@ test.describe('WonderBook explore feature: shelf page', () => {
     await resetRow.locator('[data-parents-reset-button]').click();
     await resetRow.locator('[data-parents-reset-confirm-button]').click();
     await expect(page.locator('[data-parent-setup]')).toBeVisible();
-    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await finishSetup(page);
     await expect(home).toBeVisible();
     await expect(shelfPage).toHaveCount(0);
     await expect(
