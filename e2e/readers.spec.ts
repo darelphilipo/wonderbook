@@ -1,11 +1,22 @@
 import { expect, test, type Page } from '@playwright/test';
 import { format } from '../src/i18n';
 import {
+  levelForXp,
+  XP_PER_LONGER_STORY,
+  XP_PER_STAR,
+  XP_PER_STORY,
+} from '../src/content/levels';
+import {
+  FULL_STORIES,
+  closeTrophies,
   copy,
   goToTrophies,
   openAllStories,
+  openQuiz,
   reloadSettled,
   seedKidMode,
+  showAllCards,
+  tapInView,
   trophiesButton,
   unlockParents,
   openParentsRow,
@@ -78,9 +89,14 @@ async function openSwitcher(page: Page) {
 async function switchReader(page: Page, id: string): Promise<void> {
   const tile = page.locator(`[data-reader-tile="${id}"]`);
   await expect(tile).toBeVisible();
+  const fromTrophies = await page.locator('[data-trophies-panel]').isVisible();
   await tile.click();
   await expect(page.locator('[data-reader-switcher]')).toHaveCount(0);
   await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+  // My Trophies opens again by itself, a moment later on a slow phone.
+  if (fromTrophies) {
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+  }
 }
 
 async function drawStroke(page: Page): Promise<void> {
@@ -405,6 +421,202 @@ test('a stroke drawn just before switching stays with the reader who drew it', a
   });
   expect(saved.firstStrokes).toBe(1);
   expect(saved.secondStrokes).toBe(0);
+});
+
+/** Everything saved for each reader: their keys and their drawings. */
+async function savedByReader(page: Page): Promise<Record<string, string>> {
+  return page.evaluate(async () => {
+    const path = '/src/storage/localStore.ts';
+    const store = await import(/* @vite-ignore */ path);
+    const pagesPath = '/src/storage/notebookPages.ts';
+    const art = await import(/* @vite-ignore */ pagesPath);
+    const all: Record<string, string[]> = { p1: [], p2: [], p3: [], p4: [] };
+    for (const key of store.savedKeys().sort()) {
+      if (!store.isKidKey(key)) continue;
+      all[store.kidOfKey(key)].push(`${key}=${localStorage.getItem(key)}`);
+    }
+    for (const id of (await art.listNotebookPageIds()).sort()) {
+      const drawing = await art.getNotebookPageForCopy(id);
+      all[art.kidOfPage(id)].push(JSON.stringify(drawing));
+    }
+    return Object.fromEntries(
+      Object.entries(all).map(([kid, saved]) => [kid, saved.join('\n')]),
+    );
+  });
+}
+
+/** Got it on every waiting level page and badge card, as a kid would tap. */
+async function closeCards(page: Page): Promise<void> {
+  const button = page.locator('[data-badge-dismiss]');
+  for (let quiet = 0; quiet < 3; ) {
+    if (await button.first().isVisible().catch(() => false)) {
+      await button.first().click();
+      quiet = 0;
+    } else quiet += 1;
+    await page.waitForTimeout(120);
+  }
+}
+
+type FamilyKid = {
+  id: string;
+  reads: string[];
+  quiz: boolean;
+  hearts: number;
+  pages: number;
+  draft: number;
+  card: string;
+  look: 'storybook' | 'space';
+};
+
+const SHELF = FULL_STORIES.filter(
+  (story) => story.category === 'animals',
+).map((story) => story.id);
+
+/** Four kids who each do something else. The last one does nothing at all. */
+const FAMILY: FamilyKid[] = [
+  { id: 'p1', reads: SHELF.slice(0, 1), quiz: false, hearts: 1, pages: 1, draft: 1, card: '', look: 'storybook' },
+  { id: 'p2', reads: SHELF.slice(1, 3), quiz: true, hearts: 0, pages: 2, draft: 0, card: 'Mia fish', look: 'space' },
+  { id: 'p3', reads: SHELF.slice(3, 8), quiz: false, hearts: 2, pages: 0, draft: 2, card: '', look: 'storybook' },
+  { id: 'p4', reads: [], quiz: false, hearts: 0, pages: 0, draft: 0, card: '', look: 'storybook' },
+];
+
+async function playAs(page: Page, kid: FamilyKid): Promise<void> {
+  // My Trophies opens again after a switch made from there.
+  await closeCards(page);
+  await closeTrophies(page);
+  for (const [index, id] of kid.reads.entries()) {
+    await openAllStories(page);
+    await showAllCards(page.locator('[data-explore-shelf]'));
+    await tapInView(page.locator(`[data-article-open="${id}"]`).first());
+    const reader = page.locator('.reader-page');
+    await expect(reader).toBeVisible();
+    if (index < kid.hearts) await reader.locator('[data-reader-favorite]').first().click();
+    if (kid.quiz && index === 0) {
+      const quiz = await openQuiz(page);
+      for (let question = 0; question < 3; question += 1) {
+        await quiz.locator('[data-quiz-choice]').first().click();
+        if (question < 2) await page.locator('[data-quiz-next]').click();
+      }
+      await page.locator('[data-quiz-read-it]').click();
+    } else {
+      await tapInView(reader.locator('[data-read-it]'));
+    }
+    await closeCards(page);
+    // The quiz page sits over the story, so it can take more than one Back.
+    for (let back = 0; back < 3 && (await reader.isVisible()); back += 1) {
+      await page.goBack();
+      await closeCards(page);
+    }
+    await expect(reader).toBeHidden();
+    await closeCards(page);
+  }
+  if (kid.pages || kid.draft || kid.card) {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+    for (let drawing = 0; drawing < kid.pages; drawing += 1) {
+      await drawStroke(page);
+      await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+      await tapInView(page.locator('[data-notebook-new]'));
+      await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+      await closeCards(page);
+    }
+    if (kid.card) {
+      await tapInView(page.locator('[data-notebook-card-open]'));
+      await page.locator('[data-notebook-card-name]').fill(kid.card);
+      await page.locator('[data-notebook-card-fact]').fill('It is fast.');
+      await tapInView(page.locator('[data-notebook-card-save]'));
+      await closeCards(page);
+    }
+    for (let stroke = 0; stroke < kid.draft; stroke += 1) await drawStroke(page);
+    await expect(board).toHaveAttribute('data-notebook-strokes', String(kid.draft));
+  }
+  await goToTrophies(page);
+  await page.locator(`[data-theme-option="${kid.look}"]`).click();
+  await closeCards(page);
+}
+
+async function expectOnlyTheirs(page: Page, kid: FamilyKid): Promise<void> {
+  await closeCards(page);
+  if (!(await page.locator('[data-trophies-panel]').isVisible())) await goToTrophies(page);
+  const panel = page.locator('[data-trophies-panel]');
+  const stat = (name: string) => panel.locator(`[data-trophy-stat="${name}"]`);
+  await expect(stat('stories')).toContainText(new RegExp(`^${kid.reads.length}\\D`));
+  await expect(stat('stars')).toContainText(kid.quiz ? /^1\D/ : /^0\D/);
+  await expect(stat('days')).toContainText(kid.reads.length ? /^1\D/ : /^0\D/);
+  const longer = kid.id === 'p3' ? kid.reads.length : 0;
+  const badges = [
+    kid.reads.length >= 1 && 'first-story',
+    kid.reads.length >= 5 && 'stories-5',
+    kid.quiz && 'first-star',
+    longer >= 3 && 'deep-diver',
+    // A drawing counts once New page puts it in My saves.
+    kid.pages > 0 && 'first-drawing',
+    kid.card && 'first-card',
+  ].filter(Boolean);
+  expect(
+    (
+      await panel
+        .locator('[data-trophy-badge][data-earned="true"]')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => (node as HTMLElement).dataset.trophyBadge),
+        )
+    ).sort(),
+  ).toEqual([...badges].sort());
+  const xp =
+    kid.reads.length * XP_PER_STORY +
+    (kid.quiz ? XP_PER_STAR : 0) +
+    longer * XP_PER_LONGER_STORY;
+  await expect(
+    panel.locator('[data-theme-option][aria-pressed="true"]'),
+  ).toHaveAttribute('data-theme-option', kid.look);
+  await openNotebook(page);
+  await expect(page.locator('[data-notebook-board]')).toHaveAttribute(
+    'data-notebook-strokes',
+    String(kid.draft),
+  );
+  await tapInView(page.locator('[data-notebook-entries]'));
+  await expect(page.locator('[data-notebook-entries-panel]')).toBeVisible();
+  await expect(page.locator('[data-notebook-entries-loading]')).toHaveCount(0);
+  await expect(page.locator('[data-entry-drawing]')).toHaveCount(kid.pages);
+  await expect(page.locator('[data-entry-card]')).toHaveCount(kid.card ? 1 : 0);
+  await page.goBack();
+  await page.locator('[data-tab="explore"]').first().click();
+  await expect(trophiesButton(page)).toHaveAttribute(
+    'aria-label',
+    format(copy.levels.card.levelLabel, { level: levelForXp(xp) }),
+  );
+}
+
+test('a family of four: reads, stars, badges, levels, looks and drawings never mix', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await addReader(page, 'Mia', 'fish');
+  await addReader(page, 'Leo', 'rocket', 'scholar');
+  await addReader(page, 'Zoe', 'bird');
+
+  // Each one plays in turn. Only what belongs to them may change.
+  for (const kid of FAMILY) {
+    if ((await activeProfileId(page)) !== kid.id) {
+      await openSwitcher(page);
+      await switchReader(page, kid.id);
+    }
+    const before = await savedByReader(page);
+    await playAs(page, kid);
+    const after = await savedByReader(page);
+    for (const other of FAMILY) {
+      if (other.id !== kid.id) expect(after[other.id], `${kid.id} changed ${other.id}`).toBe(before[other.id]);
+    }
+  }
+
+  // Everyone comes back in another order and finds only their own things.
+  for (const kid of [FAMILY[2], FAMILY[0], FAMILY[3], FAMILY[1]]) {
+    if ((await activeProfileId(page)) !== kid.id) {
+      await openSwitcher(page);
+      await switchReader(page, kid.id);
+    }
+    await expectOnlyTheirs(page, kid);
+  }
 });
 
 test('switching with a story open lands on Explore and Back unwinds each layer', async ({

@@ -707,6 +707,58 @@ async function main() {
     engine.stop?.();
   }
 
+  // A family: every kid comes back whole after the phone loses the app's web
+  // storage, and a deleted kid stays deleted.
+  {
+    const family = {
+      'wonderbook.profiles.v1': JSON.stringify({ active: 'p3' }),
+      'wonderbook.read.v1': JSON.stringify(['sun']),
+      'wonderbook.level.v1': JSON.stringify({ version: 2, highest: 3 }),
+      'wonderbook.p2.read.v1': JSON.stringify(['blue-whale']),
+      'wonderbook.p2.stars.v1': JSON.stringify(['blue-whale']),
+      'wonderbook.p3.read.v1': JSON.stringify(['sun', 'moon']),
+      'wonderbook.p3.notebook.v1': JSON.stringify({ paper: '#fffdf7' }),
+    };
+    const art = ['page-a', 'p2~page-b', 'p3~page-c', 'p3~page-d'].map((id) =>
+      pageSample(id),
+    );
+    const storage = createStorage(family);
+    const db = createDb();
+    const pages = createPages(art);
+    const first = await startSavedCopy(db, storage, { timeoutMs: 50, pages });
+    if (first.status !== 'active') throw new Error('no engine for the family');
+    await first.engine.syncPages();
+    check(pageRows(db).length === art.length, "every kid's drawings are copied");
+
+    for (const key of Object.keys(family)) {
+      if (!key.startsWith('wonderbook.p2.')) continue;
+      storage.removeItem(key);
+      first.engine.queue(key);
+    }
+    pages.map.delete('p2~page-b');
+    first.engine.queuePage('p2~page-b', 'delete');
+    await first.engine.flush();
+    stopSavedCopy();
+
+    const emptyStorage = createStorage();
+    const emptyPages = createPages();
+    const again = await startSavedCopy(db, emptyStorage, {
+      timeoutMs: 50,
+      pages: emptyPages,
+    });
+    if (again.status !== 'active') throw new Error('no engine after the loss');
+    await again.engine.syncPages();
+    for (const [key, value] of Object.entries(family)) {
+      const wanted = key.startsWith('wonderbook.p2.') ? null : value;
+      check(emptyStorage.getItem(key) === wanted, `family restore of ${key}`);
+    }
+    check(
+      [...emptyPages.map.keys()].sort().join() === 'p3~page-c,p3~page-d,page-a',
+      'the other kids get their own drawings back, the deleted kid does not',
+    );
+    stopSavedCopy();
+  }
+
   if (failures > 0) {
     console.error(`saved copy tests: ${failures} failure(s)`);
     process.exit(1);
