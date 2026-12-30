@@ -880,6 +880,48 @@ test.describe('WonderBook Top 10 tab (T8b)', () => {
     }
   });
 
+  test('a record can use another photo of its story, and the lightning really shows', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await openTop10(page);
+    const record = LISTS[0].records[0];
+    const shown = page.locator('.top10-card--hero [data-top10-photo]');
+    await expect(shown).toHaveAttribute(
+      'src',
+      new RegExp(`${record.photo ?? record.story}-thumb\\.webp$`),
+    );
+    await expect
+      .poll(() =>
+        shown.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
+  });
+
+  test('a big tablet shows two roomy columns that fill the page', async ({
+    page,
+  }) => {
+    test.skip(
+      test.info().project.name !== 'tablet',
+      'sets its own tablet size',
+    );
+    await page.setViewportSize({ width: 1500, height: 940 });
+    await page.goto('/');
+    await openTop10(page);
+    const boxes = await page
+      .locator('.top10__rows--tablet > li')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const box = node.getBoundingClientRect();
+          return { left: Math.round(box.left), bottom: box.bottom };
+        }),
+      );
+    expect(new Set(boxes.map((box) => box.left)).size).toBe(2);
+    const lowest = Math.max(...boxes.map((box) => box.bottom));
+    expect(lowest).toBeGreaterThan(940 * 0.75);
+    expect(lowest).toBeLessThanOrEqual(940);
+  });
+
   test('phone opens rank 1 and rank 10 stories and Back keeps the list and place (T-NEW23a)', async ({
     page,
   }) => {

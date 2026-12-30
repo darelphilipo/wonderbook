@@ -1155,18 +1155,16 @@ test.describe('My Trophies (T-PROG2)', () => {
       );
       expect(noSidewaysScroll).toBe(true);
 
-      // See all sits at the right of the heading, with the count beside it.
+      // See all sits at the right of the heading. On a phone the count drops
+      // under the title, so the button never does.
       const titleBox = (await title.boundingBox())!;
       const countBox = (await count.boundingBox())!;
       const seeAllBox = (await seeAll.boundingBox())!;
-      expect(countBox.x).toBeGreaterThanOrEqual(
-        titleBox.x + titleBox.width - 1,
+      expect(Math.abs(countBox.x - titleBox.x)).toBeLessThanOrEqual(1);
+      expect(countBox.y).toBeGreaterThanOrEqual(
+        titleBox.y + titleBox.height - 1,
       );
-      expect(
-        Math.abs(
-          countBox.y + countBox.height - (titleBox.y + titleBox.height),
-        ),
-      ).toBeLessThanOrEqual(14);
+      expect(seeAllBox.y).toBeLessThan(titleBox.y + titleBox.height);
       expect(seeAllBox.height).toBeGreaterThanOrEqual(56);
       expect(seeAllBox.x).toBeGreaterThanOrEqual(titleBox.x + titleBox.width);
       expect(seeAllBox.x + seeAllBox.width).toBeLessThanOrEqual(
@@ -1498,6 +1496,33 @@ test.describe('My Trophies (T-PROG2)', () => {
       'data-exit-requested',
       'true',
     );
+  });
+
+  test('See all stays beside My stamps on every phone width, for a new kid too', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'sets its own widths');
+    await seedKidMode(page);
+    await page.goto('/');
+    await goToTrophies(page);
+    for (const width of [360, 390, 412]) {
+      await page.setViewportSize({ width, height: 844 });
+      const gap = await page
+        .locator('.trophies__stamps-head')
+        .evaluate((head) => {
+          const [words, button] = [...head.children].map((node) =>
+            node.getBoundingClientRect(),
+          );
+          return {
+            aside: button.left >= words.right,
+            level: Math.abs(
+              button.top + button.height / 2 - (words.top + words.height / 2),
+            ),
+          };
+        });
+      expect(gap.aside, `${width}`).toBe(true);
+      expect(gap.level, `${width}`).toBeLessThanOrEqual(2);
+    }
   });
 
   test('with no finished stories every stamp is a soft outline', async ({

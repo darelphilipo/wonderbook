@@ -122,6 +122,17 @@
   padding: 8px 4px;
   overflow: hidden;
   container-type: size;
+  position: relative;
+}
+
+/* Small still stars, far dimmer and smaller than any planet. */
+.orrery__stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--orrery-sheet);
+  pointer-events: none;
 }
 
 .orrery__stage {

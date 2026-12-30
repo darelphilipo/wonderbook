@@ -751,6 +751,15 @@
   gap: 10px;
 }
 
+/* Upright: the panda listens beside the button, and on a phone the three
+   answers stack, so each photo and name is big. */
+@media (max-width: 899px), (orientation: portrait) {
+  .guess-sound__listen-col {
+    flex-direction: row-reverse;
+    gap: 16px;
+  }
+}
+
 .guess-sound__listen-wrap {
   position: relative;
   display: inline-flex;
@@ -809,7 +818,8 @@
 }
 
 .guess-sound__rex {
-  display: none;
+  width: 108px;
+  margin: 0;
 }
 
 .guess-sound__choices {
@@ -980,6 +990,31 @@
   margin-top: 0;
 }
 
+@media (max-width: 599px) {
+  .guess-sound__choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guess-choice {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .guess-choice__media {
+    flex: none;
+    width: 114px;
+  }
+
+  .guess-choice__body {
+    flex: 1;
+  }
+
+  .guess-choice__name {
+    font-size: var(--text-md);
+  }
+}
+
 @media (max-width: 479px) {
   .guess-sound {
     padding-right: calc(16px + var(--wb-safe-right));
@@ -995,18 +1030,11 @@
   }
 
   .guess-sound__round {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    align-items: center;
     gap: 32px;
-    max-width: 900px;
-    margin: 0 auto;
   }
 
   .guess-sound__rex {
-    display: block;
     width: 132px;
-    margin: 0;
   }
 
   .guess-sound__choices {
@@ -1016,6 +1044,36 @@
   .guess-sound__feedback {
     max-width: 720px;
     margin: 0 auto;
+  }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .guess-sound__round {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* A big tablet has room for bigger photos, button and panda. */
+@media (min-width: 900px) and (min-height: 860px) {
+  .guess-sound {
+    max-width: 1240px;
+    gap: 32px;
+  }
+
+  .guess-sound__listen {
+    width: 160px;
+    height: 160px;
+    font-size: var(--text-md);
+  }
+
+  .guess-sound__rex {
+    width: 180px;
+  }
+
+  .guess-choice__name {
+    font-size: var(--text-md);
   }
 }
 

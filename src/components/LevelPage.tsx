@@ -1,4 +1,4 @@
-import { levelTitle } from '../content/levels';
+import { levelMascotFile, levelTitle } from '../content/levels';
 import { useCelebrationConfetti } from '../hooks/useCelebrationConfetti';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
@@ -69,14 +69,14 @@ export function LevelPage({ level, onDismiss }: LevelPageProps) {
               </svg>
               <img
                 className="rex rex--celebrating level-page__rex"
-                src={`${import.meta.env.BASE_URL}media/mascot/rex-celebrating.webp`}
+                src={`${import.meta.env.BASE_URL}media/mascot/${levelMascotFile(level)}`}
                 alt=""
                 aria-hidden="true"
                 draggable={false}
-                width="319"
-                height="319"
+                width="560"
+                height="560"
                 decoding="async"
-                data-rex-pose="celebrating"
+                data-rex-pose="level"
               />
             </div>
             <p className="level-page__eyebrow">{eyebrow}</p>

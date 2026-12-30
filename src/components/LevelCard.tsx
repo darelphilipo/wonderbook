@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import {
   MAX_LEVEL,
+  levelMascotFile,
   levelPercent,
   xpForLevel,
   type LevelProgress,
 } from '../content/levels';
-import type { ReaderPicture } from '../content/readers';
 import { copy, format } from '../i18n';
 import { RingPhoto } from './RingPhoto';
-import { ReaderPictureMark } from './ReaderSwitcher';
 
 function prefersReducedMotion(): boolean {
   return (
@@ -19,17 +18,15 @@ function prefersReducedMotion(): boolean {
 
 /**
  * T-LEVEL1b / T-NEW18a: the reading level at the top of My Trophies, on the
- * flat Notebook-dark part of the page. The reader's picture sits in a 128px
- * ring that fills once toward the next level, with the kid title and one line
+ * flat Notebook-dark part of the page. The mascot dressed for the level title
+ * sits in a 128px ring that fills once toward the next level, with the kid title and one line
  * above the white sheet.
  */
 export function LevelCard({
   progress,
-  readerPicture,
   readerName,
 }: {
   progress: LevelProgress;
-  readerPicture: ReaderPicture;
   readerName: string;
 }) {
   const [animate] = useState(() => !prefersReducedMotion());
@@ -88,7 +85,16 @@ export function LevelCard({
             className="level-card__photo"
           >
             <span className="level-card__picture">
-              <ReaderPictureMark picture={readerPicture} />
+              <img
+                src={`${import.meta.env.BASE_URL}media/mascot/${levelMascotFile(progress.level)}`}
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+                width="560"
+                height="560"
+                decoding="async"
+                data-rex-pose="level"
+              />
             </span>
           </RingPhoto>
         </span>

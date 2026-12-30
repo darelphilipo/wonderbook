@@ -22,6 +22,8 @@ export type Top10Record = {
   amount: number;
   /** Proof text for the validator, never shown to kids. */
   from: string;
+  /** Another photo of the same story that fits this record better. */
+  photo?: string;
 };
 
 /** One Top 10 list, in rank order with rank 1 first. */
@@ -53,7 +55,7 @@ function toTop10Record(
 ): Top10Record | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const record = raw as Record<string, unknown>;
-  const { story, what, value, amount, from } = record;
+  const { story, what, value, amount, from, photo } = record;
   if (typeof story !== 'string' || !ID_RE.test(story)) return null;
   if (!existingStoryIds.has(story)) return null;
   if (!isCleanText(what) || !isCleanText(value) || !isCleanText(from)) {
@@ -66,6 +68,12 @@ function toTop10Record(
     value: value.trim(),
     amount,
     from,
+    // Only a photo of the same story, so its credit is already listed.
+    ...(typeof photo === 'string' &&
+    ID_RE.test(photo) &&
+    photo.startsWith(`${story}-`)
+      ? { photo }
+      : {}),
   };
 }
 

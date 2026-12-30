@@ -848,9 +848,9 @@ body {
   background: var(--surface-card);
 }
 
-.level-card__picture svg {
-  width: 64px;
-  height: 64px;
+.level-card__picture img {
+  width: 100px;
+  height: 100px;
 }
 
 .level-card__reader {

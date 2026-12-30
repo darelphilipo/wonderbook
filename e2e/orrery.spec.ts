@@ -809,6 +809,26 @@ test.describe('Solar System Orrery', () => {
     }
   });
 
+  test('still stars sit behind the planets and never take a tap', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await openOrrery(page);
+    const stars = page.locator('.orrery__stars');
+    await expect(stars).toHaveCount(1);
+    expect(
+      await stars.evaluate((node) => ({
+        taps: getComputedStyle(node).pointerEvents,
+        behind: Boolean(
+          node.compareDocumentPosition(
+            document.querySelector('[data-orrery-stage]')!,
+          ) & Node.DOCUMENT_POSITION_FOLLOWING,
+        ),
+        many: node.querySelectorAll('circle').length > 40,
+      })),
+    ).toEqual({ taps: 'none', behind: true, many: true });
+  });
+
   test('Play stays in view on a short sideways tablet', async ({ page }) => {
     test.skip(test.info().project.name === 'phone', 'tablet sizes only');
     await page.setViewportSize({ width: 1200, height: 680 });

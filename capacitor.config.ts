@@ -7,6 +7,9 @@ const config: CapacitorConfig = {
   appId: 'com.darelphilipo.wonderbook',
   appName: 'WonderBook',
   webDir: 'dist',
+  // Same dark blue as the first screen (styles.xml), so no white flash shows
+  // before the page is painted.
+  backgroundColor: '#10203F',
   server: {
     androidScheme: 'https',
   },

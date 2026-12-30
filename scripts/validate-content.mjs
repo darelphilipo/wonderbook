@@ -1458,7 +1458,20 @@ export function checkTop10Data(data, options = {}) {
         messages.push(`[${recordScope}] record must be an object`);
         return;
       }
-      const { story, what, value, amount, from } = record;
+      const { story, what, value, amount, from, photo } = record;
+      if (photo !== undefined) {
+        const files = [`${photo}.webp`, `${photo}-thumb.webp`];
+        if (!isNonEmptyString(photo) || !photo.startsWith(`${story}-`)) {
+          messages.push(`[${recordScope}] photo must be a photo of story "${story}"`);
+        } else if (
+          files.some(
+            (file) =>
+              !fs.existsSync(path.join(ROOT, 'public/media/articles', file)),
+          )
+        ) {
+          messages.push(`[${recordScope}] photo "${photo}" does not exist`);
+        }
+      }
       if (!isNonEmptyString(story) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(story)) {
         messages.push(`[${recordScope}] story must be a story id`);
       } else {

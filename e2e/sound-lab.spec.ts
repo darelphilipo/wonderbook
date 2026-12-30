@@ -1822,11 +1822,12 @@ test.describe('Guess the Sound game (T7c)', () => {
       }
       if (tiles.length === 3) {
         const boxes = tiles.map((tile) => tile.getBoundingClientRect());
-        if (Math.abs(boxes[0].top - boxes[2].top) > 2) {
-          found.push('choice tiles are not in one row');
+        // On a phone the answers stack, so each photo and name is big.
+        if (Math.abs(boxes[0].left - boxes[2].left) > 2) {
+          found.push('choice tiles are not in one column');
         }
         for (let index = 1; index < boxes.length; index += 1) {
-          if (boxes[index].left < boxes[index - 1].right - 1) {
+          if (boxes[index].top < boxes[index - 1].bottom - 1) {
             found.push('choice tiles overlap');
           }
         }
@@ -1919,6 +1920,44 @@ test.describe('Guess the Sound game (T7c)', () => {
     expect(solvedFit.right).toBeLessThanOrEqual(solvedFit.width + 1);
     expect(solvedFit.overflow).toBeLessThanOrEqual(1);
   });
+
+  for (const size of [
+    { width: 390, height: 844, photo: 110, rows: 3 },
+    { width: 950, height: 1500, photo: 240, rows: 1 },
+    { width: 1500, height: 940, photo: 240, rows: 1 },
+  ]) {
+    test(`game photos are big and the panda listens at ${size.width}x${size.height}`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(
+        testInfo.project.name !== 'phone',
+        'custom size check runs on phone project only',
+      );
+      await installAudioProbe(page);
+      await page.setViewportSize({ width: size.width, height: size.height });
+      await page.goto('/');
+      await page
+        .getByRole('navigation', { name: copy.tabs.label })
+        .getByRole('button', { name: copy.tabs.sounds.label })
+        .click();
+      await page.locator('[data-sound-game-open]').click();
+      await expect(page.locator('.guess-sound__rex')).toBeInViewport({
+        ratio: 1,
+      });
+      const photos = await page
+        .locator('.guess-choice__media')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => {
+            const box = node.getBoundingClientRect();
+            return { width: box.width, top: Math.round(box.top) };
+          }),
+        );
+      expect(new Set(photos.map((photo) => photo.top)).size).toBe(size.rows);
+      for (const photo of photos) {
+        expect(photo.width).toBeGreaterThanOrEqual(size.photo);
+      }
+    });
+  }
 
   for (const size of [
     { width: 390, height: 844 },

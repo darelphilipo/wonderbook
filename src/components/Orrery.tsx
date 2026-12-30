@@ -23,6 +23,7 @@ import {
   type OrreryPlanet,
   type OrrerySpeed,
 } from '../content/orrery';
+import { OrreryStars } from './OrreryStars';
 import '../styles/orrery.css';
 import { storyPhotoSrc } from '../content/explore';
 import { shelfColorStyle } from '../content/shelves';
@@ -250,6 +251,7 @@ export function Orrery({ onClose }: OrreryProps) {
       >
         <div className="orrery" data-orrery>
           <div className="orrery__sky">
+            <OrreryStars />
           <div
             className="orrery__stage"
             ref={stageRef}

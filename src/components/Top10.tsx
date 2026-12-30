@@ -6,6 +6,7 @@ import {
   STARTER_ARTICLES,
   articlePhotoSrc,
   articleThumbSrc,
+  storyPhotoSrc,
 } from '../content/explore';
 import { loadTop10Lists, type Top10List } from '../content/records';
 import { usePhoneLayout } from '../hooks/usePhoneLayout';
@@ -238,6 +239,12 @@ export function Top10({
     const article = STORY_BY_ID.get(record.story);
     if (!article) return null;
     const rank = index + 1;
+    const thumb = record.photo
+      ? storyPhotoSrc(`${record.photo}-thumb.webp`)
+      : articleThumbSrc(article);
+    const photo = record.photo
+      ? storyPhotoSrc(`${record.photo}.webp`)
+      : articlePhotoSrc(article);
     const isHero = mode === 'phone-hero' || mode === 'tablet-hero';
     const key = `${activeList?.id ?? ''}-${record.story}`;
     const content = (
@@ -253,21 +260,21 @@ export function Top10({
         <span className="top10-card__media">
           <img
             className="top10-card__photo"
-            src={articleThumbSrc(article)}
-            srcSet={`${articleThumbSrc(article)} 400w, ${articlePhotoSrc(article)} 800w`}
+            src={thumb}
+            srcSet={`${thumb} 400w, ${photo} 800w`}
             sizes={
               mode === 'phone-hero'
                 ? '100vw'
                 : mode === 'tablet-hero'
                   ? '(min-width: 900px) and (orientation: landscape) 392px, 100vw'
-                  : '84px'
+                  : '(min-width: 1400px) 120px, 84px'
             }
             alt=""
             width="400"
             height="267"
             loading="eager"
             decoding="async"
-            style={photoFocusStyle(article)}
+            style={record.photo ? undefined : photoFocusStyle(article)}
             data-top10-photo={record.story}
           />
           <span

@@ -107,14 +107,23 @@ export function levelPercent(progress: LevelProgress): number {
   );
 }
 
+/** Which of the ten titles a level has, from 0. */
+function titleBand(level: number): number {
+  return Math.min(
+    copy.levels.titles.length - 1,
+    Math.floor((cleanLevel(level) - 1) / LEVELS_PER_TITLE),
+  );
+}
+
 /** One of ten kid titles, one for every ten levels. */
 export function levelTitle(level: number): string {
   const titles = copy.levels.titles;
-  const band = Math.min(
-    titles.length - 1,
-    Math.floor((cleanLevel(level) - 1) / LEVELS_PER_TITLE),
-  );
-  return titles[band] ?? titles[0];
+  return titles[titleBand(level)] ?? titles[0];
+}
+
+/** The mascot dressed for that title, in `public/media/mascot/`. */
+export function levelMascotFile(level: number): string {
+  return `rex-level-${String(titleBand(level) + 1).padStart(2, '0')}.webp`;
 }
 
 function countUniqueExisting(

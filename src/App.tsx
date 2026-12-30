@@ -810,7 +810,6 @@ export default function App() {
               onOpenStory={openTrophyStory}
               theme={preferences.theme}
               onThemeChange={changeTheme}
-              readerPicture={readerPicture}
               soundMuted={soundMuted}
               profiles={readerList.profiles}
               activeReaderId={readerList.active}

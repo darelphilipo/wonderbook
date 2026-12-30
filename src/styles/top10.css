@@ -442,6 +442,11 @@
       calc(28px + var(--wb-safe-left));
   }
 
+  /* The dark part stays behind the words, so a tall photo is really seen. */
+  .top10-card--tablet-hero .top10-card__media::after {
+    height: min(82%, 400px);
+  }
+
   .top10-card--tablet-hero .top10-card__rank {
     left: calc(28px + var(--wb-safe-left));
     bottom: calc(36px + var(--wb-safe-bottom) + 0.18em);
@@ -452,6 +457,23 @@
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     align-items: start;
     gap: 4px 16px;
+  }
+}
+
+/* A big tablet: two roomy columns fill the page, instead of three thin ones. */
+@media (min-width: 1400px) and (orientation: landscape) {
+  .top10__rows--tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+  }
+
+  .top10__rows--tablet .top10-card__photo {
+    width: clamp(84px, 12.5dvh, 120px);
+    height: clamp(84px, 12.5dvh, 120px);
+  }
+
+  .top10__rows--tablet .top10-card__value {
+    font-size: var(--text-lg);
   }
 }
 

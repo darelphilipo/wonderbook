@@ -199,15 +199,19 @@
 
 .trophies__stamps-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 8px;
+  gap: 8px;
+}
+
+/* The count drops under the title when it is tight, never the button. */
+.trophies__stamps-head > .trophies__stamps-all {
+  flex: none;
 }
 
 .trophies__stamps-heading {
   display: flex;
-  flex: 0 0 auto;
+  flex: 1 1 0;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: baseline;

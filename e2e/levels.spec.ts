@@ -4,6 +4,8 @@ import { Medal } from '@phosphor-icons/react';
 import { expect, test, type Page } from '@playwright/test';
 import { STARTER_ARTICLES } from '../src/content/explore';
 import {
+  LEVELS_PER_TITLE,
+  levelMascotFile,
   MAX_LEVEL,
   calculateLevel,
   levelForXp,
@@ -849,6 +851,37 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('every level title has its own mascot picture, and My Trophies shows it', async ({
+    page,
+  }) => {
+    const files = copy.levels.titles.map((_, band) =>
+      levelMascotFile(band * LEVELS_PER_TITLE + 1),
+    );
+    expect(new Set(files).size).toBe(copy.levels.titles.length);
+    expect(levelMascotFile(MAX_LEVEL)).toBe(files[files.length - 1]);
+
+    await seedSeenBadges(page);
+    await seedLevelPage(page, { readIds: STORY_IDS.slice(0, 2) });
+    await page.goto('/');
+    const sizes = await page.evaluate(
+      (names) =>
+        Promise.all(
+          names.map(async (name) => {
+            const image = new Image();
+            image.src = `media/mascot/${name}`;
+            await image.decode();
+            return image.naturalWidth;
+          }),
+        ),
+      files,
+    );
+    expect(sizes).toEqual(files.map(() => 560));
+    await goToTrophies(page);
+    const picture = page.locator('.level-card__picture img');
+    await expect(picture).toBeVisible();
+    await expect(picture).toHaveAttribute('src', new RegExp(`${files[0]}$`));
+  });
+
   test('top opens on the Notebook-dark part with a 128px reader ring and one row of counts (T-NEW18a)', async ({
     page,
   }) => {
@@ -874,7 +907,10 @@ test.describe('Level card in My Trophies (T-LEVEL1b)', () => {
     const back = dialog.locator('[data-trophies-back]');
     await expect(back).toHaveAccessibleName(copy.trophies.back);
     await expect(card.locator('[data-ring-photo]')).toHaveCount(1);
-    await expect(card.locator('.level-card__picture svg')).toHaveCount(1);
+    await expect(card.locator('.level-card__picture img')).toHaveAttribute(
+      'src',
+      /rex-level-01\.webp$/,
+    );
     await expect(panel.locator('.level-card__next')).toHaveText(
       'Level 3. 1 more story to Level 4.',
     );

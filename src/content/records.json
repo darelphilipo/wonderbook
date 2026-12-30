@@ -4,7 +4,7 @@
       "id": "fastest",
       "title": "10 Fast Things",
       "records": [
-        {"story": "lightning", "what": "Light from a lightning flash", "value": "About 1.08 billion km/h", "amount": 1080000000, "from": "300,000,000 meters per second"},
+        {"story": "lightning", "photo": "lightning-3", "what": "Light from a lightning flash", "value": "About 1.08 billion km/h", "amount": 1080000000, "from": "300,000,000 meters per second"},
         {"story": "sun", "what": "The Sun around our galaxy", "value": "828,000 km/h", "amount": 828000, "from": "828,000 km/h"},
         {"story": "halleys-comet", "what": "Halley's Comet passing Earth in 1910", "value": "About 254,000 km/h", "amount": 254016, "from": "70.56 km/s"},
         {"story": "planet-earth", "what": "Earth around the Sun", "value": "About 107,000 km/h", "amount": 107218, "from": "29.7827 km/s"},
@@ -100,7 +100,7 @@
       "id": "hot-cold",
       "title": "10 Hot and Cold Things",
       "records": [
-        {"story": "lightning", "what": "Air around a lightning flash", "value": "About 30,000 °C", "amount": 30000, "from": "About 30,000 degrees Celsius"},
+        {"story": "lightning", "photo": "lightning-3", "what": "Air around a lightning flash", "value": "About 30,000 °C", "amount": 30000, "from": "About 30,000 degrees Celsius"},
         {"story": "volcanoes", "what": "Lava from a volcano", "value": "1,100 to 1,200 °C", "amount": 1200, "from": "1100 to 1200 °C"},
         {"story": "body-water", "what": "Boiling water", "value": "100 °C", "amount": 100, "from": "boiling point of 100 °C"},
         {"story": "sahara-desert", "what": "Sand in the Sahara Desert", "value": "80 °C or more", "amount": 80, "from": "80 degrees Celsius or more"},

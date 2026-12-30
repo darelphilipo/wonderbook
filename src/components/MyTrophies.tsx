@@ -14,7 +14,6 @@ import {
   visibleBadges,
   type ProgressReport,
 } from '../content/progress';
-import type { ReaderPicture } from '../content/readers';
 import { shelfColorStyle } from '../content/shelves';
 import type { ThemeId } from '../content/themes';
 import { copy, format } from '../i18n';
@@ -45,7 +44,6 @@ export function MyTrophies({
   onOpenStory,
   theme,
   onThemeChange,
-  readerPicture,
   soundMuted,
   profiles,
   activeReaderId,
@@ -58,7 +56,6 @@ export function MyTrophies({
   onOpenStory: (storyId: string) => void;
   theme: ThemeId;
   onThemeChange: (theme: ThemeId) => void;
-  readerPicture: ReaderPicture;
   soundMuted: boolean;
   profiles: Profile[];
   activeReaderId: string;
@@ -189,7 +186,6 @@ export function MyTrophies({
           {!failed && report && level && (
             <LevelCard
               progress={level}
-              readerPicture={readerPicture}
               readerName={readerNickname}
             />
           )}
