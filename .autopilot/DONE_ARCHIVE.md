@@ -393,3 +393,4 @@
 - [x] **T-NEW21c (New Look: No Header on Tablets):** Tablets lost the header too; photos start at the top, lock and sound sit in My Trophies, `Turn sound on` beside each sound hint.
 - [x] **T-NEW22a (New Look: The Sound Lab Player):** Sound Lab gained its orange player with filling ring, waves, Play/Stop, fact and Read story; Guess the Sound is now a dark blue card.
 - [x] **T-NEW22b (New Look: Now Playing):** Added the portal Now playing card for far sounds with name, fact and Stop, both viewports, tested at 360 xlarge.
+- [x] **T-NEW22c (New Look: Round Sound Buttons):** Sound cards are round photos with pale and yellow rings, Play and Stop marks, centered last rows, focus points and long-name checks.

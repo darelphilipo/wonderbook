@@ -1434,7 +1434,7 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
     await page.goBack();
     await expect(page.locator('[data-trophies-panel]')).toBeHidden();
 
-    // Notebook group labels use the gold uppercase eyebrow look.
+    // Notebook group labels sit in white on the tablet's dark tool panel.
     await page.evaluate(() => {
       window.localStorage.setItem(
         'wonderbook.cards.v1',
@@ -1477,13 +1477,18 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
           }),
         );
       expect(labels).toHaveLength(5);
-      const labelInk = await computedToken(page, '--accent-gold-ink');
+      const labelInk = await computedToken(page, '--ink-on-jewel');
       for (const label of labels) {
         expect(normalizeCssColor(label.color)).toBe(
           normalizeCssColor(labelInk),
         );
         expect(label.transform).toBe('uppercase');
       }
+      const panel = await styles('[data-notebook-tools]');
+      expect(normalizeCssColor(panel.background)).toBe(
+        normalizeCssColor(await computedToken(page, '--brand-lip')),
+      );
+      expect(parseFloat(panel.radius)).toBeGreaterThanOrEqual(20);
     }
 
     // Labels inside fact cards in My saves share one casing (uppercase).

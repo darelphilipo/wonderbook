@@ -243,7 +243,7 @@
 }
 
 .notebook__swatch--paper {
-  border-radius: var(--radius-md);
+  border-radius: 50%;
 }
 
 .notebook__swatch-dot {
@@ -1292,12 +1292,19 @@
     min-width: 0;
   }
 
-  /* T-FIX66: Stamps sits beside the two Tools, so the whole rail fits on a
-     700px tall tablet screen without scrolling. */
+  /* T-NEW26a: the tablet tools sit in one dark blue panel beside the paper,
+     with every group open and round buttons like the phone tool box. */
   .notebook__rail {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 12px 6px;
+    padding: 8px;
+    border-radius: var(--radius-lg);
+    background: var(--brand-lip);
+  }
+
+  .notebook__rail .notebook__label {
+    color: var(--ink-on-jewel);
   }
 
   .notebook__rail > .notebook__field {

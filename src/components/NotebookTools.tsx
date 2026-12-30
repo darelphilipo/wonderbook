@@ -2,8 +2,8 @@
  * T-ARCH3a / T-NEW25b: the Field Notebook tool panel. `FieldNotebook` owns the
  * state; this panel only draws it and reports taps back. On phones the tools
  * sit in a dark box as one row of tool buttons over a second row that shows
- * only the choices the picked tool needs. Tablets keep the full tool rail
- * until T-NEW26a moves it beside the page.
+ * only the choices the picked tool needs. Tablets keep the same dark box as
+ * a panel beside the page, with every group open at once.
  */
 import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react';
 import {

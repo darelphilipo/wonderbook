@@ -78,6 +78,119 @@ for (const size of [SIDEWAYS, SHORT]) {
   });
 }
 
+for (const size of [
+  { width: 1024, height: 768 },
+  SHORT,
+  { width: 1280, height: 800 },
+] as const) {
+  test(`tablet Notebook keeps every round tool in the dark panel and clear of the screen at ${size.width}x${size.height} (T-NEW26a)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    await page.locator('[data-tab="notebook"]').click();
+    await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
+    await page.evaluate(() => document.fonts?.ready);
+
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollHeight - window.innerHeight,
+      ),
+    ).toBeLessThanOrEqual(0);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      ),
+    ).toBeLessThanOrEqual(1);
+
+    // Every tool group is open in the panel at once.
+    for (const selector of [
+      '[data-notebook-colors]',
+      '[data-notebook-brushes]',
+      '[data-notebook-tool-group]',
+      '[data-notebook-papers]',
+      '[data-notebook-stamps-group]',
+    ]) {
+      await expect(page.locator(selector)).toBeVisible();
+    }
+
+    const panel = await box(page, '[data-notebook-tools]');
+    const panelLook = await page
+      .locator('[data-notebook-tools]')
+      .evaluate((node) => {
+        const style = getComputedStyle(node);
+        const probe = document.createElement('span');
+        probe.style.color = 'var(--brand-lip)';
+        document.body.append(probe);
+        const token = getComputedStyle(probe).color;
+        probe.remove();
+        return {
+          background: style.backgroundColor,
+          token,
+          radius: parseFloat(style.borderTopLeftRadius),
+        };
+      });
+    expect(panelLook.background).toBe(panelLook.token);
+    expect(panelLook.radius).toBeGreaterThanOrEqual(20);
+    expect(panel.y).toBeGreaterThanOrEqual(STATUS_BAR - 1);
+    expect(panel.x).toBeGreaterThanOrEqual(0);
+    expect(panel.x + panel.width).toBeLessThanOrEqual(size.width);
+    expect(panel.y + panel.height).toBeLessThanOrEqual(size.height);
+
+    const tools = await page
+      .locator('[data-notebook-tools] button')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const style = getComputedStyle(node);
+          const rect = node.getBoundingClientRect();
+          return {
+            name: node.getAttribute('aria-label') ?? node.textContent ?? '',
+            left: rect.left,
+            right: rect.right,
+            top: rect.top,
+            bottom: rect.bottom,
+            width: rect.width,
+            height: rect.height,
+            radius: parseFloat(style.borderTopLeftRadius),
+            clipped: node.scrollWidth > node.clientWidth + 1,
+          };
+        }),
+      );
+    expect(tools).toHaveLength(19);
+    for (const tool of tools) {
+      expect(tool.width, tool.name).toBeGreaterThanOrEqual(56);
+      expect(tool.height, tool.name).toBeGreaterThanOrEqual(56);
+      expect(tool.radius, tool.name).toBeGreaterThanOrEqual(20);
+      expect(tool.clipped, tool.name).toBe(false);
+      expect(tool.left, tool.name).toBeGreaterThanOrEqual(panel.x - 1);
+      expect(tool.right, tool.name).toBeLessThanOrEqual(
+        panel.x + panel.width + 1,
+      );
+      expect(tool.top, tool.name).toBeGreaterThanOrEqual(STATUS_BAR - 1);
+      expect(tool.bottom, tool.name).toBeLessThanOrEqual(size.height);
+    }
+
+    for (const selector of [
+      '[data-notebook-undo]',
+      '[data-notebook-redo]',
+      '[data-notebook-new]',
+      '[data-notebook-entries]',
+      '[data-notebook-card-open]',
+    ]) {
+      const action = await box(page, selector);
+      expect(action.y, selector).toBeGreaterThanOrEqual(STATUS_BAR - 1);
+      expect(action.y + action.height, selector).toBeLessThanOrEqual(
+        size.height,
+      );
+      expect(action.x + action.width, selector).toBeLessThanOrEqual(
+        size.width,
+      );
+      expect(action.width, selector).toBeGreaterThanOrEqual(56);
+      expect(action.height, selector).toBeGreaterThanOrEqual(56);
+    }
+  });
+}
+
 test('a drawing keeps its shape when the tablet turns and after reload', async ({
   page,
 }) => {

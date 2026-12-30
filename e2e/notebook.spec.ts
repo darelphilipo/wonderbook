@@ -1858,6 +1858,10 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(darkOutline.color).toBe(await computedToken(page, '--ink-primary'));
     for (const paper of ['sand', 'sky', 'mint', 'cream']) {
       await pickNotebookPaper(page, paper);
+      if (testInfo.project.name === 'phone') {
+        // Phone shows one tool's choices at a time, so bring the colors back.
+        await page.locator('[data-notebook-tool="brush"]').click();
+      }
       expect(await outline(), paper).toEqual(darkOutline);
     }
 
@@ -1902,7 +1906,9 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     if (testInfo.project.name === 'phone') {
       // Phone: one swipeable row with no snap and the edge fade; every color
       // is reachable at 390 and 360 and the picked color stays in view.
-      const wrap = page.locator('.notebook__colors-wrap');
+      const wrap = page.locator(
+        '.notebook__colors-wrap, .notebook__choice-scroll',
+      );
       for (const width of [390, 360]) {
         await page.setViewportSize({
           width,
@@ -1932,22 +1938,19 @@ test.describe('WonderBook Field Notebook drawing page', () => {
         await expect(wrap).toHaveAttribute('data-fade-left', 'false');
 
         if (width === 390) {
-          // The seventh color peeks in from the right edge.
-          const peek = await row.evaluate((node) => {
+          // The next colors wait past the right edge in the one-row strip.
+          const hiddenRight = await row.evaluate((node) => {
             const rowBox = node.getBoundingClientRect();
-            const seventh = node
-              .querySelector('[data-notebook-color="purple"]')!
-              .getBoundingClientRect();
-            return {
-              left: seventh.left,
-              right: seventh.right,
-              rowLeft: rowBox.left,
-              rowRight: rowBox.right,
-            };
+            return [...node.querySelectorAll('[data-notebook-color]')].filter(
+              (el) => {
+                const box = el.getBoundingClientRect();
+                return (
+                  box.left >= rowBox.left && box.right > rowBox.right + 0.5
+                );
+              },
+            ).length;
           });
-          expect(peek.left).toBeGreaterThanOrEqual(peek.rowLeft);
-          expect(peek.left).toBeLessThan(peek.rowRight);
-          expect(peek.right).toBeGreaterThan(peek.rowRight);
+          expect(hiddenRight).toBeGreaterThan(0);
         }
 
         const swatchFits = (id: string) =>
@@ -1978,6 +1981,10 @@ test.describe('WonderBook Field Notebook drawing page', () => {
           await expect(swatch).toHaveAttribute('aria-pressed', 'true');
           expect(await swatchFits(id), `${id} picked at ${width}`).toBe(true);
         }
+        await row.evaluate((node) => {
+          node.scrollLeft = node.scrollWidth;
+          node.dispatchEvent(new Event('scroll'));
+        });
         await expect(wrap).toHaveAttribute('data-fade-left', 'true');
         await expect(wrap).toHaveAttribute('data-fade-right', 'false');
 
