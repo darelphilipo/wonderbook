@@ -272,6 +272,8 @@
 /* T10b: brush dots and paint colors sit on light paper in the Space theme,
    picked or not, so dark ink never sinks into the navy. */
 :root[data-theme='space'] .notebook__swatch,
+:root[data-theme='space'] .notebook__size-btn,
+:root[data-theme='space'] .notebook__size-option,
 :root[data-theme='space'] [data-notebook-brushes] .notebook__tool:has(.notebook__brush-dot) {
   background: var(--paper-well);
 }
@@ -1146,7 +1148,9 @@
   }
 
   .notebook__swatch--choice {
+    display: grid;
     flex: none;
+    place-items: center;
     border: 0;
     border-radius: 50%;
     background: transparent;

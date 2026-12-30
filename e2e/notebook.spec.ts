@@ -1606,6 +1606,55 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
   });
 
+  test('every paint color and paper shows as a full round or square dot', async ({
+    page,
+  }, testInfo) => {
+    await openNotebook(page);
+    const expectFullDots = async (row: string) => {
+      const dots = page.locator(`${row} .notebook__swatch-dot`);
+      expect(await dots.count()).toBeGreaterThan(3);
+      const sizes = await dots.evaluateAll((all) =>
+        all.map((dot) => {
+          const box = dot.getBoundingClientRect();
+          return { width: box.width, height: box.height };
+        }),
+      );
+      for (const { width, height } of sizes) {
+        expect(width).toBeGreaterThanOrEqual(24);
+        expect(Math.abs(width - height)).toBeLessThanOrEqual(1);
+      }
+    };
+    await expectFullDots('[data-notebook-colors]');
+    if (testInfo.project.name === 'phone') {
+      await page.locator('[data-notebook-tool="paper"]').click();
+    }
+    await expectFullDots('[data-notebook-papers]');
+  });
+
+  test('the brush size dots stand out in the Space look on phones', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'Tablets show all sizes at once.');
+    await openNotebook(page);
+    await page.evaluate(() => {
+      document.documentElement.dataset.theme = 'space';
+    });
+    await page.locator('[data-notebook-size-toggle]').click();
+    const buttons = page.locator('.notebook__size-btn, .notebook__size-option');
+    expect(await buttons.count()).toBeGreaterThan(2);
+    const light = await buttons.evaluateAll((all) =>
+      all.map((button) => {
+        const canvas = document.createElement('canvas');
+        const paint = canvas.getContext('2d')!;
+        paint.fillStyle = getComputedStyle(button).backgroundColor;
+        paint.fillRect(0, 0, 1, 1);
+        return Math.min(...paint.getImageData(0, 0, 1, 1).data);
+      }),
+    );
+    // Light paper behind the dark dots: every color part and the opacity.
+    for (const value of light) expect(value).toBeGreaterThan(200);
+  });
+
   test('T-NEW25b: phone tools show only the picked tool choices, keep last choices and scroll clear of the fade', async ({
     page,
   }, testInfo) => {
