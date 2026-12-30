@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-REVIEW8 (Readers and Saved Data):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `ReadersPanel.tsx`, `ReaderSwitcher.tsx`, the files in `src/storage/` and `.autopilot/lessons/saved-data.md`. 1) Three readers, each with other stories, stars, badges, hearts, drawings, cards and settings. After every switch each one has exactly their own. Compare the saved data, not only the screen. 2) Switch while a story, a quiz, a drawing or a badge card is open. 3) Rename, delete one, delete the one in use, and the most readers allowed. 4) Two readers with the same name. 5) Broken saved data in each key (cut text, wrong type, old version): the app opens and keeps everything else. 6) Full storage and blocked storage. 7) Local Data Reset removes what it says and nothing it does not say.
 - [ ] **T-REVIEW9 (Parents' Corner):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `ParentsHome.tsx`, `ParentsGate.tsx`, `ParentPinPanel.tsx` and `src/hooks/useReadingTime.ts`. 1) The sum and the PIN: wrong answers, empty, many tries, forgotten PIN, changing it and turning it off. No way in without them, also not by Back, reload or the address. 2) Every setting changes what it says it changes, right away and after a reload, for the right reader. 3) The daily timer: 15, 30 and 45 minutes with `page.clock`, over midnight, with the app in the background, and what the kid sees when time is over. 4) The reading log agrees with what was read. 5) Read Myself Only really hides Read Aloud everywhere. 6) Kid Mode has no word about paying, no padlock besides the one in My Trophies, no outside link and no rating question: search every word in `src/i18n/en.json` and see where it is shown.
 - [ ] **T-REVIEW10 (The Android App):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read the code only, since no Android runs here. `android/app/src/main/AndroidManifest.xml`, `MainActivity.java`, `android/app/build.gradle`, `variables.gradle`, `capacitor.config.ts`, `src/platform/` and `src/hooks/useOverlayHistory.ts`. 1) Permissions: each one is needed, AD_ID is taken out, and nothing else comes in through a plugin. 2) No request to the internet: search the built `dist` files for addresses, and run the app with the network cut and every screen opened. 3) Android Back on every screen in `scripts/app-screens.mjs`, by `page.goBack()`: one level each time, and never out of the app from a deep page. 4) Coming back after hours in the background: date, timer, sound and Read Aloud. 5) Backup rules: what Android may copy to the cloud, and whether `public/privacy.html` says the same. 6) What `build-aab.yml` builds: version code grows, the release build has no debug setting, and target and compile SDK are 36.
 - [ ] **T-REVIEW11 (Every Screen in Every Size):** Review only, change nothing. Follow `.autopilot/review/README.md`. Write one throwaway test that opens every screen in `scripts/app-screens.mjs` at 360x640, 360x740 with Extra large text, 844x390, 1024x768, 1200x640, 1500x940 and 950x1500, in Day and Space, with a 32px top and 64px bottom Android strip on tablets. Measure on each: 1) nothing wider than the page, 2) no button under 56px, 3) no two buttons over each other, 4) no button under a bar or outside the screen, 5) no word cut off or broken in the middle, 6) no text under 4.5:1, measured on real pixels as in `.autopilot/research/T10b.md`, 7) no photo box more than 1.5 times taller than wide on tablets. Use `CHECK` in `app-screens.mjs` where it already does this. Check each hit by looking at a screenshot before you call it Proven.
@@ -21,6 +20,7 @@
 
 ## Done
 
+- [x] **T-REVIEW8 (Readers and Saved Data):** Report in `.autopilot/review/T-REVIEW8.md`.
 - [x] **T-REVIEW7 (Field Notebook):** Report in `.autopilot/review/T-REVIEW7.md`.
 - [x] **T-REVIEW6 (Solar System and Days Old):** Report in `.autopilot/review/T-REVIEW6.md`.
 - [x] **T-REVIEW5 (Sound Lab, Guess the Sound and Top 10):** Report in `.autopilot/review/T-REVIEW5.md`.
@@ -28,7 +28,6 @@
 - [x] **T-REVIEW3 (The Story Page):** Report in `.autopilot/review/T-REVIEW3.md`.
 - [x] **T-REVIEW2 (Explore, Shelves and Search):** Report in `.autopilot/review/T-REVIEW2.md`.
 - [x] **T-REVIEW1 (Start and Hand Over):** Report in `.autopilot/review/T-REVIEW1.md`.
-- [x] **T-SETUP3 (Last Card Before the Kid):** Added the Back-aware `Before you hand it over` card before Explore; setup saves on `Start exploring`; tests pass.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)
