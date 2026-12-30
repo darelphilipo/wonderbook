@@ -259,7 +259,7 @@ export function Top10({
               mode === 'phone-hero'
                 ? '100vw'
                 : mode === 'tablet-hero'
-                  ? '(min-width: 900px) 392px'
+                  ? '(min-width: 900px) and (orientation: landscape) 392px, 100vw'
                   : '84px'
             }
             alt=""

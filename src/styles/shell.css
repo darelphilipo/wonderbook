@@ -112,6 +112,16 @@
   }
 }
 
+/* An upright tablet has the photo on top, so the strip covers the whole width
+   beside the rail and the photo starts below the clock. */
+@media (min-width: 900px) and (orientation: portrait) {
+  .explore-home > .shelf::before,
+  .top10__side::before,
+  .reader-page .reader__sheet::before {
+    left: 148px;
+  }
+}
+
 /* "Sound is off." with its Turn sound on button, in Sound Lab and stories. */
 .sound-off {
   display: flex;

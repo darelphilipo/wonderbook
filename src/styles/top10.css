@@ -455,6 +455,34 @@
   }
 }
 
+/* An upright tablet: rank 1 is a wide photo on top, ranks 2 to 10 one per row. */
+@media (min-width: 900px) and (orientation: portrait) {
+  .top10 {
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(320px, 32dvh, 500px) minmax(0, 1fr);
+    padding-top: var(--wb-safe-top);
+  }
+
+  .top10__side {
+    padding-top: 24px;
+  }
+
+  .top10-card--tablet-hero .top10-card__open {
+    padding: 112px calc(36px + var(--wb-safe-right)) 28px
+      calc(36px + var(--wb-safe-left));
+  }
+
+  .top10-card--tablet-hero .top10-card__rank {
+    left: calc(36px + var(--wb-safe-left));
+    bottom: calc(28px + 0.18em);
+  }
+
+  .top10__rows--tablet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .top10__list-btn,
   .top10-card__open {

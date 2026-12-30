@@ -184,3 +184,40 @@
     bottom: calc(112px + var(--wb-safe-bottom));
   }
 }
+
+/* An upright tablet: the photo is wide on top and the story scrolls below. */
+@media (min-width: 900px) and (orientation: portrait) {
+  .overlay__panel--page.reader-page > .modal__body {
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-top: var(--wb-safe-top);
+  }
+
+  .reader-page .reader__head .reader__hero {
+    flex: none;
+    height: clamp(280px, 30dvh, 480px);
+  }
+
+  .reader-page .reader__head .reader__photo-zoom {
+    top: 88px;
+  }
+
+  .reader-page .reader__head .reader__nav {
+    top: 20px;
+  }
+
+  .reader-page .reader__head-copy {
+    padding: 20px 40px 24px;
+  }
+
+  .reader-page .reader__sheet {
+    grid-column: 1;
+    grid-row: 2;
+    padding-top: 32px;
+  }
+
+  .reader-page .story-bar {
+    left: 172px;
+  }
+}

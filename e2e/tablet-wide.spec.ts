@@ -347,6 +347,42 @@ for (const size of [
       expect(Math.abs(covered.left - covered.edge)).toBeLessThanOrEqual(2);
     });
 
+    test('the big photo is never a thin slice on Explore, a story and Top 10', async ({
+      page,
+    }) => {
+      const upright = size.height > size.width;
+      const check = async (photo: string, below: string) => {
+        const box = (await page.locator(photo).first().boundingBox())!;
+        const rest = (await page.locator(below).first().boundingBox())!;
+        if (upright) {
+          expect(box.width, photo).toBeGreaterThan(box.height * 1.3);
+          expect(box.width, photo).toBeGreaterThanOrEqual(size.width - 150);
+          expect(box.y, photo).toBeGreaterThanOrEqual(32);
+          expect(rest.y, below).toBeGreaterThanOrEqual(box.y + box.height - 1);
+          expect(rest.x, below).toBeLessThanOrEqual(box.x + 1);
+        } else {
+          expect(rest.x, below).toBeGreaterThanOrEqual(box.x + box.width - 1);
+        }
+      };
+      await check('[data-discovery-hero]', '[data-explore-shelf]');
+      // A new reader's short page is still white down to the bottom.
+      const shelf = (await page.locator('[data-explore-shelf]').boundingBox())!;
+      expect(shelf.y + shelf.height).toBeGreaterThanOrEqual(size.height - 1);
+
+      await pickShelf(page, 'animals');
+      await page.locator('[data-article-open="blue-whale"]').first().click();
+      await check('.reader__hero', '.reader__sheet');
+      await page.goBack();
+      await expect(page.locator('.reader-page')).toHaveCount(0);
+
+      await page
+        .locator('.tabbar')
+        .getByRole('button', { name: copy.tabs.top10.label })
+        .click();
+      await expect(page.locator('.top10__side')).toBeVisible();
+      await check('.top10-card--tablet-hero', '.top10__side');
+    });
+
     test('Search fills the whole page and Notebook buttons hold their words', async ({
       page,
     }) => {

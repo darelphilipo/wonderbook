@@ -8,7 +8,8 @@
 
 ## Look & Parts
 - **Read:** `DESIGN_SYSTEM.md` (look, type, Back, tablet rules) and `design/redesign/PLAN.md` (moves, sounds).
-- **Explore tablet (>=900px):** sticky tall photo left; right shelf with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
+- **Upright tablet (>=900px, portrait):** Explore, story and Top 10 put a wide photo on top, the rest scrolls below.
+- **Explore tablet (>=900px, sideways):** sticky tall photo left; right shelf with 3 round actions, 2-across tiles and picks; shelf pages 3 across.
 - **Looks:** Day (`storybook`) and Space in `content/themes.ts`; tokens only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--press*`, `--move-fast`, `--wb-safe-*`.
 - **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `StoryReaderOverlay`, `useStoryReader`, `ReadingWeekChart`, `ParentsRow`, `ParentsRowPage`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`.
