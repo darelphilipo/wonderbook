@@ -1,8 +1,8 @@
 {
   "paused": false,
   "pause_reason": "",
-  "cooldown_until": "2026-12-30T21:11:49.198Z",
-  "last_run_at": "2026-12-30T21:06:49.198Z",
+  "cooldown_until": "2026-12-30T21:25:13.790Z",
+  "last_run_at": "2026-12-30T21:20:13.790Z",
   "last_outcome": "main",
   "consecutive_failures": 0,
   "commits_since_regression": 2,

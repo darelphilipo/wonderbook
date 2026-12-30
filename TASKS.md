@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-REVIEW6 (Solar System and Days Old):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `Orrery.tsx`, `src/content/orrery.ts` and `DaysOld.tsx`. 1) Every planet opens by its picture and by its name, shows its own facts, and Back returns to the moving planets. 2) No two planets or names touch at any moment, measured over a full minute with motion on, on all five sizes. 3) Pause, reduced motion, and leaving and coming back. 4) Facts on planet pages agree with the stories in the Space shelf about the same planet. 5) Days Old: today, yesterday, February 29, a date in the future, a very old date, an empty box, and staying open past midnight. The numbers are right, checked by your own math. 6) Whatever Days Old says about saving the birthday is true: look in the saved data.
 - [ ] **T-REVIEW7 (Field Notebook):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `FieldNotebook.tsx`, `NotebookTools.tsx`, `MyEntries.tsx`, `src/storage/notebookPages.ts` and `.autopilot/lessons/drawing.md`. 1) Every tool, color, size, paper and stamp does what it shows, and stays picked after changing tools. 2) Undo and redo after each kind of step, and after clearing the page. 3) Save, change and save again, copy, delete, Keep drawing: nothing is lost and nothing is doubled. 4) Leave without saving, by a tab, by Back and by a reload. 5) Turn the tablet in the middle of a drawing, then save and open it: it looks the same. 6) A fact card with empty boxes, long text, and a photo. 7) 60 saved drawings: the page still opens, scrolls and saves, and a full storage gives a clear message.
 - [ ] **T-REVIEW8 (Readers and Saved Data):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `ReadersPanel.tsx`, `ReaderSwitcher.tsx`, the files in `src/storage/` and `.autopilot/lessons/saved-data.md`. 1) Three readers, each with other stories, stars, badges, hearts, drawings, cards and settings. After every switch each one has exactly their own. Compare the saved data, not only the screen. 2) Switch while a story, a quiz, a drawing or a badge card is open. 3) Rename, delete one, delete the one in use, and the most readers allowed. 4) Two readers with the same name. 5) Broken saved data in each key (cut text, wrong type, old version): the app opens and keeps everything else. 6) Full storage and blocked storage. 7) Local Data Reset removes what it says and nothing it does not say.
 - [ ] **T-REVIEW9 (Parents' Corner):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `ParentsHome.tsx`, `ParentsGate.tsx`, `ParentPinPanel.tsx` and `src/hooks/useReadingTime.ts`. 1) The sum and the PIN: wrong answers, empty, many tries, forgotten PIN, changing it and turning it off. No way in without them, also not by Back, reload or the address. 2) Every setting changes what it says it changes, right away and after a reload, for the right reader. 3) The daily timer: 15, 30 and 45 minutes with `page.clock`, over midnight, with the app in the background, and what the kid sees when time is over. 4) The reading log agrees with what was read. 5) Read Myself Only really hides Read Aloud everywhere. 6) Kid Mode has no word about paying, no padlock besides the one in My Trophies, no outside link and no rating question: search every word in `src/i18n/en.json` and see where it is shown.
@@ -23,6 +22,7 @@
 
 ## Done
 
+- [x] **T-REVIEW6 (Solar System and Days Old):** Report in `.autopilot/review/T-REVIEW6.md`.
 - [x] **T-REVIEW5 (Sound Lab, Guess the Sound and Top 10):** Report in `.autopilot/review/T-REVIEW5.md`.
 - [x] **T-REVIEW4 (Quiz, Points and Badges):** Report in `.autopilot/review/T-REVIEW4.md`.
 - [x] **T-REVIEW3 (The Story Page):** Report in `.autopilot/review/T-REVIEW3.md`.
@@ -30,7 +30,6 @@
 - [x] **T-REVIEW1 (Start and Hand Over):** Report in `.autopilot/review/T-REVIEW1.md`.
 - [x] **T-SETUP3 (Last Card Before the Kid):** Added the Back-aware `Before you hand it over` card before Explore; setup saves on `Start exploring`; tests pass.
 - [x] **T-SETUP2 (Shorter First Setup):** Age-first setup with two short facts, age-gated Hand to Kid, and closed More choices for text, sound and PIN; tests pass.
-- [x] **T-SUPPORT2 (Personal Support Card):** Card waits for 10 stories, shows nickname or `Your child` with stories and drawings; tests pass, notebook and orrery regressions fixed.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)
