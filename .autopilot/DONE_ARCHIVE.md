@@ -416,3 +416,4 @@
 - [x] **T12a (Support Card, Part 1: The Card and Its Rules):** Added `store.ts` rules, never-throwing `purchases.ts` adapter, hidden-until-priced `SupportCard` in Parents' Corner, copy, and phone/tablet tests.
 - [x] **T-PICTURES (Fix Newest App Pictures):** Tablet story sheet stops above the floating bar; starred quiz answer keeps its reward and answers whole; readable disabled Save card; fine items logged.
 - [x] **T12b (Support Card, Part 2: Google Play):** Pinned native-purchases 8.11.2, dynamic-loaded only in purchases.ts on Parents' Corner, Billing permission added, privacy/docs synced.
+- [x] **T-NICKNAME (Nickname in Setup):** Setup has an optional nickname box that saves to the active reader and shows `{name}'s trophies` in My Trophies; phone and tablet tests pass.

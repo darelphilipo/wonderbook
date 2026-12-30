@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-REVIEW5 (Sound Lab, Guess the Sound and Top 10):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `SoundLab.tsx`, `GuessSound.tsx` and `Top10.tsx`. 1) Start, stop, switch sounds fast, leave the tab while one plays, open a story from a sound: what the screen shows always matches what plays. 2) Playing a sound moves nothing on the page, at 320, 360 and 390 wide, with motion on (`page.emulateMedia({ reducedMotion: 'no-preference' })`). 3) Guess the Sound: right, wrong, time over, leaving in the middle, playing three rounds, sound turned off. 4) Every Top 10 list: order fits the numbers shown, the photo fits the record, each story link opens the right story and Back returns to the same list and row. 5) All of it on the three tablet sizes.
 - [ ] **T-REVIEW6 (Solar System and Days Old):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `Orrery.tsx`, `src/content/orrery.ts` and `DaysOld.tsx`. 1) Every planet opens by its picture and by its name, shows its own facts, and Back returns to the moving planets. 2) No two planets or names touch at any moment, measured over a full minute with motion on, on all five sizes. 3) Pause, reduced motion, and leaving and coming back. 4) Facts on planet pages agree with the stories in the Space shelf about the same planet. 5) Days Old: today, yesterday, February 29, a date in the future, a very old date, an empty box, and staying open past midnight. The numbers are right, checked by your own math. 6) Whatever Days Old says about saving the birthday is true: look in the saved data.
 - [ ] **T-REVIEW7 (Field Notebook):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `FieldNotebook.tsx`, `NotebookTools.tsx`, `MyEntries.tsx`, `src/storage/notebookPages.ts` and `.autopilot/lessons/drawing.md`. 1) Every tool, color, size, paper and stamp does what it shows, and stays picked after changing tools. 2) Undo and redo after each kind of step, and after clearing the page. 3) Save, change and save again, copy, delete, Keep drawing: nothing is lost and nothing is doubled. 4) Leave without saving, by a tab, by Back and by a reload. 5) Turn the tablet in the middle of a drawing, then save and open it: it looks the same. 6) A fact card with empty boxes, long text, and a photo. 7) 60 saved drawings: the page still opens, scrolls and saves, and a full storage gives a clear message.
 - [ ] **T-REVIEW8 (Readers and Saved Data):** Review only, change nothing. Follow `.autopilot/review/README.md`. Read `ReadersPanel.tsx`, `ReaderSwitcher.tsx`, the files in `src/storage/` and `.autopilot/lessons/saved-data.md`. 1) Three readers, each with other stories, stars, badges, hearts, drawings, cards and settings. After every switch each one has exactly their own. Compare the saved data, not only the screen. 2) Switch while a story, a quiz, a drawing or a badge card is open. 3) Rename, delete one, delete the one in use, and the most readers allowed. 4) Two readers with the same name. 5) Broken saved data in each key (cut text, wrong type, old version): the app opens and keeps everything else. 6) Full storage and blocked storage. 7) Local Data Reset removes what it says and nothing it does not say.
@@ -24,6 +23,7 @@
 
 ## Done
 
+- [x] **T-REVIEW5 (Sound Lab, Guess the Sound and Top 10):** Report in `.autopilot/review/T-REVIEW5.md`.
 - [x] **T-REVIEW4 (Quiz, Points and Badges):** Report in `.autopilot/review/T-REVIEW4.md`.
 - [x] **T-REVIEW3 (The Story Page):** Report in `.autopilot/review/T-REVIEW3.md`.
 - [x] **T-REVIEW2 (Explore, Shelves and Search):** Report in `.autopilot/review/T-REVIEW2.md`.
@@ -31,7 +31,6 @@
 - [x] **T-SETUP3 (Last Card Before the Kid):** Added the Back-aware `Before you hand it over` card before Explore; setup saves on `Start exploring`; tests pass.
 - [x] **T-SETUP2 (Shorter First Setup):** Age-first setup with two short facts, age-gated Hand to Kid, and closed More choices for text, sound and PIN; tests pass.
 - [x] **T-SUPPORT2 (Personal Support Card):** Card waits for 10 stories, shows nickname or `Your child` with stories and drawings; tests pass, notebook and orrery regressions fixed.
-- [x] **T-NICKNAME (Nickname in Setup):** Setup has an optional nickname box that saves to the active reader and shows `{name}'s trophies` in My Trophies; phone and tablet tests pass.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)
