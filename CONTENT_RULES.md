@@ -141,7 +141,7 @@ Hard-reject or strip any source section containing:
 
 ## 5. Attribution & QA Gate Checklist
 
-Story text rewritten from Wikipedia is an adaptation under CC BY-SA 4.0: list the source article titles and the license in Parents' Corner credits.
+Story text rewritten from Wikipedia is an adaptation under CC BY-SA 4.0: list the source article titles and the license in Parents' Corner credits. Never write that the stories are only written by WonderBook, in the app, on the privacy page or in the store. The terms of the whole repository are in `LICENSE`, which only the owner changes.
 
 Every accepted photo and audio clip must append an entry to `public/media/articles/attribution.json` (or `public/media/sounds/attribution.json`) with:
 - `id` (article or sound slug)

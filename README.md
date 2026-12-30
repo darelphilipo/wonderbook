@@ -89,6 +89,8 @@ npx playwright test e2e/smoke.spec.ts    # quick test on a phone and a tablet si
 | `android/` | The Android project |
 | `scripts/` | Checks and tools for stories and photos |
 
+**License:** the code is public to read, but it is not open source. The stories are adapted from Wikipedia under CC BY-SA 4.0, and each photo and sound keeps its own license. See [`LICENSE`](LICENSE).
+
 More to read:
 
 - [`CONTEXT.md`](CONTEXT.md): a short map of the code

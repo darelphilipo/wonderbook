@@ -1,0 +1,45 @@
+WonderBook
+Copyright (c) 2026 Divya Prakash
+
+This repository is public so that people can read it. It is not open source.
+Different parts have different terms.
+
+1. App code and design
+
+   All rights reserved. This covers the source code, scripts, tests, styles
+   and documents in this repository, except the parts named in sections 2 to
+   4. You may read them here and use the rights GitHub's Terms of Service give
+   to people who view or fork a public repository. For any other use, such as
+   copying the code into another app or publishing a changed version, ask for
+   written permission first.
+
+2. Story text
+
+   The stories, quizzes and facts in public/packs/ are adapted from Wikipedia
+   articles by Wikipedia contributors. They are shared under the Creative
+   Commons Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0):
+   https://creativecommons.org/licenses/by-sa/4.0/
+   The text was shortened and rewritten for kids. content/manifest.json lists
+   the article behind each story. The saved Wikipedia text in content/sources/
+   is under the same license.
+
+3. Photos, sounds and planet maps
+
+   Each file keeps its own license. The maker, source and license of each one
+   are listed in:
+   - public/media/articles/attribution.json
+   - public/media/sounds/attribution.json
+   - public/media/planets/attribution.json
+
+4. Other people's software and fonts
+
+   These keep their own licenses. The full texts are in public/licenses.txt,
+   and the font license is also in src/styles/fonts/OFL.txt.
+
+5. Name, mascot and icon
+
+   Nothing here gives permission to use the WonderBook name, the red panda
+   mascot or the app icon for another app, product or service.
+
+The app is provided "as is", without warranty of any kind, as far as the law
+allows.

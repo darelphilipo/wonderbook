@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { copy } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
+import { LicenseTexts } from './LicenseTexts';
 import { Modal } from './Modal';
 
 type NoticeKind = 'attribution' | 'privacy';
@@ -115,6 +116,7 @@ export function ParentsNotices() {
               </ul>
             </section>
           ))}
+          <LicenseTexts />
         </div>
       </NoticeSection>
 

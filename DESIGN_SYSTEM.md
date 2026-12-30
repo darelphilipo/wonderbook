@@ -75,6 +75,7 @@
 - **Photo Focus Point:** Any photo shown in a crop (cards, reader banner, discovery frame) sets a focus point (`photoFocus` / `object-position`) so the subject stays in view at every aspect ratio. Check the head and top at 3:2 and at 16:9 (phone cards).
 - **Badges, Gear & Stamps (T6, T9):** PhyloPic (`CC0`), Arcadia Organism Library (`CC0`), Kenney UI Pack (`CC0`), and Game-icons.net (`CC BY 3.0`, credited in Parents' Corner Attribution).
 - **Offline World Map (Post-Beta):** Natural Earth / `world-atlas` (`ISC` / Public Domain).
+- **License Texts:** `scripts/build-licenses.mjs` writes `public/licenses.txt` in every build from `dependencies` in `package.json`, and Attribution & Licenses shows it on a tap. A new package also gets its line in `attributionGroups`. A new Android library that comes with its own terms joins `ANDROID_PARTS`. Never edit `licenses.txt` by hand.
 - **License Rule:** Never copy source code from GPL v3 projects (e.g., `encyclopedia-2000`); match only the visual grammar using clean original code + CC0/MIT/CC BY assets.
 
 ## 5. Kid UI Copy & Dialog Rules

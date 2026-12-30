@@ -3808,6 +3808,59 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     }
   });
 
+  test('full license texts open in place with every tool the app ships', async ({
+    page,
+  }) => {
+    let broken = true;
+    await page.route('**/licenses.txt', (route) =>
+      broken ? route.fulfill({ status: 500 }) : route.continue(),
+    );
+    await page.goto('/');
+    await unlockParents(page);
+    const privacyRow = await openParentsRow(page, 'privacy');
+    await privacyRow.locator('[data-parents-attribution-button]').click();
+    const dialog = page.getByRole('dialog', {
+      name: copy.parents.attributionTitle,
+    });
+    const button = dialog.locator('[data-license-texts-button]');
+    await button.scrollIntoViewIfNeeded();
+    expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+
+    // A failed load says so, and the same button tries again.
+    await button.click();
+    await expect(dialog).toContainText(copy.parents.licenseTextsError);
+    broken = false;
+    await button.click();
+    const texts = dialog.locator('[data-license-texts]');
+    await expect(texts).toBeFocused();
+    // It opens at its first line, near the top of the dialog.
+    const textTop = (await texts.boundingBox())!.y;
+    const dialogBox = (await dialog.boundingBox())!;
+    expect(textTop).toBeGreaterThanOrEqual(dialogBox.y - 1);
+    expect(textTop).toBeLessThan(dialogBox.y + 120);
+    await expect(button).toHaveCount(0);
+
+    const { dependencies } = JSON.parse(
+      readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+    ) as { dependencies: Record<string, string> };
+    const shown = (await texts.textContent())!;
+    for (const name of [
+      ...Object.keys(dependencies),
+      'ZETETIC LLC',
+      'Apache License',
+      'Lexend font',
+      'creativecommons.org/licenses/by-sa/4.0',
+    ]) {
+      expect(shown).toContain(name);
+    }
+    expect(
+      await dialog.evaluate((node) => node.scrollWidth - node.clientWidth),
+    ).toBeLessThanOrEqual(1);
+    await page.goBack();
+    await expect(dialog).toHaveCount(0);
+    await expect(privacyRow).toBeVisible();
+  });
+
   test('full attribution modal explains CC BY-SA text and media licenses behind the gate', async ({
     page,
   }, testInfo) => {
@@ -3918,7 +3971,8 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     );
 
     const close = attribution.locator('[data-overlay-close]');
-    await expect(attribution.locator('button')).toHaveCount(1);
+    // Close, and the button for the full license texts.
+    await expect(attribution.locator('button')).toHaveCount(2);
     const closeBox = await close.boundingBox();
     expect(closeBox).not.toBeNull();
     expect(closeBox!.height).toBeGreaterThanOrEqual(56);

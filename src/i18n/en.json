@@ -1007,6 +1007,8 @@
     "attributionTitle": "Attribution & Licenses",
     "attributionBody": "See how story text, photos, sounds and app artwork are sourced and licensed.",
     "attributionButton": "Read full attribution",
+    "licenseTextsButton": "Show full license texts",
+    "licenseTextsError": "The license texts could not be loaded. Please try again.",
     "attributionIntro": "WonderBook uses open content and open tools. Here is the full credit list.",
     "attributionGroups": [
       {
@@ -1034,6 +1036,7 @@
           "Phosphor Icons is used under the MIT License.",
           "React, Capacitor and its community plugins, MiniSearch and AutoAnimate are used under the MIT License. canvas-confetti is used under the ISC License.",
           "The Google Play support purchase plugin is used under the Mozilla Public License 2.0 (MPL-2.0).",
+          "On Android, SQLCipher by Zetetic LLC is used under its BSD style license. AndroidX and Apache Cordova are used under the Apache License 2.0.",
           "WonderBook works fully offline with no ads and no accounts."
         ]
       }
@@ -1049,7 +1052,7 @@
       "Kid Mode has no sign in, no buy buttons and no links to other sites.",
       "Optional support purchases happen only in Parents' Corner and are handled by Google Play. WonderBook does not store payment details.",
       "Reset this device in Parents' Corner deletes every saved WonderBook record on this device.",
-      "Story text is written for WonderBook. Photos are CC0, Public Domain, CC BY or CC BY-SA. The photo credits are in Parents' Corner, under Privacy and photo credits."
+      "Story text is adapted from Wikipedia under CC BY-SA 4.0 and rewritten for kids. Photos are CC0, Public Domain, CC BY or CC BY-SA. The photo credits are in Parents' Corner, under Privacy and photo credits."
     ],
     "resetTitle": "Reset this device",
     "resetBody": "Delete all saved stories, favorites, drawings, fact cards and grown-up settings from this device.",
