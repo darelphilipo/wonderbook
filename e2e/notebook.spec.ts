@@ -1956,7 +1956,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(redo).toBeDisabled();
   });
 
-  test('T-INK4: Undo, Redo and New page fit at 360x740 with Extra large text', async ({
+  test('T-NEW25a: phone actions fit and every tool can be tapped above the tab bar at 360x740 with Extra large text', async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'phone text size check');
@@ -1999,41 +1999,199 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       ),
     ).toBeLessThanOrEqual(1);
 
-    const fit = await page
-      .locator('[data-notebook-actions-top] .notebook__action')
-      .evaluateAll((nodes) =>
-        nodes.map((node) => {
-          const box = node.getBoundingClientRect();
-          const label = node.querySelector('span')!;
-          const range = document.createRange();
-          range.selectNodeContents(label);
-          return {
-            text: label.textContent?.trim() ?? '',
-            top: box.top,
-            left: box.left,
-            right: box.right,
-            width: box.width,
-            height: box.height,
-            lines: range.getClientRects().length,
-            clipped: label.scrollWidth > label.clientWidth + 1,
-          };
-        }),
-      );
-    expect(fit.map((button) => button.text)).toEqual([
+    const pale = await computedToken(page, '--surface-sunk');
+    const top = await page.evaluate(() => {
+      const selectors = [
+        '[data-notebook-undo]',
+        '[data-notebook-redo]',
+        '[data-notebook-entries]',
+        '[data-notebook-new]',
+      ];
+      return selectors.map((selector) => {
+        const el = document.querySelector(selector) as HTMLElement;
+        const box = el.getBoundingClientRect();
+        const style = getComputedStyle(el);
+        const span = el.querySelector('span')!;
+        const spanBox = span.getBoundingClientRect();
+        return {
+          name: el.getAttribute('aria-label') ?? span.textContent?.trim() ?? '',
+          text: span.textContent?.trim() ?? '',
+          top: box.top,
+          left: box.left,
+          right: box.right,
+          width: box.width,
+          height: box.height,
+          background: style.backgroundColor,
+          radius: style.borderTopLeftRadius,
+          opacity: Number(style.opacity),
+          shadow: style.boxShadow,
+          labelVisible: spanBox.width > 2 && spanBox.height > 2,
+          labelClipped: span.scrollWidth > span.clientWidth + 1,
+        };
+      });
+    });
+    expect(top.map((button) => button.name)).toEqual([
       copy.notebook.undo,
       copy.notebook.redo,
+      copy.notebook.entries,
       copy.notebook.newPage,
     ]);
-    for (const button of fit) {
-      expect(button.lines, button.text).toBe(1);
-      expect(button.clipped, button.text).toBe(false);
-      expect(button.width, button.text).toBeGreaterThanOrEqual(56);
-      expect(button.height, button.text).toBeGreaterThanOrEqual(56);
-      expect(button.left, button.text).toBeGreaterThanOrEqual(0);
-      expect(button.right, button.text).toBeLessThanOrEqual(360.5);
+    for (const button of top) {
+      expect(button.width, button.name).toBeGreaterThanOrEqual(56);
+      expect(button.height, button.name).toBeGreaterThanOrEqual(56);
+      expect(button.left, button.name).toBeGreaterThanOrEqual(0);
+      expect(button.right, button.name).toBeLessThanOrEqual(360.5);
+      expect(button.background, button.name).toBe(pale);
+      expect(button.top, button.name).toBe(top[0].top);
     }
-    expect(fit[0].top).toBe(fit[1].top);
-    expect(fit[1].top).toBe(fit[2].top);
+    // Undo, Redo and New page are round icon buttons; My saves keeps its word.
+    for (const index of [0, 1, 3]) {
+      expect(top[index].radius, top[index].name).toBe('50%');
+      expect(top[index].labelVisible, top[index].name).toBe(false);
+      expect(top[index].opacity, top[index].name).toBeLessThanOrEqual(0.6);
+      expect(top[index].shadow, top[index].name).toBe('none');
+      expect(top[index].opacity, top[index].name).toBe(top[0].opacity);
+    }
+    expect(top[2].text).toBe(copy.notebook.entries);
+    expect(top[2].labelVisible).toBe(true);
+    expect(top[2].labelClipped).toBe(false);
+    expect(top[2].radius).toBe('999px');
+    expect(top[0].right).toBeLessThanOrEqual(top[1].left);
+    expect(top[1].right).toBeLessThanOrEqual(top[2].left);
+    expect(top[2].right).toBeLessThanOrEqual(top[3].left);
+
+    const boxOf = async (selector: string) => {
+      const box = await page.locator(selector).first().boundingBox();
+      expect(box, selector).not.toBeNull();
+      return box!;
+    };
+    const tools = [
+      ...[
+        'charcoal',
+        'red',
+        'orange',
+        'yellow',
+        'green',
+        'blue',
+        'purple',
+        'brown',
+      ].map((id) => `[data-notebook-color="${id}"]`),
+      '[data-notebook-brush="sketch"]',
+      '[data-notebook-brush="thin"]',
+      '[data-notebook-brush="medium"]',
+      '[data-notebook-brush="thick"]',
+      '[data-notebook-brush="eraser"]',
+      '[data-notebook-fill]',
+      '[data-notebook-paper-swatch="cream"]',
+      '[data-notebook-paper-swatch="sand"]',
+      '[data-notebook-paper-swatch="sky"]',
+      '[data-notebook-paper-swatch="mint"]',
+      '[data-notebook-stamps]',
+      '[data-notebook-card-open]',
+      '[data-notebook-entries]',
+    ];
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 360, height: 740 },
+    ]) {
+      const tag = `${viewport.width}x${viewport.height}`;
+      await page.setViewportSize(viewport);
+      await page.waitForTimeout(50);
+      const style = await page
+        .locator('[data-notebook-board]')
+        .evaluate((node) => {
+          const after = getComputedStyle(node, '::after');
+          return {
+            box: after.backgroundColor,
+            radius: parseFloat(after.borderTopLeftRadius),
+          };
+        });
+      expect(style.box, tag).toBe(await computedToken(page, '--brand-lip'));
+      expect(style.radius, tag).toBeGreaterThanOrEqual(24);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        ),
+        tag,
+      ).toBeLessThanOrEqual(1);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollHeight - window.innerHeight,
+        ),
+        tag,
+      ).toBeLessThanOrEqual(1);
+      const tabbar = await boxOf('.tabbar');
+      for (const selector of tools) {
+        const button = page.locator(selector).first();
+        await button.evaluate((node) =>
+          node.scrollIntoView({ block: 'center', inline: 'center' }),
+        );
+        const box = await button.boundingBox();
+        expect(box, `${tag} ${selector}`).not.toBeNull();
+        expect(box!.x, `${tag} ${selector}`).toBeGreaterThanOrEqual(0);
+        expect(
+          box!.x + box!.width,
+          `${tag} ${selector}`,
+        ).toBeLessThanOrEqual(viewport.width + 0.5);
+        expect(box!.y, `${tag} ${selector}`).toBeGreaterThanOrEqual(0);
+        expect(
+          box!.y + box!.height,
+          `${tag} ${selector}`,
+        ).toBeLessThanOrEqual(tabbar.y + 0.5);
+        await button.click();
+        if (selector === '[data-notebook-stamps]') {
+          const stamps = page.locator('[data-notebook-stamps-panel]');
+          await expect(stamps, tag).toBeVisible();
+          await page.goBack();
+          await expect(stamps, tag).toBeHidden();
+        } else if (selector === '[data-notebook-card-open]') {
+          const card = page.getByRole('dialog', {
+            name: copy.notebook.cardTitle,
+          });
+          await expect(card, tag).toBeVisible();
+          await page.goBack();
+          await expect(card, tag).toBeHidden();
+        } else if (selector === '[data-notebook-entries]') {
+          const saves = page.getByRole('dialog', {
+            name: copy.notebook.entriesTitle,
+          });
+          await expect(saves, tag).toBeVisible();
+          await page.goBack();
+          await expect(saves, tag).toBeHidden();
+        }
+      }
+    }
+
+    // Drawing still works on the smallest screen and Undo, Redo and New page
+    // are tappable above the bar.
+    await drawStroke(page);
+    await waitForSaved(page);
+    const tabbar = await boxOf('.tabbar');
+    for (const selector of [
+      '[data-notebook-undo]',
+      '[data-notebook-redo]',
+      '[data-notebook-new]',
+    ]) {
+      const button = page.locator(selector);
+      const box = await button.boundingBox();
+      expect(box, selector).not.toBeNull();
+      expect(box!.y, selector).toBeGreaterThanOrEqual(0);
+      expect(box!.y + box!.height, selector).toBeLessThanOrEqual(
+        tabbar.y + 0.5,
+      );
+    }
+    await expect(page.locator('[data-notebook-redo]')).toBeDisabled();
+    await page.locator('[data-notebook-undo]').click();
+    await expect(page.locator('[data-notebook-board]')).toHaveAttribute(
+      'data-notebook-strokes',
+      '0',
+    );
+    await expect(page.locator('[data-notebook-redo]')).toBeEnabled();
+    await page.locator('[data-notebook-redo]').click();
+    await expect(page.locator('[data-notebook-board]')).toHaveAttribute(
+      'data-notebook-strokes',
+      '1',
+    );
   });
 
   test('tool groups show short 14px labels above their buttons', async ({
@@ -2083,18 +2241,16 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       labelYs.push(labelBox!.y);
     }
 
-    // Labels read Color, Size, Tools, Paper from top to bottom.
+    // Labels read Color, Size, Tools, Paper from top to bottom. On tablets
+    // Stamps sits beside Tools; on phones it shares the Paper row when it fits
+    // or wraps below it at 360px.
     const mainYs = labelYs.slice(0, 4);
     expect(mainYs).toEqual([...mainYs].sort((a, b) => a - b));
     if (testInfo.project.name === 'tablet') {
       // T-FIX66: Stamps sits beside Tools, so the rail fits short tablets.
       expect(labelYs[4]).toBe(labelYs[2]);
-    }
-    if (testInfo.project.name === 'phone') {
-      // Size and Tools share one row on phone to keep the rail compact.
-      expect(labelYs[2]).toBe(labelYs[1]);
-      // Paper uses 4 of the 6 spots, so Stamps shares that row.
-      expect(labelYs[4]).toBe(labelYs[3]);
+    } else {
+      expect(labelYs).toEqual([...labelYs].sort((a, b) => a - b));
     }
   });
 
@@ -2115,27 +2271,33 @@ test.describe('WonderBook Field Notebook drawing page', () => {
 
     if (testInfo.project.name === 'phone') {
       const v = viewport!;
-      // Phone: canvas spans the content width with the tools below it.
-      expect(c.width).toBeGreaterThanOrEqual(340);
-      expect(c.height).toBeGreaterThanOrEqual(240);
+      // T-NEW25a: canvas spans the content width with the tools below it.
+      expect(c.width).toBeGreaterThanOrEqual(300);
+      expect(c.height).toBeGreaterThanOrEqual(200);
       expect(t.y).toBeGreaterThanOrEqual(c.y + c.height);
-      // T-FIX60: the page stays tall but is shorter than before so the action
-      // row above it, the colors and the sizes and tools clear the bottom bar.
-      expect(c.height).toBeGreaterThanOrEqual(260);
-      expect(c.height).toBeLessThanOrEqual(v.height * 0.55);
-      expect(t.height).toBeLessThanOrEqual(380);
-      // T-INK4: the five actions sit in two rows (Undo + Redo + New page,
-      // then Fact card and My saves).
-      const actionYs = await page
-        .locator('.notebook__action')
-        .evaluateAll((nodes) =>
-          nodes.map((node) => Math.round(node.getBoundingClientRect().y)),
-        );
-      expect(actionYs).toHaveLength(5);
-      expect(actionYs[0]).toBe(actionYs[1]);
-      expect(actionYs[1]).toBe(actionYs[2]);
-      expect(actionYs[3]).toBe(actionYs[4]);
-      expect(actionYs[3]).toBeGreaterThan(actionYs[0]);
+      expect(c.height).toBeLessThanOrEqual(v.height * 0.5);
+      expect(t.height).toBeLessThanOrEqual(460);
+      // Undo, Redo, My saves and New page share one top row; Fact card sits
+      // in the dark tool box under the tools.
+      const action = (selector: string) =>
+        page
+          .locator(selector)
+          .evaluate((node) => {
+            const rect = node.getBoundingClientRect();
+            return { top: Math.round(rect.top), bottom: Math.round(rect.bottom) };
+          });
+      const [undo, redo, entries, newPage, card] = await Promise.all([
+        action('[data-notebook-undo]'),
+        action('[data-notebook-redo]'),
+        action('[data-notebook-entries]'),
+        action('[data-notebook-new]'),
+        action('[data-notebook-card-open]'),
+      ]);
+      expect(undo.top).toBe(redo.top);
+      expect(redo.top).toBe(entries.top);
+      expect(entries.top).toBe(newPage.top);
+      expect(card.top).toBeGreaterThan(undo.top);
+      expect(card.top).toBeGreaterThanOrEqual(t.y + t.height);
     } else {
       // Tablet: tools sit in a left rail, canvas fills the rest.
       expect(t.x + t.width).toBeLessThanOrEqual(c.x + 1);
@@ -2210,33 +2372,31 @@ test.describe('WonderBook Field Notebook drawing page', () => {
           (canvas!.x + canvas!.width / 2),
       );
     };
-    const savedInColorRow = () =>
+    const savedAboveTools = () =>
       page.evaluate(() => {
         const box = (selector: string) =>
           document.querySelector(selector)!.getBoundingClientRect();
         const status = box('[data-notebook-status]');
-        const label = box('[data-notebook-tools] .notebook__label');
-        const swatch = box('[data-notebook-colors] button');
+        const canvas = box('[data-notebook-canvas]');
         const tools = box('[data-notebook-tools]');
         const tabbar = box('.tabbar');
         return {
           statusTop: status.top,
           statusBottom: status.bottom,
           statusRight: status.right,
-          labelTop: label.top,
-          swatchTop: swatch.top,
+          canvasBottom: canvas.bottom,
+          toolsTop: tools.top,
           toolsRight: tools.right,
           tabbarTop: tabbar.top,
         };
       });
-    const expectSavedInColorRow = async (labelText: string) => {
-      const placement = await savedInColorRow();
-      expect(
-        Math.abs(placement.statusTop - placement.labelTop),
-        labelText,
-      ).toBeLessThanOrEqual(2);
+    const expectSavedAboveTools = async (labelText: string) => {
+      const placement = await savedAboveTools();
+      expect(placement.statusTop, labelText).toBeGreaterThanOrEqual(
+        placement.canvasBottom - 0.5,
+      );
       expect(placement.statusBottom, labelText).toBeLessThanOrEqual(
-        placement.swatchTop + 1,
+        placement.toolsTop + 0.5,
       );
       expect(
         Math.abs(placement.statusRight - placement.toolsRight),
@@ -2250,16 +2410,16 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect((await actionLines()).every((count) => count === 1)).toBe(true);
 
     if (testInfo.project.name === 'phone') {
-      // T-INK4: 390px shows all eight colors in one swipeable row and Saved
-      // at the Color row end.
+      // T-NEW25a: 390px shows all eight colors in one swipeable row and Saved
+      // sits above the dark tool box.
       expect(await colorRows()).toEqual([8]);
-      await expectSavedInColorRow('390x844');
+      await expectSavedAboveTools('390x844');
 
       // 360px keeps the same one-row swipeable strip.
       await page.setViewportSize({ width: 360, height: 740 });
       expect(await colorRows()).toEqual([8]);
       expect((await actionLines()).every((count) => count === 1)).toBe(true);
-      await expectSavedInColorRow('360x740');
+      await expectSavedAboveTools('360x740');
     } else {
       // Tablet centers the Saved line under the canvas and shows the eight
       // colors as two even rows of four.
@@ -2312,6 +2472,8 @@ test.describe('WonderBook Field Notebook drawing page', () => {
           return {
             top: rect.top,
             bottom: rect.bottom,
+            left: rect.left,
+            right: rect.right,
             width: rect.width,
             height: rect.height,
           };
@@ -2320,74 +2482,78 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       const [
         scrollY,
         tabbar,
-        topActions,
         undo,
         redo,
         newPage,
+        entries,
         canvas,
         colors,
         sizes,
         tools,
         papers,
         stamps,
-        bottomActions,
         cardAction,
-        entriesAction,
+        status,
       ] = await Promise.all([
           page.evaluate(() => window.scrollY),
           box('.tabbar'),
-          box('[data-notebook-actions-top]'),
           box('[data-notebook-undo]'),
           box('[data-notebook-redo]'),
           box('[data-notebook-new]'),
+          box('[data-notebook-entries]'),
           box('[data-notebook-canvas]'),
           box('[data-notebook-colors]'),
           box('[data-notebook-brushes]'),
           box('[data-notebook-tool-group]'),
           box('[data-notebook-papers]'),
           box('[data-notebook-stamps-group]'),
-          box('[data-notebook-actions-bottom]'),
           box('[data-notebook-card-open]'),
-          box('[data-notebook-entries]'),
+          box('[data-notebook-status]'),
         ]);
 
       // No scrolling was needed to see the required controls.
       expect(scrollY).toBe(0);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollHeight - window.innerHeight,
+        ),
+      ).toBeLessThanOrEqual(1);
       const barTop = tabbar.top;
 
-      // Undo, Redo and New page share one row right above the page.
+      // T-NEW25a: Undo, Redo, My saves and New page share one row right above
+      // the page.
       expect(undo.top).toBe(newPage.top);
       expect(redo.top).toBe(newPage.top);
-      expect(undo.width).toBeGreaterThanOrEqual(56);
-      expect(redo.width).toBeGreaterThanOrEqual(56);
-      expect(newPage.width).toBeGreaterThanOrEqual(56);
-      expect(undo.height).toBeGreaterThanOrEqual(56);
-      expect(redo.height).toBeGreaterThanOrEqual(56);
-      expect(newPage.height).toBeGreaterThanOrEqual(56);
-      expect(topActions.top).toBeGreaterThanOrEqual(0);
-      expect(topActions.bottom).toBeLessThanOrEqual(barTop);
-      expect(canvas.top).toBeGreaterThanOrEqual(topActions.bottom);
-      expect(canvas.top - topActions.bottom).toBeLessThanOrEqual(16);
+      expect(entries.top).toBe(newPage.top);
+      for (const button of [undo, redo, newPage, entries]) {
+        expect(button.width).toBeGreaterThanOrEqual(56);
+        expect(button.height).toBeGreaterThanOrEqual(56);
+        expect(button.top).toBeGreaterThanOrEqual(0);
+        expect(button.bottom).toBeLessThanOrEqual(barTop);
+      }
+      expect(canvas.top).toBeGreaterThanOrEqual(undo.bottom);
+      expect(canvas.top - undo.bottom).toBeLessThanOrEqual(16);
 
-      // The page, colors, and (on 390 and 412) sizes and tools clear the bar.
-      expect(canvas.height).toBeGreaterThanOrEqual(260);
+      // The page, the status line, the dark tool box (colors, sizes, tools,
+      // papers, stamps) and Fact card all clear the bottom bar.
+      expect(canvas.height).toBeGreaterThanOrEqual(40);
       expect(canvas.bottom).toBeLessThanOrEqual(barTop);
+      expect(status.top).toBeGreaterThanOrEqual(canvas.bottom - 0.5);
+      expect(status.bottom).toBeLessThanOrEqual(tools.top + 0.5);
+      expect(status.bottom).toBeLessThanOrEqual(barTop);
       expect(colors.top).toBeGreaterThanOrEqual(canvas.bottom);
       expect(colors.bottom).toBeLessThanOrEqual(barTop);
-      if (viewport.showSizes) {
-        expect(sizes.bottom).toBeLessThanOrEqual(barTop);
-        expect(tools.bottom).toBeLessThanOrEqual(barTop);
-        // Paper and Stamps share the next row; Fact card and My saves stay
-        // fully above the bottom bar without scrolling at 390x844.
-        expect(papers.top).toBeGreaterThanOrEqual(tools.bottom);
+      expect(sizes.bottom).toBeLessThanOrEqual(barTop);
+      expect(tools.bottom).toBeLessThanOrEqual(barTop);
+      expect(papers.top).toBeGreaterThanOrEqual(tools.bottom);
+      expect(papers.bottom).toBeLessThanOrEqual(barTop);
+      expect(stamps.top).toBeGreaterThanOrEqual(papers.top - 0.5);
+      if (viewport.width >= 390) {
         expect(stamps.top).toBe(papers.top);
-        expect(papers.bottom).toBeLessThanOrEqual(barTop);
-        expect(stamps.bottom).toBeLessThanOrEqual(barTop);
-        expect(bottomActions.top).toBeGreaterThanOrEqual(papers.bottom);
-        expect(bottomActions.bottom).toBeLessThanOrEqual(barTop);
-        expect(cardAction.bottom).toBeLessThanOrEqual(barTop);
-        expect(entriesAction.bottom).toBeLessThanOrEqual(barTop);
       }
+      expect(stamps.bottom).toBeLessThanOrEqual(barTop);
+      expect(cardAction.top).toBeGreaterThanOrEqual(Math.max(papers.bottom, stamps.bottom));
+      expect(cardAction.bottom).toBeLessThanOrEqual(barTop);
     }
   });
 
@@ -2585,7 +2751,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
 
   test('tab uses a short one-line label with the full name, and action icons match', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await seedNotebookKidMode(page);
     await page.goto('/');
 
@@ -2613,7 +2779,22 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.locator('[data-notebook]')).toBeVisible();
     const icons = page.locator('.notebook__action svg');
     await expect(icons).toHaveCount(5);
-    for (const icon of await icons.all()) {
+    const roundIcons = page.locator(
+      '[data-notebook-undo] svg, [data-notebook-redo] svg, [data-notebook-new] svg',
+    );
+    const otherIcons = page.locator(
+      '[data-notebook-entries] svg, [data-notebook-card-open] svg',
+    );
+    // T-NEW25a: on phones the three round buttons use the larger icon token,
+    // while My saves and Fact card keep the smaller one. Tablets keep all 22.
+    for (const icon of await roundIcons.all()) {
+      const box = await icon.boundingBox();
+      expect(box).not.toBeNull();
+      const expected = testInfo.project.name === 'phone' ? 26 : 22;
+      expect(Math.round(box!.width)).toBe(expected);
+      expect(Math.round(box!.height)).toBe(expected);
+    }
+    for (const icon of await otherIcons.all()) {
       const box = await icon.boundingBox();
       expect(box).not.toBeNull();
       expect(Math.round(box!.width)).toBe(22);

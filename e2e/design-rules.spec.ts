@@ -1461,10 +1461,16 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       }),
     );
     expect(labels).toHaveLength(5);
-    const goldInk = await computedToken(page, '--accent-gold-ink');
+    const phoneLabel = (page.viewportSize()?.width ?? 0) < 900;
+    // T-NEW25a: on phones the labels sit in the dark blue tool box in white;
+    // tablets keep the gold uppercase eyebrow on the light page.
+    const labelInk = await computedToken(
+      page,
+      phoneLabel ? '--ink-on-jewel' : '--accent-gold-ink',
+    );
     for (const label of labels) {
       expect(normalizeCssColor(label.color)).toBe(
-        normalizeCssColor(goldInk),
+        normalizeCssColor(labelInk),
       );
       expect(label.transform).toBe('uppercase');
     }

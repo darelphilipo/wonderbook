@@ -1,8 +1,8 @@
 /**
- * T-FIX60 / T-STAMP1: the Field Notebook action buttons. On phones Undo and
- * New page sit in their own row right above the drawing page, while Fact card
- * and My saves stay in the bottom row. On tablets both rows keep their place
- * at the bottom of the left tool rail.
+ * T-FIX60 / T-STAMP1 / T-NEW25a: the Field Notebook action buttons.
+ * On phones Undo, Redo, My saves and New page sit in one row of round pale
+ * buttons above the drawing page, while Fact card sits in the dark tool box.
+ * On tablets both rows keep their place at the bottom of the left tool rail.
  */
 import {
   ArrowClockwise,
@@ -40,8 +40,9 @@ export function NotebookActions({
       >
         <button
           type="button"
-          className="wb-btn wb-btn--ghost notebook__action"
+          className="wb-btn wb-btn--ghost notebook__action notebook__action--round"
           data-notebook-undo
+          aria-label={copy.notebook.undo}
           disabled={strokeCount === 0}
           onClick={onUndo}
         >
@@ -54,8 +55,9 @@ export function NotebookActions({
         </button>
         <button
           type="button"
-          className="wb-btn wb-btn--ghost notebook__action"
+          className="wb-btn wb-btn--ghost notebook__action notebook__action--round"
           data-notebook-redo
+          aria-label={copy.notebook.redo}
           disabled={redoCount === 0}
           onClick={onRedo}
         >
@@ -68,8 +70,9 @@ export function NotebookActions({
         </button>
         <button
           type="button"
-          className="wb-btn wb-btn--ghost notebook__action"
+          className="wb-btn wb-btn--ghost notebook__action notebook__action--round"
           data-notebook-new
+          aria-label={copy.notebook.newPage}
           disabled={strokeCount === 0}
           onClick={onNewPage}
         >
@@ -84,7 +87,7 @@ export function NotebookActions({
       >
         <button
           type="button"
-          className="wb-btn wb-btn--ghost notebook__action"
+          className="wb-btn wb-btn--ghost notebook__action notebook__action--card"
           data-notebook-card-open
           aria-haspopup="dialog"
           onClick={onOpenCard}
@@ -94,7 +97,7 @@ export function NotebookActions({
         </button>
         <button
           type="button"
-          className="wb-btn wb-btn--ghost notebook__action"
+          className="wb-btn wb-btn--ghost notebook__action notebook__action--pill"
           data-notebook-entries
           aria-haspopup="dialog"
           onClick={onOpenEntries}
