@@ -467,6 +467,13 @@
   font-weight: 700;
 }
 
+/* Example words look lighter than words the kid typed. */
+.notebook__input::placeholder {
+  color: var(--ink-faint);
+  font-weight: 400;
+  opacity: 1;
+}
+
 .notebook__input--fact {
   min-height: 76px;
   resize: vertical;

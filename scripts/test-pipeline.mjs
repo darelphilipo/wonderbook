@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { countStrike, failingTests, readHalves, updateFailures } from '../.github/scripts/failures.mjs';
+import { nextStep } from '../.github/scripts/queue-layout-fix.mjs';
 import { apkTime, findProblems, takenTime } from '../.github/scripts/picture-problems.mjs';
 
 const script = path.resolve('.github/scripts/ci-push.sh');
@@ -142,13 +143,26 @@ const notes = [
   'tablet-sideways-buttons-top10: the page is 12px too wide',
   'phone-upright-swipe-quiz: the clock icons are hard to see (1.4 to 1)',
   'phone-upright-buttons-shelf: DeepSeek sees: the title is cut off',
+  'largetablet-upright-swipe-story: "The Tallest Volcano" is cut off',
+  'smallphone-upright-both-quiz: DeepSeek sees: Next covers the last answer',
 ].join('\n');
 assert.equal(apkTime(notes), '2026-12-29T10:54:54Z');
 // Two sets of the same APK are two sets.
 assert.equal(takenTime(notes), 'December 29, 2026 at 19:02');
 assert.deepEqual(
   findProblems(notes).map((line) => line.split(':')[0]),
-  ['phone-upright-swipe-parents', 'phone-upright-buttons-story', 'tablet-sideways-buttons-top10', 'phone-upright-swipe-quiz', 'phone-upright-buttons-shelf'],
+  ['phone-upright-swipe-parents', 'phone-upright-buttons-story', 'tablet-sideways-buttons-top10', 'phone-upright-swipe-quiz', 'phone-upright-buttons-shelf', 'largetablet-upright-swipe-story', 'smallphone-upright-both-quiz'],
 );
+
+// A thorough check queues its fixing once, and only when nothing else waits.
+const empty = '## In Progress\n\n## Queue\n\n## Waiting for P1 (Do Not Pick)\n- [ ] **T1:** x\n\n## Done\n';
+const step = (more) => nextStep({ tasks: empty, problems: ['x'], left: 0, byHand: true, ...more });
+assert.match(step().tasks, /^## In Progress\n\n## Queue\n- \[ \] \*\*T-LAYOUT .*\n\n## Waiting/);
+assert.equal(step().checksLeft, 2);
+assert.equal(step({ byHand: false, left: 2 }).checksLeft, 1);
+assert.equal(step({ byHand: false, left: 1 }).checksLeft, 0, 'it stops after two more checks');
+assert.deepEqual(step({ problems: [], left: 2, byHand: false }), { tasks: empty, queued: false, checksLeft: 0 });
+const busy = empty.replace('## Queue\n', '## Queue\n- [ ] **T2:** y\n');
+assert.equal(step({ tasks: busy }).tasks, busy, 'a run that is coming gets the list anyway');
 
 console.log('pipeline: saving and failure list tests passed.');

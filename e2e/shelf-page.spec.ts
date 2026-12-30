@@ -2202,3 +2202,34 @@ test.describe('Shelf colors come from the shelf list', () => {
     await expect(reader).toBeHidden();
   });
 });
+
+test('tapping Explore on a shelf or on Search goes back to the shelves', async ({ page }) => {
+  await seedKidMode(page);
+  await page.goto('/');
+  const explore = page.locator('.tabbar [data-tab="explore"]');
+  await pickShelf(page, 'space');
+  await expect(page.locator('[data-shelf-page]')).toBeVisible();
+
+  // Back from a story lands on the shelf first.
+  await page.locator('[data-shelf-page] [data-article-open]').first().click();
+  await expect(page.locator('[data-reader-favorite]')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('[data-reader-favorite]')).toHaveCount(0);
+  await expect(page.locator('[data-shelf-page]')).toBeVisible();
+
+  await explore.click();
+  await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+  await expect(page.locator('.shelf-cat').first()).toBeVisible();
+
+  await page.locator('[data-search-open]').first().click();
+  await expect(page.locator('[data-search-page]')).toBeVisible();
+  await explore.click();
+  await expect(page.locator('[data-search-page]')).toHaveCount(0);
+
+  // Back still opens and closes a shelf in one step afterwards.
+  await pickShelf(page, 'space');
+  await expect(page.locator('[data-shelf-page]')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+  await expect(page.locator('.shelf-cat').first()).toBeVisible();
+});

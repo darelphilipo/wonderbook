@@ -110,7 +110,7 @@
   "setup": {
     "eyebrow": "Grown-ups' setup",
     "title": "Welcome to WonderBook",
-    "subtitle": "Choose a starting reading level, text size and sound. You can change them any time in Parents' Corner, and set a daily reading limit there.",
+    "subtitle": "Choose a starting reading level, text size and sound. You can change them any time in Parents' Corner, and set a daily reading limit there. To open it, tap the round badge on Explore, then the lock.",
     "levelsLabel": "Reading level",
     "textSizeLabel": "Text size",
     "soundLabel": "Sound effects",

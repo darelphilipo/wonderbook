@@ -3,7 +3,10 @@
  * screens, once with the three Android buttons and once with swipe navigation,
  * on a phone (upright) or a tablet (sideways and upright).
  *
- *   node scripts/app-pictures.mjs <phone|tablet> <folder>
+ *   node scripts/app-pictures.mjs <device> <folder> [thorough]
+ *
+ * The devices are in `DEVICES`. With `thorough` it takes every screen of
+ * `scripts/app-screens.mjs`, not only the main ones.
  *
  * Runs in `.github/workflows/app-pictures.yml`. The app must be installed and
  * `adb` must reach one device. A screen that cannot be opened is listed in
@@ -13,44 +16,27 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { CHECK, MORE_SCREENS, SCREENS, START, home, until, wait } from './app-screens.mjs';
 
 const APP = 'com.darelphilipo.wonderbook';
 const PORT = 9333;
-const [kind, folder] = process.argv.slice(2);
-if (!['phone', 'tablet'].includes(kind) || !folder) {
-  console.error('Use: node scripts/app-pictures.mjs <phone|tablet> <folder>');
+// The number is the pixel density that gives one emulator another size: 360 wide
+// like a small phone, and about 1500x940 like a large tablet.
+const DEVICES = { phone: 0, smallphone: 480, tablet: 0, largetablet: 272 };
+const [kind, folder, mode] = process.argv.slice(2);
+if (!(kind in DEVICES) || !folder) {
+  console.error(`Use: node scripts/app-pictures.mjs <${Object.keys(DEVICES).join('|')}> <folder> [thorough]`);
   process.exit(1);
 }
 fs.mkdirSync(folder, { recursive: true });
 
 const NAV = { buttons: 'threebutton', swipe: 'gestural' };
-const TURNS = kind === 'phone' ? ['upright'] : ['sideways', 'upright'];
-const STORIES = JSON.parse(
-  fs.readFileSync('public/packs/starter/articles.json', 'utf8'),
-);
-const readIds = (Array.isArray(STORIES) ? STORIES : STORIES.articles)
-  .filter((story, index) => index % 16 === 0)
-  .map((story) => story.id);
-
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const isPhone = kind.endsWith('phone');
+const ALL = mode === 'thorough' ? { ...SCREENS, ...MORE_SCREENS } : SCREENS;
+const TURNS = isPhone ? ['upright'] : ['sideways', 'upright'];
 const adb = (...args) =>
   execFileSync('adb', args, { maxBuffer: 1e8, timeout: 90_000 });
 const shell = (...args) => String(adb('shell', ...args));
-
-async function until(what, check, ms = 45_000) {
-  const end = Date.now() + ms;
-  for (;;) {
-    let value = null;
-    try {
-      value = await check();
-    } catch {
-      // Not ready yet.
-    }
-    if (value) return value;
-    if (Date.now() > end) throw new Error(`${what} did not come`);
-    await wait(400);
-  }
-}
 
 /** Opens the app and returns a function that runs code inside its page. */
 async function openApp() {
@@ -103,112 +89,6 @@ async function openApp() {
   return { run, close: () => socket.close() };
 }
 
-const seen = (selector) =>
-  `(() => { const node = document.querySelector(${JSON.stringify(selector)}); return Boolean(node && node.getClientRects().length); })()`;
-
-/** Starts again from Explore, as a kid who has already read some stories. */
-async function home(app) {
-  await app.run(`(() => {
-    window.wbOldPage = true;
-    const put = (key, value) => localStorage.setItem(key, JSON.stringify(value));
-    put('wonderbook.preferences.v1', { readingLevel: 'explorer', setupComplete: true });
-    put('wonderbook.read.v1', ${JSON.stringify(readIds)});
-    setTimeout(() => location.reload(), 50);
-  })()`);
-  await until('Explore', () =>
-    app.run(`!window.wbOldPage && ${seen('[data-discovery-hero]')}`),
-  );
-  await wait(1500);
-  // The badge and level cards have their own pictures in the tests.
-  for (let i = 0; i < 40; i += 1) {
-    if (!(await app.run(seen('[data-badge-dismiss]')))) break;
-    await app.run(`document.querySelector('[data-badge-dismiss]').click()`);
-    await wait(350);
-  }
-}
-
-async function tap(app, selector, next) {
-  await until(selector, () => app.run(seen(selector)), 20_000);
-  await app.run(`(() => {
-    const node = document.querySelector(${JSON.stringify(selector)});
-    node.scrollIntoView({ block: 'center' });
-    node.click();
-  })()`);
-  if (next) await until(next, () => app.run(seen(next)), 20_000);
-}
-
-const tab = (id) => (app) =>
-  tap(app, `nav [data-tab="${id}"]`, `main [data-tab="${id}"], [data-tab="${id}"][aria-current]`);
-const story = (app) =>
-  tap(app, '[data-discovery-title]', '[data-reader-photo]');
-
-const SCREENS = {
-  explore: async () => {},
-  'explore-end': (app) =>
-    until('the end of Explore', () =>
-      app.run(`(() => {
-        const page = document.scrollingElement;
-        page.scrollTo({ top: page.scrollHeight, behavior: 'instant' });
-        return page.scrollTop > 100;
-      })()`),
-    ),
-  shelf: (app) =>
-    tap(app, '.shelf-cat[data-category="animals"]', '[data-shelf-page]'),
-  story,
-  quiz: async (app) => {
-    await story(app);
-    await tap(app, '[data-quiz-open]', '[data-quiz-page]');
-  },
-  trophies: (app) =>
-    tap(app, '[data-trophies-trigger]', '[data-trophies-panel]'),
-  sounds: tab('sounds'),
-  top10: tab('top10'),
-  notebook: tab('notebook'),
-  parents: async (app) => {
-    // The lock lives in My Trophies (T-NEW21c).
-    await tap(app, '[data-trophies-trigger]', '[data-trophies-panel]');
-    await tap(app, '[data-parents-trigger]', 'form.gate input');
-    await app.run(`(() => {
-      const form = document.querySelector('form.gate');
-      const sum = form.textContent.match(/(\\d+)\\s*×\\s*(\\d+)/);
-      const input = form.querySelector('input');
-      const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-      set.call(input, String(Number(sum[1]) * Number(sum[2])));
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-      setTimeout(() => form.requestSubmit(), 200);
-    })()`);
-    await until('Parents Corner', () => app.run(seen('[data-parents-rows]')));
-  },
-};
-
-/** Things that must never happen on any screen, measured inside the page. */
-const CHECK = `(() => {
-  const found = [];
-  const probe = document.createElement('div');
-  probe.style.cssText = 'position:fixed;visibility:hidden;padding-top:var(--wb-safe-top,0px);padding-bottom:var(--wb-safe-bottom,0px)';
-  document.querySelector('.app-shell, body').append(probe);
-  const safe = getComputedStyle(probe);
-  const top = parseFloat(safe.paddingTop) || 0;
-  const bottom = innerHeight - (parseFloat(safe.paddingBottom) || 0);
-  probe.remove();
-  const wide = document.documentElement.scrollWidth - innerWidth;
-  if (wide > 1) found.push('the page is ' + Math.round(wide) + 'px too wide');
-  const name = (node) => (node.getAttribute('aria-label') || node.textContent || 'a button').trim().slice(0, 40);
-  const onTop = (node) => {
-    const box = node.getBoundingClientRect();
-    const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-    return Boolean(hit && (node === hit || node.contains(hit)));
-  };
-  for (const node of document.querySelectorAll('nav button, .discovery-hero button, [data-modal-bar] button, [role="dialog"] .reader__bar button')) {
-    const box = node.getBoundingClientRect();
-    if (!box.width || !box.height || !onTop(node)) continue;
-    if (box.top < top - 1) found.push('"' + name(node) + '" is under the clock');
-    if (box.bottom > bottom + 1) found.push('"' + name(node) + '" is under the Android buttons');
-    if (box.left < -1 || box.right > innerWidth + 1) found.push('"' + name(node) + '" is off the side');
-  }
-  return found;
-})()`;
-
 /** What the page is still busy with: words that say so, photos in view, moves. */
 const BUSY = `(() => {
   const inView = (node) => {
@@ -256,10 +136,17 @@ async function turn(way) {
 shell('settings', 'put', 'global', 'hide_error_dialogs', '1');
 shell('svc', 'power', 'stayon', 'true');
 shell('input', 'keyevent', '82');
+if (DEVICES[kind]) shell('wm', 'density', String(DEVICES[kind]));
 
 const missing = [];
 const lookAt = [];
 let taken = 0;
+// A screen can kill the emulator (Top 10 on a phone, four times on December 30).
+// Its name is kept here, so the second try takes it after all the others.
+const dyingFile = path.join(folder, `opening-${kind}.txt`);
+const died = fs.existsSync(dyingFile) ? fs.readFileSync(dyingFile, 'utf8').split('\n').filter(Boolean) : [];
+let firstFailed = '';
+let gone = false;
 let notOpened = 0;
 const pictureFile = (label) => path.join(folder, `${label}.png`);
 
@@ -281,7 +168,7 @@ async function takeSet(nav, way, names) {
   }
   let app = null;
   for (const name of todo) {
-    const open = SCREENS[name];
+    const open = ALL[name];
     try {
       if (!app) {
         // An app that does not open twice in a row will not open the next time.
@@ -289,11 +176,11 @@ async function takeSet(nav, way, names) {
         notOpened += 1;
         app = await openApp();
         notOpened = 0;
-        if (kind === 'tablet') await turn(way);
+        if (!isPhone) await turn(way);
         const engine = await app.run(`(navigator.userAgent.match(/Chrome\\/(\\d+)/) || [])[1] || 'unknown'`);
         fs.writeFileSync(path.join(folder, 'engine.txt'), `${kind}: ${engine}\n`);
       }
-      await home(app);
+      await home(app, START[name]);
       await open(app);
       let slow = await settle(app);
       if (name === 'explore-end') {
@@ -305,6 +192,7 @@ async function takeSet(nav, way, names) {
       }
       fs.writeFileSync(pictureFile(label(name)), picture());
       taken += 1;
+      firstFailed = '';
       for (const problem of [...slow, ...(await app.run(CHECK))]) lookAt.push(`${label(name)}: ${problem}`);
       console.log(`${label(name)} done`);
     } catch (error) {
@@ -313,6 +201,13 @@ async function takeSet(nav, way, names) {
       console.log(`${label(name)} MISSING: ${why}`);
       app?.close();
       app = null;
+      firstFailed ||= name;
+      try {
+        if (!gone) shell('echo', 'here');
+      } catch {
+        gone = true;
+        fs.appendFileSync(dyingFile, `${firstFailed}\n`);
+      }
     }
   }
   app?.close();
@@ -322,8 +217,14 @@ async function takeSet(nav, way, names) {
 // once with an old frame still on the screen. The page itself had loaded, so its
 // drawing is too much for the emulator. It comes last, when the rest is safe.
 const LAST = ['trophies', 'parents'];
-const first = Object.keys(SCREENS).filter((name) => !LAST.includes(name));
-for (const names of [first, LAST]) {
+const isLast = (name) => LAST.includes(name) || name === 'trophies-end';
+const well = Object.keys(ALL).filter((name) => !died.includes(name));
+const groups = [
+  well.filter((name) => !isLast(name)),
+  well.filter(isLast),
+  Object.keys(ALL).filter((name) => died.includes(name)),
+];
+for (const names of groups) {
   for (const nav of Object.keys(NAV)) {
     for (const way of TURNS) await takeSet(nav, way, names);
   }

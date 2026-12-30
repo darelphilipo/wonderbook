@@ -152,7 +152,8 @@
   }
 
   .reader-page .reader__head .reader__tool[aria-pressed='true'] {
-    color: var(--accent-gold-ink);
+    background: var(--ink-on-jewel);
+    color: var(--heart-fill);
   }
 
   .reader-page .reader__sheet {

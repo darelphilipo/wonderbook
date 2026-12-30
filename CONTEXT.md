@@ -23,6 +23,7 @@
 - **Web:** Vite 7, React 19, TS (`base: './'`, no StrictMode), Phosphor icons. Body font Atkinson with a plain 0.
 - **Native:** Capacitor 8.4.0 (SDK 36, AGP 8.13.0), sqlite 8.1.1 (lazy, 16 KB), haptics, app, tts. No `AD_ID`, backup off.
 - **Build gates:** content, script tests, tokens, madge, jscpd <1%, size limits.
+- **Every screen, 8 sizes:** listed once in `scripts/app-screens.mjs`, used by `e2e/all-layouts.spec.ts` and the emulator pictures.
 - **Checks:** smoke each run; full + APK every 5; Lighthouse >=90; `saved-data.json` proves old saves open.
 
 ## Saved Data (never wiped)

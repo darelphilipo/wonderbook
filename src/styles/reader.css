@@ -215,6 +215,14 @@
   color: var(--accent-gold-ink);
 }
 
+/* A saved heart looks the same in a story as on a story card. */
+.reader__tool[data-reader-favorite][aria-pressed='true'] {
+  border-color: var(--ink-on-jewel);
+  background: var(--ink-on-jewel);
+  color: var(--heart-fill);
+  box-shadow: inset 0 0 0 1px var(--border-card);
+}
+
 /* T5b-3a-2: the Read Aloud buttons share the reader tool size and fade when
    sound is off; tapping them still shows the calm sound-off line. */
 .reader__tool[data-muted='true'] {
@@ -1272,8 +1280,14 @@
   align-items: center;
 }
 
-.story-bar > .reader__size:only-child {
+/* With no Listen button the other buttons share the whole bar. */
+.story-bar:not(:has(.reader__read-aloud)) > .reader__size,
+.story-bar:not(:has(.reader__read-aloud)) > .story-bar__tool {
   flex: 1;
+}
+
+.story-bar:not(:has(.reader__read-aloud)) .reader__size-toggle {
+  width: 100%;
 }
 
 .story-bar .reader__size-toggle {

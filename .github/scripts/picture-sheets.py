@@ -8,14 +8,16 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-ORDER = ['explore', 'explore-end', 'shelf', 'story', 'quiz', 'trophies',
-         'sounds', 'top10', 'notebook', 'parents']
+ORDER = ['setup', 'explore', 'explore-end', 'search', 'shelf', 'shelf-end', 'story',
+         'story-middle', 'story-end', 'story-photo', 'quiz', 'quiz-answer', 'quiz-end',
+         'trophies', 'trophies-end', 'sounds', 'sounds-end', 'guess', 'top10', 'notebook',
+         'my-saves', 'fact-card', 'parents']
 source, target = sys.argv[1:3]
 
 
 def clock_contrast(image, kind):
     """How well the clock and battery icons stand out, from 1 (not at all)."""
-    top, bottom = (30, 105) if kind == 'phone' else (8, 40)
+    top, bottom = (30, 105) if kind.endswith('phone') else (8, 40)
     strip = image.crop((0, top, image.width, bottom))
     def light(pixel):
         parts = [v / 255 for v in pixel[:3]]
@@ -37,7 +39,7 @@ for file in glob.glob(os.path.join(source, '**', '*.png'), recursive=True):
 for (kind, way, nav), files in sorted(groups.items()):
     names = sorted(files, key=lambda n: ORDER.index(n) if n in ORDER else 99)
     wide = way == 'sideways'
-    columns, width = (2, 1100) if wide else (5, 480)
+    columns, width = (2 if len(files) < 13 else 3, 1100) if wide else (5 if len(files) < 13 else 7, 480)
     images = []
     for name in names:
         image = Image.open(files[name]).convert('RGB')

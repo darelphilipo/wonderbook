@@ -141,6 +141,7 @@ export default function App() {
   const [discoveryRequest, setDiscoveryRequest] = useState<string | null>(null);
   const [shelfReading, setShelfReading] = useState(false);
   const [storyCloseRequest, setStoryCloseRequest] = useState(0);
+  const [exploreHomeRequest, setExploreHomeRequest] = useState(0);
   const [trophiesOpen, setTrophiesOpen] = useState(() => {
     try {
       if (window.sessionStorage.getItem(REOPEN_TROPHIES_KEY) !== '1') {
@@ -291,6 +292,9 @@ export default function App() {
     // A tab tap closes an open story through the overlay history first, so a
     // hidden story never reopens on Back (T-FIX20).
     setStoryCloseRequest((request) => request + 1);
+    if (activeTab === 'explore' && next === 'explore') {
+      setExploreHomeRequest((request) => request + 1);
+    }
     // T7b: leaving Sound Lab stops any animal call that is still playing.
     if (activeTab === 'sounds' && next !== 'sounds') {
       stopSoundLab();
@@ -708,6 +712,7 @@ export default function App() {
               discoveryId={discovery.id}
               discovery={discovery}
               onOpenDiscovery={openDiscovery}
+              homeRequest={exploreHomeRequest}
               storyCloseRequest={storyCloseRequest}
               levelNumber={levelNumber}
               readerPicture={readerPicture}

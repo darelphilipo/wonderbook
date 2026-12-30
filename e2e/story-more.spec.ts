@@ -1411,3 +1411,26 @@ test.describe('WonderBook explore feature: story more', () => {
     });
   }
 });
+
+test('a saved heart is red in a story and the bar has no hole without a voice', async ({ page }) => {
+  await seedKidMode(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'speechSynthesis', { value: undefined, configurable: true });
+  });
+  await page.goto('/');
+  await page.locator('[data-discovery-title]').click();
+  const heart = page.locator('[data-reader-favorite]');
+  await heart.click();
+  await expect(heart).toHaveAttribute('aria-pressed', 'true');
+  await expect(heart).toHaveCSS('color', await computedToken(page, '--heart-fill'));
+  await page.locator('html').evaluate((node) => node.setAttribute('data-theme', 'space'));
+  await expect(heart).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+
+  const bar = page.locator('[data-story-bar]');
+  await expect(bar.locator('.reader__read-aloud')).toHaveCount(0);
+  const barBox = (await bar.boundingBox())!;
+  const last = (await bar.locator('button').last().boundingBox())!;
+  const first = (await bar.locator('button').first().boundingBox())!;
+  expect(first.x - barBox.x).toBeLessThan(24);
+  expect(barBox.x + barBox.width - (last.x + last.width)).toBeLessThan(24);
+});

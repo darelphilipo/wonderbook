@@ -90,6 +90,8 @@ type ExploreShelfProps = {
   onOpenDiscovery: () => void;
   /** Bumped when the kid taps a tab while a story is open (T-FIX20). */
   storyCloseRequest?: number;
+  /** Counts taps on the Explore tab while Explore is already open. */
+  homeRequest?: number;
   /** T-NEW21a: the reader's picture button on Today's Discovery on phones. */
   levelNumber: number;
   readerPicture: ReaderPicture;
@@ -109,6 +111,7 @@ export function ExploreShelf({
   discovery,
   onOpenDiscovery,
   storyCloseRequest = 0,
+  homeRequest = 0,
   levelNumber,
   readerPicture,
   onOpenTrophies,
@@ -437,9 +440,7 @@ export function ExploreShelf({
     setShelfFavoritesOnly((current) => !current);
   };
 
-  const closeShelfPage = useCallback(() => {
-    playSound('tap');
-    void hapticTap();
+  const leaveShelfPage = useCallback(() => {
     resetExploreShelfPage();
     rememberExploreFilters({
       view: 'home',
@@ -454,9 +455,13 @@ export function ExploreShelf({
     setView('home');
   }, [query]);
 
-  const closeSearchPage = useCallback(() => {
+  const closeShelfPage = useCallback(() => {
     playSound('tap');
     void hapticTap();
+    leaveShelfPage();
+  }, [leaveShelfPage]);
+
+  const leaveSearchPage = useCallback(() => {
     rememberExploreFilters({
       view: 'home',
       query: '',
@@ -465,6 +470,23 @@ export function ExploreShelf({
     setView('home');
     nextPickRound();
   }, [nextPickRound]);
+
+  const closeSearchPage = useCallback(() => {
+    playSound('tap');
+    void hapticTap();
+    leaveSearchPage();
+  }, [leaveSearchPage]);
+
+  // Tapping Explore on a shelf or on Search goes back to the shelves. With a
+  // story open the same tap only closes the story, so one tap is one step.
+  const handledHomeRequestRef = useRef(homeRequest);
+  useEffect(() => {
+    if (homeRequest === handledHomeRequestRef.current) return;
+    handledHomeRequestRef.current = homeRequest;
+    if (openArticleId !== null) return;
+    if (view === 'search') leaveSearchPage();
+    else if (view === 'shelf') leaveShelfPage();
+  }, [homeRequest, openArticleId, view, leaveSearchPage, leaveShelfPage]);
 
   const openSearchPage = () => {
     playSound('tap');

@@ -938,7 +938,7 @@
       "related_ids": [
         "mimic-octopus",
         "giant-squid",
-        "petra"
+        "eyes-and-color"
       ],
       "tags": [
         "ocean",
@@ -1423,7 +1423,7 @@
       "related_ids": [
         "giant-squid",
         "mantis-shrimp",
-        "petra"
+        "coral-reefs"
       ],
       "tags": [
         "ocean",
@@ -3964,7 +3964,7 @@
       "related_ids": [
         "pyramids-of-giza",
         "machu-picchu",
-        "mimic-octopus"
+        "grand-canyon"
       ],
       "tags": [
         "builders",
