@@ -41,6 +41,9 @@
   /* Cards keep a focus point for crops; a story may set its own `photoFocus`
      inline. The unframed hero never crops the plate, so it shows whole. */
   object-position: center 25%;
+  /* The words shown while a photo loads: readable on the pale box behind. */
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
 }
 
 /* Reader hero has a transparent photo zoom tap layer (T5b-2): tapping opens
@@ -1404,8 +1407,9 @@
 
 @media (max-width: 899px) {
   /* The story body ends at the fixed bar on phones, so story words never sit
-     behind it. The bottom strip is the panel's own card color. */
-  .overlay__panel--page.reader-page > .modal__body {
+     behind it. The bottom strip is the panel's own card color. A page with no
+     story bar, like a planet's, keeps its full height. */
+  .overlay__panel--page.reader-page:has(.story-bar) > .modal__body {
     margin-bottom: calc(84px + var(--wb-safe-bottom));
     padding-bottom: 28px;
     scroll-padding-bottom: 28px;

@@ -160,7 +160,7 @@ body {
 @media (min-width: 900px) {
   .badge-card {
     right: auto;
-    bottom: calc(28px + var(--sound-now-space, 0px));
+    bottom: calc(28px + var(--wb-safe-bottom) + var(--sound-now-space, 0px));
     left: calc(50% + 74px);
     width: min(640px, calc(100vw - 190px));
     transform: translateX(-50%);

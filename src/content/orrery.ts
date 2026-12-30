@@ -371,9 +371,16 @@ export function planetById(id: string): OrreryPlanet | undefined {
   return ORRERY_PLANETS.find((planet) => planet.id === id);
 }
 
-/** Flat map of a planet's whole surface, 384x192 (public/media/planets). */
+/**
+ * Flat map of a planet's whole surface, 384x192 (public/media/planets). The
+ * address is a full one: inside a CSS variable a relative address is read from
+ * the folder of the CSS file, so the built app looked in `assets/media/`.
+ */
 function planetMapSrc(id: string): string {
-  return `${import.meta.env?.BASE_URL ?? '/'}media/planets/${id}.webp`;
+  const path = `${import.meta.env?.BASE_URL ?? '/'}media/planets/${id}.webp`;
+  return typeof document === 'undefined'
+    ? path
+    : new URL(path, document.baseURI).href;
 }
 
 export function planetStyle(planet: OrreryPlanet): OrreryPlanetStyle {

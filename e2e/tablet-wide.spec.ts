@@ -297,6 +297,27 @@ for (const size of [
       });
     });
 
+    test('a badge card stays above the Android buttons', async ({ page }) => {
+      await page.evaluate(() => {
+        window.localStorage.setItem(
+          'wonderbook.read.v1',
+          JSON.stringify(['blue-whale']),
+        );
+      });
+      await page.reload();
+      await page.addStyleTag({
+        content: ':root { --safe-area-inset-bottom: 64px; }',
+      });
+      const card = page.locator('[data-badge-celebration]');
+      await expect(card).toBeVisible();
+      await expect
+        .poll(async () => {
+          const box = (await card.boundingBox())!;
+          return Math.round(box.y + box.height);
+        })
+        .toBeLessThanOrEqual(size.height - 64 - 20);
+    });
+
     test('a story keeps its words clear of the clock and the Android buttons', async ({
       page,
     }) => {

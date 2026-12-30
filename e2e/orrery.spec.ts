@@ -540,6 +540,47 @@ test.describe('Solar System Orrery', () => {
     });
   }
 
+  test('planet maps have a full address, so the built app finds them too', async ({
+    page,
+  }) => {
+    // A relative address in a CSS variable is read from the CSS file's folder.
+    // It worked in the test server and showed plain balls in the real app.
+    await seedKidMode(page);
+    await page.goto('/');
+    await openOrrery(page);
+    const addresses = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('*')]
+        .map((node) => node.style.getPropertyValue('--planet-map'))
+        .filter(Boolean),
+    );
+    expect(addresses.length).toBeGreaterThan(8);
+    for (const address of addresses) {
+      expect(address).toMatch(/^url\("https?:\/\//);
+    }
+  });
+
+  test('a planet page on a phone uses its whole height, with no blank strip', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout');
+    await seedKidMode(page);
+    await page.goto('/');
+    await openOrrery(page);
+    await page.locator('[data-orrery-name="uranus"]').click();
+    const body = page.locator('.orrery-card-page > .modal__body');
+    await expect(body).toBeVisible();
+    const gap = () =>
+      body.evaluate((node) =>
+        Math.round(innerHeight - node.getBoundingClientRect().bottom),
+      );
+    await expect.poll(gap).toBe(0);
+    // The loading words of the photo are never white on the pale box.
+    const photo = page.locator('[data-orrery-photo]');
+    expect(await photo.evaluate((node) => getComputedStyle(node).color)).toBe(
+      await computedToken(page, '--ink-secondary'),
+    );
+  });
+
   test('planets show their real maps and turn only while playing', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');

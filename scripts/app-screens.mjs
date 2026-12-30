@@ -191,6 +191,14 @@ export const MORE_SCREENS = {
     await trophies(app);
     await scrollTo(app, 1);
   },
+  "solar-system": async (app) => {
+    await tap(app, '.shelf-cat[data-category="space"]', "[data-shelf-page]");
+    await tap(app, "[data-orrery-open]", "[data-orrery]");
+  },
+  planet: async (app) => {
+    await MORE_SCREENS["solar-system"](app);
+    await tap(app, '[data-orrery-name="saturn"]', "[data-orrery-photo]");
+  },
   "sounds-end": async (app) => {
     await tab("sounds")(app);
     await scrollTo(app, 1);
@@ -251,6 +259,13 @@ export const CHECK = `(() => {
     }
     return document.scrollingElement.scrollHeight <= innerHeight + 1;
   };
+  // A row a kid can swipe sideways may show half of its last button, and the
+  // empty tap circle around the outer planet may cross the edge.
+  const swipes = (node) => {
+    for (let at = node.parentElement; at && at !== document.body; at = at.parentElement)
+      if (scrolls(getComputedStyle(at), 'x') && at.scrollWidth > at.clientWidth + 1) return true;
+    return false;
+  };
   for (const node of document.querySelectorAll('button, a[href], input, select, textarea, [role="button"]')) {
     const box = node.getBoundingClientRect();
     if (box.width < 2 || box.height < 2 || box.bottom < 0 || box.top > innerHeight) continue;
@@ -262,7 +277,7 @@ export const CHECK = `(() => {
     if (!shown || !pinned(node)) continue;
     if (box.top < top - 1) found.add('"' + name(node) + '" is under the clock');
     if (box.bottom > bottom + 1) found.add('"' + name(node) + '" is under the Android buttons');
-    if (box.left < -1 || box.right > innerWidth + 1) found.add('"' + name(node) + '" is off the side');
+    if ((box.left < -1 || box.right > innerWidth + 1) && !swipes(node) && !node.closest('.orrery__orbits, [data-orrery-planet]')) found.add('"' + name(node) + '" is off the side');
   }
   // On phones the story words scroll only above the fixed bottom story bar.
   if (innerWidth < 900) {
