@@ -418,3 +418,4 @@
 - [x] **T12b (Support Card, Part 2: Google Play):** Pinned native-purchases 8.11.2, dynamic-loaded only in purchases.ts on Parents' Corner, Billing permission added, privacy/docs synced.
 - [x] **T-NICKNAME (Nickname in Setup):** Setup has an optional nickname box that saves to the active reader and shows `{name}'s trophies` in My Trophies; phone and tablet tests pass.
 - [x] **T-SUPPORT2 (Personal Support Card):** Card waits for 10 stories, shows nickname or `Your child` with stories and drawings; tests pass, notebook and orrery regressions fixed.
+- [x] **T-SETUP2 (Shorter First Setup):** Age-first setup with two short facts, age-gated Hand to Kid, and closed More choices for text, sound and PIN; tests pass.
