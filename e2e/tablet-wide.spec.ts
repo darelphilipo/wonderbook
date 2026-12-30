@@ -279,3 +279,96 @@ test.describe('WonderBook wide tablet layout', () => {
     ).toEqual([]);
   });
 });
+
+/** The owner's tablet, both ways up, with Android's clock and button strips. */
+for (const size of [
+  { label: 'sideways', width: 1500, height: 940 },
+  { label: 'upright', width: 950, height: 1500 },
+]) {
+  test.describe(`a real tablet ${size.label}`, () => {
+    test.beforeEach(async ({ page }) => {
+      await page.setViewportSize({ width: size.width, height: size.height });
+      await seedKidMode(page);
+      await page.goto('/');
+      await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+      await page.addStyleTag({
+        content:
+          ':root { --safe-area-inset-top: 32px; --safe-area-inset-bottom: 64px; }',
+      });
+    });
+
+    test('a story keeps its words clear of the clock and the Android buttons', async ({
+      page,
+    }) => {
+      await pickShelf(page, 'animals');
+      await page.locator('[data-article-open="blue-whale"]').first().click();
+      const reader = page.locator('.reader-page');
+      const hook = reader.locator('.reader__head-copy .reader__hook');
+      await expect(hook).toBeVisible();
+      const hookBox = (await hook.boundingBox())!;
+      expect(hookBox.y + hookBox.height).toBeLessThanOrEqual(size.height - 64);
+
+      // Keep exploring: every name and shelf tag fits inside its card.
+      const next = reader.locator('.reader__next-list > li');
+      await next.last().scrollIntoViewIfNeeded();
+      const cut = await next.evaluateAll((cards) =>
+        cards.flatMap((card) => {
+          const edge = card.getBoundingClientRect().right;
+          return [...card.querySelectorAll('span, h3, p')]
+            .filter((node) => {
+              if (!node.textContent?.trim()) return false;
+              const range = document.createRange();
+              range.selectNodeContents(node);
+              return range.getBoundingClientRect().right > edge - 4;
+            })
+            .map((node) => node.textContent);
+        }),
+      );
+      expect(cut).toEqual([]);
+      const tops = await next.evaluateAll((cards) =>
+        cards.map((card) => Math.round(card.getBoundingClientRect().top)),
+      );
+      expect(new Set(tops).size).toBe(size.width >= 1100 ? 1 : 2);
+
+      // Scrolled words stop under the clock strip: it covers them.
+      const covered = await reader.locator('.reader__sheet').evaluate((sheet) => {
+        const strip = getComputedStyle(sheet, '::before');
+        return {
+          height: strip.height,
+          left: parseFloat(strip.left),
+          edge: sheet.getBoundingClientRect().left,
+          position: strip.position,
+          color: strip.backgroundColor === getComputedStyle(sheet).backgroundColor,
+        };
+      });
+      expect(covered.height).toBe('32px');
+      expect(covered.position).toBe('fixed');
+      expect(covered.color).toBe(true);
+      expect(Math.abs(covered.left - covered.edge)).toBeLessThanOrEqual(2);
+    });
+
+    test('Search fills the whole page and Notebook buttons hold their words', async ({
+      page,
+    }) => {
+      await page.locator('[data-search-open]').first().click();
+      const search = (await page.locator('.search-page').boundingBox())!;
+      expect(search.y + search.height).toBeGreaterThanOrEqual(size.height - 1);
+      await page
+        .locator('.tabbar')
+        .getByRole('button', { name: copy.tabs.notebook.label })
+        .click();
+      const actions = page.locator('.notebook__action');
+      await expect(actions.first()).toBeVisible();
+      const gaps = await actions.evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const box = node.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(node.querySelector('span') ?? node);
+          const words = range.getBoundingClientRect();
+          return Math.min(words.left - box.left, box.right - words.right);
+        }),
+      );
+      for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(8);
+    });
+  });
+}

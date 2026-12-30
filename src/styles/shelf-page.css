@@ -320,7 +320,8 @@
 .search-page {
   position: relative;
   z-index: 1;
-  min-height: 100%;
+  box-sizing: border-box;
+  min-height: 100dvh;
   padding: calc(20px + var(--wb-safe-top))
     calc(20px + var(--wb-safe-right))
     calc(24px + var(--wb-safe-bottom)) calc(20px + var(--wb-safe-left));

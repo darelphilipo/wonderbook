@@ -43,7 +43,7 @@
         {"story": "pyramids-of-giza", "what": "A granite block in the Great Pyramid", "value": "Up to 80 tonnes", "amount": 80, "from": "up to 80 tonnes"},
         {"story": "meteorites", "what": "The Hoba meteorite", "value": "About 60 tonnes", "amount": 60, "from": "60 tons"},
         {"story": "wind-turbines", "what": "A wind turbine blade", "value": "Up to 50 tonnes", "amount": 50, "from": "up to 50 metric tons"},
-        {"story": "stonehenge", "what": "A big stone at Stonehenge", "value": "About 25 tons", "amount": 25, "from": "About 25 tons"},
+        {"story": "stonehenge", "what": "A big stone at Stonehenge", "value": "About 25 tonnes", "amount": 25, "from": "About 25 tons"},
         {"story": "triceratops", "what": "Triceratops", "value": "About 12 tonnes", "amount": 12, "from": "About 12 tonnes"},
         {"story": "tyrannosaurus-rex", "what": "Tyrannosaurus rex", "value": "About 8.8 tonnes", "amount": 8.8, "from": "About 8.8 tonnes"}
       ]

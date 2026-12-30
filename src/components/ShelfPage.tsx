@@ -17,11 +17,13 @@ import { copy, format } from '../i18n';
 import { useExploreList } from '../hooks/useExploreList';
 import type { CategoryFilter } from './ExploreSearch';
 import { ExploreEmptySearch } from './ExploreSearch';
+import { ShelfTopStrip } from './PhoneTopStrip';
 import { RingPhoto } from './RingPhoto';
 import { StoryGrid } from './StoryGrid';
 import { loadExploreVisibleCount } from './explorePlace';
 import type { ReadingLevel } from '../storage/preferences';
 import { useKeepScrollOnResize } from '../hooks/useKeepScrollOnResize';
+import { usePhoneLayout } from '../hooks/usePhoneLayout';
 
 type ShelfPageProps = {
   category: CategoryFilter;
@@ -69,6 +71,7 @@ export function ShelfPage({
   autoFocusTitle,
 }: ShelfPageProps) {
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const isPhone = usePhoneLayout();
   useKeepScrollOnResize();
   const keepScrollRef = useRef<number | null>(null);
   const list = useExploreList({
@@ -143,6 +146,15 @@ export function ShelfPage({
 
   return (
     <div className="shelf-page" data-explore-shelf data-shelf-page>
+      {!isPhone && (
+        <ShelfTopStrip
+          color={
+            isPlainPage
+              ? 'var(--bg-header)'
+              : shelfColorStyle(category)['--cat-dark']
+          }
+        />
+      )}
       <header
         className={`shelf-page__top${
           isPlainPage ? ' shelf-page__top--plain' : ''

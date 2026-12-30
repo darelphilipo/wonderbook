@@ -61,10 +61,19 @@ function topBackgroundColor(): number[] | null {
   // Before React paints there is no page to read; the boot default is dark.
   if (
     !document.querySelector(
-      '.tabbar, .discovery-hero, .shelf-page__top, .search-page, .panel, [data-notebook], [data-modal-variant]',
+      '.setup, .tabbar, .discovery-hero, .shelf-page__top, .search-page, .panel, [data-notebook], [data-modal-variant]',
     )
   ) {
     return null;
+  }
+  // Shelf pages and Sound Lab color the whole clock strip, also over the rail.
+  // Taps pass through it, so elementFromPoint never finds it.
+  const strip = document.querySelector<HTMLElement>(
+    ".phone-top-strip:not([data-tone='canvas'])",
+  );
+  if (strip && strip.offsetHeight > 0) {
+    const color = readColor(getComputedStyle(strip).backgroundColor);
+    if (color) return color;
   }
   let node: Element | null = document.elementFromPoint(
     Math.min(24, Math.round(window.innerWidth / 2)),
@@ -83,8 +92,9 @@ function statusBarStyle(): SystemBarsStyle {
   const panel = coveringPanel;
   if (panel?.isConnected) {
     const bar = panel.querySelector<HTMLElement>('[data-modal-bar]');
+    // A page can hide its bar (New level). A hidden bar never picks the icons.
     const color =
-      (bar && readColor(getComputedStyle(bar).backgroundColor)) ??
+      (bar && bar.offsetHeight > 0 && readColor(getComputedStyle(bar).backgroundColor)) ??
       readColor(getComputedStyle(panel).backgroundColor);
     if (color) return toneFor(color);
   }

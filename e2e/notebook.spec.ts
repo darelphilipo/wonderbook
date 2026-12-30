@@ -136,6 +136,8 @@ async function tapNotebookAt(
 }
 
 async function openNotebookStampPicker(page: Page): Promise<void> {
+  // isVisible() does not wait, so the page has to be there first.
+  await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
   const button = page.locator('[data-notebook-stamps]');
   if (await button.isVisible().catch(() => false)) {
     await button.click();
@@ -150,6 +152,7 @@ async function openNotebookStampPicker(page: Page): Promise<void> {
 }
 
 async function pickNotebookColor(page: Page, id: string): Promise<void> {
+  await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
   const swatch = page.locator(`[data-notebook-color="${id}"]`);
   if (!(await swatch.isVisible().catch(() => false))) {
     const fill = page.locator('[data-notebook-brush="fill"]');
@@ -163,6 +166,7 @@ async function pickNotebookColor(page: Page, id: string): Promise<void> {
 }
 
 async function pickNotebookPaper(page: Page, id: string): Promise<void> {
+  await expect(page.locator('[data-notebook-canvas]')).toBeVisible();
   const swatch = page.locator(`[data-notebook-paper-swatch="${id}"]`);
   if (!(await swatch.isVisible().catch(() => false))) {
     await page.locator('[data-notebook-tool="paper"]').click();

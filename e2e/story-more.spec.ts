@@ -196,27 +196,12 @@ test.describe('WonderBook explore feature: story more', () => {
     );
     expect(overflow).toBeLessThanOrEqual(1);
 
-    // Phone: the first card is wide and the next two sit side by side.
-    // Tablet: three across on one row.
-    if (testInfo.project.name === 'phone') {
-      expect(boxes[0].width).toBeGreaterThan(boxes[1].width + 10);
-      expect(Math.abs(boxes[1].y - boxes[2].y)).toBeLessThan(2);
-      expect(boxes[2].x).toBeGreaterThanOrEqual(
-        boxes[1].x + boxes[1].width - 1,
-      );
-      expect(boxes[1].y).toBeGreaterThanOrEqual(
-        boxes[0].y + boxes[0].height - 1,
-      );
-    } else {
-      for (const box of boxes.slice(1)) {
-        expect(Math.abs(box.y - boxes[0].y)).toBeLessThan(2);
-      }
-      for (let index = 1; index < boxes.length; index += 1) {
-        expect(boxes[index].x).toBeGreaterThanOrEqual(
-          boxes[index - 1].x + boxes[index - 1].width - 1,
-        );
-      }
-    }
+    // The first card is wide and the next two sit side by side. Three across
+    // needs 1100px (tested in `tablet-wide`), or long names are cut off.
+    expect(boxes[0].width).toBeGreaterThan(boxes[1].width + 10);
+    expect(Math.abs(boxes[1].y - boxes[2].y)).toBeLessThan(2);
+    expect(boxes[2].x).toBeGreaterThanOrEqual(boxes[1].x + boxes[1].width - 1);
+    expect(boxes[1].y).toBeGreaterThanOrEqual(boxes[0].y + boxes[0].height - 1);
 
     // Reading down the story, then tapping a card swaps the story and lands
     // back at the top of the new one in the same single dialog.
@@ -1247,7 +1232,7 @@ test.describe('WonderBook explore feature: story more', () => {
 
   test('T-NEW14c: Keep exploring heading and photo card layout fit phone and tablet', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.goto('/');
     await openAllStories(page);
     await page.locator('[data-article-open="blue-whale"]').click();
@@ -1293,17 +1278,10 @@ test.describe('WonderBook explore feature: story more', () => {
       expect(box.x).toBeGreaterThanOrEqual(-1);
       expect(box.x + box.width).toBeLessThanOrEqual(viewport.width + 1);
     }
-    if (testInfo.project.name === 'phone') {
-      expect(boxes[0].width).toBeGreaterThan(boxes[1].width + 10);
-      expect(Math.abs(boxes[1].y - boxes[2].y)).toBeLessThan(2);
-      expect(boxes[2].x).toBeGreaterThanOrEqual(boxes[1].x + boxes[1].width - 1);
-      expect(boxes[1].y).toBeGreaterThanOrEqual(boxes[0].y + boxes[0].height - 1);
-    } else {
-      expect(Math.abs(boxes[1].y - boxes[0].y)).toBeLessThan(2);
-      expect(Math.abs(boxes[2].y - boxes[0].y)).toBeLessThan(2);
-      expect(boxes[1].x).toBeGreaterThanOrEqual(boxes[0].x + boxes[0].width - 1);
-      expect(boxes[2].x).toBeGreaterThanOrEqual(boxes[1].x + boxes[1].width - 1);
-    }
+    expect(boxes[0].width).toBeGreaterThan(boxes[1].width + 10);
+    expect(Math.abs(boxes[1].y - boxes[2].y)).toBeLessThan(2);
+    expect(boxes[2].x).toBeGreaterThanOrEqual(boxes[1].x + boxes[1].width - 1);
+    expect(boxes[1].y).toBeGreaterThanOrEqual(boxes[0].y + boxes[0].height - 1);
     await page.goBack();
     await expect(reader).toBeHidden();
   });

@@ -1146,6 +1146,37 @@ test('reduced motion turns off the right answer pop and the sheet rise', async (
   ).toBe('none');
 });
 
+test('every quiz answer sheet keeps its buttons above the Android buttons', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.addStyleTag({
+    content:
+      ':root { --safe-area-inset-top: 32px; --safe-area-inset-bottom: 64px; }',
+  });
+  await searchFor(page, 'Blue Whale');
+  await page.locator('[data-article-open="blue-whale"]').first().click();
+  const quiz = await openQuiz(page);
+  const sheet = quiz.locator('[data-quiz-sheet]');
+  for (let index = 0; index < 3; index += 1) {
+    await quiz.locator('[data-quiz-choice]').nth(index).click();
+    await expect(sheet).toBeVisible();
+    const free = await page.evaluate(() => window.innerHeight - 64);
+    // The rise takes a moment, so wait until every button is clear.
+    await expect
+      .poll(() =>
+        sheet
+          .locator('button')
+          .evaluateAll((nodes) =>
+            Math.max(...nodes.map((node) => node.getBoundingClientRect().bottom)),
+          ),
+      )
+      .toBeLessThanOrEqual(free);
+    if (index < 2) await quiz.locator('[data-quiz-next]').click();
+  }
+  expect(await sheet.locator('button').count()).toBeGreaterThanOrEqual(1);
+});
+
 test('quiz stage centers on a sideways tablet with Android safe areas, leaving no blank lower half', async ({
   page,
 }) => {

@@ -426,6 +426,11 @@
   .reader__facts .story__facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* An odd last fact runs the full width, so no hole is left beside it. */
+  .reader__facts .story__fact:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .reader__facts .story__fact {
@@ -1024,7 +1029,11 @@
     width: 68px;
     margin-top: -22px;
   }
+}
 
+/* Three across needs a wide text side. An upright tablet keeps the phone's
+   one wide card and two below, or long names are cut off. */
+@media (min-width: 1100px) {
   .reader__next-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;

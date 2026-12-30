@@ -240,8 +240,10 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
       bodyBoxes[0].y + bodyBoxes[0].height,
     );
 
-    // Every last row is centered, so it looks tidy with any number of sounds.
-    const untidyRows = await page.evaluate(() => {
+    // Phone: every last row is centered. Tablet: every row starts at the left
+    // under its shelf name, so a lone card never floats in the middle.
+    const isTablet = testInfo.project.name === 'tablet';
+    const untidyRows = await page.evaluate((tablet) => {
       const untidy: string[] = [];
       for (const grid of document.querySelectorAll<HTMLElement>(
         '.sound-lab__grid',
@@ -258,14 +260,14 @@ test.describe('WonderBook Sound Lab tab (T7b)', () => {
         const left = Math.min(...lastRow.map((item) => item.left)) - gridBox.left;
         const right =
           gridBox.right - Math.max(...lastRow.map((item) => item.right));
-        if (Math.abs(left - right) > 2) {
+        if (tablet ? left > 2 : Math.abs(left - right) > 2) {
           untidy.push(
             `${grid.parentElement?.getAttribute('data-sound-group')}: ${left} vs ${right}`,
           );
         }
       }
       return untidy;
-    });
+    }, isTablet);
     expect(untidyRows).toEqual([]);
     const overflow = await page.evaluate(() => ({
       scroll: document.documentElement.scrollWidth,

@@ -1639,7 +1639,8 @@ test.describe('WonderBook explore feature: story', () => {
       expect(third.top).toBeGreaterThanOrEqual(first.bottom + 9);
       expect(Math.abs(third.left - first.left)).toBeLessThanOrEqual(1);
       expect(Math.abs(first.width - second.width)).toBeLessThanOrEqual(1);
-      expect(Math.abs(third.width - first.width)).toBeLessThanOrEqual(1);
+      // An odd last fact is as wide as the two above it: no hole beside it.
+      expect(Math.abs(third.right - second.right)).toBeLessThanOrEqual(1);
       expect(second.height).toBeLessThan(first.height - 4);
       expect(Math.abs(third.top - first.bottom - 10)).toBeLessThanOrEqual(1);
       expect(Math.abs(layout.listBottom - third.bottom)).toBeLessThanOrEqual(1);

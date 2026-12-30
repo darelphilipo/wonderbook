@@ -597,7 +597,7 @@ export default function App() {
   // T-NEW21b: phones pick the clock icon color from what is at the top now.
   useEffect(() => {
     refreshStatusBar();
-  }, [activeTab, isPhone]);
+  }, [activeTab, isPhone, preferences.setupComplete]);
 
   const changeTheme = useCallback(
     (theme: ThemeId) => {

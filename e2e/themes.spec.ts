@@ -1638,6 +1638,94 @@ test.describe('WonderBook themes (T10b)', () => {
     await expect.poll(() => barStyle(page, 'NavigationBar')).toBe('LIGHT');
   });
 
+  test('Android clock icons can be read on setup and right after it', async ({
+    page,
+  }, testInfo) => {
+    await seedSafeTop(page, 36);
+    await recordBarStyles(page);
+    await page.addInitScript(() =>
+      window.localStorage.removeItem('wonderbook.preferences.v1'),
+    );
+    await page.goto('/');
+    await expect(page.locator('.setup')).toBeVisible();
+    await expect.poll(() => barStyle(page, 'StatusBar')).toBe('LIGHT');
+    await page.getByRole('button', { name: copy.setup.cta }).click();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect
+      .poll(() => barStyle(page, 'StatusBar'))
+      .toBe(testInfo.project.name === 'phone' ? 'DARK' : 'LIGHT');
+  });
+
+  test('Android clock icons are white on the blue new-level page', async ({
+    page,
+  }) => {
+    await seedSafeTop(page, 36);
+    await recordBarStyles(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale', 'axolotl']),
+      );
+      window.localStorage.setItem(
+        'wonderbook.level.v1',
+        JSON.stringify({ version: 2, highest: 2, celebrated: 1 }),
+      );
+      window.localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({
+          version: 1,
+          earned: { 'first-story': '2026-12-20' },
+          celebrated: ['first-story'],
+        }),
+      );
+    });
+    await page.goto('/');
+    await expect(page.locator('[data-level-celebration="2"]')).toBeVisible();
+    await expect.poll(() => barStyle(page, 'StatusBar')).toBe('DARK');
+  });
+
+  test('colored page tops reach over the rail and get white clock icons', async ({
+    page,
+  }, testInfo) => {
+    await seedSafeTop(page, 36);
+    await recordBarStyles(page);
+    const tablet = testInfo.project.name === 'tablet';
+    const expectIcons = (style: 'LIGHT' | 'DARK') =>
+      expect.poll(() => barStyle(page, 'StatusBar')).toBe(style);
+    await page.goto('/');
+    await openAllStories(page);
+    const strip = page.locator('.phone-top-strip');
+    if (tablet) {
+      await expect(strip).toHaveAttribute('data-tone', 'shelf');
+      const box = (await strip.boundingBox())!;
+      expect(box.x).toBeLessThanOrEqual(0);
+      expect(box.width).toBe(await page.evaluate(() => window.innerWidth));
+      expect(box.height).toBeCloseTo(36, 0);
+    } else {
+      await expect(strip).toHaveCount(0);
+    }
+    await expectIcons('DARK');
+
+    // A story covers the strip on tablets, and Back brings it back.
+    await page.locator('[data-article-open]').first().click();
+    await expect(page.locator('[data-reader-photo-open], .reader__hero').first())
+      .toBeVisible();
+    if (tablet) {
+      await expect(strip).toBeHidden();
+      await expectIcons('LIGHT');
+    }
+    await page.goBack();
+    if (tablet) await expect(strip).toBeVisible();
+    await expectIcons('DARK');
+
+    await page
+      .locator('.tabbar')
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .click();
+    await expect(page.locator('.phone-top-strip[data-tone="sounds"]')).toBeVisible();
+    await expectIcons('DARK');
+  });
+
   test('Android clock icons stay readable on full pages in both looks', async ({
     page,
   }, testInfo) => {

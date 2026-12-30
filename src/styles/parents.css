@@ -413,7 +413,6 @@
 .parents-log__body,
 .parents-timer__body,
 .parents-timer__status,
-.parents-voice__body,
 .parents-voice__note {
   margin-top: 6px;
   color: var(--ink-secondary);
@@ -703,36 +702,6 @@
   background: var(--surface-sunk);
 }
 
-.parents-privacy__title,
-.parents-attribution__title {
-  margin: 0;
-  color: var(--ink-primary);
-  font-size: var(--text-sm);
-  font-weight: 700;
-}
-
-.parents-privacy__body,
-.parents-attribution__body {
-  margin-top: 6px;
-  color: var(--ink-secondary);
-  font-size: var(--text-sm);
-  line-height: 1.45;
-}
-
-.parents-privacy__button,
-.parents-attribution__button {
-  width: 100%;
-  min-height: var(--tap);
-  margin-top: 12px;
-  padding: 10px 14px;
-  font-size: var(--text-sm);
-}
-
-.parents-privacy__panel,
-.parents-attribution__panel {
-  width: min(560px, 100%);
-}
-
 .parents-privacy__points {
   display: flex;
   flex-direction: column;
@@ -793,13 +762,6 @@
   border: 1.5px solid var(--border-card);
   border-radius: var(--radius-md);
   background: var(--surface-sunk);
-}
-
-.parents-reset__title {
-  margin: 0;
-  color: var(--ink-primary);
-  font-size: var(--text-sm);
-  font-weight: 700;
 }
 
 .parents-reset__body,

@@ -371,13 +371,14 @@
 .reader__quiz-sheet {
   position: fixed;
   right: 0;
-  bottom: var(--wb-safe-bottom);
+  bottom: 0;
   left: 0;
   z-index: 4;
   width: min(100%, 720px);
-  max-height: calc(100dvh - 72px - var(--wb-safe-bottom));
+  max-height: calc(100dvh - 72px - var(--wb-safe-top));
   margin-inline: auto;
-  padding: 22px 20px 24px;
+  /* The white runs on behind Android's buttons, the kid's buttons stay above. */
+  padding: 22px 20px calc(24px + var(--page-safe-bottom, 0px));
   overflow-y: auto;
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   background: var(--surface-card);
@@ -528,6 +529,13 @@
     justify-content: flex-start;
   }
 
+  /* An upright tablet has room for both: the question only moves up a bit. */
+  @media (orientation: portrait) {
+    .quiz-page:has(.reader__quiz-sheet) {
+      justify-content: center;
+    }
+  }
+
   .reader__quiz-stage {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
@@ -557,7 +565,7 @@
 
   .reader__quiz-sheet {
     width: min(100%, 760px);
-    padding: 24px 32px 28px;
+    padding: 24px 32px calc(28px + var(--page-safe-bottom, 0px));
   }
 
   /* Two buttons side by side keep the last sheet low on short tablets, so the

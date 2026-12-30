@@ -545,7 +545,9 @@
     padding: 28px 36px calc(32px + var(--wb-safe-bottom));
   }
 
+  /* Rows start at the left under their name, like every other grid. */
   .sound-lab__grid {
+    justify-content: flex-start;
     gap: 24px 16px;
   }
 
