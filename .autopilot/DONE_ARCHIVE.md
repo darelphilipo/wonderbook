@@ -424,3 +424,4 @@
 - [x] **T-REVIEW2 (Explore, Shelves and Search):** Report in `.autopilot/review/T-REVIEW2.md`.
 - [x] **T-REVIEW3 (The Story Page):** Report in `.autopilot/review/T-REVIEW3.md`.
 - [x] **T-REVIEW4 (Quiz, Points and Badges):** Report in `.autopilot/review/T-REVIEW4.md`.
+- [x] **T-REVIEW5 (Sound Lab, Guess the Sound and Top 10):** Report in `.autopilot/review/T-REVIEW5.md`.

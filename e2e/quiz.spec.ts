@@ -1584,3 +1584,62 @@ for (const look of ['day', 'space'] as const) {
     await expect(quiz.locator('[data-rex-pose="thinking"]')).toBeHidden();
   });
 });
+
+test('a starred quiz answer on a large sideways tablet keeps Star earned! and the choices clear of the Android bars', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'custom tablet viewport runs once');
+  await page.setViewportSize({ width: 1500, height: 940 });
+  await page.addInitScript((starsKey) => {
+    window.localStorage.setItem(
+      'wonderbook.preferences.v1',
+      JSON.stringify({
+        readingLevel: 'explorer',
+        textSize: 'xlarge',
+        setupComplete: true,
+      }),
+    );
+    window.localStorage.setItem(
+      starsKey,
+      JSON.stringify({ version: 1, stars: ['blue-whale'] }),
+    );
+  }, STARS_KEY);
+  await page.goto('/');
+  await page.addStyleTag({
+    content:
+      ':root { --safe-area-inset-top: 32px; --safe-area-inset-bottom: 64px; }',
+  });
+  await searchFor(page, 'Blue Whale');
+  await page.locator('[data-article-open="blue-whale"]').first().click();
+  const quiz = await openQuiz(page);
+  const saved = quiz.locator('[data-quiz-saved]');
+  await expect(saved).toContainText(copy.explore.quizSaved);
+  await quiz.locator('[data-quiz-choice]').first().click();
+  const sheet = quiz.locator('[data-quiz-sheet]');
+  await expect(sheet).toBeVisible();
+  await expect
+    .poll(async () => {
+      const bar = (await page.locator('.quiz-page__bar').boundingBox())!;
+      const star = (await saved.boundingBox())!;
+      const cover = (await sheet.boundingBox())!;
+      const boxes = await Promise.all(
+        (await quiz.locator('[data-quiz-choice]').all()).map((choice) =>
+          choice.boundingBox(),
+        ),
+      );
+      return (
+        star.y >= bar.y + bar.height - 1 &&
+        boxes.every(
+          (box) =>
+            box &&
+            box.y >= star.y + star.height - 1 &&
+            box.y + box.height <= cover.y + 1,
+        )
+      );
+    })
+    .toBe(true);
+  const bottoms = await sheet.locator('button').evaluateAll((nodes) =>
+    Math.max(...nodes.map((node) => node.getBoundingClientRect().bottom)),
+  );
+  expect(bottoms).toBeLessThanOrEqual(940 - 64 + 1);
+});
