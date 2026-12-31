@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 
 export type ScrollFadeRefs<T extends HTMLElement> = {
   wrapRef: RefObject<HTMLDivElement | null>;
@@ -17,6 +17,13 @@ export function useScrollFade<T extends HTMLElement>(
 ): ScrollFadeRefs<T> {
   const wrapRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<T>(null);
+  // Turning a tablet can draw the row again as a new element, so the fade
+  // follows the row that is on the page now, not the first one.
+  const [shownRow, setShownRow] = useState<T | null>(null);
+
+  useLayoutEffect(() => {
+    setShownRow(rowRef.current);
+  });
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current;
@@ -51,7 +58,7 @@ export function useScrollFade<T extends HTMLElement>(
     };
     // The caller lists what can change the row's overflow width or content.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, ...deps]);
+  }, [active, shownRow, ...deps]);
 
   return { wrapRef, rowRef };
 }

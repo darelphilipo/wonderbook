@@ -452,7 +452,38 @@
 }
 
 @media (min-width: 900px) {
+  /* A planet and its rings are never cut: half the page sideways, and the
+     whole photo on black. */
+  .orrery-card .reader__head .reader__hero {
+    background: var(--photo-bg);
+  }
+
+  .orrery-card .reader__head .reader__photo:not([data-photo-fills]) {
+    object-fit: contain;
+  }
+
+  /* All names at once when they fit. */
+  .orrery__names-wrap {
+    max-width: none;
+  }
+
+  .orrery__names {
+    justify-content: safe center;
+  }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .overlay__panel--page.reader-page.orrery-card-page > .modal__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
   .reader__facts .story__facts.orrery-card__stats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .reader__facts .orrery-card__stats .story__fact:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }

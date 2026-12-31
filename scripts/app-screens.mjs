@@ -334,7 +334,10 @@ export const MORE_SCREENS = {
       `parents-${row}`,
       async (app) => {
         await SCREENS.parents(app);
-        await tap(app, `[data-parents-row="${row}"]`, "[data-parents-row-back]");
+        // Readers load on their own, so the empty page is not the end yet.
+        const next =
+          row === "readers" ? "[data-parents-readers]" : "[data-parents-row-back]";
+        await tap(app, `[data-parents-row="${row}"]`, next);
       },
     ]),
   ),

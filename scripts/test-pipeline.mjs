@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { countStrike, failingTests, queueFix, readHalves, updateFailures } from '../.github/scripts/failures.mjs';
-import { nextStep } from '../.github/scripts/queue-layout-fix.mjs';
+import { modelLooked, nextStep } from '../.github/scripts/queue-layout-fix.mjs';
 import { finish, reviewTask } from '../.github/scripts/review-run.mjs';
 import { apkTime, findProblems, takenTime } from '../.github/scripts/picture-problems.mjs';
 
@@ -247,6 +247,12 @@ assert.equal(step().checksLeft, 2);
 assert.equal(step({ byHand: false, left: 2 }).checksLeft, 1);
 assert.equal(step({ byHand: false, left: 1 }).checksLeft, 0, 'it stops after two more checks');
 assert.deepEqual(step({ problems: [], left: 2, byHand: false }), { tasks: empty, queued: false, checksLeft: 0 });
+// A check the model could not see is not done: one more comes with the next APK.
+const said = (n) => `DeepSeek really looked at ${n} of 42 groups of pictures.`;
+assert.deepEqual([0, 20, 21, 42].map((n) => modelLooked(said(n))), [false, false, true, true]);
+assert.equal(modelLooked('no line about it'), false);
+assert.equal(step({ problems: [], looked: false }).checksLeft, 1);
+assert.equal(step({ looked: false, byHand: false, left: 1 }).checksLeft, 0, 'a wrong alarm never goes round');
 const busy = empty.replace('## Queue\n', '## Queue\n- [ ] **T2:** y\n');
 assert.equal(step({ tasks: busy }).tasks, busy, 'a run that is coming gets the list anyway');
 

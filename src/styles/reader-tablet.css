@@ -164,12 +164,20 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    /* The floating story bar is fixed at the bottom, so the scrolling sheet
-       stops above it and no word ever sits behind the bar (T-PICTURES). */
-    margin-bottom: calc(108px + var(--wb-safe-bottom));
     padding: calc(40px + var(--wb-safe-top)) calc(40px + var(--wb-safe-right))
       32px calc(40px + var(--wb-safe-left));
     background: var(--surface-card);
+  }
+
+  /* The floating story bar is fixed at the bottom, so the scrolling sheet
+     stops above it and no word ever sits behind the bar (T-PICTURES). */
+  .reader-page:has(.story-bar) .reader__sheet {
+    margin-bottom: calc(108px + var(--wb-safe-bottom));
+  }
+
+  /* No bar, like on a planet page: it stops above the Android buttons. */
+  .reader-page:not(:has(.story-bar)) .reader__sheet {
+    margin-bottom: var(--wb-safe-bottom);
   }
 
   .reader-page .story-bar {

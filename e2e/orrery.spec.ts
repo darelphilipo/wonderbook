@@ -581,6 +581,53 @@ test.describe('Solar System Orrery', () => {
     );
   });
 
+  // On December 31 a narrow photo strip cut off Saturn's rings on real tablets.
+  for (const size of [
+    { width: 1500, height: 844 },
+    { width: 1024, height: 700 },
+    { width: 950, height: 1404 },
+  ]) {
+    test(`a planet is never cut on a tablet of ${size.width}x${size.height}, and its page has no gaps`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'tablet', 'tablet pages only');
+      await page.setViewportSize(size);
+      await page.goto('/');
+      await openOrrery(page);
+      if (size.width >= 1500) {
+        const row = page.locator('.orrery__names');
+        expect(
+          await row.evaluate((node) => node.scrollWidth - node.clientWidth),
+          'all names fit at once',
+        ).toBeLessThanOrEqual(1);
+      }
+      for (const planet of ORRERY_PLANETS) {
+        await page.locator(`[data-orrery-name="${planet.id}"]`).click();
+        const card = page.locator(`[data-orrery-card="${planet.id}"]`);
+        await expect(card).toBeVisible();
+        const drawn = await card.evaluate((node) => {
+          const photo = node.querySelector('[data-orrery-photo]')!;
+          const sheet = node.querySelector('.reader__sheet')!;
+          const page = node.closest('.modal__body')!;
+          return {
+            fit: getComputedStyle(photo).objectFit,
+            gap:
+              page.getBoundingClientRect().bottom -
+              sheet.getBoundingClientRect().bottom,
+            tops: [...node.querySelectorAll('.story__fact')].map((fact) =>
+              Math.round(fact.getBoundingClientRect().top),
+            ),
+          };
+        });
+        expect(drawn.fit, planet.id).toBe(planet.photoFills ? 'cover' : 'contain');
+        expect(drawn.gap, planet.id).toBeLessThanOrEqual(1);
+        expect(new Set(drawn.tops).size, `${planet.id} facts in one row`).toBe(1);
+        await page.goBack();
+        await expect(card).toHaveCount(0);
+      }
+    });
+  }
+
   test('a planet page on a phone ends above the Android buttons', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'phone layout');
     await seedKidMode(page);

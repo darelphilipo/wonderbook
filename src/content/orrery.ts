@@ -8,6 +8,8 @@ type OrreryEntry = {
   name: string;
   kind: OrreryKind;
   photo: string;
+  /** Fills its box. The others show a whole planet on black, never cut. */
+  photoFills?: boolean;
   photoAlt: string;
   photoAuthor: string;
   photoLicense: string;
@@ -185,6 +187,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = withOrbits([
     name: 'Mars',
     kind: 'planet',
     photo: 'mars-rovers.webp',
+    photoFills: true,
     photoAlt: 'NASA\'s Perseverance rover on the red ground of Mars.',
     photoAuthor: 'NASA',
     photoLicense: 'Public domain',
@@ -211,6 +214,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = withOrbits([
     name: 'Jupiter',
     kind: 'planet',
     photo: 'jupiter-red-spot.webp',
+    photoFills: true,
     photoAlt: 'Jupiter\'s Great Red Spot, a giant storm, seen by Voyager 1.',
     photoAuthor: 'NASA',
     photoLicense: 'Public domain',
@@ -342,6 +346,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = withOrbits([
     name: 'Eris',
     kind: 'dwarf',
     photo: 'orrery-eris.webp',
+    photoFills: true,
     photoAlt: 'Eris and its moon Dysnomia as bright dots in dark space.',
     photoAuthor: 'Michael Brown',
     photoLicense: 'Public domain',

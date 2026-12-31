@@ -840,3 +840,23 @@ test('T-NEW16: turning the tablet keeps the place in the story', async ({
     .poll(() => sheet.evaluate((node) => node.scrollTop))
     .toBe(uprightPlace);
 });
+
+test('the Top 10 lists still fade at the edge after the tablet turns', async ({
+  page,
+}) => {
+  const wrap = page.locator('[data-top10-lists-wrap]');
+  await page.goto('/');
+  await page.locator('[data-tab="top10"]').click();
+  await expect(wrap).toHaveAttribute('data-fade-right', 'true');
+  for (const size of [UPRIGHT, SIDEWAYS]) {
+    await page.setViewportSize(size);
+    await expect(wrap).toHaveAttribute('data-fade-right', 'true');
+    await expect(wrap).toHaveAttribute('data-fade-left', 'false');
+    // The end of the row still counts too, so the listener is on the new row.
+    const row = wrap.locator('.top10__lists');
+    await row.evaluate((node) => (node.scrollLeft = node.scrollWidth));
+    await expect(wrap).toHaveAttribute('data-fade-right', 'false');
+    await expect(wrap).toHaveAttribute('data-fade-left', 'true');
+    await row.evaluate((node) => (node.scrollLeft = 0));
+  }
+});

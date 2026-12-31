@@ -16,6 +16,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 from PIL import Image, ImageDraw, ImageFont
@@ -25,6 +26,8 @@ GROUPS = ['phone-upright-buttons', 'tablet-sideways-buttons']
 AT_ONCE = 8
 FINE = os.path.abspath('.autopilot/pictures-fine.txt')
 MOST = 3
+LIMIT = re.compile(r'usage limit|rate.?limit', re.I)
+stopped = threading.Event()
 
 source, target = sys.argv[1:3]
 thorough = sys.argv[3:4] == ['thorough']
@@ -64,6 +67,8 @@ def sets():
 
 def look(job):
     group, files = job
+    if stopped.is_set():
+        return None
     folder = tempfile.mkdtemp(prefix='look-')
     code = str(random.randint(10000, 99999))
     card = Image.new('RGB', (700, 300), 'white')
@@ -100,6 +105,9 @@ def look(job):
     print(f'--- {group}\n{text[-3000:]}\n{answer.stderr[-1000:]}')
     if not re.search(rf'NUMBER:\W*{code}\b', text):
         print(f'{group}: the pictures were not really seen, nothing is kept.')
+        if LIMIT.search(text + answer.stderr):
+            print('The free limit is used up, so the rest is not tried.')
+            stopped.set()
         return None
     found = []
     for name, what in re.findall(r'^\W*PROBLEM\W+([a-z0-9-]+?)(?:\.jpg)?\W*:\W*(.+)$', text, re.M):

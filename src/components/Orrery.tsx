@@ -449,6 +449,7 @@ export function Orrery({ onClose }: OrreryProps) {
                   height="533"
                   decoding="async"
                   data-orrery-photo={cardPlanet.id}
+                  data-photo-fills={cardPlanet.photoFills || undefined}
                 />
               </div>
               <p className="reader__photo-caption" aria-hidden="true">
