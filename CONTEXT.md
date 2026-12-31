@@ -17,7 +17,7 @@
 - **Sizes:** phone below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 XL, 750x1130, 1024.
 - **Bars:** `useBarRepaint`/`useBarTint` stop blank bars; fixed, `[data-repaint]`.
 - **Clock icons:** `systemBars.ts` reads top-left color; `page` modals cover.
-- **CSS from `main.tsx`:** shell, setup, explore, reader, reader-tablet, quiz, lightbox, notebook, trophies, level-page, days-old, stamps, parents, readers.
+- **CSS from `main.tsx`:** shell, setup, explore, reader, reader-tablet, quiz, lightbox, notebook, notebook-entries, trophies, level-page, days-old, stamps, parents, readers.
 - **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places; run `affected-tests.mjs`; reader-switch reload tests use `test.slow()`.
 
 ## Tech Stack & Gates

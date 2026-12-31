@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-LAYOUT (Fix What the App Pictures Show):** The plan is approved. Fix every real problem in `.autopilot/picture-problems.md`, on phone and tablet. The screens and the measuring are in `scripts/app-screens.mjs`, and `npx playwright test e2e/all-layouts.spec.ts --project=phone -g "<size>"` measures them all without an emulator. A layout that breaks gets a line in `CHECK` or a named test, so it cannot come back. `DeepSeek sees` lines are guesses: measure first, and a wrong one goes to `.autopilot/pictures-fine.txt`.
 
 ## Waiting for a Story Check (Do Not Pick)
 > The owner moves the next one to `## Queue` after the stories before it are checked, with no blank line under that heading.
@@ -17,6 +16,7 @@
 
 ## Done
 
+- [x] **T-LAYOUT (Fix What the App Pictures Show):** Cleared saved stars/badges between picture screens; large-tablet starred quiz measured fine, test added.
 - [x] **T-REVIEW12 (Words, Promises and Help for All):** Report in `.autopilot/review/T-REVIEW12.md`.
 - [x] **T-REVIEW11 (Every Screen in Every Size):** Report in `.autopilot/review/T-REVIEW11.md`.
 - [x] **T-REVIEW10 (The Android App):** Report in `.autopilot/review/T-REVIEW10.md`.
@@ -24,7 +24,6 @@
 - [x] **T-REVIEW8 (Readers and Saved Data):** Report in `.autopilot/review/T-REVIEW8.md`.
 - [x] **T-REVIEW7 (Field Notebook):** Report in `.autopilot/review/T-REVIEW7.md`.
 - [x] **T-REVIEW6 (Solar System and Days Old):** Report in `.autopilot/review/T-REVIEW6.md`.
-- [x] **T-REVIEW5 (Sound Lab, Guess the Sound and Top 10):** Report in `.autopilot/review/T-REVIEW5.md`.
 - [x] **T-CLEANUP:** Merged progress, quiz, recommend, trophies and days-old specs into `e2e/explore.spec.ts` (12 to 7 spec files); explore spec 157 pass on phone + tablet.
 
 ## Manual Play Console Checklist (Owner Only — Do Not Pick in Autopilot)

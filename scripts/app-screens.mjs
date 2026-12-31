@@ -59,7 +59,7 @@ export async function home(
       if (${setup}) localStorage.removeItem('wonderbook.preferences.v1');
       else put('wonderbook.preferences.v1', { readingLevel: 'explorer', setupComplete: true, theme: '${theme}', textSize: '${textSize}' });
       put('wonderbook.read.v1', ${JSON.stringify(readIds)});
-      for (const key of ['profiles', 'screentime', 'level']) localStorage.removeItem('wonderbook.' + key + '.v1');
+      for (const key of ['profiles', 'screentime', 'level', 'stars', 'badges']) localStorage.removeItem('wonderbook.' + key + '.v1');
       for (const [key, value] of Object.entries(${JSON.stringify(save)})) put(key, value);
     };
     fill();
