@@ -112,13 +112,13 @@
   {
     "file": "public/media/articles/giant-squid.webp",
     "article": "giant-squid",
-    "title": "Giant squid model, Muséum de Toulouse 02.jpg",
-    "author": "Mgiganteus1",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Giant_squid_model,_Mus%C3%A9um_de_Toulouse_02.jpg",
+    "title": "Museo Nacional de Ciencias Naturales (Madrid)-Architeuthis.jpg",
+    "author": "José-Manuel Benito Álvarez (España), Locutus Borg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Museo_Nacional_de_Ciencias_Naturales_(Madrid)-Architeuthis.jpg",
     "shot": "model",
-    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/mimic-octopus.webp",
@@ -387,22 +387,22 @@
   {
     "file": "public/media/articles/terracotta-army.webp",
     "article": "terracotta-army",
-    "title": "51714-Terracota-Army.jpg",
-    "author": "xiquinhosilva",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg",
+    "title": "2016 Qin Shihuang Terracotta Warriors, Pit 1.jpg",
+    "author": "Gary Todd",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Qin_Shihuang_Terracotta_Warriors,_Pit_1.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/pompeii.webp",
     "article": "pompeii",
-    "title": "Aerial image of Pompeii and Mount Vesuvius (view from the southeast).jpg",
-    "author": "Carsten Steger",
+    "title": "Forum (Pompeii) and the Vesuvio.jpg",
+    "author": "Commonists",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Pompeii_and_Mount_Vesuvius_(view_from_the_southeast).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg",
     "shot": "place",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -662,13 +662,13 @@
   {
     "file": "public/media/articles/therizinosaurus.webp",
     "article": "therizinosaurus",
-    "title": "Therizinosaurus arms.jpg",
-    "author": "Yuya Tamai from Gifu, Japan",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Therizinosaurus_arms.jpg",
-    "shot": "skeleton",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "title": "Therizinosaurus 6 by johnson mortimer-da8hjx0.jpg",
+    "author": "Johnson Mortimer",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Therizinosaurus_6_by_johnson_mortimer-da8hjx0.jpg",
+    "shot": "object",
+    "notes": "Artwork, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/megalodon.webp",
@@ -1091,13 +1091,13 @@
   {
     "file": "public/media/articles/giant-squid-2.webp",
     "article": "giant-squid",
-    "title": "Museo Nacional de Ciencias Naturales (Madrid)-Architeuthis.jpg",
-    "author": "José-Manuel Benito Álvarez (España), Locutus Borg",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Museo_Nacional_de_Ciencias_Naturales_(Madrid)-Architeuthis.jpg",
+    "title": "Giant squid model, Muséum de Toulouse 02.jpg",
+    "author": "Mgiganteus1",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Giant_squid_model,_Mus%C3%A9um_de_Toulouse_02.jpg",
     "shot": "model",
-    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
+    "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/giant-squid-3.webp",
@@ -1619,22 +1619,22 @@
   {
     "file": "public/media/articles/terracotta-army-3.webp",
     "article": "terracotta-army",
-    "title": "2016 Qin Shihuang Terracotta Warriors, Pit 1.jpg",
-    "author": "Gary Todd",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:2016_Qin_Shihuang_Terracotta_Warriors,_Pit_1.jpg",
+    "title": "51714-Terracota-Army.jpg",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg",
     "shot": "object",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
   {
     "file": "public/media/articles/pompeii-2.webp",
     "article": "pompeii",
-    "title": "Forum (Pompeii) and the Vesuvio.jpg",
-    "author": "Commonists",
+    "title": "Aerial image of Pompeii and Mount Vesuvius (view from the southeast).jpg",
+    "author": "Carsten Steger",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Pompeii_and_Mount_Vesuvius_(view_from_the_southeast).jpg",
     "shot": "place",
     "notes": "Real photograph, cropped to 800x533 WebP (quality 78), EXIF stripped."
   },
@@ -1982,13 +1982,13 @@
   {
     "file": "public/media/articles/therizinosaurus-2.webp",
     "article": "therizinosaurus",
-    "title": "Therizinosaurus 6 by johnson mortimer-da8hjx0.jpg",
-    "author": "Johnson Mortimer",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Therizinosaurus_6_by_johnson_mortimer-da8hjx0.jpg",
-    "shot": "object",
-    "notes": "Artwork, whole photo on matching plain background, 800x533 WebP, EXIF stripped."
+    "title": "Therizinosaurus arms.jpg",
+    "author": "Yuya Tamai from Gifu, Japan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Therizinosaurus_arms.jpg",
+    "shot": "skeleton",
+    "notes": "Real photograph, whole photo on blurred background, 800x533 WebP, EXIF stripped."
   },
   {
     "file": "public/media/articles/therizinosaurus-3.webp",

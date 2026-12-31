@@ -1220,7 +1220,7 @@
       "title": "Giant Squid",
       "hook": "How did this deep-sea giant stay hidden until 2004?",
       "habitat": "Deep ocean",
-      "photoAlt": "A giant squid model with long tentacles on display in a museum",
+      "photoAlt": "A giant squid model stretches its long arms in a museum",
       "chunk_headings": [
         "A deep-sea giant",
         "How it hunts",
@@ -1324,8 +1324,8 @@
       "more_photos": [
         {
           "file": "giant-squid-2.webp",
-          "alt": "A giant squid model stretches its long arms in a museum",
-          "caption": "Giant squid model in a museum"
+          "alt": "A giant squid model with long tentacles hangs over a museum hall",
+          "caption": "Giant squid model with its longest arms"
         },
         {
           "file": "giant-squid-3.webp",
@@ -4248,7 +4248,8 @@
       "title": "The Terracotta Army",
       "hook": "Who built an army of clay soldiers 2,000 years ago?",
       "habitat": "Xi'an, China",
-      "photoAlt": "Rows of clay soldiers standing inside the Terracotta Army pit",
+      "photoAlt": "Close view of several clay Terracotta Army warrior faces",
+      "photoFocus": "50% 0%",
       "chunk_headings": [
         "Clay soldiers",
         "Made in workshops",
@@ -4356,8 +4357,8 @@
         },
         {
           "file": "terracotta-army-3.webp",
-          "alt": "Close view of several clay Terracotta Army warrior faces",
-          "caption": "Faces of the clay warriors"
+          "alt": "Rows of clay soldiers standing inside the Terracotta Army pit",
+          "caption": "Long rows of clay soldiers in a pit"
         }
       ]
     },
@@ -4368,7 +4369,8 @@
       "title": "The Buried City of Pompeii",
       "hook": "What did a volcano hide for almost 2,000 years?",
       "habitat": "Near Naples, Italy",
-      "photoAlt": "Ancient stone streets and walls in Pompeii with Mount Vesuvius behind",
+      "photoAlt": "Tall stone columns and old ruins of Pompeii with Mount Vesuvius behind",
+      "photoFocus": "18% 20%",
       "chunk_headings": [
         "A busy town",
         "The volcano erupts",
@@ -4478,8 +4480,8 @@
       "more_photos": [
         {
           "file": "pompeii-2.webp",
-          "alt": "Tall stone columns and old ruins of Pompeii with Mount Vesuvius behind",
-          "caption": "The Pompeii forum with Mount Vesuvius"
+          "alt": "Pompeii seen from the air, with towns around it and Mount Vesuvius behind",
+          "caption": "Pompeii seen from the air"
         },
         {
           "file": "pompeii-3.webp",
@@ -6555,7 +6557,8 @@
       "title": "Therizinosaurus",
       "category": "dinosaurs",
       "tier": "weird",
-      "photoAlt": "Therizinosaurus arm bones in a museum",
+      "photoAlt": "A painting of a feathered Therizinosaurus with two small young on gray",
+      "photoFocus": "40% 0%",
       "chunk_headings": [
         "Scythe claws",
         "Heavy body",
@@ -6659,8 +6662,8 @@
       "more_photos": [
         {
           "file": "therizinosaurus-2.webp",
-          "alt": "A painting of a feathered Therizinosaurus with two small young on gray",
-          "caption": "A painting of Therizinosaurus and its young"
+          "alt": "Therizinosaurus arm bones in a museum",
+          "caption": "Arm bones of Therizinosaurus"
         },
         {
           "file": "therizinosaurus-3.webp",

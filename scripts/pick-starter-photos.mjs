@@ -94,7 +94,11 @@ const PREFERRED_FILES = {
   'viking-longships': 'VIKING LONGSHIP "SEA STALLION" ARRIVES IN DUBLIN.jpg',
   'woolly-mammoth': 'Siegsdorfer Mammut.jpg',
   'chicxulub-asteroid': 'Meteor Crater (153703723).jpeg',
-  'giant-squid': 'Giant squid model, Muséum de Toulouse 02.jpg',
+  'giant-squid':
+    'Museo Nacional de Ciencias Naturales (Madrid)-Architeuthis.jpg',
+  pompeii: 'Forum (Pompeii) and the Vesuvio.jpg',
+  'terracotta-army': '2016 Qin Shihuang Terracotta Warriors, Pit 1.jpg',
+  therizinosaurus: 'Therizinosaurus 6 by johnson mortimer-da8hjx0.jpg',
   'mars-rovers': "PIA24836 Perseverance's Selfie at Rochette.jpg",
   'how-planes-fly': 'American Boeing 737-800 N923NN DCA VA1.jpg',
   rockets: 'Atlantis taking off on STS-27.jpg',
@@ -1519,9 +1523,10 @@ export const EXTRA_PICKS = {
   ],
   'pompeii': [
     {
-      fileTitle: 'Forum (Pompeii) and the Vesuvio.jpg',
-      alt: 'Tall stone columns and old ruins of Pompeii with Mount Vesuvius behind',
-      caption: 'The Pompeii forum with Mount Vesuvius',
+      fileTitle:
+        'Aerial image of Pompeii and Mount Vesuvius (view from the southeast).jpg',
+      alt: 'Pompeii seen from the air, with towns around it and Mount Vesuvius behind',
+      caption: 'Pompeii seen from the air',
     },
     {
       fileTitle: 'Forum Pompei red columns.jpg',
@@ -1536,9 +1541,9 @@ export const EXTRA_PICKS = {
       caption: 'Clay horses and soldiers in a pit',
     },
     {
-      fileTitle: '2016 Qin Shihuang Terracotta Warriors, Pit 1.jpg',
-      alt: 'Close view of several clay Terracotta Army warrior faces',
-      caption: 'Faces of the clay warriors',
+      fileTitle: '51714-Terracota-Army.jpg',
+      alt: 'Rows of clay soldiers standing inside the Terracotta Army pit',
+      caption: 'Long rows of clay soldiers in a pit',
     },
   ],
   'machu-picchu': [
@@ -1794,10 +1799,9 @@ export const EXTRA_PICKS = {
   ],
   'giant-squid': [
     {
-      fileTitle:
-        'Museo Nacional de Ciencias Naturales (Madrid)-Architeuthis.jpg',
-      alt: 'A giant squid model stretches its long arms in a museum',
-      caption: 'Giant squid model in a museum',
+      fileTitle: 'Giant squid model, Muséum de Toulouse 02.jpg',
+      alt: 'A giant squid model with long tentacles hangs over a museum hall',
+      caption: 'Giant squid model with its longest arms',
     },
     {
       fileTitle: 'Giant Squid Replica.jpg',
@@ -2018,9 +2022,9 @@ export const EXTRA_PICKS = {
   ],
   therizinosaurus: [
     {
-      fileTitle: 'Therizinosaurus 6 by johnson mortimer-da8hjx0.jpg',
-      alt: 'A painting of a feathered Therizinosaurus with two small young on gray',
-      caption: 'A painting of Therizinosaurus and its young',
+      fileTitle: 'Therizinosaurus arms.jpg',
+      alt: 'Therizinosaurus arm bones in a museum',
+      caption: 'Arm bones of Therizinosaurus',
     },
     {
       fileTitle: 'Therizinosaurus clawcast aus.jpg',

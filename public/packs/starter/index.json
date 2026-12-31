@@ -309,7 +309,7 @@
       "tier": "mystery",
       "title": "Giant Squid",
       "hook": "How did this deep-sea giant stay hidden until 2004?",
-      "photoAlt": "A giant squid model with long tentacles on display in a museum",
+      "photoAlt": "A giant squid model stretches its long arms in a museum",
       "related_ids": [
         "blue-whale",
         "mimic-octopus",
@@ -1044,7 +1044,8 @@
       "tier": "weird",
       "title": "The Terracotta Army",
       "hook": "Who built an army of clay soldiers 2,000 years ago?",
-      "photoAlt": "Rows of clay soldiers standing inside the Terracotta Army pit",
+      "photoAlt": "Close view of several clay Terracotta Army warrior faces",
+      "photoFocus": "50% 0%",
       "related_ids": [
         "great-wall",
         "honeybee-dance",
@@ -1073,7 +1074,8 @@
       "tier": "weird",
       "title": "The Buried City of Pompeii",
       "hook": "What did a volcano hide for almost 2,000 years?",
-      "photoAlt": "Ancient stone streets and walls in Pompeii with Mount Vesuvius behind",
+      "photoAlt": "Tall stone columns and old ruins of Pompeii with Mount Vesuvius behind",
+      "photoFocus": "18% 20%",
       "related_ids": [
         "roman-aqueducts",
         "olympus-mons",
@@ -1604,7 +1606,8 @@
       "title": "Therizinosaurus",
       "category": "dinosaurs",
       "tier": "weird",
-      "photoAlt": "Therizinosaurus arm bones in a museum",
+      "photoAlt": "A painting of a feathered Therizinosaurus with two small young on gray",
+      "photoFocus": "40% 0%",
       "related_ids": [
         "spinosaurus",
         "platypus",

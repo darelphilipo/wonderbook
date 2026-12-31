@@ -3035,7 +3035,7 @@ test.describe('WonderBook explore feature: story', () => {
     expect(ankylosaurus.photoFocus).toBe('50% 50%');
     expect(stegosaurus.photoFocus).toBe('50% 100%');
     expect(therizinosaurus.photoAlt).toBe(
-      'Therizinosaurus arm bones in a museum',
+      'A painting of a feathered Therizinosaurus with two small young on gray',
     );
 
     await page.goto('/');
