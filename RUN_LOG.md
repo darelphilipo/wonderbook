@@ -611,3 +611,4 @@
 | 2026-12-30 23:08 | #627 | 387s | no | no | n/a | OFF | skip | skip | main |
 | 2026-12-30 23:26 | #628 | 612s | no | no | n/a | OFF | skip | skip | main |
 | 2026-12-30 23:58 | #629 | 737s | no | no | n/a | OFF | skip | skip | main |
+| 2026-12-31 10:35 | #630 | 180s | no | no | n/a | OFF | pass | fail | checkpoint |
