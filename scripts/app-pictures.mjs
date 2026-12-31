@@ -177,12 +177,21 @@ shell('input', 'keyevent', '82');
 if (DEVICES[kind]) shell('wm', 'density', String(DEVICES[kind]));
 
 const missing = [];
+let tryAgain = false;
 const lookAt = [];
 let taken = 0;
 // A screen can kill the emulator (Top 10 on a phone, four times on December 30).
-// Its name is kept here, so the second try takes it after all the others.
+// Its name is kept here, so the next try takes it after all the others, and a
+// screen that did it three times is left out so the rest can finish.
 const dyingFile = path.join(folder, `opening-${kind}.txt`);
 const died = fs.existsSync(dyingFile) ? fs.readFileSync(dyingFile, 'utf8').split('\n').filter(Boolean) : [];
+const deaths = (name) => died.filter((other) => other === name).length;
+const MOST_DEATHS = 3;
+// Each try writes its own list. This file asks the workflow for one more try.
+const missingFile = path.join(folder, `missing-${kind}.txt`);
+const againFile = path.join(folder, `again-${kind}.txt`);
+fs.rmSync(missingFile, { force: true });
+fs.rmSync(againFile, { force: true });
 let firstFailed = '';
 let gone = false;
 let notOpened = 0;
@@ -194,6 +203,10 @@ async function takeSet(nav, way, names) {
   // A second try, after an emulator that died, takes only what is not there yet.
   const todo = names.filter((name) => !fs.existsSync(pictureFile(label(name))));
   if (!todo.length) return;
+  if (deaths(todo[0]) >= MOST_DEATHS) {
+    missing.push(`${label(todo.join(', '))}: the emulator stopped here ${MOST_DEATHS} times`);
+    return;
+  }
   try {
     shell(
       'cmd', 'overlay', 'enable-exclusive', '--category',
@@ -201,6 +214,7 @@ async function takeSet(nav, way, names) {
     );
     await wait(5000);
   } catch (error) {
+    tryAgain = true;
     missing.push(`${label(todo.join(', '))}: could not set the Android buttons (${error.message.split('\n')[0]})`);
     return;
   }
@@ -243,6 +257,7 @@ async function takeSet(nav, way, names) {
       console.log(`${label(name)} done`);
     } catch (error) {
       const why = String(error.message).split('\n')[0];
+      tryAgain = true;
       missing.push(`${label(name)}: ${why}`);
       console.log(`${label(name)} MISSING: ${why}`);
       app?.close();
@@ -270,7 +285,10 @@ const well = NAMES.filter((name) => !died.includes(name));
 const groups = [
   well.filter((name) => !isLast(name)),
   well.filter(isLast),
-  NAMES.filter((name) => died.includes(name)),
+  // One by one, the screen that stopped the emulator least often first.
+  ...NAMES.filter((name) => died.includes(name))
+    .sort((a, b) => deaths(a) - deaths(b))
+    .map((name) => [name]),
 ];
 for (const names of groups) {
   for (const nav of Object.keys(NAV)) {
@@ -278,11 +296,12 @@ for (const names of groups) {
   }
 }
 if (missing.length) {
-  fs.writeFileSync(path.join(folder, `missing-${kind}.txt`), `${missing.join('\n')}\n`);
+  fs.writeFileSync(missingFile, `${missing.join('\n')}\n`);
 }
+if (tryAgain) fs.writeFileSync(againFile, 'yes\n');
 if (lookAt.length) {
   fs.appendFileSync(path.join(folder, `look-at-${kind}.txt`), `${lookAt.join('\n')}\n`);
   console.log(lookAt.join('\n'));
 }
 console.log(`${taken} pictures taken, ${missing.length} missing.`);
-process.exit(taken ? 0 : 1);
+process.exit(taken || !tryAgain ? 0 : 1);

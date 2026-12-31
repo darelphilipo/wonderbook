@@ -116,19 +116,15 @@ jobs:
           script: |
             adb install -r /tmp/apk/app-debug.apk
             node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }}
-            test ! -f /tmp/pictures/missing-${{ matrix.kind }}.txt
+            test ! -f /tmp/pictures/again-${{ matrix.kind }}.txt
 
-      # An emulator can die halfway, twice at the same screen on December 29. So the
-      # second try uses a newer Android and takes only the pictures that are missing.
-      - name: Get Ready for a Second Try
+      # An emulator can die halfway, on December 31 twice in one thorough check, at
+      # another screen each time. So each new try starts a fresh one and takes only
+      # the pictures that are missing. A try that is not needed is skipped.
+      - name: Take What Is Missing (Try 2)
+        id: second
         if: steps.first.outcome == 'failure'
-        run: |
-          rm -f /tmp/pictures/missing-*.txt
-          free -m
-          sudo dmesg | tail -n 15
-
-      - name: Take the Pictures Again
-        if: steps.first.outcome == 'failure'
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
@@ -136,12 +132,70 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: ${{ matrix.profile }}
-          avd-name: again
+          avd-name: try2
           cores: 4
           ram-size: 4096M
           script: |
             adb install -r /tmp/apk/app-debug.apk
             node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }}
+            test ! -f /tmp/pictures/again-${{ matrix.kind }}.txt
+
+      - name: Take What Is Missing (Try 3)
+        id: third
+        if: steps.second.outcome == 'failure'
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          system-image-api-level: "36.1"
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          avd-name: try3
+          cores: 4
+          ram-size: 4096M
+          script: |
+            adb install -r /tmp/apk/app-debug.apk
+            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }}
+            test ! -f /tmp/pictures/again-${{ matrix.kind }}.txt
+
+      - name: Take What Is Missing (Try 4)
+        id: fourth
+        if: steps.third.outcome == 'failure'
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          system-image-api-level: "36.1"
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          avd-name: try4
+          cores: 4
+          ram-size: 4096M
+          script: |
+            adb install -r /tmp/apk/app-debug.apk
+            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }}
+            test ! -f /tmp/pictures/again-${{ matrix.kind }}.txt
+
+      - name: Take What Is Missing (Try 5)
+        id: fifth
+        if: steps.fourth.outcome == 'failure'
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          system-image-api-level: "36.1"
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          avd-name: try5
+          cores: 4
+          ram-size: 4096M
+          script: |
+            adb install -r /tmp/apk/app-debug.apk
+            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }}
+            test ! -f /tmp/pictures/again-${{ matrix.kind }}.txt
 
       - uses: actions/upload-artifact@v4
         if: always()
