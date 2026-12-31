@@ -222,6 +222,64 @@ test('a drawing keeps its shape when the tablet turns and after reload', async (
     .toBeGreaterThan(700);
 });
 
+// On December 31 a real tablet showed blank paper under a turned drawing that
+// could not be drawn on, so a line stopped at an edge nobody could see.
+for (const [from, to] of [
+  [SIDEWAYS, UPRIGHT],
+  [UPRIGHT, SIDEWAYS],
+  [
+    { width: 1500, height: 940 },
+    { width: 950, height: 1500 },
+  ],
+  [{ width: 1280, height: 800 }, { width: 800, height: 1280 }],
+]) {
+  test(`all paper can be drawn on after turning from ${from.width}x${from.height} to ${to.width}x${to.height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(from);
+    await page.goto('/');
+    await page.locator('[data-tab="notebook"]').click();
+    await draw(page);
+    const before = await box(page, '[data-notebook-canvas]');
+    await page.setViewportSize(to);
+    await expect
+      .poll(async () => {
+        const area = await box(page, '[data-notebook-canvas]');
+        return Math.abs(area.width / area.height - before.width / before.height);
+      })
+      .toBeLessThan(0.02);
+
+    // Everything that looks like paper is the page itself.
+    const strip = await page.locator('.notebook__stage').evaluate((node) => {
+      const paper = node.querySelector('canvas')!.getBoundingClientRect();
+      const around = node.getBoundingClientRect();
+      const clear = getComputedStyle(node).backgroundColor === 'rgba(0, 0, 0, 0)';
+      return {
+        left: paper.left - around.left,
+        right: around.right - paper.right,
+        top: paper.top - around.top,
+        bottom: around.bottom - paper.bottom,
+        clear,
+      };
+    });
+    for (const side of ['left', 'right', 'top', 'bottom'] as const) {
+      expect(strip[side], side).toBeGreaterThanOrEqual(0);
+      if (!strip.clear) expect(strip[side], side).toBeLessThanOrEqual(3);
+    }
+    expect(Math.abs(strip.top - strip.bottom)).toBeLessThanOrEqual(1);
+    expect(Math.abs(strip.left - strip.right)).toBeLessThanOrEqual(1);
+
+    // It is as big as the space allows, and its last corner takes ink.
+    const area = await box(page, '[data-notebook-canvas]');
+    expect(Math.min(strip.left, strip.top)).toBeLessThanOrEqual(3);
+    await page.mouse.click(area.x + area.width - 12, area.y + area.height - 12);
+    await expect(page.locator('[data-notebook-board]')).toHaveAttribute(
+      'data-notebook-strokes',
+      '2',
+    );
+  });
+}
+
 test('a drawing started sideways stays big on a large upright tablet', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'phone', 'sets its own size');
   await page.setViewportSize({ width: 1500, height: 940 });

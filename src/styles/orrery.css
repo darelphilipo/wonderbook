@@ -451,9 +451,9 @@
   margin-top: 0;
 }
 
-@media (min-width: 900px) {
-  /* A planet and its rings are never cut: half the page sideways, and the
-     whole photo on black. */
+/* On a tablet a planet and its rings are never cut: the whole photo on black,
+   and half the page when held sideways. */
+@media (min-width: 600px) {
   .orrery-card .reader__head .reader__hero {
     background: var(--photo-bg);
   }
@@ -461,7 +461,9 @@
   .orrery-card .reader__head .reader__photo:not([data-photo-fills]) {
     object-fit: contain;
   }
+}
 
+@media (min-width: 900px) {
   /* All names at once when they fit. */
   .orrery__names-wrap {
     max-width: none;

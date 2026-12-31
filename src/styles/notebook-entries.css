@@ -477,15 +477,24 @@
     height: 100%;
   }
 
+  /* T-FIX66: the box fills the space and the page inside it is as big as its
+     shape allows. Only the page looks like paper, so a page from a turned
+     tablet never shows a strip of paper that cannot be drawn on. The box keeps
+     its (clear) border, so the first stroke never changes the canvas size. */
   .notebook__stage--shaped {
-    /* T-FIX66: the 2px border stays outside the page shape, so fixing the
-       shape on the first stroke never changes the canvas box or repaints it. */
-    box-sizing: content-box;
-    justify-self: center;
+    container-type: size;
+    justify-self: stretch;
     width: auto;
-    max-width: calc(100% - 4px);
-    height: calc(100% - 4px);
-    aspect-ratio: var(--page-shape);
+    overflow: visible;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .notebook__stage--shaped .notebook__canvas {
+    width: min(100cqw, calc(100cqh * var(--page-shape)));
+    margin: auto;
+    border-radius: var(--radius-sm);
+    outline: 2px solid var(--border-card);
   }
 
   .notebook__rail {

@@ -586,6 +586,7 @@ test.describe('Solar System Orrery', () => {
     { width: 1500, height: 844 },
     { width: 1024, height: 700 },
     { width: 950, height: 1404 },
+    { width: 750, height: 1130 },
   ]) {
     test(`a planet is never cut on a tablet of ${size.width}x${size.height}, and its page has no gaps`, async ({
       page,
@@ -620,8 +621,11 @@ test.describe('Solar System Orrery', () => {
           };
         });
         expect(drawn.fit, planet.id).toBe(planet.photoFills ? 'cover' : 'contain');
-        expect(drawn.gap, planet.id).toBeLessThanOrEqual(1);
-        expect(new Set(drawn.tops).size, `${planet.id} facts in one row`).toBe(1);
+        // Under 900px the page is one column that scrolls, like on a phone.
+        if (size.width >= 900) {
+          expect(drawn.gap, planet.id).toBeLessThanOrEqual(1);
+          expect(new Set(drawn.tops).size, `${planet.id} facts in one row`).toBe(1);
+        }
         await page.goBack();
         await expect(card).toHaveCount(0);
       }
