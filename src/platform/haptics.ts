@@ -5,10 +5,12 @@
  * nicety, never a requirement:
  *  - The plugin is dynamic-imported only after `isHapticsAvailable()` passes, so
  *    the web bundle never loads it and Playwright stays a clean no-op.
+ *  - Nothing buzzes while the vibration switch in Parents' Corner is off.
  *  - Every call swallows its own errors: a device without a vibration motor (or
  *    with system haptics switched off) must never break a tap.
  */
 import { Capacitor } from '@capacitor/core';
+import { loadVibrationOff } from '../storage/vibration';
 
 let hapticsModule:
   | Promise<typeof import('@capacitor/haptics') | null>
@@ -37,7 +39,7 @@ function loadHaptics(): Promise<typeof import('@capacitor/haptics') | null> {
 
 /** One soft tap for a button press. Safe no-op on web. */
 export async function hapticTap(): Promise<void> {
-  if (!isHapticsAvailable()) return;
+  if (!isHapticsAvailable() || loadVibrationOff()) return;
   try {
     const module = await loadHaptics();
     if (!module) return;
@@ -49,7 +51,7 @@ export async function hapticTap(): Promise<void> {
 
 /** A short double bump for something that worked (a solved parent gate). */
 export async function hapticSuccess(): Promise<void> {
-  if (!isHapticsAvailable()) return;
+  if (!isHapticsAvailable() || loadVibrationOff()) return;
   try {
     const module = await loadHaptics();
     if (!module) return;

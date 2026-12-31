@@ -932,6 +932,75 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(reopened).toBeHidden();
   });
 
+  test('vibration can be turned off in Parents Corner and stays off', async ({
+    page,
+  }) => {
+    // A phone that can vibrate: every buzz the app asks for is written down.
+    await page.addInitScript(() => {
+      const buzzes: string[] = [];
+      const method = (name: string) => ({ name, rtype: 'promise' });
+      Object.assign(window, {
+        androidBridge: { postMessage() {} },
+        __buzzes: buzzes,
+        Capacitor: {
+          PluginHeaders: [
+            {
+              name: 'Haptics',
+              methods: [method('impact'), method('notification')],
+            },
+          ],
+          nativePromise: (plugin: string, name: string) => {
+            if (plugin === 'Haptics') buzzes.push(name);
+            return Promise.resolve({});
+          },
+        },
+      });
+    });
+    const buzzes = () =>
+      page.evaluate(
+        () => (window as unknown as { __buzzes: string[] }).__buzzes.length,
+      );
+
+    await page.goto('/');
+    await unlockParents(page);
+    await expect.poll(buzzes).toBeGreaterThan(0);
+    const row = await openParentsRow(page, 'text');
+    const group = row.locator('[data-parents-vibration]');
+    const on = group.locator('[data-vibration-option="on"]');
+    const off = group.locator('[data-vibration-option="off"]');
+    await expect(on).toHaveAttribute('data-selected', 'true');
+    for (const choice of [on, off]) {
+      expect((await choice.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+    }
+
+    await off.click();
+    await expect(off).toHaveAttribute('data-selected', 'true');
+    // Sound is a choice of its own and stays on.
+    await expect(page.locator('html')).toHaveAttribute('data-sound', 'on');
+
+    // Off after a new start too: opening the gate and a row stays still.
+    await reloadSettled(page);
+    await unlockParents(page);
+    await openParentsRow(page, 'text');
+    await expect(off).toHaveAttribute('data-selected', 'true');
+    await page.waitForTimeout(300);
+    expect(await buzzes()).toBe(0);
+
+    // Turning it on gives one buzz to feel.
+    await on.click();
+    await expect.poll(buzzes).toBe(1);
+  });
+
+  test('vibration switch is not shown where the app cannot vibrate', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await unlockParents(page);
+    const row = await openParentsRow(page, 'text');
+    await expect(row.locator('[data-parents-sounds]')).toBeVisible();
+    await expect(row.locator('[data-parents-vibration]')).toHaveCount(0);
+  });
+
   test('setup with a parent PIN asks for it at the gate (T-PIN1b)', async ({
     page,
   }) => {

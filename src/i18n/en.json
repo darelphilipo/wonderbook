@@ -954,6 +954,7 @@
     "resetRowLine": "Clears stories, stars and drawings",
     "textSizeLabel": "Text size",
     "soundLabel": "Sound effects",
+    "vibrationLabel": "Vibration on taps",
     "readAloudLabel": "Read Aloud",
     "readAloudOn": "Read to me",
     "readMyselfOnly": "Read myself only",

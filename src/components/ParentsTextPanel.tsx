@@ -1,11 +1,16 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   BookOpenText,
+  DeviceMobile,
   SpeakerHigh,
   SpeakerSlash,
+  Vibrate,
+  type Icon,
 } from '@phosphor-icons/react';
 import { copy } from '../i18n';
+import { hapticTap, isHapticsAvailable } from '../platform/haptics';
 import { TEXT_SIZES, type TextSize } from '../storage/preferences';
+import { loadVibrationOff, saveVibrationOff } from '../storage/vibration';
 
 export type ParentsPreferencePatch = {
   textSize?: TextSize;
@@ -17,6 +22,11 @@ const SOUND_STATES = ['on', 'off'] as const;
 const SOUND_ICONS = {
   on: SpeakerHigh,
   off: SpeakerSlash,
+} as const;
+
+const VIBRATION_ICONS = {
+  on: Vibrate,
+  off: DeviceMobile,
 } as const;
 
 const READ_ALOUD_STATES = ['on', 'myself'] as const;
@@ -75,6 +85,74 @@ function SettingsChoice({
   );
 }
 
+type OnOffChoiceProps = {
+  name: string;
+  legend: string;
+  off: boolean;
+  attrName: string;
+  icons: Record<(typeof SOUND_STATES)[number], Icon>;
+  groupAttrs: Record<string, string>;
+  onChange: (off: boolean) => void;
+};
+
+/** One On and Off pair: sound, or vibration. */
+function OnOffChoice({
+  name,
+  legend,
+  off,
+  attrName,
+  icons,
+  groupAttrs,
+  onChange,
+}: OnOffChoiceProps) {
+  return (
+    <fieldset className="setup__sounds" {...groupAttrs}>
+      <legend className="setup__legend">{legend}</legend>
+      <div className="setup__sound-options">
+        {SOUND_STATES.map((state) => {
+          const StateIcon = icons[state];
+
+          return (
+            <SettingsChoice
+              key={state}
+              kind="sound"
+              name={name}
+              value={state}
+              checked={(state === 'off') === off}
+              attrName={attrName}
+              label={copy.setup.sounds[state]}
+              mark={<StateIcon weight="duotone" focusable="false" />}
+              onChange={() => onChange(state === 'off')}
+            />
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+/** Shown only where the app can vibrate, so the switch always does something. */
+function VibrationChoice() {
+  const [off, setOff] = useState(loadVibrationOff);
+  if (!isHapticsAvailable()) return null;
+  return (
+    <OnOffChoice
+      name="parents-vibration"
+      legend={copy.parents.vibrationLabel}
+      off={off}
+      attrName="data-vibration-option"
+      icons={VIBRATION_ICONS}
+      groupAttrs={{ 'data-parents-vibration': '' }}
+      onChange={(next) => {
+        saveVibrationOff(next);
+        setOff(next);
+        // Turning it on gives one buzz to feel; turning it off stays still.
+        void hapticTap();
+      }}
+    />
+  );
+}
+
 type ParentsTextPanelProps = {
   textSize: TextSize;
   soundMuted: boolean;
@@ -117,30 +195,17 @@ export function ParentsTextPanel({
           </div>
         </fieldset>
 
-        <fieldset className="setup__sounds" data-parents-sounds>
-          <legend className="setup__legend">
-            {copy.parents.soundLabel}
-          </legend>
-          <div className="setup__sound-options">
-            {SOUND_STATES.map((state) => {
-              const Icon = SOUND_ICONS[state];
+        <OnOffChoice
+          name="parents-sound-effects"
+          legend={copy.parents.soundLabel}
+          off={soundMuted}
+          attrName="data-sound-option"
+          icons={SOUND_ICONS}
+          groupAttrs={{ 'data-parents-sounds': '' }}
+          onChange={onSoundMutedChange}
+        />
 
-              return (
-                <SettingsChoice
-                  key={state}
-                  kind="sound"
-                  name="parents-sound-effects"
-                  value={state}
-                  checked={(state === 'off') === soundMuted}
-                  attrName="data-sound-option"
-                  label={copy.setup.sounds[state]}
-                  mark={<Icon weight="duotone" focusable="false" />}
-                  onChange={() => onSoundMutedChange(state === 'off')}
-                />
-              );
-            })}
-          </div>
-        </fieldset>
+        <VibrationChoice />
 
         <fieldset className="setup__sounds" data-parents-read-aloud>
           <legend className="setup__legend">
@@ -148,7 +213,7 @@ export function ParentsTextPanel({
           </legend>
           <div className="setup__sound-options">
             {READ_ALOUD_STATES.map((state) => {
-              const Icon = READ_ALOUD_ICONS[state];
+              const StateIcon = READ_ALOUD_ICONS[state];
 
               return (
                 <SettingsChoice
@@ -163,7 +228,7 @@ export function ParentsTextPanel({
                       ? copy.parents.readAloudOn
                       : copy.parents.readMyselfOnly
                   }
-                  mark={<Icon weight="duotone" focusable="false" />}
+                  mark={<StateIcon weight="duotone" focusable="false" />}
                   onChange={() =>
                     onPreferencesChange({
                       readMyselfOnly: state === 'myself',
