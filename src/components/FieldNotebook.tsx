@@ -121,6 +121,7 @@ export function FieldNotebook({
     resetCard,
     openCard,
     saveCardDrawing,
+    findCardDrawing,
     handleCardSaved,
   } = useNotebookCard({
     pageRef,
@@ -455,10 +456,15 @@ export function FieldNotebook({
   };
 
   /** Save what is on the canvas as its own page; New page and Keep drawing share this. */
-  const saveCurrentPage = useCallback(async (): Promise<SaveNotebookPageResult> => {
+  const saveCurrentPage = useCallback(async (): Promise<
+    SaveNotebookPageResult & { reused?: boolean }
+  > => {
     const current = pageRef.current;
     if (current.strokes.length === 0) return { page: null, full: false };
     if (size.width <= 0 || size.height <= 0) return { page: null, full: false };
+    // A Fact card may have saved this very drawing already.
+    const already = await findCardDrawing();
+    if (already) return { page: already, full: false, reused: true };
     await preloadPagePictures(current);
     const thumbnail = makeThumbnail(current, size.width, size.height);
     const snapshot = compactPage(current);
@@ -468,7 +474,7 @@ export function FieldNotebook({
       shape: snapshot.shape,
       thumbnail,
     });
-  }, [size.height, size.width]);
+  }, [findCardDrawing, size.height, size.width]);
 
   const startNewPage = () => {
     if (savingPageRef.current) return;
@@ -513,7 +519,10 @@ export function FieldNotebook({
             setSaveState(copyOfCurrent.full ? 'full' : 'error');
             return false;
           }
-          copyOfCurrentId = copyOfCurrent.page.id;
+          // A page a card made is not ours to take away again.
+          copyOfCurrentId = copyOfCurrent.reused
+            ? null
+            : copyOfCurrent.page.id;
           savedCurrent = true;
         }
 

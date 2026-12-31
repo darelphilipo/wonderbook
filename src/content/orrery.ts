@@ -196,7 +196,7 @@ export const ORRERY_PLANETS: readonly OrreryPlanet[] = withOrbits([
     },
     story: [
       'Mars is a cold desert world. Its surface is red because of rusty dust, so people call it the Red Planet. Mars has giant volcanoes and a deep canyon called Valles Marineris.',
-      'The tallest volcano on Mars is Olympus Mons. It is about two and a half times as tall as Mount Everest. Mars spins in about 24.6 hours, almost like Earth, but its year is longer: 687 Earth days.',
+      'The tallest volcano on Mars is Olympus Mons. It is about three times as tall as Mount Everest. Mars spins in about 24.6 hours, almost like Earth, but its year is longer: 687 Earth days.',
       'NASA has sent many robots to Mars. Rovers like Perseverance drive over the rocks and take photos. They are looking for signs of ancient water and tiny life from long ago.',
     ],
     period: 17,
@@ -418,10 +418,11 @@ export function orbitPosition(
 /**
  * The planet a finger meant: the one whose center is nearest the tap. Tap
  * circles near the Sun overlap, so the top button alone would often be the
- * neighbour. Returns undefined when nothing is within `reach` pixels.
+ * neighbour. A tap on a ball (`radius`) always means that ball, or the edge of
+ * the Sun would open Mercury. Returns undefined when nothing is within `reach` pixels.
  */
 export function nearestPlanet(
-  centers: readonly { id: string; x: number; y: number }[],
+  centers: readonly { id: string; x: number; y: number; radius?: number }[],
   tapX: number,
   tapY: number,
   reach: number,
@@ -430,6 +431,7 @@ export function nearestPlanet(
   let bestDistance = reach;
   for (const center of centers) {
     const distance = Math.hypot(center.x - tapX, center.y - tapY);
+    if (distance <= (center.radius ?? 0)) return center.id;
     if (distance <= bestDistance) {
       best = center.id;
       bestDistance = distance;

@@ -11,6 +11,7 @@ import {
   isKidKey,
   kidOfKey,
   removeSavedKey,
+  savedKeyFor,
   savedKeys,
   setActiveKid,
   setItem,
@@ -18,7 +19,11 @@ import {
 } from './localStore';
 import { DEFAULT_PREFERENCES, type ReadingLevel } from './preferences';
 import { removeKidPages } from './notebookPages';
-import { loadScreenTime } from './screenTime';
+import {
+  loadScreenTime,
+  saveScreenTimeLimit,
+  type ScreenTimeLimit,
+} from './screenTime';
 
 export const PROFILES_KEY = 'wonderbook.profiles.v1';
 export const MAX_PROFILES = 4;
@@ -115,6 +120,28 @@ export function chooseProfile(id: string): boolean {
   const state = loadProfiles();
   if (!state.profiles.some((kid) => kid.id === id)) return false;
   return saveProfiles({ ...state, active: id });
+}
+
+/**
+ * The daily limit is one rule for the whole device, so switching to another
+ * reader is never a way around it. The minutes used stay each reader's own.
+ */
+export function saveLimitForAllReaders(limitMinutes: ScreenTimeLimit): void {
+  const own = saveScreenTimeLimit(limitMinutes);
+  const { active, profiles } = loadProfiles();
+  const key = 'wonderbook.screentime.v1';
+  for (const { id } of profiles) {
+    if (id === active) continue;
+    try {
+      const raw = getSharedItem(savedKeyFor(key, id));
+      const saved: unknown = raw ? JSON.parse(raw) : null;
+      const base =
+        saved && typeof saved === 'object' ? saved : { ...own, usedSeconds: 0 };
+      setKidItem(id, key, JSON.stringify({ ...base, limitMinutes }));
+    } catch {
+      // Storage unavailable or broken: the reader in use still has the limit.
+    }
+  }
 }
 
 export function addProfile(

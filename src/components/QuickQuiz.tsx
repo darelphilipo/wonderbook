@@ -108,7 +108,10 @@ export function QuickQuiz({
       onStarEarned?.();
       // T-FIX54a: check badges right after the last answer is done.
       onQuizFinished?.();
-      // The star unlock is the one big win in a story, so play the star tune.
+    }
+    // The star unlock is the one big win in a story, so play the star tune.
+    // Playing again for a star the kid already has sounds like any answer.
+    if (isLast && !starSaved) {
       playSound('star');
     } else {
       playSound(
@@ -120,7 +123,7 @@ export function QuickQuiz({
       ...current,
       picked: originalIndex,
       starSaved: isLast ? true : current.starSaved,
-      earnedNow: isLast ? true : current.earnedNow,
+      earnedNow: current.earnedNow || (isLast && !current.starSaved),
     }));
   };
 
@@ -329,7 +332,11 @@ export function QuickQuiz({
                 <div className="reader__quiz-celebrate-body">
                   <p className="reader__quiz-earned" data-quiz-earned>
                     <Star weight="fill" aria-hidden="true" focusable="false" />
-                    <span>{copy.explore.quizEarned}</span>
+                    <span>
+                      {earnedNow
+                        ? copy.explore.quizEarned
+                        : copy.explore.quizSaved}
+                    </span>
                   </p>
                 </div>
                 {/* T-MASCOT1c: Rex celebrates only when the star just unlocked. */}

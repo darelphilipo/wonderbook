@@ -1283,6 +1283,40 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
     expect((await soundPlays(page)).length).toBe(playsAfterCall);
   });
 
+  test('Read myself only keeps the voice out of Sound Lab and plays the call at once', async ({
+    page,
+  }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
+    await installAudioProbe(page);
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          readMyselfOnly: true,
+          setupComplete: true,
+        }),
+      );
+    });
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: copy.tabs.label })
+      .getByRole('button', { name: copy.tabs.sounds.label })
+      .click();
+    const tile = page.locator('[data-sound-tile="blue-whale"]');
+    await tile.click();
+    await expect
+      .poll(() => soundPlays(page))
+      .toEqual(
+        expect.arrayContaining([
+          expect.stringContaining('/media/sounds/blue-whale.ogg'),
+        ]),
+      );
+    expect(await fake(page).log()).toEqual([]);
+    await tile.click();
+    await expect(tile).toHaveAttribute('aria-pressed', 'false');
+  });
+
   test('Sound Lab plays the call after 3 seconds when the name does not answer', async ({
     page,
   }) => {

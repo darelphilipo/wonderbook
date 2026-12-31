@@ -3,10 +3,14 @@
  * of `FieldNotebook` so the screen stays under 600 lines, with the same
  * behavior and handlers.
  */
-import { useCallback, useState, type RefObject } from 'react';
+import { useCallback, useRef, useState, type RefObject } from 'react';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
-import { saveNotebookPage } from '../storage/notebookPages';
+import {
+  loadNotebookPages,
+  saveNotebookPage,
+  type SavedNotebookPage,
+} from '../storage/notebookPages';
 import { compactPage } from '../storage/notebookDraft';
 import {
   makeThumbnail,
@@ -31,6 +35,8 @@ export function useNotebookCard({
   const [cardOpen, setCardOpen] = useState(false);
   const [cardSaved, setCardSaved] = useState(false);
   const [cardPreview, setCardPreview] = useState('');
+  // The drawing a card saved last. New page uses it while nothing changed.
+  const savedRef = useRef<{ page: Page; id: string } | null>(null);
 
   const closeCard = useCallback(() => setCardOpen(false), []);
   const resetCard = useCallback(() => setCardSaved(false), []);
@@ -81,9 +87,23 @@ export function useNotebookCard({
       shape: snapshot.shape,
       thumbnail: cardPreview,
     });
-    if (result.page) return { pageId: result.page.id };
+    if (result.page) {
+      savedRef.current = { page: current, id: result.page.id };
+      return { pageId: result.page.id };
+    }
     return result.full ? { full: true } : { failed: true };
   };
+
+  /** The saved page of the canvas as it is now, if a card already made one. */
+  const findCardDrawing = useCallback(async (): Promise<
+    SavedNotebookPage | undefined
+  > => {
+    const saved = savedRef.current;
+    if (!saved || saved.page !== pageRef.current) return undefined;
+    // The kid may have deleted it in My saves since then.
+    const { pages } = await loadNotebookPages();
+    return pages.find((page) => page.id === saved.id);
+  }, [pageRef]);
 
   const handleCardSaved = () => {
     setCardSaved(true);
@@ -99,6 +119,7 @@ export function useNotebookCard({
     resetCard,
     openCard,
     saveCardDrawing,
+    findCardDrawing,
     handleCardSaved,
   };
 }

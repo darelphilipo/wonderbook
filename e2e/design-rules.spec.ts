@@ -2532,7 +2532,10 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
       await section.locator(`[data-parents-${kind}-button]`).click();
       const popup = page.getByRole('dialog', { name: title });
       await expect(popup).toBeVisible();
-      await expect(popup.locator('button')).toHaveCount(1);
+      // Attribution also has the button that opens the full license texts.
+      await expect(popup.locator('button')).toHaveCount(
+        kind === 'attribution' ? 2 : 1,
+      );
       await expect(popup).not.toContainText("Back to Parents' Corner");
 
       const result = await scan(page, '[role="dialog"][aria-modal="true"]');

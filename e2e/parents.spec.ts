@@ -461,6 +461,30 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     ).toBeVisible();
   });
 
+  for (const height of [380, 420]) {
+    test(`hand-over card shows its whole button in a window ${height}px high`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'phone', 'sets its own size');
+      await page.setViewportSize({ width: 360, height });
+      await page.goto('/?setup=1');
+      await page.locator('.setup__level[data-level="explorer"]').click();
+      await page.locator('[data-setup-choices-toggle]').click();
+      await page
+        .locator(`.setup__size[data-size="${height > 400 ? 'xlarge' : 'regular'}"]`)
+        .click();
+      await page.getByRole('button', { name: copy.setup.cta }).click();
+      const panel = (await page.locator('.setup-handoff-panel').boundingBox())!;
+      const start = (await page
+        .locator('[data-setup-handoff-start]')
+        .boundingBox())!;
+      expect(start.height).toBeGreaterThanOrEqual(56);
+      expect(start.y + start.height).toBeLessThanOrEqual(
+        panel.y + panel.height,
+      );
+    });
+  }
+
   test('Hand to Kid and a local data reset both land at the top of the page (T-POLISH25)', async ({
     page,
   }, testInfo) => {

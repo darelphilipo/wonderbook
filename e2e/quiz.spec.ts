@@ -958,6 +958,21 @@ test.describe('WonderBook Quick Quiz (T6a)', () => {
     expect(boxes[2]!.y).toBeGreaterThanOrEqual(
       boxes[1]!.y + boxes[1]!.height - 1,
     );
+
+    // The star is already there, so the end of a replay never gives it again.
+    for (let index = 0; index < quizData.length; index += 1) {
+      const question = quizData[index];
+      await choose(question.choices[question.answer]).click();
+      if (index < quizData.length - 1) {
+        await quiz.locator('[data-quiz-next]').click();
+      }
+    }
+    await expect(quiz.locator('[data-quiz-earned]')).toHaveText(
+      copy.explore.quizSaved,
+    );
+    await expect(
+      quiz.locator('[data-rex-pose="celebrating"]'),
+    ).toHaveCount(0);
     if (testInfo.project.name === 'phone') {
       expect(boxes[0]!.y).toBeGreaterThanOrEqual(
         photoBox!.y + photoBox!.height - 1,

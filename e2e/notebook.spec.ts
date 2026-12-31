@@ -4241,6 +4241,47 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     );
   });
 
+  test('New page after a Fact card keeps one copy of the drawing', async ({
+    page,
+  }) => {
+    await seedSeenBadges(page);
+    await openNotebook(page);
+    const pages = () =>
+      page.evaluate(async () => {
+        const api = await import('/src/storage/notebookPages.ts' as string);
+        return (await api.loadNotebookPages()).pages.length as number;
+      });
+    const saveCard = async () => {
+      await page.locator('[data-notebook-card-open]').click();
+      const dialog = page.getByRole('dialog', {
+        name: copy.notebook.cardTitle,
+      });
+      await dialog.locator('input').first().fill('Fox');
+      await dialog.locator('textarea').first().fill('It hunts at night.');
+      await dialog.locator('[data-notebook-card-save]').click();
+      await expect(dialog).toBeHidden();
+    };
+    await drawStroke(page);
+    await waitForSaved(page);
+    await saveCard();
+    expect(await pages()).toBe(1);
+    await page.locator('[data-notebook-new]').click();
+    const board = page.locator('[data-notebook-board]');
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+    expect(await pages()).toBe(1);
+
+    // A drawing that changed after the card is a new drawing and is kept.
+    await drawStroke(page);
+    await waitForSaved(page);
+    await saveCard();
+    expect(await pages()).toBe(2);
+    await page.locator('[data-notebook-undo]').click();
+    await page.locator('[data-notebook-redo]').click();
+    await page.locator('[data-notebook-new]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+    expect(await pages()).toBe(3);
+  });
+
   test('Stamps group and picker fit at 360x740 with Extra large text', async ({
     page,
   }, testInfo) => {

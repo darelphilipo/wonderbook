@@ -133,6 +133,10 @@ export function ArticleReader({
   // two-pane layout and the phone sheet.
   const scrollPosRef = useRef(0);
   const turningRef = useRef(false);
+  // Where the kid was in each story of the Keep exploring trail, so Back lands
+  // on the same cards again. A hop forward always starts at the top.
+  const trailPlacesRef = useRef<{ id: string; top: number }[]>([]);
+  const hoppedRef = useRef(false);
   const readerTier: ReadingLevel = scholarPreview ? 'scholar' : readingLevel;
   const showScholarOffer =
     readingLevel === 'explorer' && storyRead && !scholarPreview;
@@ -160,6 +164,12 @@ export function ArticleReader({
     onMarkRead(article.id);
   }, [article.id, onMarkRead, onMarkScholarRead, readerTier, story]);
 
+  const openNextStory = (id: string) => {
+    trailPlacesRef.current.push({ id: article.id, top: scrollPosRef.current });
+    hoppedRef.current = true;
+    onOpenArticle(id);
+  };
+
   // A story swap should not leave a photo lightbox open over the new one.
   useEffect(() => {
     readRef.current = isRead;
@@ -171,7 +181,13 @@ export function ArticleReader({
     setFactCardOpen(false);
     setFactCardSaved(false);
     setQuizOpen(false);
-    scrollPosRef.current = 0;
+    const places = trailPlacesRef.current;
+    const back =
+      !hoppedRef.current && places[places.length - 1]?.id === article.id
+        ? places.pop()
+        : undefined;
+    hoppedRef.current = false;
+    scrollPosRef.current = back?.top ?? 0;
     const sheet = readerRef.current?.querySelector<HTMLElement>(
       '.reader__sheet',
     );
@@ -671,7 +687,7 @@ export function ArticleReader({
         <ReaderNextReads
           article={article}
           related={related}
-          onOpenArticle={onOpenArticle}
+          onOpenArticle={openNextStory}
         />
             </>
           )}

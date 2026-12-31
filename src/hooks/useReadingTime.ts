@@ -4,9 +4,9 @@ import {
   loadScreenTime,
   overReadingLimit,
   recordScreenTime,
-  saveScreenTimeLimit,
   type ScreenTimeLimit,
 } from '../storage/screenTime';
+import { saveLimitForAllReaders } from '../storage/profiles';
 
 /** How often reading seconds are flushed to local storage. */
 const TICK_MS = 10_000;
@@ -171,7 +171,7 @@ export function useReadingTime(reading: boolean): ReadingTime {
   }, [syncUsed]);
 
   const setLimitMinutes = useCallback((nextLimit: ScreenTimeLimit) => {
-    saveScreenTimeLimit(nextLimit);
+    saveLimitForAllReaders(nextLimit);
     limitRef.current = nextLimit;
     setLimitMinutesState(nextLimit);
     // Extra time from Parents' Corner unlocks the Time's Up card right away.

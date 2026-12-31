@@ -22,6 +22,7 @@ import {
 } from './soundLab';
 import { onAppHidden } from './appHidden';
 import type { SpeechItem } from '../content/speechText';
+import { loadPreferences } from '../storage/preferences';
 import { loadSoundMuted } from '../storage/sound';
 
 export const SOUND_LAB_SPEECH_ID = 'sound-lab-name';
@@ -114,6 +115,12 @@ export function toggleSoundLabWithName(
   }
   stopSoundLabWithName();
   if (loadSoundMuted()) return false;
+  // Read myself only: no voice anywhere, so the sound plays at once.
+  if (loadPreferences().readMyselfOnly) {
+    toggleSoundLab(id, url);
+    emit();
+    return true;
+  }
 
   const pending: PendingName = {
     id,

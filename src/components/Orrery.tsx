@@ -162,10 +162,18 @@ export function Orrery({ onClose }: OrreryProps) {
   const tapSky = (event: MouseEvent) => {
     if (event.detail === 0) return;
     const centers = ORRERY_PLANETS.flatMap(({ id }) => {
-      const box = planetRefs.current[id]?.getBoundingClientRect();
-      return box
-        ? [{ id, x: box.x + box.width / 2, y: box.y + box.height / 2 }]
-        : [];
+      const button = planetRefs.current[id];
+      if (!button) return [];
+      const box = button.getBoundingClientRect();
+      const ball = button.querySelector('.orrery__body') ?? button;
+      return [
+        {
+          id,
+          x: box.x + box.width / 2,
+          y: box.y + box.height / 2,
+          radius: ball.getBoundingClientRect().width / 2,
+        },
+      ];
     });
     const id = nearestPlanet(centers, event.clientX, event.clientY, TAP_REACH);
     const planet = id && planetById(id);

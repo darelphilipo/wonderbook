@@ -598,3 +598,23 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* A very short window (split screen): the whole button stays in view. */
+@media (max-height: 480px) {
+  .setup-handoff {
+    gap: 8px;
+  }
+
+  .setup-handoff__steps {
+    gap: 6px;
+  }
+
+  .setup-handoff__step {
+    padding-block: 4px;
+  }
+
+  .setup-handoff__icon.wb-medallion {
+    width: 36px;
+    height: 36px;
+  }
+}

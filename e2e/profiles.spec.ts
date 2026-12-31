@@ -118,6 +118,18 @@ test('two kids never see or change what the other one saved', async ({ page }) =
     limit(OLD['wonderbook.screentime.v1']),
   );
 
+  // The daily limit is for the device: a change reaches the other reader too,
+  // and the minutes used stay each reader's own.
+  const used = (raw: string) =>
+    (JSON.parse(raw) as { usedSeconds: number }).usedSeconds;
+  const usedBefore = used((await storage(page))['wonderbook.screentime.v1']);
+  await profiles(page, (api) => api.saveLimitForAllReaders(45));
+  const both = await storage(page);
+  expect(limit(both['wonderbook.p2.screentime.v1'])).toBe(45);
+  expect(limit(both['wonderbook.screentime.v1'])).toBe(45);
+  expect(used(both['wonderbook.screentime.v1'])).toBe(usedBefore);
+  await profiles(page, (api) => api.saveLimitForAllReaders(30));
+
   // The new kid draws. Nothing of the first kid moves.
   expect(await saveDrawing(page)).toMatch(/^p2~page-/);
   expect(await drawingCount(page)).toBe(1);

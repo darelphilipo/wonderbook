@@ -399,7 +399,7 @@
     "play": "Play",
     "pause": "Pause",
     "speedLabel": "Speed",
-    "speedAria": "Speed {step}",
+    "speedAria": "Speed {step}x",
     "speedText": "{step}x",
     "pickLabel": "Pick by name",
     "planetAria": "See {name}",
@@ -734,7 +734,7 @@
     "stampsLocked": "Read the story to get this stamp.",
     "stampsAlt": "{title} stamp",
     "stampsSeeAll": "See all",
-    "stampsEmpty": "Read a story to get its first stamp."
+    "stampsEmpty": "Read a story to get your first stamp."
   },
   "daysOld": {
     "open": "Days Old",
@@ -985,7 +985,7 @@
     "statDays": "Days read",
     "statDaysOne": "Day read",
     "screenTimeTitle": "Daily Reading Timer",
-    "screenTimeBody": "Pick a daily limit for time with a story open. Drawing, games and sounds are not counted. Extra time you add here works right away.",
+    "screenTimeBody": "Pick a daily limit for time with a story open. Drawing, games and sounds are not counted. The limit is for every reader, and each one has their own minutes. Extra time you add here works right away.",
     "screenTimeOff": "Off",
     "screenTimeMinutes": "{minutes} min",
     "screenTimeRemaining": "{minutes} min left today",
@@ -1027,6 +1027,7 @@
           "Every photo and sound uses CC0, Public Domain, CC BY or CC BY-SA. Media with NC or ND licenses is never used.",
           "Photos are real, and a few stories use drawings made by people, never AI.",
           "The turning planets in the Solar System use maps by Solar System Scope (CC BY 4.0), based on NASA pictures. The Pluto map is by snowfall-the-cat with NASA/JPL/SwRI pictures (CC BY-SA 4.0). We made them smaller and changed some colors a little.",
+          "The red panda and the app icon were made for WonderBook with an AI image tool. They are the only AI-made pictures in the app.",
           "All Sound Lab sounds are real recordings. The tap and win sounds were made for WonderBook."
         ]
       },
@@ -1048,7 +1049,7 @@
     "privacyIntro": "This short summary is the in-app Privacy Policy for WonderBook.",
     "privacyPoints": [
       "WonderBook collects no personal data. There are no accounts, no ads and no tracking.",
-      "Reading level, text size, favorites, drawings, fact cards, the reading log and the reading timer stay on this device only.",
+      "Reading level, text size, favorites, drawings, fact cards, the reading log and the reading timer stay on this device only. If you move to a new phone, Android's own copy tool may bring them along.",
       "Reader nicknames stay on this device only.",
       "Kid Mode has no sign in, no buy buttons and no links to other sites.",
       "Optional support purchases happen only in Parents' Corner and are handled by Google Play. WonderBook does not store payment details.",

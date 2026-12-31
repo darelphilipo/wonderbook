@@ -347,6 +347,47 @@ test.describe('WonderBook explore feature: story more', () => {
     await expect(shelf).toBeVisible();
   });
 
+  test('Back from a Keep exploring story lands on the same cards, and a hop starts at the top', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await openAllStories(page);
+    await showAllCards(page.locator('[data-explore-shelf]'));
+    await page.locator('[data-article-open="pyramids-of-giza"]').click();
+    const reader = page.getByRole('dialog');
+    const cards = reader.locator('[data-reader-next-story]');
+    const scrollTop = () =>
+      reader.evaluate((node) =>
+        Math.max(
+          ...[
+            node.querySelector('.reader__sheet'),
+            node.querySelector('[data-modal-body]'),
+          ].map((pane) => pane?.scrollTop ?? 0),
+        ),
+      );
+    const places: number[] = [];
+    for (let hop = 0; hop < 2; hop += 1) {
+      await expect(cards).toHaveCount(READER_RELATED_COUNT);
+      await cards.first().scrollIntoViewIfNeeded();
+      await page.waitForTimeout(200);
+      places.push(await scrollTop());
+      expect(places[hop]).toBeGreaterThan(200);
+      const nextId = await cards.first().getAttribute('data-reader-next-story');
+      await cards.first().click();
+      await expect(reader.locator('#article-reader-title')).toHaveText(
+        FULL_STORIES.find((story) => story.id === nextId)!.title,
+      );
+      await expect.poll(scrollTop).toBe(0);
+    }
+    for (const place of places.reverse()) {
+      await page.goBack();
+      await expect
+        .poll(async () => Math.abs((await scrollTop()) - place))
+        .toBeLessThanOrEqual(2);
+      await expect(cards.first()).toBeInViewport();
+    }
+  });
+
   test('Back steps through 3 Keep exploring hops in order, then returns to Explore at the same scroll (T-FIX24)', async ({
     page,
   }) => {

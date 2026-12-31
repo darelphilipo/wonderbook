@@ -716,7 +716,7 @@
 
 .guess-sound__intro {
   margin: 0;
-  color: var(--ink-on-header-soft);
+  color: var(--ink-on-header);
   font-size: var(--text-base);
   line-height: 1.4;
   text-wrap: balance;

@@ -642,6 +642,8 @@ test.describe('WonderBook themes (T10b)', () => {
       page,
     }) => {
       await page.goto('/');
+      // The app sets its own look as it starts, so wait for it first.
+      await expect(page.locator('[data-explore-shelf]')).toBeVisible();
       if (look === 'space') {
         await page.evaluate(() =>
           document.documentElement.setAttribute('data-theme', 'space'),

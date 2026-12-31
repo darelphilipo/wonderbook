@@ -633,6 +633,13 @@ test.describe('Solar System Orrery', () => {
     const sun = [{ id: 'sun', x: 0, y: 0 }];
     expect(nearestPlanet(sun, 28, 0, 28)).toBe('sun');
     expect(nearestPlanet(sun, 29, 0, 28)).toBeUndefined();
+    // The edge of the Sun is the Sun, even when Mercury's center is nearer.
+    const close = [
+      { id: 'sun', x: 0, y: 0, radius: 13 },
+      { id: 'mercury', x: 19, y: 0, radius: 4 },
+    ];
+    expect(nearestPlanet(close, 12, 0, 28)).toBe('sun');
+    expect(nearestPlanet(close, 16, 0, 28)).toBe('mercury');
 
     await page.goto('/');
     await openOrrery(page);
