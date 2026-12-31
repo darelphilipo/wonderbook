@@ -83,7 +83,9 @@ def look(job):
         'Name only what is BROKEN and what you can point at: words cut off or on top of other words, words too pale to read, '
         'a button that covers another one, an empty box where a photo belongs, or a big part of the screen that is blank. '
         + ('Each picture shows one screen twice with a pink line between: with the three Android buttons and with swipes. '
-           'Name it too when only one of the two is broken. ' if thorough else '') +
+           'Name it too when only one of the two is broken. '
+           'A name with turned- is a screen just after the tablet was turned: look there for things in the wrong place or size. '
+           if thorough else '') +
         'Do not name style, colors, taste, ideas, or a list that goes on below the edge of the screen: that is how it scrolls. '
         'The bar with Android apps at the bottom and the clock at the top are not ours. An empty drawing page is right. '
         f'These were checked before and are fine: {fine} '

@@ -581,6 +581,24 @@ test.describe('Solar System Orrery', () => {
     );
   });
 
+  test('a planet page on a phone ends above the Android buttons', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout');
+    await seedKidMode(page);
+    await page.goto('/');
+    await page.evaluate(() =>
+      document.documentElement.style.setProperty('--safe-area-inset-bottom', '48px'),
+    );
+    await openOrrery(page);
+    await page.locator('[data-orrery-name="uranus"]').click();
+    const body = page.locator('.orrery-card-page > .modal__body');
+    await expect(body).toBeVisible();
+    await expect
+      .poll(() =>
+        body.evaluate((node) => Math.round(innerHeight - node.getBoundingClientRect().bottom)),
+      )
+      .toBe(48);
+  });
+
   test('planets show their real maps and turn only while playing', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');

@@ -5,7 +5,7 @@
  * times, so each one only ever changes its own part.
  *
  *   node failures.mjs web-pass
- *   node failures.mjs web-fail <folder with the results of both halves>
+ *   node failures.mjs web-fail <folder with the results of all parts>
  *   node failures.mjs android <file with the text>
  *
  * `web-fail` also counts strikes in `.autopilot/state.json`, see `countStrike`.
@@ -102,11 +102,12 @@ export function countStrike(state, body) {
   return next;
 }
 
-/** What failed in both halves of the full check. */
+/** What failed in all parts of the full check. */
 export function readHalves(folder) {
   const lines = [];
-  for (const half of [1, 2]) {
-    const file = (name) => path.join(folder, `full-check-half-${half}`, name);
+  const parts = fs.readdirSync(folder).filter((name) => name.startsWith('full-check-half-')).sort();
+  for (const part of parts) {
+    const file = (name) => path.join(folder, part, name);
     if (fs.readFileSync(file('exit.txt'), 'utf8').trim() === '0') continue;
     let found = [];
     try {

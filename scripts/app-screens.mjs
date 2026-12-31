@@ -47,15 +47,25 @@ export async function home(
     theme = "storybook",
     textSize = "regular",
     setup = false,
+    keepCards = false,
+    save = {},
     pause = 1200,
   } = {},
 ) {
   await app.run(`(() => {
     window.wbOldPage = true;
     const put = (key, value) => localStorage.setItem(key, JSON.stringify(value));
-    if (${setup}) localStorage.removeItem('wonderbook.preferences.v1');
-    else put('wonderbook.preferences.v1', { readingLevel: 'explorer', setupComplete: true, theme: '${theme}', textSize: '${textSize}' });
-    put('wonderbook.read.v1', ${JSON.stringify(readIds)});
+    const fill = () => {
+      if (${setup}) localStorage.removeItem('wonderbook.preferences.v1');
+      else put('wonderbook.preferences.v1', { readingLevel: 'explorer', setupComplete: true, theme: '${theme}', textSize: '${textSize}' });
+      put('wonderbook.read.v1', ${JSON.stringify(readIds)});
+      for (const key of ['profiles', 'screentime', 'level']) localStorage.removeItem('wonderbook.' + key + '.v1');
+      for (const [key, value] of Object.entries(${JSON.stringify(save)})) put(key, value);
+    };
+    fill();
+    // An open story saves its minutes when the page goes, so ours goes last.
+    addEventListener('pagehide', fill);
+    addEventListener('visibilitychange', fill);
     setTimeout(() => location.reload(), 50);
   })()`);
   const first = setup ? ".setup" : "[data-discovery-hero]";
@@ -64,7 +74,7 @@ export async function home(
   );
   if (setup) return;
   await wait(pause);
-  // The badge and level cards have their own pictures in the tests.
+  if (keepCards) return;
   for (let i = 0; i < 40; i += 1) {
     if (!(await app.run(seen("[data-badge-dismiss]")))) break;
     await app.run(`document.querySelector('[data-badge-dismiss]').click()`);
@@ -96,6 +106,47 @@ async function scrollTo(app, share) {
     await wait(150);
   }
 }
+
+/** Types like a keyboard does, so the app hears it. */
+const type = (app, selector, text) =>
+  app.run(`(() => {
+    const box = document.querySelector(${JSON.stringify(selector)});
+    const set = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(box), 'value').set;
+    set.call(box, ${JSON.stringify(text)});
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+  })()`);
+
+/** One line across the paper, with a finger. */
+async function draw(app) {
+  await until("the paper", () => app.run(seen("[data-notebook-canvas]")), 20_000);
+  await app.run(`(async () => {
+    const paper = document.querySelector('[data-notebook-canvas]');
+    paper.scrollIntoView({ block: 'nearest' });
+    const box = paper.getBoundingClientRect();
+    const send = (kind, x, y) => paper.dispatchEvent(new PointerEvent(kind, {
+      bubbles: true, cancelable: true, pointerId: 7, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1,
+      clientX: box.x + box.width * x, clientY: box.y + box.height * y }));
+    send('pointerdown', 0.2, 0.2);
+    for (let i = 1; i <= 12; i += 1) {
+      await new Promise((done) => setTimeout(done, 16));
+      send('pointermove', 0.2 + i * 0.05, 0.2 + (i % 2 ? 0.5 : 0) + i * 0.01);
+    }
+    send('pointerup', 0.8, 0.32);
+  })()`);
+  await until("a line on the paper", () =>
+    app.run(`Number(document.querySelector('[data-notebook-board]')?.dataset.notebookStrokes) > 0`),
+  );
+}
+
+const openStamps = async (app) => {
+  await until("the paper", () => app.run(seen("[data-notebook-canvas]")), 20_000);
+  const phone = await app.run(seen('[data-notebook-tool="stamp"]'));
+  await tap(
+    app,
+    phone ? '[data-notebook-tool="stamp"]' : "[data-notebook-stamps]",
+    "[data-notebook-stamps-panel]",
+  );
+};
 
 const tab = (id) => (app) =>
   tap(
@@ -219,6 +270,82 @@ export const MORE_SCREENS = {
     await tab("notebook")(app);
     await tap(app, "[data-notebook-card-open]", "[data-notebook-card-form]");
   },
+  "search-results": async (app) => {
+    await MORE_SCREENS.search(app);
+    await type(app, "[data-search-page] input", "moon");
+    await until("results", () => app.run(seen("[data-shelf-results]")));
+  },
+  "story-fact-card": async (app) => {
+    await story(app);
+    await tap(app, "[data-make-fact-card]", "[data-story-fact-card-form]");
+  },
+  "days-old": async (app) => {
+    await trophies(app);
+    await tap(app, "[data-days-old-open]", "[data-days-old]");
+  },
+  "days-old-answer": async (app) => {
+    await MORE_SCREENS["days-old"](app);
+    await tap(app, "[data-days-old-next]", "[data-days-old-result]");
+  },
+  stamps: async (app) => {
+    await trophies(app);
+    await tap(app, "[data-trophies-stamps-see-all]", "[data-story-stamps-panel]");
+  },
+  readers: async (app) => {
+    await trophies(app);
+    await tap(app, "[data-reader-switch]", "[data-reader-switcher]");
+  },
+  "sound-playing": async (app) => {
+    await tab("sounds")(app);
+    await tap(app, "[data-sound-tile]", '[data-sound-playing="true"]');
+  },
+  drawing: async (app) => {
+    await tab("notebook")(app);
+    await draw(app);
+  },
+  "stamp-picker": async (app) => {
+    await tab("notebook")(app);
+    await openStamps(app);
+  },
+  "saved-drawing": async (app) => {
+    await MORE_SCREENS.drawing(app);
+    await tap(app, "[data-notebook-new]");
+    await until("an empty page", () =>
+      app.run(seen('[data-notebook-strokes="0"]')),
+    );
+    await tap(app, "[data-notebook-entries]", "[data-entry-drawing-open]");
+    await tap(app, "[data-entry-drawing-open]", "[data-notebook-drawing-image]");
+  },
+  "time-up": (app) => tap(app, "[data-discovery-title]", "[data-time-up]"),
+  "new-badge": (app) =>
+    until("a badge card", () => app.run(seen("[data-badge-celebration]"))),
+  "level-up": async (app) => {
+    // Badge cards come first. Each one goes, then the level has its own page.
+    await until("the level page", async () => {
+      if (await app.run(seen("[data-level-celebration]"))) return true;
+      await app.run(
+        `document.querySelector('[data-badge-celebration] [data-badge-dismiss]')?.click()`,
+      );
+      return false;
+    });
+  },
+  ...Object.fromEntries(
+    ["readers", "text", "pin", "log", "privacy", "reset"].map((row) => [
+      `parents-${row}`,
+      async (app) => {
+        await SCREENS.parents(app);
+        await tap(app, `[data-parents-row="${row}"]`, "[data-parents-row-back]");
+      },
+    ]),
+  ),
+  "parents-credits": async (app) => {
+    await MORE_SCREENS["parents-privacy"](app);
+    await tap(
+      app,
+      "[data-parents-attribution-button]",
+      "[data-parents-attribution-groups]",
+    );
+  },
   "explore-space": async () => {},
   "story-space": story,
   "explore-big-text": async () => {},
@@ -226,7 +353,43 @@ export const MORE_SCREENS = {
   "quiz-big-text": SCREENS["quiz-answer"],
 };
 
+const today = () => {
+  const now = new Date();
+  const two = (part) => String(part).padStart(2, "0");
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+};
+
 export const START = {
+  readers: {
+    save: {
+      "wonderbook.profiles.v1": {
+        active: "p1",
+        nextId: 3,
+        profiles: [
+          { id: "p1", name: "Mia", avatar: "" },
+          { id: "p2", name: "Christopher", avatar: "" },
+        ],
+      },
+    },
+  },
+  "time-up": {
+    save: {
+      "wonderbook.screentime.v1": {
+        version: 1,
+        limitMinutes: 15,
+        dateKey: today(),
+        usedSeconds: 2000,
+      },
+    },
+  },
+  "new-badge": {
+    keepCards: true,
+    save: { "wonderbook.badges.v1": { version: 1, earned: {}, celebrated: [] } },
+  },
+  "level-up": {
+    keepCards: true,
+    save: { "wonderbook.level.v1": { version: 2, highest: 1, celebrated: 1 } },
+  },
   setup: { setup: true },
   "setup-handoff": { setup: true },
   "explore-space": { theme: "space" },
@@ -234,6 +397,86 @@ export const START = {
   "explore-big-text": { textSize: "xlarge" },
   "story-big-text": { textSize: "xlarge" },
   "quiz-big-text": { textSize: "xlarge" },
+};
+
+/**
+ * Screens in use while a tablet turns, sideways to upright and back. `keeps` is
+ * what the kid was doing: it must be the same after every turn.
+ */
+const attr = (selector, name) =>
+  `document.querySelector(${JSON.stringify(selector)})?.getAttribute(${JSON.stringify(name)})`;
+const value = (selector) =>
+  `document.querySelector(${JSON.stringify(selector)})?.value`;
+export const TURNING = {
+  drawing: {
+    open: MORE_SCREENS.drawing,
+    keeps: `(() => { const box = document.querySelector('[data-notebook-canvas]').getBoundingClientRect();
+      return document.querySelector('[data-notebook-board]').dataset.notebookStrokes + ' lines, shape ' + (box.width / box.height).toFixed(1); })()`,
+  },
+  "stamp-picker": {
+    open: MORE_SCREENS["stamp-picker"],
+    keeps: seen("[data-notebook-stamps-panel]"),
+  },
+  "saved-drawing": {
+    open: MORE_SCREENS["saved-drawing"],
+    keeps: seen("[data-notebook-drawing-image]"),
+  },
+  "fact-card": {
+    open: async (app) => {
+      await MORE_SCREENS["fact-card"](app);
+      await type(app, "[data-notebook-card-name]", "Red fox");
+      await type(app, "[data-notebook-card-fact]", "It hears a mouse under snow.");
+    },
+    keeps: `${value("[data-notebook-card-name]")} + ${value("[data-notebook-card-fact]")}`,
+  },
+  search: {
+    open: MORE_SCREENS["search-results"],
+    keeps: value("[data-search-page] input"),
+  },
+  shelf: {
+    open: SCREENS.shelf,
+    keeps: seen("[data-shelf-page]"),
+  },
+  story: {
+    open: MORE_SCREENS["story-middle"],
+    keeps: `document.querySelector('#article-reader-title')?.textContent`,
+  },
+  "story-photo": {
+    open: MORE_SCREENS["story-photo"],
+    keeps: seen("[data-photo-lightbox]"),
+  },
+  "quiz-answer": {
+    open: SCREENS["quiz-answer"],
+    keeps: `${seen("[data-quiz-sheet]")} + document.querySelector('[data-quiz-progress]')?.textContent`,
+  },
+  "solar-system": {
+    open: MORE_SCREENS["solar-system"],
+    keeps: seen("[data-orrery]"),
+  },
+  planet: {
+    open: MORE_SCREENS.planet,
+    keeps: seen("[data-orrery-photo]"),
+  },
+  "sound-playing": {
+    open: MORE_SCREENS["sound-playing"],
+    keeps: attr("[data-sound-player]", "data-sound-picked") + " || 'none'",
+  },
+  guess: {
+    open: MORE_SCREENS.guess,
+    keeps: attr("[data-guess-round]", "data-guess-round"),
+  },
+  top10: {
+    open: SCREENS.top10,
+    keeps: attr("[data-top10-active-list]", "data-top10-active-list"),
+  },
+  "days-old": {
+    open: MORE_SCREENS["days-old-answer"],
+    keeps: attr("[data-days-old-count]", "data-days-old-count"),
+  },
+  parents: {
+    open: MORE_SCREENS["parents-text"],
+    keeps: seen("[data-parents-row-back]"),
+  },
 };
 
 /** Things that must never happen on any screen, measured inside the page. */

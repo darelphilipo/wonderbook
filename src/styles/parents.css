@@ -376,6 +376,10 @@
   margin-top: 12px;
 }
 
+.parents-pin > .parents-pin__button {
+  margin-top: 12px;
+}
+
 .parents-pin__button,
 .gate__forgot {
   width: 100%;

@@ -8,11 +8,21 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-ORDER = ['setup', 'explore', 'explore-end', 'search', 'shelf', 'shelf-end', 'story',
-         'story-middle', 'story-end', 'story-photo', 'quiz', 'quiz-answer', 'quiz-end',
-         'trophies', 'trophies-end', 'sounds', 'sounds-end', 'guess', 'top10', 'notebook',
-         'my-saves', 'fact-card', 'parents']
+ORDER = ['setup', 'setup-handoff', 'explore', 'explore-end', 'search', 'search-results',
+         'shelf', 'shelf-end', 'solar-system', 'planet', 'story', 'story-middle', 'story-end',
+         'story-photo', 'story-fact-card', 'quiz', 'quiz-answer', 'quiz-end', 'time-up',
+         'new-badge', 'level-up', 'trophies', 'trophies-end', 'stamps', 'days-old',
+         'days-old-answer', 'readers', 'sounds', 'sounds-end', 'sound-playing', 'guess',
+         'top10', 'notebook', 'drawing', 'stamp-picker', 'saved-drawing', 'my-saves',
+         'fact-card', 'parents']
 source, target = sys.argv[1:3]
+
+
+def place(name):
+    """The order on a sheet: as above, other screens after them, turned ones last."""
+    turned = name.startswith('turned-')
+    base = name.removeprefix('turned-')
+    return turned, ORDER.index(base) if base in ORDER else len(ORDER), base
 
 
 def clock_contrast(image, kind):
@@ -37,7 +47,7 @@ for file in glob.glob(os.path.join(source, '**', '*.png'), recursive=True):
     kind, way, nav, name = os.path.basename(file)[:-4].split('-', 3)
     groups.setdefault((kind, way, nav), {})[name] = file
 for (kind, way, nav), files in sorted(groups.items()):
-    names = sorted(files, key=lambda n: ORDER.index(n) if n in ORDER else 99)
+    names = sorted(files, key=place)
     wide = way == 'sideways'
     columns, width = (2 if len(files) < 13 else 3, 1100) if wide else (5 if len(files) < 13 else 7, 480)
     images = []

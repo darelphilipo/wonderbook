@@ -222,6 +222,26 @@ test('a drawing keeps its shape when the tablet turns and after reload', async (
     .toBeGreaterThan(700);
 });
 
+test('a drawing started sideways stays big on a large upright tablet', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'sets its own size');
+  await page.setViewportSize({ width: 1500, height: 940 });
+  await page.goto('/');
+  await page.locator('[data-tab="notebook"]').click();
+  await draw(page);
+  await page.setViewportSize({ width: 950, height: 1500 });
+  // The tools lie above the paper, so the paper gets the whole width.
+  await expect
+    .poll(async () => (await box(page, '[data-notebook-canvas]')).width)
+    .toBeGreaterThan(700);
+  const tools = await box(page, '[data-notebook-tools]');
+  const paper = await box(page, '[data-notebook-canvas]');
+  expect(tools.y + tools.height).toBeLessThanOrEqual(paper.y);
+  expect(tools.height).toBeLessThan(260);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollHeight - innerHeight),
+  ).toBeLessThanOrEqual(0);
+});
+
 test('the opened photo fits above its caption on short tablet screens', async ({
   page,
 }) => {

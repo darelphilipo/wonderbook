@@ -6,7 +6,8 @@
  *   node scripts/app-pictures.mjs <device> <folder> [thorough]
  *
  * The devices are in `DEVICES`. With `thorough` it takes every screen of
- * `scripts/app-screens.mjs`, not only the main ones.
+ * `scripts/app-screens.mjs`, not only the main ones, and a tablet is also turned
+ * while a screen is in use (`TURNING`): it must stay open in the same place.
  *
  * Runs in `.github/workflows/app-pictures.yml`. The app must be installed and
  * `adb` must reach one device. A screen that cannot be opened is listed in
@@ -16,7 +17,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { CHECK, MORE_SCREENS, SCREENS, START, home, until, wait } from './app-screens.mjs';
+import { CHECK, MORE_SCREENS, SCREENS, START, TURNING, home, until, wait } from './app-screens.mjs';
 
 const APP = 'com.darelphilipo.wonderbook';
 const PORT = 9333;
@@ -34,6 +35,13 @@ const NAV = { buttons: 'threebutton', swipe: 'gestural' };
 const isPhone = kind.endsWith('phone');
 const ALL = mode === 'thorough' ? { ...SCREENS, ...MORE_SCREENS } : SCREENS;
 const TURNS = isPhone ? ['upright'] : ['sideways', 'upright'];
+// `turned-drawing` is the drawing page after a turn. The Android app keeps
+// phones upright, so only a tablet turns.
+const TURNED = 'turned-';
+const NAMES = [
+  ...Object.keys(ALL),
+  ...(mode === 'thorough' && !isPhone ? Object.keys(TURNING).map((name) => TURNED + name) : []),
+];
 const adb = (...args) =>
   execFileSync('adb', args, { maxBuffer: 1e8, timeout: 90_000 });
 const shell = (...args) => String(adb('shell', ...args));
@@ -122,15 +130,45 @@ const picture = () => adb('exec-out', 'screencap', '-p');
 const size = (png) => [png.readUInt32BE(16), png.readUInt32BE(20)];
 
 /** Turns the device, whichever way up it counts as normal. */
+const rotationFor = {};
 async function turn(way) {
   shell('settings', 'put', 'system', 'accelerometer_rotation', '0');
-  for (const rotation of ['0', '1']) {
+  const known = rotationFor[way];
+  for (const rotation of known ? [known] : ['0', '1']) {
     shell('settings', 'put', 'system', 'user_rotation', rotation);
     await wait(2500);
     const [width, height] = size(picture());
-    if (way === 'sideways' ? width > height : height > width) return;
+    if (way === 'sideways' ? width > height : height > width) {
+      rotationFor[way] = rotation;
+      return;
+    }
   }
+  delete rotationFor[way];
   throw new Error(`could not turn ${way}`);
+}
+
+/** Opens a screen the other way up and turns the tablet. Says what got lost. */
+async function openAndTurn(app, name, way) {
+  const other = way === 'upright' ? 'sideways' : 'upright';
+  const { open, keeps } = TURNING[name];
+  const now = () => app.run(keeps).catch(() => 'gone');
+  await turn(other);
+  await home(app);
+  await open(app);
+  await settle(app);
+  const before = await now();
+  if (!before || before === 'gone') throw new Error('the screen to turn did not open');
+  const lost = [];
+  const compare = async (to) => {
+    const after = await now();
+    if (after !== before) lost.push(`turning it ${to} lost the place: was ${before}, now ${after || 'gone'}`);
+  };
+  // There, back and there again: the last turn is the one in the picture.
+  for (const to of [way, other, way]) {
+    await turn(to);
+    await compare(to);
+  }
+  return [...new Set(lost)];
 }
 
 shell('settings', 'put', 'global', 'hide_error_dialogs', '1');
@@ -167,7 +205,9 @@ async function takeSet(nav, way, names) {
     return;
   }
   let app = null;
+  let upNow = '';
   for (const name of todo) {
+    const turned = name.startsWith(TURNED);
     const open = ALL[name];
     try {
       if (!app) {
@@ -176,12 +216,18 @@ async function takeSet(nav, way, names) {
         notOpened += 1;
         app = await openApp();
         notOpened = 0;
-        if (!isPhone) await turn(way);
         const engine = await app.run(`(navigator.userAgent.match(/Chrome\\/(\\d+)/) || [])[1] || 'unknown'`);
         fs.writeFileSync(path.join(folder, 'engine.txt'), `${kind}: ${engine}\n`);
       }
-      await home(app, START[name]);
-      await open(app);
+      let lost = [];
+      if (turned) {
+        lost = await openAndTurn(app, name.slice(TURNED.length), way);
+      } else {
+        if (!isPhone && upNow !== way) await turn(way);
+        await home(app, START[name]);
+        await open(app);
+      }
+      upNow = way;
       let slow = await settle(app);
       if (name === 'explore-end') {
         // Photos that came late can move the end, or the app its own place.
@@ -193,7 +239,7 @@ async function takeSet(nav, way, names) {
       fs.writeFileSync(pictureFile(label(name)), picture());
       taken += 1;
       firstFailed = '';
-      for (const problem of [...slow, ...(await app.run(CHECK))]) lookAt.push(`${label(name)}: ${problem}`);
+      for (const problem of [...lost, ...slow, ...(await app.run(CHECK))]) lookAt.push(`${label(name)}: ${problem}`);
       console.log(`${label(name)} done`);
     } catch (error) {
       const why = String(error.message).split('\n')[0];
@@ -201,6 +247,7 @@ async function takeSet(nav, way, names) {
       console.log(`${label(name)} MISSING: ${why}`);
       app?.close();
       app = null;
+      upNow = '';
       firstFailed ||= name;
       try {
         if (!gone) shell('echo', 'here');
@@ -216,13 +263,14 @@ async function takeSet(nav, way, names) {
 // The tablet emulator died six times on December 29, each time on My Trophies,
 // once with an old frame still on the screen. The page itself had loaded, so its
 // drawing is too much for the emulator. It comes last, when the rest is safe.
-const LAST = ['trophies', 'parents'];
-const isLast = (name) => LAST.includes(name) || name === 'trophies-end';
-const well = Object.keys(ALL).filter((name) => !died.includes(name));
+// Everything opened from there comes last too.
+const LAST = /^(turned-)?(trophies|parents|days-old|stamps|readers|new-badge|level-up)/;
+const isLast = (name) => LAST.test(name);
+const well = NAMES.filter((name) => !died.includes(name));
 const groups = [
   well.filter((name) => !isLast(name)),
   well.filter(isLast),
-  Object.keys(ALL).filter((name) => died.includes(name)),
+  NAMES.filter((name) => died.includes(name)),
 ];
 for (const names of groups) {
   for (const nav of Object.keys(NAV)) {

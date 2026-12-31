@@ -182,9 +182,10 @@
   background: color-mix(in srgb, var(--ink-primary) 6%, var(--surface-card));
 }
 
-.setup__level:focus-within,
-.setup__size:focus-within,
-.setup__sound:focus-within {
+/* Only for a keyboard: after a finger tap the picked look says enough. */
+.setup__level:has(:focus-visible),
+.setup__size:has(:focus-visible),
+.setup__sound:has(:focus-visible) {
   outline: 2px solid var(--accent-gold);
   outline-offset: 2px;
 }

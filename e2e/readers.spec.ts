@@ -1240,3 +1240,33 @@ for (const [width, textSize] of [
     expect(broken, `${width} ${textSize}`).toEqual([]);
   });
 }
+
+for (const [width, height, textSize] of [
+  [390, 844, 'standard'],
+  [360, 740, 'xlarge'],
+  [1024, 768, 'standard'],
+] as const) {
+  test(`the close X never lies on a reader at ${width}x${height} with ${textSize} text`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'sets its own sizes');
+    await page.setViewportSize({ width, height });
+    await profiles(page, (api) => [api.addProfile('Mia', 'fish', 'explorer')]);
+    await page.evaluate((size) => {
+      localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({ readingLevel: 'explorer', textSize: size, setupComplete: true }),
+      );
+    }, textSize);
+    await reloadSettled(page);
+    await expectExploreLoaded(page);
+    const dialog = await openSwitcher(page);
+    const close = (await dialog.locator('.overlay__close').boundingBox())!;
+    const title = (await dialog.locator('.overlay__title').boundingBox())!;
+    expect(title.x + title.width, 'title beside the X').toBeLessThanOrEqual(close.x + 1);
+    for (const tile of await dialog.locator('[data-reader-tile]').all()) {
+      const box = (await tile.boundingBox())!;
+      expect(box.y, 'card under the X').toBeGreaterThanOrEqual(close.y + close.height);
+    }
+  });
+}

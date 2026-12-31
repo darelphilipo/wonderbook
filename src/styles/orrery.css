@@ -436,9 +436,14 @@
 }
 
 @media (max-width: 899px) {
-  .overlay__panel--page.reader-page.orrery-card-page > .modal__body {
+  /* The page ends above Android's buttons, so no words show behind them. */
+  .overlay__panel--page.reader-page.orrery-card-page {
     padding-bottom: var(--wb-safe-bottom);
-    scroll-padding-bottom: var(--wb-safe-bottom);
+  }
+
+  .overlay__panel--page.reader-page.orrery-card-page > .modal__body {
+    padding-bottom: 20px;
+    scroll-padding-bottom: 20px;
   }
 }
 

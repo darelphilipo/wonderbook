@@ -9,16 +9,16 @@ permissions:
   issues: write
 
 jobs:
-  # The full suite runs as two halves side by side. Each half only saves its
+  # The full suite runs as three parts side by side. Each part only saves its
   # results; the regression job below puts them together and decides.
   half:
-    name: tests, half ${{ matrix.half }} of 2
+    name: tests, part ${{ matrix.half }} of 3
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        half: [1, 2]
+        half: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +36,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
-      - name: Install & Run Half of the Dual-Viewport Playwright Suite
+      - name: Install & Run One Part of the Dual-Viewport Playwright Suite
         run: |
           mkdir -p /tmp/results
           npm ci || npm install
@@ -47,7 +47,7 @@ jobs:
               npx playwright install-deps chromium
             fi
             set +e
-            npx playwright test --shard=${{ matrix.half }}/2 --reporter=json > /tmp/results/results.json 2> /tmp/results/stderr.txt
+            npx playwright test --shard=${{ matrix.half }}/3 --reporter=json > /tmp/results/results.json 2> /tmp/results/stderr.txt
             PW_EXIT=$?
             set -e
             echo "$PW_EXIT" > /tmp/results/exit.txt
@@ -55,7 +55,7 @@ jobs:
             echo "0" > /tmp/results/exit.txt
           fi
 
-      - name: Save This Half's Results
+      - name: Save This Part's Results
         uses: actions/upload-artifact@v4
         with:
           name: full-check-half-${{ matrix.half }}
@@ -77,25 +77,25 @@ jobs:
         with:
           node-version: 22
 
-      - name: Collect Both Halves
+      - name: Collect All Parts
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           pattern: full-check-half-*
           path: /tmp/halves
 
-      - name: Put Both Halves Together
+      - name: Put All Parts Together
         id: e2e
         run: |
           PW_EXIT=0
-          for HALF in 1 2; do
+          for HALF in 1 2 3; do
             FILE="/tmp/halves/full-check-half-$HALF/exit.txt"
             if [ ! -s "$FILE" ]; then
-              echo "::error::Half $HALF did not finish, so this full check does not count. It runs again after the next successful run."
+              echo "::error::Part $HALF did not finish, so this full check does not count. It runs again after the next successful run."
               exit 1
             fi
             CODE=$(cat "$FILE")
-            echo "Half $HALF finished with exit code $CODE"
+            echo "Part $HALF finished with exit code $CODE"
             if [ "$CODE" != "0" ]; then PW_EXIT="$CODE"; fi
           done
           echo "pw_exit=$PW_EXIT" >> "$GITHUB_OUTPUT"

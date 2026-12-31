@@ -191,6 +191,10 @@ try {
   write(halves, 'full-check-half-2/results.json', '');
   write(halves, 'full-check-half-2/stderr.txt', 'server did not start');
   assert.match(readHalves(halves), /:: one[\s\S]*server did not start/);
+  write(halves, 'full-check-half-3/exit.txt', '1\n');
+  write(halves, 'full-check-half-3/results.json', '');
+  write(halves, 'full-check-half-3/stderr.txt', 'the third part broke');
+  assert.match(readHalves(halves), /the third part broke/);
   write(halves, 'full-check-half-1/exit.txt', '0\n');
   assert.doesNotMatch(readHalves(halves), /:: one/);
 } finally {

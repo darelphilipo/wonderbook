@@ -49,7 +49,9 @@ input {
   color: inherit;
 }
 
-button {
+/* Android paints its own blue box over whatever is tapped, square and on top of
+   our round corners. Off for the whole app: labels, text boxes and rows too. */
+html {
   -webkit-tap-highlight-color: transparent;
 }
 

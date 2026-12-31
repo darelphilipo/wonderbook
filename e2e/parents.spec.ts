@@ -692,6 +692,29 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(parents).toBeHidden();
   });
 
+  test('a tap leaves no blue box and no ring, a keyboard shows the ring', async ({ page }) => {
+    await page.goto('/?setup=1');
+    const levels = page.locator('.setup__level');
+    await expect(levels.first()).toBeVisible();
+    for (const selector of ['.setup__level', '[data-setup-nickname]', 'button']) {
+      expect(
+        await page
+          .locator(selector)
+          .first()
+          .evaluate((node) => getComputedStyle(node).getPropertyValue('-webkit-tap-highlight-color')),
+        selector,
+      ).toBe('rgba(0, 0, 0, 0)');
+    }
+    const ring = () => levels.last().evaluate((node) => getComputedStyle(node).outlineStyle);
+    await levels.last().click();
+    await expect(levels.last().locator('input')).toBeChecked();
+    expect(await ring()).toBe('none');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowDown');
+    await expect(levels.last().locator('input')).toBeChecked();
+    expect(await ring()).toBe('solid');
+  });
+
   test('setup without a nickname shows no name line in My Trophies', async ({
     page,
   }) => {
@@ -2306,6 +2329,16 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await expect(page.locator('[data-parents-rows]')).toBeVisible();
     const openedPin = await openParentsRow(page, 'pin');
     await expect(openedPin.locator('[data-parents-pin]')).toBeVisible();
+  });
+
+  test('the PIN button keeps a gap from the words above it', async ({ page }) => {
+    await seedKidMode(page);
+    await page.goto('/');
+    await unlockParents(page);
+    await openParentsRow(page, 'pin');
+    const words = (await page.locator('.parents-pin__body').boundingBox())!;
+    const button = (await page.locator('.parents-pin__button').first().boundingBox())!;
+    expect(button.y - (words.y + words.height)).toBeGreaterThanOrEqual(11);
   });
 
   test('PIN and sum share three tries, the 30 second rest and Forgot PIN', async ({
