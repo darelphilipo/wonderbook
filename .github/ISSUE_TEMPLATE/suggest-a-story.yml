@@ -1,0 +1,63 @@
+name: Suggest a story
+description: Tell us what your child would love to read about in WonderBook.
+title: "Story idea: "
+labels: ["story-idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing an idea. You don't need to write the story, a good topic is enough.
+
+        **This page is public.** Please leave out your child's name, age, school, photos and anything else private.
+  - type: input
+    id: topic
+    attributes:
+      label: What should the story be about?
+      description: One topic for each form. Have a look in the app first, it may be there already.
+      placeholder: "Example: Fireflies"
+    validations:
+      required: true
+  - type: dropdown
+    id: shelf
+    attributes:
+      label: Which shelf does it fit?
+      options:
+        - Animals
+        - Space
+        - History
+        - Dinosaurs
+        - My Body
+        - Wild Earth
+        - How It Works
+        - Kids Around the World
+        - I'm not sure
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would kids like it?
+      description: A question your child asked is perfect.
+      placeholder: "Example: How do fireflies make light without getting hot?"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: A Wikipedia page about it
+      description: We check every fact against its source. Leave this empty if you can't find a page.
+      placeholder: https://simple.wikipedia.org/wiki/Firefly
+  - type: textarea
+    id: text
+    attributes:
+      label: Your own facts or text (if you like)
+      description: Write it in your own words. Please don't paste from a book, a website or an AI tool.
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you send it
+      options:
+        - label: I left out names, photos and private details of any child.
+          required: true
+        - label: Anything I wrote here is my own, and WonderBook may change it and share it under the CC BY-SA 4.0 license, like its other stories.
+          required: true

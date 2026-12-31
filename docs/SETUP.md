@@ -32,6 +32,14 @@ After three unfinished runs in a row, or for a very large task, an issue called 
 
 The issue closes and the runs go on.
 
+## Story ideas from parents
+
+Ideas from the form open as issues with the label `story-idea`. They never start a run or a build.
+
+1. Read the idea. Hide or delete anything private about a child right away.
+2. If you like it, add the topic to `TASKS.md` in your own words, then close the issue with a short thank you.
+3. **Never write `/opencode` on an issue someone else opened.** That gives their text to the coding model as an order.
+
 ## Workflows you can start by hand
 
 | Workflow | What it does |

@@ -64,6 +64,8 @@ Everyone whose work we use is named in the app, under Parents' Corner.
 
 ## Questions and ideas
 
+Know a topic kids would love? [Suggest a story](https://github.com/darelphilipo/wonderbook/issues/new?template=suggest-a-story.yml). The [guide](CONTRIBUTING.md) says what makes a good one.
+
 Found a mistake in a story, or something that doesn't work? [Open an issue](https://github.com/darelphilipo/wonderbook/issues) and say which story or screen it was. Please leave out your child's name and other private details, because issues are public.
 
 <details>
