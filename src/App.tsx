@@ -51,6 +51,7 @@ import { useBarRepaint } from './hooks/useBarRepaint';
 import { usePhoneLayout } from './hooks/usePhoneLayout';
 import { useBackExitGuard } from './hooks/useOverlayHistory';
 import { useReadingTime } from './hooks/useReadingTime';
+import { resetCelebrationConfetti } from './hooks/useCelebrationConfetti';
 import { copy } from './i18n';
 import {
   installNativeBackButton,
@@ -507,6 +508,31 @@ export default function App() {
     shownCelebrationRef.current = shownCelebrationKey;
   }, [shownCelebrationKey]);
 
+  // T-FIX67: a new stroke dismisses a card already on screen before drawing
+  // starts, so the card never unmounts and comes back on pointerup. The ref
+  // keeps the callback steady, so notebook cleanup and effects never re-run
+  // when the card list changes.
+  const currentCelebrationRef = useRef<Celebration | undefined>(undefined);
+  currentCelebrationRef.current = currentCelebration;
+  const handleNotebookDrawingChange = useCallback(
+    (drawing: boolean) => {
+      if (drawing) {
+        const open = currentCelebrationRef.current;
+        if (open) {
+          // Pull the card out of the queue right away so a quick pointerup
+          // cannot show it again while the async dismiss settles.
+          const key = celebrationKey(open);
+          setCelebrationQueue((current) =>
+            current.filter((item) => celebrationKey(item) !== key),
+          );
+          dismissCelebration(open);
+        }
+      }
+      setNotebookDrawing(drawing);
+    },
+    [dismissCelebration],
+  );
+
   // Play the milestone earcon once per badge or level card. The card is only
   // marked as seen in `dismissCelebration` (T-FIX40), so a card the kid never
   // got to close comes back on the next launch.
@@ -600,6 +626,7 @@ export default function App() {
     celebrationCheckRef.current += 1;
     setCelebrationQueue([]);
     announcedCelebrationsRef.current.clear();
+    resetCelebrationConfetti();
     setPreferences({ ...DEFAULT_PREFERENCES });
     setParentsOpen(false);
     setReadersOpen(false);
@@ -748,7 +775,7 @@ export default function App() {
                   onReady={requestRepaint}
                   onProgressChange={refreshCelebrations}
                   celebrationOpen={Boolean(currentCelebration)}
-                  onDrawingChange={setNotebookDrawing}
+                  onDrawingChange={handleNotebookDrawingChange}
                 />
               </Suspense>
             </ErrorBoundary>

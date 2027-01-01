@@ -3,13 +3,13 @@
 ## Product Lock
 - **Target:** ages 6 to 12 (Play Families), phone and tablet. Store: `Ad-Free Offline Kids Encyclopedia`.
 - **4 tabs (`src/tabs.ts`):** Explore, Sound Lab, Top 10, Notebook, plus Parents' Corner behind the lock.
-- **Money:** free today, `SupportCard`, before it `RateCard` once (Android); `store.ts` rules, `purchases.ts` dynamic Play adapter; extras may be paid.
-- **Copy and media:** US kid English, no em dashes; CC0/PD/CC BY/CC BY-SA only.
+- **Money:** free today, `SupportCard`, before it `RateCard` once (Android); `store.ts` rules, `purchases.ts` Play adapter; extras may be paid.
+- **Copy/media:** US kid English, no em dashes; CC0/PD/CC BY/CC BY-SA only.
 
 ## Look & Parts
 - **Read:** `DESIGN_SYSTEM.md` (look, type, Back, tablet rules) and `design/redesign/PLAN.md` (moves, sounds).
-- **Upright tablet (>=900px, portrait):** Explore, story and Top 10 use a wide top photo; the rest scrolls below.
-- **Explore tablet (>=900px, sideways):** sticky tall photo left; right shelf has 3 round actions, 2-across tiles and picks; shelf pages 3 across.
+- **Upright tablet (>=900px):** Explore, story, Top 10 use a wide top photo; rest scrolls below.
+- **Explore tablet (>=900px sideways):** sticky tall photo left; right shelf has 3 actions, 2-across tiles, picks; shelf pages 3 across.
 - **Looks:** Day (`storybook`) and Space in `content/themes.ts`; tokens only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--press*`, `--move-fast`, `--wb-safe-*`.
 - **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `StoryReaderOverlay`, `useStoryReader`, `ReadingWeekChart`, `ParentsRow`, `ParentsRowPage`, `SupportCard`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`.
@@ -17,7 +17,7 @@
 - **Sizes:** phone below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 XL, 750x1130, 1024.
 - **Bars:** `useBarRepaint`/`useBarTint` stop blank bars; fixed, `[data-repaint]`.
 - **Clock icons:** `systemBars.ts` reads top-left color; `page` modals cover.
-- **CSS from `main.tsx`:** shell, setup, explore, reader, reader-tablet, quiz, lightbox, notebook, notebook-entries, trophies, level-page, days-old, stamps, parents, readers.
+- **CSS from `main.tsx`:** one file per screen or feature (shell, setup, explore, reader, notebook, trophies, parents, etc.).
 - **Tests:** one file per subject; `e2e/helpers.ts` finds buttons/places; run `affected-tests.mjs`; reader-switch reload tests use `test.slow()`.
 
 ## Tech Stack & Gates
@@ -36,20 +36,21 @@
 
 ## Screens
 - **Back:** `useOverlayHistory` and `Modal` close one layer per Back, keep focus inside and make the page behind inert.
+- **Celebrations:** Badge and level cards fire confetti once per id; a Notebook stroke, fill or stamp dismisses an open card first.
 - **Errors:** `ErrorBoundary` for app, story, part and sheet; `lazyPart` + `warm()` for late screens.
 - **Explore (`ExploreShelf`, `SearchPage`, `useExploreList`):** `view` is `home`, `shelf` or `search`; 24 cards + Show more on shelf/search; 8 shelves (hidden below 10 stories).
 - **Picks (`recommend.ts`):** Picked for you needs a read or heart; Surprise me takes unread first; reasons true.
-- **Search:** index loads on first tap; 1 typo from 4 letters; title start, then shelf; tall rows with shelf ink, matched sentence third line; no words shows 8 topic chips.
+- **Search:** lazy index; 1 typo from 4 letters; title start then shelf; tall rows with matched sentence; empty shows 8 topic chips.
 - **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two levels, `photoFocus`, `I read it!`, stamp, 3 next cards; phone body ends above bar; 900px+ fixed left photo/title pane, right sheet scrolls, zoom clears nav, turn keeps place.
 - **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
 - **Quiz:** yellow card opens shelf-dark page (top bars, photo ring, rising sheet); keeps place; 3 questions, star, `I read it!`, `Play again`; phone answer hides ring so star/answers stay whole.
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.
-- **Sound Lab:** lazy; orange player (ring, waves, Play/Stop, fact, Read story); 4 habitats + shelf groups; Guess the Sound dark card, 3 fair choices, no repeats; Steam Train photo matches clip.
-- **Sounds:** 24 clips (8 animal, 6 body, 5 earth, 5 machines); Back plays `back`; Solar System plays `space-open`/`planet` (stops on close/mute); only wins play over voice/Sound Lab at 0.35.
+- **Sound Lab:** lazy; orange player (ring, waves, Play/Stop, fact, Read story); 4 habitats + shelf groups; Guess the Sound dark card, 3 fair choices, no repeats.
+- **Sounds:** 24 clips; Back plays `back`; Solar System plays `space-open`/`planet` (stops on close/mute); wins play over voice/Sound Lab at 0.35.
 - **Top 10:** lazy, 9 lists; phone rank 1 hero + sheet rows 2 to 10; tablet tall rank 1 photo left, lists + rows 2 to 10 scroll right.
-- **Notebook:** strokes replay; `notebookCanvas`, `floodFill`; page shape keeps pixels; phone tools and saved note clear; stamps, cards, My saves.
+- **Notebook:** strokes replay; `notebookCanvas`, `floodFill`; page shape keeps pixels; stamps, cards, My saves.
 - **My Trophies:** `MyTrophies` loads progress; `LevelCard` (`{name}'s trophies` with nickname), `TrophyLooks`, `TrophyBadges`, stamps, Days Old; levels in `levels.ts` never go down.
-- **Parents' Corner:** `ParentSetup` first (age tile picks reading level, optional nickname, closed `More choices` for text/sound/PIN; `Hand to Kid` opens `Modal` hand-over card, saved on `Start exploring`), then PIN or sum gate; lazy readers/voice/credits preload before unlock; log, timer, reset, privacy; `SupportCard` after 10 stories shows nickname/`Your child`, stories and drawings.
+- **Parents' Corner:** `ParentSetup` first (age tile, optional nickname, closed `More choices`; `Hand to Kid` hand-over card saves on `Start exploring`), then PIN or sum gate; lazy readers/voice/credits preload; log, timer, reset, privacy; `SupportCard` after 10 stories shows nickname/`Your child`, stories, drawings.
 - **Timer:** `useReadingTime` counts only with a story open; `TimeUp` Back closes.
 
 ## Content

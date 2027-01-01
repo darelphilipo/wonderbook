@@ -2079,6 +2079,64 @@ test.describe('WonderBook progress model', () => {
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
   });
 
+  test('switching tabs and back with an open badge card does not replay confetti (T-FIX67)', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await seedKidMode(page);
+    await page.addInitScript(() => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem(
+        'wonderbook.read.v1',
+        JSON.stringify(['blue-whale']),
+      );
+    });
+    await page.goto('/');
+    const card = page.locator('[data-badge-celebration="first-story"]');
+    await expect(card).toBeVisible();
+    await expect(page.locator('canvas[data-confetti]')).toHaveCount(1);
+    // Let the first burst finish before watching for a replay.
+    await expect(page.locator('canvas[data-confetti]')).toHaveCount(0, {
+      timeout: 3000,
+    });
+    await page.evaluate(() => {
+      const w = window as Window & { __confettiAdded?: number };
+      w.__confettiAdded = 0;
+      new MutationObserver((records) => {
+        for (const record of records) {
+          for (const node of Array.from(record.addedNodes)) {
+            if (
+              node instanceof HTMLCanvasElement &&
+              node.hasAttribute('data-confetti')
+            ) {
+              w.__confettiAdded = (w.__confettiAdded ?? 0) + 1;
+            }
+          }
+        }
+      }).observe(document.body, { childList: true });
+    });
+
+    const tabbar = page.getByRole('navigation', { name: copy.tabs.label });
+    await tabbar
+      .getByRole('button', { name: copy.tabs.notebook.label })
+      .click();
+    await expect(page.locator('[data-notebook]')).toBeVisible();
+    await expect(card).toHaveCount(0);
+
+    await tabbar
+      .getByRole('button', { name: copy.tabs.explore.label })
+      .click();
+    await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    await expect(card).toBeVisible();
+    await page.waitForTimeout(600);
+    expect(
+      await page.evaluate(
+        () => (window as Window & { __confettiAdded?: number }).__confettiAdded,
+      ),
+    ).toBe(0);
+    await expect(page.locator('canvas[data-confetti]')).toHaveCount(0);
+  });
+
   test('First Star card shows over the story right after the quiz and Back keeps the story open', async ({
     page,
   }) => {

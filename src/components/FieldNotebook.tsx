@@ -290,6 +290,10 @@ export function FieldNotebook({
 
     const point = pointFromEvent(event);
     if (tool === 'fill') {
+      // T-FIX67: a fill tap is a canvas interaction too, so a card on screen
+      // dismisses the same way a brush stroke does.
+      onDrawingChange?.(true);
+      onDrawingChange?.(false);
       playSound('tap');
       void hapticTap();
       const fillStroke: Stroke = {
@@ -306,6 +310,8 @@ export function FieldNotebook({
 
     if (tool === 'stamp') {
       if (!pickedStamp) return;
+      onDrawingChange?.(true);
+      onDrawingChange?.(false);
       playSound('tap');
       void hapticTap();
       const stamp = stampAtPoint(

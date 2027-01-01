@@ -45,8 +45,17 @@ function jewelColors(): string[] {
  * reduced motion, and its canvas never blocks taps and is removed well within
  * 2 seconds. It sits above full-screen overlays.
  */
+const playedConfetti = new Set<string>();
+
+/** T-FIX67: called on Parents' Corner reset so a fresh start can celebrate again. */
+export function resetCelebrationConfetti(): void {
+  playedConfetti.clear();
+}
+
 export function useCelebrationConfetti(celebrationId: string): void {
   useEffect(() => {
+    if (playedConfetti.has(celebrationId)) return;
+    playedConfetti.add(celebrationId);
     if (prefersReducedMotion()) return;
     let cancelled = false;
     let timer: number | undefined;

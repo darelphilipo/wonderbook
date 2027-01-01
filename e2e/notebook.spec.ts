@@ -1028,6 +1028,94 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
   });
 
+  test('drawing on a new page dismisses First Drawing without replaying confetti or breaking Back (T-FIX67)', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openNotebook(page, { freshFirstBadges: true });
+    const board = page.locator('[data-notebook-board]');
+    const notice = page.locator('[data-notebook-saved-notice]');
+    const drawingCard = page.locator(
+      '[data-badge-celebration="first-drawing"]',
+    );
+
+    await page.evaluate(() => {
+      const w = window as Window & { __confettiAdded?: number };
+      w.__confettiAdded = 0;
+      new MutationObserver((records) => {
+        for (const record of records) {
+          for (const node of Array.from(record.addedNodes)) {
+            if (
+              node instanceof HTMLCanvasElement &&
+              node.hasAttribute('data-confetti')
+            ) {
+              w.__confettiAdded = (w.__confettiAdded ?? 0) + 1;
+            }
+          }
+        }
+      }).observe(document.body, { childList: true });
+    });
+
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.locator('[data-notebook-new]').scrollIntoViewIfNeeded();
+    await page.locator('[data-notebook-new]').click();
+    await expect(drawingCard).toBeVisible();
+    await expect(page.locator('canvas[data-confetti]')).toHaveCount(1);
+    await expect(notice).toHaveCount(0);
+
+    // Count only confetti bursts that start after this card is already up.
+    await page.evaluate(() => {
+      (window as Window & { __confettiAdded?: number }).__confettiAdded = 0;
+    });
+
+    const canvas = page.locator('[data-notebook-canvas]');
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
+    expect(box).not.toBeNull();
+    const b = box!;
+
+    // The first stroke dismisses the card at once and the saved note stays up
+    // through the stroke instead of flickering away on pointerup.
+    await page.mouse.move(b.x + b.width * 0.25, b.y + b.height * 0.25);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width * 0.5, b.y + b.height * 0.45, {
+      steps: 6,
+    });
+    await expect(drawingCard).toHaveCount(0);
+    await expect(notice).toBeVisible();
+    await page.mouse.up();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await expect(notice).toBeVisible();
+    await page.waitForTimeout(300);
+    await expect(drawingCard).toHaveCount(0);
+    await expect(notice).toBeVisible();
+
+    // A second stroke shows no card again and no new confetti burst.
+    await drawStroke(page);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '2');
+    await expect(drawingCard).toHaveCount(0);
+    expect(
+      await page.evaluate(
+        () => (window as Window & { __confettiAdded?: number }).__confettiAdded,
+      ),
+    ).toBe(0);
+
+    // Back still closes My saves in one step and keeps the Notebook open.
+    await page.locator('[data-notebook-entries]').click();
+    const saves = page.getByRole('dialog', {
+      name: copy.notebook.entriesTitle,
+    });
+    await expect(saves).toBeVisible();
+    await page.goBack();
+    await expect(saves).toBeHidden();
+    await expect(canvas).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-exit-requested',
+      'true',
+    );
+  });
+
   test('a waiting Level 2 page stays hidden on the Notebook and shows on Explore (T-FIX59)', async ({
     page,
   }) => {
