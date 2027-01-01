@@ -5,6 +5,7 @@
 ## In Progress
 
 ## Queue
+- [ ] **T-FIXCHECK (Fix the Failed Check):** The plan is approved. The full check or the Android build failed and no other task was waiting. Fix everything in `.autopilot/regression-failures.md` as Step 0 says, run the named tests on phone and tablet, then delete the file. If the file is already gone, move this task to Done.
 
 ## Waiting for a Story Check (Do Not Pick)
 > The owner moves the next one to `## Queue` after the stories before it are checked, with no blank line under that heading.
