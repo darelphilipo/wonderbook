@@ -1503,3 +1503,36 @@ test.describe('A screen whose file does not load', () => {
     });
   }
 });
+
+test('the strip behind the clock starts where the planet photo ends', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'sets its own screen sizes');
+  await page.addInitScript((key) => {
+    window.localStorage.setItem(
+      key,
+      JSON.stringify({ readingLevel: 'explorer', setupComplete: true }),
+    );
+  }, SETUP_KEY);
+  await page.setViewportSize({ width: 1500, height: 940 });
+  await page.goto('/');
+  await page.addStyleTag({
+    content: ':root { --safe-area-inset-top: 32px; }',
+  });
+  await openOrrery(page);
+  await page.locator('[data-orrery-name="saturn"]').click();
+  const sheet = page.locator('.orrery-card-page .reader__sheet');
+  await expect(sheet).toBeVisible();
+  for (const width of [1500, 1200, 1024]) {
+    await page.setViewportSize({ width, height: 704 });
+    const edges = await sheet.evaluate((node) => ({
+      strip: parseFloat(getComputedStyle(node, '::before').left),
+      words: node.getBoundingClientRect().left,
+      photo: document
+        .querySelector('.orrery-card-page .reader__hero')!
+        .getBoundingClientRect().right,
+    }));
+    expect(Math.abs(edges.strip - edges.words)).toBeLessThanOrEqual(1);
+    expect(Math.abs(edges.strip - edges.photo)).toBeLessThanOrEqual(1);
+  }
+});

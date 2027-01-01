@@ -200,6 +200,7 @@ Try candidates in this order and take the first one that passes every rights and
 - **Always reject** NC, ND, fair use, GFDL-only, `Copyrighted`, files without both an author and a license, and AI-generated or AI-edited images.
 - **`Copyrighted free use`:** allowed only after the build marks it `needs_review` and the owner confirms on the Commons file page that any use, including commercial, is allowed. Until then, use the next candidate.
 - **Credit every photo** in `attribution.json` (author, license, source, file title).
+- **Special thanks:** the owner's note of thanks sits first in `Photo & Media Credits` in Parents' Corner. A child is thanked by first name only: never an age, last name or photo.
 
 **Content rules (never relaxed):**
 - **No logos as the subject:** skip photos where a logo or brand (NASA insignia, company names, team badges) is the main thing in the frame. Small logos on a rocket or spacesuit are fine.

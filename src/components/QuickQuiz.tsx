@@ -22,6 +22,7 @@ import {
   type StoryIndexEntry,
 } from '../content/explore';
 import { photoFocusStyle } from '../content/articleText';
+import { useSecondTap } from '../hooks/useSecondTap';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -83,6 +84,7 @@ export function QuickQuiz({
 }) {
   const rootRef = useRef<HTMLElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const secondTap = useSecondTap();
 
   const total = questions.length;
   const safeIndex = Math.min(Math.max(state.questionIndex, 0), total - 1);
@@ -266,7 +268,9 @@ export function QuickQuiz({
                   data-choice-state={stateName}
                   data-choice-faded={faded ? 'true' : undefined}
                   disabled={answered}
-                  onClick={() => choose(originalIndex)}
+                  onClick={(event) => {
+                    if (!secondTap.isSecondTap(event)) choose(originalIndex);
+                  }}
                 >
                   <span>{question.choices[originalIndex]}</span>
                   {answered && isCorrect && (
@@ -319,7 +323,10 @@ export function QuickQuiz({
               type="button"
               className="wb-btn wb-btn--gold reader__quiz-next"
               data-quiz-next
-              onClick={nextQuestion}
+              onClick={(event) => {
+                secondTap.mark(event);
+                nextQuestion();
+              }}
             >
               <span>{copy.explore.quizNext}</span>
               <ArrowRight weight="bold" aria-hidden="true" focusable="false" />
@@ -366,7 +373,10 @@ export function QuickQuiz({
                 type="button"
                 className="wb-btn wb-btn--ghost reader__quiz-retry"
                 data-quiz-retry
-                onClick={tryAgain}
+                onClick={(event) => {
+                  secondTap.mark(event);
+                  tryAgain();
+                }}
               >
                 <ArrowClockwise
                   weight="bold"

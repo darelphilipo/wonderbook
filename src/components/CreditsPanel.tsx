@@ -152,6 +152,19 @@ export function CreditsPanel() {
       </summary>
 
       <div className="parents-credits__panel">
+        <section
+          className="parents-credits__thanks"
+          data-parents-thanks
+          aria-labelledby="parents-thanks-heading"
+        >
+          <h3
+            className="parents-credits__story-title"
+            id="parents-thanks-heading"
+          >
+            {copy.parents.thanksTitle}
+          </h3>
+          <p className="parents-credits__body">{copy.parents.thanksBody}</p>
+        </section>
         <p className="parents-credits__body">{copy.parents.creditsBody}</p>
         {credits ? (
           <ul className="parents-credits__list">

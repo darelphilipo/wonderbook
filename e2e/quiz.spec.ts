@@ -1643,3 +1643,45 @@ test('a starred quiz answer on a large sideways tablet keeps Star earned! and th
   );
   expect(bottoms).toBeLessThanOrEqual(940 - 64 + 1);
 });
+
+test('a double tap on Next never picks an answer on the next question', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'sets its own screen size');
+  await page.addInitScript((key) => {
+    window.localStorage.setItem(
+      key,
+      JSON.stringify({ readingLevel: 'explorer', setupComplete: true }),
+    );
+  }, SETUP_KEY);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/');
+  await page.addStyleTag({
+    content:
+      ':root { --safe-area-inset-top: 32px; --safe-area-inset-bottom: 48px; }',
+  });
+  await searchFor(page, 'Maglev Trains');
+  await page.locator('[data-article-open="maglev-trains"]').first().click();
+  const quiz = await openQuiz(page);
+  const choices = quiz.locator('[data-quiz-choice]');
+  await choices.first().click();
+  const next = (await quiz.locator('[data-quiz-next]').boundingBox())!;
+  const x = next.x + next.width / 2;
+  const y = next.y + next.height / 2;
+  await page.mouse.click(x, y, { clickCount: 2, delay: 20 });
+  await expect(quiz.locator('[data-quiz-progress]')).toContainText('2');
+  // The tap really landed on an answer, and it did not count.
+  const onAnswer = await page.evaluate(
+    (point) =>
+      document
+        .elementFromPoint(point.x, point.y)
+        ?.closest('[data-quiz-choice]') != null,
+    { x, y },
+  );
+  expect(onAnswer).toBe(true);
+  await expect(quiz.locator('[data-quiz-sheet]')).toHaveCount(0);
+  // A moment later the same spot answers as usual.
+  await page.waitForTimeout(450);
+  await page.mouse.click(x, y);
+  await expect(quiz.locator('[data-quiz-sheet]')).toBeVisible();
+});

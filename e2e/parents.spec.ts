@@ -1660,6 +1660,10 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     await summary.click();
     expect(await isOpen()).toBe(true);
     await expect(items.first()).toBeVisible();
+    // The thank you sits first, above the long photo list, not below it.
+    const thanks = credits.locator('.parents-credits__panel > :first-child');
+    await expect(thanks).toContainText(copy.parents.thanksBody);
+    await expect(thanks).toBeVisible();
     await expect(summary).toContainText(
       copy.parents.creditsCount.replace('{count}', String(attribution.length)),
     );

@@ -1022,6 +1022,8 @@
     "screenTimeOffNote": "Timer is off.",
     "creditsTitle": "Photo & Media Credits",
     "creditsCount": "{count} photos",
+    "thanksTitle": "Special thanks",
+    "thanksBody": "To my nephews Theo and Ryan, who tested WonderBook and told me what they really thought.",
     "creditsBody": "Photos in WonderBook come from Wikimedia Commons, NASA and other open sources. Used under CC0, Public Domain, CC BY or CC BY-SA.",
     "creditsLoading": "Loading photo credits...",
     "creditsError": "Photo credits could not be loaded right now.",

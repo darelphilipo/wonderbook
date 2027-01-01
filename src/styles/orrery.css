@@ -478,6 +478,12 @@
   .overlay__panel--page.reader-page.orrery-card-page > .modal__body {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
+
+  /* The strip behind the clock starts where the words start, not at the
+     narrower photo of a story page. */
+  .reader-page.orrery-card-page .reader__sheet::before {
+    left: 50%;
+  }
 }
 
 @media (min-width: 900px) {

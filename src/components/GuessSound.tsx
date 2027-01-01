@@ -15,6 +15,7 @@ import {
   SpeakerHigh,
   X,
 } from '@phosphor-icons/react';
+import { useSecondTap } from '../hooks/useSecondTap';
 import { copy, format } from '../i18n';
 import {
   createGuessPicker,
@@ -116,6 +117,7 @@ export function GuessSound({
   const roundStartRef = useRef(Date.now());
   const feedbackRef = useRef<HTMLDivElement>(null);
   const listenRef = useRef<HTMLButtonElement>(null);
+  const secondTap = useSecondTap();
   const activeId = useSyncExternalStore(
     subscribeSoundLab,
     getActiveSoundLabId,
@@ -326,7 +328,9 @@ export function GuessSound({
                       name: sound.name,
                     })}
                     disabled={soundMuted || state.solved || isWrong}
-                    onClick={() => pick(sound)}
+                    onClick={(event) => {
+                      if (!secondTap.isSecondTap(event)) pick(sound);
+                    }}
                   >
                     <span className="guess-choice__media">
                       <img
@@ -409,7 +413,10 @@ export function GuessSound({
                   type="button"
                   className="wb-btn wb-btn--gold reader__quiz-next guess-sound__next"
                   data-guess-next
-                  onClick={nextRound}
+                  onClick={(event) => {
+                    secondTap.mark(event);
+                    nextRound();
+                  }}
                 >
                   <span>{copy.soundsGame.next}</span>
                   <ArrowRight

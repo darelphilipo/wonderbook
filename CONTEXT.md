@@ -12,7 +12,7 @@
 - **Explore tablet (>=900px sideways):** sticky tall photo left; right shelf has 3 actions, 2-across tiles, picks; shelf pages 3 across.
 - **Looks:** Day (`storybook`) and Space in `content/themes.ts`; tokens only from `styles/tokens.css`.
 - **Tokens:** `--font-head`, `--radius-md/lg/pill`, `--tap` 56px, `--press*`, `--move-fast`, `--wb-safe-*`.
-- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `StoryReaderOverlay`, `useStoryReader`, `ReadingWeekChart`, `ParentsRow`, `ParentsRowPage`, `SupportCard`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`.
+- **Shared parts:** `StoryCard`, `StoryGrid`, `SearchResults`, `StoryTools`, `StoryFacts`, `RingPhoto`, `TrophiesButton`, `FavoriteButton`, `ExploreRows`, `ShelfTiles`, `SurpriseCard`, `Modal`, `LevelPage`, `PhoneTopStrip`, `TurnSoundOnButton`, `useSecondTap`, `StoryReaderOverlay`, `useStoryReader`, `ReadingWeekChart`, `ParentsRow`, `ParentsRowPage`, `SupportCard`, `.wb-btn`, `.wb-medallion`, `.shelf-scroll-wrap`.
 - **Shelf photos:** each shelf names a real `photoStory` (`scripts/test-shelves.mjs`).
 - **Sizes:** phone below 900px (`usePhoneLayout`), side bar from 900px. Check 390, 360 XL, 750x1130, 1024.
 - **Bars:** `useBarRepaint`/`useBarTint` stop blank bars; fixed, `[data-repaint]`.
@@ -41,7 +41,7 @@
 - **Explore (`ExploreShelf`, `SearchPage`, `useExploreList`):** `view` is `home`, `shelf` or `search`; 24 cards + Show more on shelf/search; 8 shelves (hidden below 10 stories).
 - **Picks (`recommend.ts`):** Picked for you needs a read or heart; Surprise me takes unread first; reasons true.
 - **Search:** lazy index; 1 typo from 4 letters; title start then shelf; tall rows with matched sentence; empty shows 8 topic chips.
-- **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two levels, `photoFocus`, `I read it!`, stamp, 3 next cards; phone body ends above bar; 900px+ fixed left photo/title pane, right sheet scrolls, zoom clears nav, turn keeps place.
+- **Story (`ArticleReader`, `ReaderBody`, `useStorySpeech`):** two levels, `photoFocus`, `I read it!`, stamp, 3 next cards; phone ends above bar; 900px+ fixed left photo pane, right sheet scrolls, zoom clears nav, turn keeps place.
 - **Read Aloud (`readAloud.ts`):** offline voices only, highlights the sentence; hidden by Read Myself Only.
 - **Quiz:** yellow card opens shelf-dark page (top bars, photo ring, rising sheet); keeps place; 3 questions, star, `I read it!`, `Play again`; phone answer hides ring so star/answers stay whole.
 - **Photos (`PhotoLightbox`):** tap zoom, swipe, 56px arrows, credit.

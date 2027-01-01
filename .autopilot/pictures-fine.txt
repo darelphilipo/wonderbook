@@ -4,3 +4,4 @@ largetablet-upright-both-guess: same centered Guess the Sound round at 950x1500 
 phone-upright-both-story: the story body now ends above the fixed story bar (body bottom 712, bar top 712 at 390x844 with 48px bottom inset); fixed in run #609.
 phone-upright-both-search: the white page below the topic chips is just empty page below the last topic; every chip and card is fully visible and nothing is cut or hidden.
 largetablet-sideways-both-quiz-answer: the "Star earned!" line differs only because a prior screen earned the star in one Android-navigation pass; the thread's picture check now resets saved stars and badges per screen, and measured at 1500x940 with 32/64 and 32/24 safe areas both copies fit with no cut or covered parts.
+largetablet-upright-both-more-colors-space: 24 color dots do not fill a tall tablet, so the page is empty below them; every dot can be tapped and nothing is cut off.
