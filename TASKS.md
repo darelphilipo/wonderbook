@@ -5,7 +5,7 @@
 ## In Progress
 
 ## Queue
-
+- [ ] **T-LAYOUT (Fix What the App Pictures Show):** The plan is approved. Fix every real problem in `.autopilot/picture-problems.md`, on phone and tablet. The screens and the measuring are in `scripts/app-screens.mjs`, and `npx playwright test e2e/all-layouts.spec.ts --project=phone -g "<size>"` measures them all without an emulator. A layout that breaks gets a line in `CHECK` or a named test, so it cannot come back. `DeepSeek sees` lines are guesses: measure first, and a wrong one goes to `.autopilot/pictures-fine.txt`.
 
 ## Waiting for a Story Check (Do Not Pick)
 > The owner moves the next one to `## Queue` after the stories before it are checked, with no blank line under that heading.
