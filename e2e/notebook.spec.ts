@@ -1075,21 +1075,20 @@ test.describe('WonderBook Field Notebook drawing page', () => {
     expect(box).not.toBeNull();
     const b = box!;
 
-    // The first stroke dismisses the card at once and the saved note stays up
-    // through the stroke instead of flickering away on pointerup.
+    // The first stroke dismisses the card at once, and the saved note never
+    // pops up on the paper in its place.
     await page.mouse.move(b.x + b.width * 0.25, b.y + b.height * 0.25);
     await page.mouse.down();
     await page.mouse.move(b.x + b.width * 0.5, b.y + b.height * 0.45, {
       steps: 6,
     });
     await expect(drawingCard).toHaveCount(0);
-    await expect(notice).toBeVisible();
+    await expect(notice).toHaveCount(0);
     await page.mouse.up();
     await expect(board).toHaveAttribute('data-notebook-strokes', '1');
-    await expect(notice).toBeVisible();
     await page.waitForTimeout(300);
     await expect(drawingCard).toHaveCount(0);
-    await expect(notice).toBeVisible();
+    await expect(notice).toHaveCount(0);
 
     // A second stroke shows no card again and no new confetti burst.
     await drawStroke(page);
@@ -1114,6 +1113,60 @@ test.describe('WonderBook Field Notebook drawing page', () => {
       'data-exit-requested',
       'true',
     );
+  });
+
+  test('the brush sizes close on a line, on Back and on a tap outside', async ({
+    page,
+  }) => {
+    test.skip(page.viewportSize()!.width >= 900, 'Tablets show every size.');
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+    const toggle = page.locator('[data-notebook-size-toggle]');
+    const sizes = page.locator('[data-notebook-brushes]');
+
+    // A line is drawn, and the sizes get out of the way.
+    await toggle.click();
+    await expect(sizes).toBeVisible();
+    await drawStroke(page);
+    await expect(sizes).toHaveCount(0);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+
+    // Back closes only the sizes, with no exit hint.
+    await toggle.click();
+    await expect(sizes).toBeVisible();
+    await page.goBack();
+    await expect(sizes).toHaveCount(0);
+    await expect(page.locator('[data-back-hint]')).toHaveCount(0);
+    await expect(board).toBeVisible();
+
+    // A tap on Undo only closes the sizes. The next tap undoes.
+    await toggle.click();
+    await page.locator('[data-notebook-undo]').click();
+    await expect(sizes).toHaveCount(0);
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
+    await page.locator('[data-notebook-undo]').click();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+  });
+
+  test('a line that starts under the saved note is drawn and the note goes away', async ({
+    page,
+  }) => {
+    await openNotebook(page);
+    const board = page.locator('[data-notebook-board]');
+    const notice = page.locator('[data-notebook-saved-notice]');
+    await drawStroke(page);
+    await waitForSaved(page);
+    await page.locator('[data-notebook-new]').click();
+    await expect(notice).toBeVisible();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '0');
+
+    const box = (await notice.boundingBox())!;
+    await page.mouse.move(box.x + 16, box.y + box.height / 2);
+    await page.mouse.down();
+    await expect(notice).toHaveCount(0);
+    await page.mouse.move(box.x + 120, box.y + box.height, { steps: 4 });
+    await page.mouse.up();
+    await expect(board).toHaveAttribute('data-notebook-strokes', '1');
   });
 
   test('a waiting Level 2 page stays hidden on the Notebook and shows on Explore (T-FIX59)', async ({

@@ -1377,6 +1377,7 @@
   font-weight: 700;
   line-height: 1.3;
   box-shadow: var(--shadow-float);
+  pointer-events: none;
 }
 
 .story-bar__saved svg {

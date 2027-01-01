@@ -2,11 +2,11 @@
  * T-ARCH8: the reader's Aa text-size tool, moved out of ArticleReader without
  * changing copy, markup or behavior.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { TextAa } from '@phosphor-icons/react';
 import { READER_FONT_SCALES } from '../content/explore';
 import { copy, format } from '../i18n';
-import { useOverlayHistory } from '../hooks/useOverlayHistory';
+import { useSmallPanel } from '../hooks/useSmallPanel';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 
@@ -30,31 +30,8 @@ export function ReaderSizeControl({
     setSizeOpen(false);
     window.requestAnimationFrame(() => sizeToggleRef.current?.focus());
   }, []);
-  useOverlayHistory(sizeOpen, closeSizeFromBack);
-
-  useEffect(() => {
-    if (!sizeOpen) return;
-    const isOutside = (event: Event) =>
-      event.target instanceof Node && !sizeRef.current?.contains(event.target);
-    // A tap outside only closes the panel. It never also presses the button
-    // under the finger, so one tap never closes the story or opens the quiz.
-    const onClick = (event: MouseEvent) => {
-      if (!isOutside(event)) return;
-      event.preventDefault();
-      event.stopPropagation();
-      setSizeOpen(false);
-    };
-    // The browser cancels the touch when the finger starts to scroll.
-    const onScrollStart = (event: PointerEvent) => {
-      if (isOutside(event)) setSizeOpen(false);
-    };
-    document.addEventListener('click', onClick, true);
-    document.addEventListener('pointercancel', onScrollStart);
-    return () => {
-      document.removeEventListener('click', onClick, true);
-      document.removeEventListener('pointercancel', onScrollStart);
-    };
-  }, [sizeOpen]);
+  const closeSize = useCallback(() => setSizeOpen(false), []);
+  useSmallPanel(sizeOpen, sizeRef, closeSize, closeSizeFromBack);
 
   const applyScale = (next: number) => {
     playSound('tap');

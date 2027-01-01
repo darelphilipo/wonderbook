@@ -2014,4 +2014,37 @@ test.describe('Read One Section (T5b-3b)', () => {
     expect(layout.gaps.length).toBe(headings.length);
     expect(layout.gaps.every((gap) => Math.abs(gap - 6) <= 2)).toBe(true);
   });
+
+  test('a new level page stops the voice', async ({ page }) => {
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH], autoMs: 300 });
+    await seedKidMode(page);
+    const other = FULL_STORIES.find((article) => article.id !== whale.id)!.id;
+    await page.addInitScript((id) => {
+      if (localStorage.getItem('wonderbook.level.v1')) return;
+      localStorage.setItem('wonderbook.read.v1', JSON.stringify([id]));
+      localStorage.setItem(
+        'wonderbook.level.v1',
+        JSON.stringify({ version: 2, highest: 1, celebrated: 1 }),
+      );
+      localStorage.setItem(
+        'wonderbook.badges.v1',
+        JSON.stringify({ version: 1, earned: {}, celebrated: ['first-story'] }),
+      );
+    }, other);
+    await page.goto('/');
+    await openAllStories(page);
+    await page
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    await page.locator('[data-story-bar] [data-read-aloud]').click();
+    await expect
+      .poll(async () => (await fake(page).log()).length)
+      .toBeGreaterThan(0);
+
+    await page.locator('[data-read-it]').click();
+    await expect(page.locator('[data-level-celebration="2"]')).toBeVisible();
+    const spoken = (await fake(page).log()).length;
+    await page.waitForTimeout(1200);
+    expect((await fake(page).log()).length).toBe(spoken);
+  });
 });

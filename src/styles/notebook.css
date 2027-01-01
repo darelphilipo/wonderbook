@@ -96,6 +96,8 @@
   background: var(--surface-card);
   box-shadow: var(--shadow-card);
   text-align: center;
+  /* A line can start under the note. Only its Open button takes a tap. */
+  pointer-events: none;
 }
 
 .notebook__saved-text {
@@ -107,6 +109,7 @@
 .notebook__saved-open {
   min-width: 96px;
   min-height: var(--tap);
+  pointer-events: auto;
 }
 
 @media (min-width: 900px) {

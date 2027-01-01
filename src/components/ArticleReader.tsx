@@ -35,6 +35,8 @@ import { copy, format } from '../i18n';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { usePhoneLayout } from '../hooks/usePhoneLayout';
 import { useStory } from '../hooks/useStory';
+import { useBadgeCardOpen } from '../hooks/useBadgeCardOpen';
+import { useSavedNotice } from '../hooks/useSavedNotice';
 import { useStorySpeech } from '../hooks/useStorySpeech';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
@@ -116,7 +118,12 @@ export function ArticleReader({
     loadScholarReadIds().includes(article.id),
   );
   const [factCardOpen, setFactCardOpen] = useState(false);
-  const [factCardSaved, setFactCardSaved] = useState(false);
+  // The saved note goes away by itself, and waits for a badge card on its spot.
+  const {
+    savedNotice: factCardSaved,
+    showSavedNotice,
+    clearSavedNotice,
+  } = useSavedNotice(useBadgeCardOpen());
   const [quizOpen, setQuizOpen] = useState(false);
   const [quizState, setQuizState] = useState<QuizState>(() => ({
     questionIndex: 0,
@@ -179,7 +186,7 @@ export function ArticleReader({
     setScholarPreview(false);
     setScholarRead(loadScholarReadIds().includes(article.id));
     setFactCardOpen(false);
-    setFactCardSaved(false);
+    clearSavedNotice();
     setQuizOpen(false);
     const places = trailPlacesRef.current;
     const back =
@@ -199,7 +206,7 @@ export function ArticleReader({
       earnedNow: false,
       starSaved: hasEarnedStar(article.id),
     });
-  }, [article.id]);
+  }, [article.id, clearSavedNotice]);
 
   // T-NEW16: only the right part scrolls on tablets, and turning keeps place.
   // A resize makes the browser clamp and scroll the old pane before React
@@ -785,7 +792,7 @@ export function ArticleReader({
           story={story}
           onClose={() => setFactCardOpen(false)}
           onSaved={() => {
-            setFactCardSaved(true);
+            showSavedNotice();
             onProgressChange?.();
           }}
         />

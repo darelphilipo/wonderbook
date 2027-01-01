@@ -110,6 +110,16 @@ test.describe('WonderBook explore feature: fact card', () => {
     await cardDialog.locator('[data-story-fact-card-save]').click();
     await expect(cardDialog).toBeHidden();
     await expect(reader).toBeVisible();
+    // T-FIX54a: the First Card badge shows over the story after the form closes.
+    const firstCardBadge = page.locator(
+      '[data-badge-celebration="first-card"]',
+    );
+    await expect(firstCardBadge).toBeVisible();
+    await expect(reader).toBeVisible();
+    await firstCardBadge.locator('[data-badge-dismiss]').click();
+    await expect(firstCardBadge).toHaveCount(0);
+
+    // The saved note waited for the badge card, which lies on the same spot.
     const savedStatus = reader.locator('[data-story-fact-card-saved]');
     await expect(savedStatus).toBeVisible();
     await expect(savedStatus).toHaveText(copy.explore.factCardSaved);
@@ -120,15 +130,6 @@ test.describe('WonderBook explore feature: fact card', () => {
     expect(savedBox).not.toBeNull();
     expect(savedBox!.y).toBeGreaterThanOrEqual(0);
     expect(savedBox!.y + savedBox!.height).toBeLessThanOrEqual(barBox!.y + 1);
-
-    // T-FIX54a: the First Card badge shows over the story after the form closes.
-    const firstCardBadge = page.locator(
-      '[data-badge-celebration="first-card"]',
-    );
-    await expect(firstCardBadge).toBeVisible();
-    await expect(reader).toBeVisible();
-    await firstCardBadge.locator('[data-badge-dismiss]').click();
-    await expect(firstCardBadge).toHaveCount(0);
 
     // The card lands in the same local store the Field Notebook reads.
     const cards = await page.evaluate(() => {
@@ -426,5 +427,30 @@ test.describe('WonderBook explore feature: fact card', () => {
     await expect(reloadedCard).not.toContainText(copy.notebook.cardSpeed);
     await expect(legacyCard.locator('.entries__stat')).toHaveCount(1);
     await expect(legacyCard).not.toContainText(copy.notebook.cardSpeed);
+  });
+
+  test('the saved note waits for the badge card, then goes away by itself', async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await seedKidMode(page);
+    await page.goto('/');
+    await openAllStories(page);
+    await page
+      .locator('[data-article-card="blue-whale"] [data-article-open]')
+      .click();
+    await page.locator('[data-make-fact-card]').click();
+    await page.locator('[data-story-fact-card-save]').click();
+    const card = page.locator('[data-badge-celebration="first-card"]');
+    const note = page.locator('[data-story-fact-card-saved]');
+    await expect(card).toBeVisible();
+    await page.clock.runFor(10_000);
+    await card.locator('[data-badge-dismiss]').click();
+    await expect(note).toBeVisible();
+    expect(
+      await note.evaluate((node) => getComputedStyle(node).pointerEvents),
+    ).toBe('none');
+    await page.clock.runFor(7000);
+    await expect(note).toHaveCount(0);
   });
 });

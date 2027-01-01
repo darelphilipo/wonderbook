@@ -288,6 +288,9 @@ export function FieldNotebook({
     // Paint that line now, before the new one copies the page under it.
     if (draftRef.current) flushSync(commitDraft);
 
+    // The kid is drawing now, so the saved note gets off the paper.
+    clearSavedNotice();
+
     const point = pointFromEvent(event);
     if (tool === 'fill') {
       // T-FIX67: a fill tap is a canvas interaction too, so a card on screen

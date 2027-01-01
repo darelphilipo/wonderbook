@@ -5,7 +5,14 @@
  * only the choices the picked tool needs. Tablets keep the same dark box as
  * a panel beside the page, with every group open at once.
  */
-import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 import {
   Eraser,
   Note,
@@ -23,6 +30,7 @@ import {
   scrollRowItemIntoView,
   useScrollFade,
 } from '../hooks/useScrollFade';
+import { useSmallPanel } from '../hooks/useSmallPanel';
 import { copy } from '../i18n';
 import { PAPERS, type PaperId } from '../storage/notebookDraft';
 import { SKETCH_INK } from './notebookCanvas';
@@ -187,6 +195,9 @@ export function NotebookTools({
     useScrollFade<HTMLDivElement>(isPhone, [color]);
   const [panel, setPanel] = useState<Panel>(() => panelForTool(tool));
   const [sizesOpen, setSizesOpen] = useState(false);
+  const phoneToolsRef = useRef<HTMLDivElement>(null);
+  const closeSizes = useCallback(() => setSizesOpen(false), []);
+  useSmallPanel(sizesOpen, phoneToolsRef, closeSizes);
 
   useEffect(() => {
     setPanel(panelForTool(tool));
@@ -299,6 +310,7 @@ export function NotebookTools({
 
     return (
       <div
+        ref={phoneToolsRef}
         className="notebook__rail notebook__rail--tabs"
         role="group"
         aria-label={copy.notebook.toolsLabel}

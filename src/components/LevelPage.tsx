@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import { levelMascotFile, levelTitle } from '../content/levels';
 import { useCelebrationConfetti } from '../hooks/useCelebrationConfetti';
 import { copy, format } from '../i18n';
 import { hapticTap } from '../platform/haptics';
+import { stop as stopReadAloud } from '../platform/readAloud';
 import { playSound } from '../platform/sound';
 import { Modal } from './Modal';
 
@@ -17,6 +19,9 @@ type LevelPageProps = {
  */
 export function LevelPage({ level, onDismiss }: LevelPageProps) {
   useCelebrationConfetti(`level:${level}`);
+
+  // It covers the whole story, so the voice never reads on behind it.
+  useEffect(() => stopReadAloud(), []);
 
   const eyebrow = copy.levels.celebration.eyebrow;
   const title = format(copy.levels.celebration.title, { level });

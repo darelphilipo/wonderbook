@@ -2,6 +2,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import type { Celebration } from '../content/celebrations';
 import { badgeWords } from '../content/progress';
+import { badgeCardShown } from '../hooks/useBadgeCardOpen';
 import { useCelebrationConfetti } from '../hooks/useCelebrationConfetti';
 import { useOverlayHistory } from '../hooks/useOverlayHistory';
 import { copy } from '../i18n';
@@ -46,6 +47,7 @@ export function BadgeCelebration({
   };
 
   useOverlayHistory(true, close);
+  useEffect(() => badgeCardShown(), []);
   useCelebrationConfetti(`badge:${celebration.badgeId}`);
 
   // T-FIX35: the card lives in body, not inert `main`, so Got it works over a

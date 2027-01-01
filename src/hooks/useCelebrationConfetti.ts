@@ -39,12 +39,7 @@ function jewelColors(): string[] {
   );
 }
 
-/**
- * T-JOY1: one short, calm confetti burst for each new badge or level page.
- * The library loads only when a celebration is actually shown, is skipped for
- * reduced motion, and its canvas never blocks taps and is removed well within
- * 2 seconds. It sits above full-screen overlays.
- */
+/** Cards that had their burst already, so a card shown again stays calm. */
 const playedConfetti = new Set<string>();
 
 /** T-FIX67: called on Parents' Corner reset so a fresh start can celebrate again. */
@@ -52,6 +47,12 @@ export function resetCelebrationConfetti(): void {
   playedConfetti.clear();
 }
 
+/**
+ * T-JOY1: one short, calm confetti burst for each new badge or level page.
+ * The library loads only when a celebration is actually shown, is skipped for
+ * reduced motion, and its canvas never blocks taps and is removed well within
+ * 2 seconds. It sits above full-screen overlays.
+ */
 export function useCelebrationConfetti(celebrationId: string): void {
   useEffect(() => {
     if (playedConfetti.has(celebrationId)) return;
