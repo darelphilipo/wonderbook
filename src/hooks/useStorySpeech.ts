@@ -35,7 +35,8 @@ type StorySpeechOptions = {
   sections: SpeechSection[] | undefined;
   storyReady: boolean;
   readerTier: ReadingLevel;
-  factCardOpen: boolean;
+  /** The quiz or Make a fact card is open over the story. */
+  overlayOpen: boolean;
   voiceAvailable: boolean;
   readerRef: RefObject<HTMLDivElement | null>;
 };
@@ -46,7 +47,7 @@ export function useStorySpeech({
   sections,
   storyReady,
   readerTier,
-  factCardOpen,
+  overlayOpen,
   voiceAvailable,
   readerRef,
 }: StorySpeechOptions) {
@@ -112,11 +113,11 @@ export function useStorySpeech({
     [],
   );
 
-  // Opening Make a fact card stops the voice; photos and quiz leave it alone.
+  // The quiz and Make a fact card stop the voice; photos leave it alone.
   useEffect(() => {
-    if (!factCardOpen) return;
+    if (!overlayOpen) return;
     if (getReadAloudState().status !== 'idle') stop();
-  }, [factCardOpen]);
+  }, [overlayOpen]);
 
   // T11: Read Myself Only hides the voice controls and stops any voice.
   useEffect(() => {

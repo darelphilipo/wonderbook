@@ -34,14 +34,26 @@ export function ReaderSizeControl({
 
   useEffect(() => {
     if (!sizeOpen) return;
-    const onPointerDown = (event: PointerEvent) => {
-      const root = sizeRef.current;
-      if (root && event.target instanceof Node && !root.contains(event.target)) {
-        setSizeOpen(false);
-      }
+    const isOutside = (event: Event) =>
+      event.target instanceof Node && !sizeRef.current?.contains(event.target);
+    // A tap outside only closes the panel. It never also presses the button
+    // under the finger, so one tap never closes the story or opens the quiz.
+    const onClick = (event: MouseEvent) => {
+      if (!isOutside(event)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setSizeOpen(false);
     };
-    document.addEventListener('pointerdown', onPointerDown);
-    return () => document.removeEventListener('pointerdown', onPointerDown);
+    // The browser cancels the touch when the finger starts to scroll.
+    const onScrollStart = (event: PointerEvent) => {
+      if (isOutside(event)) setSizeOpen(false);
+    };
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('pointercancel', onScrollStart);
+    return () => {
+      document.removeEventListener('click', onClick, true);
+      document.removeEventListener('pointercancel', onScrollStart);
+    };
   }, [sizeOpen]);
 
   const applyScale = (next: number) => {

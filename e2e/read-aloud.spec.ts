@@ -899,7 +899,7 @@ test.describe('Read Aloud button', () => {
     await expect(reader.locator('[data-read-aloud-end]')).toHaveCount(0);
   });
 
-  test('photos and quiz keep the voice playing, while a fact card stops it', async ({
+  test('a photo keeps the voice playing, while the quiz and a fact card stop it', async ({
     page,
   }) => {
     await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH] });
@@ -920,14 +920,17 @@ test.describe('Read Aloud button', () => {
     await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
 
     const quiz = await openQuiz(page);
-    await quiz.locator('[data-quiz-choice]').first().click();
-    await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'idle');
     await expect(
       story.locator('[data-reader-sentence-active="true"]'),
-    ).toHaveCount(1);
+    ).toHaveCount(0);
+    await quiz.locator('[data-quiz-choice]').first().click();
     await page.goBack();
     await expect(page.locator('[data-quiz-page]')).toBeHidden();
     await expect(story).toBeVisible();
+
+    await button.click();
+    await expect(button).toHaveAttribute('data-read-aloud-state', 'playing');
 
     const cancelBefore = await fake(page).cancelCount();
     await story.locator('[data-make-fact-card]').click();
@@ -1413,6 +1416,37 @@ test.describe('Read Aloud voice settings and Sound Lab names (T5b-3a-3)', () => 
           expect.stringContaining('/media/sounds/tiger.ogg'),
         ]),
       );
+  });
+
+  test('My Trophies stops a sound and a name still being said', async ({
+    page,
+  }, testInfo) => {
+    // Only the tablet rail has the My Trophies button beside Sound Lab.
+    test.skip(testInfo.project.name !== 'tablet');
+    await installFakeSpeech(page, { voices: [OFFLINE_ENGLISH], });
+    await installAudioProbe(page);
+    await seedKidMode(page);
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    await page.goto('/');
+    await page.locator('[data-tab="sounds"]').click();
+    const orca = page.locator('[data-sound-tile="orca"]');
+    await orca.click();
+    await expect.poll(async () => (await fake(page).log()).length).toBe(1);
+
+    await page.locator('[data-trophies-trigger]').click();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    await page.clock.runFor(4000);
+    expect(await soundPlays(page)).toEqual([]);
+
+    await page.goBack();
+    await expect(page.locator('[data-trophies-panel]')).toHaveCount(0);
+    await orca.click();
+    await page.clock.runFor(4000);
+    await expect.poll(() => soundPlays(page)).toHaveLength(1);
+    await expect(orca).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-trophies-trigger]').click();
+    await expect(page.locator('[data-trophies-panel]')).toBeVisible();
+    await expect(orca).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('Guess the Sound never says an animal name out loud', async ({

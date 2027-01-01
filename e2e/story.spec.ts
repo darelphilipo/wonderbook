@@ -425,12 +425,14 @@ test.describe('WonderBook explore feature: story', () => {
     );
     expect(await fontSize()).toBeLessThan(baseSize);
 
-    // Heart saves the story to favorites and the card heart follows along; a
-    // tap outside the popover closes it without touching the story.
+    // A tap outside the popover only closes it. The next tap on the heart
+    // saves the story to favorites and the card heart follows along.
     await expect(pop).toBeVisible();
     await heart.click();
     await expect(pop).toHaveCount(0);
     await expect(sizeToggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await heart.click();
     await expect(heart).toHaveAttribute('aria-pressed', 'true');
     await expect(
       shelf.locator('[data-favorite-toggle="blue-whale"]'),
@@ -576,6 +578,43 @@ test.describe('WonderBook explore feature: story', () => {
     await expect(dialog).toBeHidden();
     await expect(shelf).toBeVisible();
   });
+
+  for (const target of [
+    '[data-reader-back]',
+    '[data-quiz-open]',
+    '[data-make-fact-card]',
+    '[data-reader-photo-open]',
+  ]) {
+    test(`a tap outside the text size panel only closes the panel: ${target}`, async ({
+      page,
+    }) => {
+      await page.goto('/');
+      await openAllStories(page);
+      await page
+        .locator('[data-article-card="blue-whale"] [data-article-open]')
+        .click();
+      const story = page.locator('[role="dialog"]:has([data-reader-photo])');
+      const pop = story.locator('[data-reader-size-pop]');
+      await story.locator(target).scrollIntoViewIfNeeded();
+      await story.locator('[data-reader-size-toggle]').click();
+      await expect(pop).toBeVisible();
+      await story.locator(target).click();
+      await expect(pop).toHaveCount(0);
+      await expect(page.locator('[role="dialog"]')).toHaveCount(1);
+      await expect(story).toBeVisible();
+
+      // The next tap works as always, and each Back closes one layer.
+      await story.locator(target).click();
+      if (target !== '[data-reader-back]') {
+        await expect(page.locator('[role="dialog"]')).toHaveCount(2);
+        await page.goBack();
+        await expect(page.locator('[role="dialog"]')).toHaveCount(1);
+        await page.goBack();
+      }
+      await expect(page.locator('[role="dialog"]')).toHaveCount(0);
+      await expect(page.locator('[data-explore-shelf]')).toBeVisible();
+    });
+  }
 
   test('Explorer kids can try the Scholar version after finishing a story without changing their level', async ({
     page,

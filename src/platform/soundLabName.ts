@@ -16,11 +16,11 @@ import {
 } from './readAloud';
 import {
   getActiveSoundLabId,
+  onStopSoundLab,
   stopSoundLab,
   subscribeSoundLab,
   toggleSoundLab,
 } from './soundLab';
-import { onAppHidden } from './appHidden';
 import type { SpeechItem } from '../content/speechText';
 import { loadPreferences } from '../storage/preferences';
 import { loadSoundMuted } from '../storage/sound';
@@ -88,16 +88,11 @@ function clearPendingName(stopSpeech: boolean): boolean {
   return true;
 }
 
-/** Stop the current Sound Lab clip or pending name, if any. */
-export function stopSoundLabWithName(): void {
-  const hadPending = clearPendingName(true);
-  stopSoundLab();
-  if (hadPending) emit();
-}
-
-// Also drops a name that is still being said, or its 3 second timer would
-// start the call while the app is off screen.
-onAppHidden(stopSoundLabWithName);
+// Every stop also drops a name that is still being said, or its 3 second timer
+// would start the call after the kid left Sound Lab.
+onStopSoundLab(() => {
+  if (clearPendingName(true)) emit();
+});
 
 /**
  * Tap a Sound Lab tile: say the animal's name, then play its call. A second
@@ -110,10 +105,10 @@ export function toggleSoundLabWithName(
   animal: string,
 ): boolean {
   if (getActiveSoundLabId() === id || pendingName?.id === id) {
-    stopSoundLabWithName();
+    stopSoundLab();
     return false;
   }
-  stopSoundLabWithName();
+  stopSoundLab();
   if (loadSoundMuted()) return false;
   // Read myself only: no voice anywhere, so the sound plays at once.
   if (loadPreferences().readMyselfOnly) {

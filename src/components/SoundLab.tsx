@@ -27,9 +27,9 @@ import { useStoryReader } from '../hooks/useStoryReader';
 import { hapticTap } from '../platform/haptics';
 import { playSound } from '../platform/sound';
 import { loadOfflineVoices } from '../platform/readAloud';
+import { stopSoundLab } from '../platform/soundLab';
 import {
   getActiveSoundLabWithNameId,
-  stopSoundLabWithName,
   subscribeSoundLabWithName,
   toggleSoundLabWithName,
 } from '../platform/soundLabName';
@@ -167,7 +167,7 @@ export function SoundLab({
 
   // Turning the global mute switch on silences Sound Lab right away.
   useEffect(() => {
-    if (soundMuted) stopSoundLabWithName();
+    if (soundMuted) stopSoundLab();
   }, [soundMuted]);
 
   // Look for a voice early, so the first tap rarely has to wait for it.
@@ -249,22 +249,22 @@ export function SoundLab({
   }, [showNowPlaying, playingId]);
 
   // Leaving the tab or unmounting always stops the last call.
-  useEffect(() => () => stopSoundLabWithName(), []);
+  useEffect(() => () => stopSoundLab(), []);
 
   const stopNowPlaying = () => {
-    stopSoundLabWithName();
+    stopSoundLab();
   };
 
   const openGame = () => {
     if (soundMuted) return;
     playSound('tap');
     void hapticTap();
-    stopSoundLabWithName();
+    stopSoundLab();
     setGameOpen(true);
   };
 
   const closeGame = () => {
-    stopSoundLabWithName();
+    stopSoundLab();
     setGameOpen(false);
   };
 
@@ -279,7 +279,7 @@ export function SoundLab({
   };
 
   const openSoundStory = (storyId: string) => {
-    stopSoundLabWithName();
+    stopSoundLab();
     showArticle(storyId);
   };
 

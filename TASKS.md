@@ -5,7 +5,6 @@
 ## In Progress
 
 ## Queue
-- [ ] **T-FIX68 (Audio Leaks Over Overlays, `Aa` Popover Double-Tap Race, & Read Aloud During Quiz):** Fix three state/audio/overlay UX bugs across Sound Lab and the Story Reader. **Required file changes:** (1) **Sound Lab audio & spoken-name leak (`src/App.tsx`, `src/platform/soundLab.ts`, `src/platform/soundLabName.ts`):** Call `stopSoundLab()` inside `openTrophies` (`App.tsx:376`), `openParents` (`App.tsx:362`), and `openReaders` (`App.tsx:368`) so Sound Lab stops whenever an overlay opens over it. In `src/platform/soundLab.ts`, add a lightweight `onStopSoundLab(listener)` hook invoked inside `stopSoundLab()`, and register `clearPendingName(true)` from `src/platform/soundLabName.ts`—this guarantees any call to `stopSoundLab()` (including mute, tab switch, overlay open, and `ReaderSwitcher.tsx:112`) also cancels a spoken animal name and its 3-second fallback timer while keeping `soundLabName.ts` out of the main JS bundle. (2) **`Aa` text-size popover outside-tap double-action & history race (`src/components/ReaderSizeControl.tsx:33-45`):** Replace the bare `document` `pointerdown` close with a transparent dismiss backdrop (or absorb the outside-tap click when dismissing `Aa`) so tapping `← Back`, `Quick Quiz`, `Make a fact card`, or a photo while `Aa` is open only closes `Aa` first instead of firing both `window.history.back()` and the button underneath in one tap. Keep Escape and hardware Back behavior intact (`T-FIX25`). (3) **Read Aloud talking over Quick Quiz (`src/hooks/useStorySpeech.ts:115-119`, `src/components/ArticleReader.tsx`):** Pass `quizOpen` into `useStorySpeech` and stop Read Aloud when `quizOpen` becomes `true` (matching the existing `factCardOpen` effect), while leaving photo lightbox behavior unchanged. (4) **Tests (`e2e/sound-lab.spec.ts`, `e2e/story.spec.ts`, `e2e/read-aloud.spec.ts`, phone + tablet):** Verify that (a) opening My Trophies or Parents' Corner from Sound Lab immediately stops active sound playback and any pending spoken animal name; (b) tapping `← Back` or `Quick Quiz` while the `Aa` popover is open closes only `Aa` and keeps the story open with clean Back history; and (c) opening Quick Quiz while Read Aloud is playing stops the narration.
 
 
 ## Waiting for a Story Check (Do Not Pick)
@@ -18,6 +17,7 @@
 
 ## Done
 
+- [x] **T-FIX68 (Sounds Under My Trophies, One Tap One Job, Quiz Stops the Voice):** My Trophies stops Sound Lab; a tap outside `Aa` only closes it; the quiz stops Read Aloud; tests added.
 - [x] **T-FIX67 (Stop Celebration Popup & Confetti Re-Firing):** Drawing dismisses an open Notebook card first; confetti plays once per card; fill and stamp taps dismiss too; tests pass.
 - [x] **T-LAYOUT (Fix What the App Pictures Show):** Cleared saved stars/badges between picture screens; large-tablet starred quiz measured fine, test added.
 - [x] **T-REVIEW12 (Words, Promises and Help for All):** Report in `.autopilot/review/T-REVIEW12.md`.

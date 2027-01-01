@@ -285,7 +285,7 @@ export function ArticleReader({
     sections: parts?.sections,
     storyReady: Boolean(story && parts),
     readerTier,
-    factCardOpen,
+    overlayOpen: factCardOpen || quizOpen,
     voiceAvailable,
     readerRef,
   });

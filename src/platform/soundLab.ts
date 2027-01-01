@@ -56,8 +56,17 @@ function clearActive(entry: ActiveSound): void {
   emit();
 }
 
-/** Stop the current Sound Lab clip, if any. Safe to call on every tab exit. */
+/** Runs on every stop, so a name still being said is dropped with the clip. */
+let onStop: (() => void) | null = null;
+
+/** The lazy names module signs up here, so it stays out of the main JS file. */
+export function onStopSoundLab(listener: () => void): void {
+  onStop = listener;
+}
+
+/** Stop the current clip and any spoken name. Safe to call on every tab exit. */
 export function stopSoundLab(): void {
+  onStop?.();
   const entry = active;
   if (!entry) return;
   release(entry);

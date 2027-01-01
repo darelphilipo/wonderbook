@@ -375,6 +375,8 @@ export default function App() {
   const refreshReaders = useCallback(() => setReaderList(loadProfiles()), []);
 
   const openTrophies = useCallback(() => {
+    // The tablet rail opens My Trophies over Sound Lab, so its sound stops.
+    stopSoundLab();
     playSound('tap');
     void hapticTap();
     setLevelNumber(loadLevelProgress().level);
