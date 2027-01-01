@@ -555,7 +555,7 @@
       "has_existing_photo": true,
       "related_ids": [
         "jupiter-red-spot",
-        "emperor-penguin",
+        "telescopes",
         "voyager-1"
       ],
       "sound_lab_candidate": true,
@@ -642,7 +642,7 @@
       "related_ids": [
         "olympus-mons",
         "moon-footprints",
-        "viking-longships"
+        "robots"
       ],
       "sound_lab_candidate": true,
       "tags": [
@@ -699,7 +699,7 @@
       "related_ids": [
         "saturn-rings",
         "europa-ocean",
-        "giant-squid",
+        "hurricanes",
         "sun"
       ],
       "sound_lab_candidate": true,
@@ -728,7 +728,7 @@
       "has_existing_photo": false,
       "related_ids": [
         "saturn-rings",
-        "woolly-mammoth",
+        "diamonds",
         "jupiter-red-spot"
       ],
       "sound_lab_candidate": false,
@@ -848,7 +848,7 @@
       "related_ids": [
         "halleys-comet",
         "james-webb-telescope",
-        "giant-squid"
+        "telescopes"
       ],
       "sound_lab_candidate": true,
       "tags": [
@@ -875,7 +875,7 @@
       "has_existing_photo": false,
       "related_ids": [
         "saturn-rings",
-        "great-wall",
+        "telescopes",
         "james-webb-telescope"
       ],
       "sound_lab_candidate": true,
@@ -992,7 +992,7 @@
       "related_ids": [
         "terracotta-army",
         "knights-and-castles",
-        "voyager-1",
+        "kids-life-china",
         "giant-pandas"
       ],
       "sound_lab_candidate": false,
@@ -1020,7 +1020,7 @@
       "media_query": "Pyramids of Giza Egypt desert",
       "has_existing_photo": true,
       "related_ids": [
-        "black-holes",
+        "kids-life-egypt",
         "petra",
         "stonehenge"
       ],
@@ -1078,12 +1078,11 @@
       "related_ids": [
         "pompeii",
         "great-wall",
-        "axolotl"
+        "kids-life-italy"
       ],
       "sound_lab_candidate": false,
       "tags": [
         "builders",
-        "water-life",
         "ancient-wonders",
         "rivers",
         "gravity",
@@ -1133,7 +1132,7 @@
       "has_existing_photo": false,
       "related_ids": [
         "great-wall",
-        "honeybee-dance",
+        "kids-life-china",
         "samurai-armor"
       ],
       "sound_lab_candidate": false,
@@ -1191,9 +1190,9 @@
       "has_existing_photo": false,
       "related_ids": [
         "knights-and-castles",
-        "wright-flyer",
+        "pirates",
         "narwhal",
-        "pirates"
+        "kids-life-norway"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -1309,7 +1308,7 @@
       "related_ids": [
         "stonehenge",
         "machu-picchu",
-        "giant-squid"
+        "kids-life-chile"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -1337,7 +1336,7 @@
       "related_ids": [
         "roman-aqueducts",
         "petra",
-        "cheetah"
+        "games-kids-play"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -1570,8 +1569,9 @@
       "has_existing_photo": false,
       "related_ids": [
         "tyrannosaurus-rex",
-        "megalodon",
-        "great-white-shark"
+        "therizinosaurus",
+        "great-white-shark",
+        "megalodon"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -1803,6 +1803,7 @@
       "related_ids": [
         "tyrannosaurus-rex",
         "halleys-comet",
+        "meteorites",
         "amber-fossils"
       ],
       "sound_lab_candidate": false,
@@ -1859,9 +1860,9 @@
       "has_existing_photo": false,
       "related_ids": [
         "cats",
-        "elephants",
-        "northern-lights",
-        "giant-pandas"
+        "pets-around-the-world",
+        "smell",
+        "elephants"
       ],
       "sound_lab_candidate": false,
       "tags": [
@@ -2123,7 +2124,7 @@
       "media_query": "human brain model",
       "has_existing_photo": false,
       "related_ids": [
-        "dogs",
+        "left-or-right-handed",
         "mimic-octopus",
         "dolphins",
         "honeybee-dance"
@@ -2232,8 +2233,9 @@
       "has_existing_photo": false,
       "related_ids": [
         "your-brain",
-        "how-memory-works",
+        "yawning",
         "cats",
+        "how-memory-works",
         "dolphins"
       ],
       "sound_lab_candidate": false,
@@ -2287,8 +2289,8 @@
       "has_existing_photo": false,
       "related_ids": [
         "blood",
-        "beating-heart",
-        "your-brain",
+        "muscles",
+        "growing-taller",
         "blue-whale"
       ],
       "sound_lab_candidate": false,
@@ -2341,7 +2343,7 @@
       "media_query": "human skin microscope section",
       "has_existing_photo": false,
       "related_ids": [
-        "your-brain",
+        "body-water",
         "bones-and-skeleton",
         "beating-heart",
         "blue-whale"
@@ -2426,7 +2428,7 @@
       "has_existing_photo": false,
       "related_ids": [
         "teeth",
-        "your-brain",
+        "smell",
         "cats",
         "sneezes"
       ],
@@ -2483,7 +2485,7 @@
       "related_ids": [
         "blood",
         "teeth",
-        "sneezes",
+        "digestion",
         "dogs"
       ],
       "sound_lab_candidate": false,
@@ -2792,14 +2794,13 @@
         "blood",
         "skin",
         "beating-heart",
-        "roman-aqueducts"
+        "planet-earth"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Explain how water fills the body and helps cells, then how sweat cools the skin and why people need to drink. Keep it simple and friendly, with no medical conditions, illness talk or close-ups of people; use water, glass and fountain photos.",
       "tags": [
         "strange-bodies",
         "skin",
-        "water-life",
         "super-powers"
       ]
     },
@@ -2819,7 +2820,7 @@
       "related_ids": [
         "ears-and-balance",
         "lungs-and-breathing",
-        "taste-and-tongue",
+        "laughing",
         "blue-whale"
       ],
       "sound_lab_candidate": false,
@@ -2847,6 +2848,7 @@
       "related_ids": [
         "olympus-mons",
         "pompeii",
+        "floating-rock-pumice",
         "planet-earth"
       ],
       "sound_lab_candidate": false,
@@ -2901,6 +2903,7 @@
       "related_ids": [
         "earthquakes",
         "volcanoes",
+        "rogue-waves",
         "planet-earth"
       ],
       "sound_lab_candidate": false,
@@ -2928,6 +2931,7 @@
       "related_ids": [
         "hurricanes",
         "lightning",
+        "wind-turbines",
         "hailstones",
         "planet-earth"
       ],
@@ -2954,8 +2958,9 @@
       "media_query": "lightning strike night",
       "has_existing_photo": false,
       "related_ids": [
-        "planet-earth",
         "tornadoes",
+        "hailstones",
+        "planet-earth",
         "earthquakes"
       ],
       "sound_lab_candidate": false,
@@ -3254,10 +3259,10 @@
       "media_query": "Sahara dunes",
       "has_existing_photo": false,
       "related_ids": [
-        "caves-and-stalactites",
         "pyramids-of-giza",
-        "planet-earth",
-        "hailstones"
+        "kids-life-morocco",
+        "caves-and-stalactites",
+        "planet-earth"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on the Sahara as the largest hot desert, its dunes and rocky plains, its climate, oases and underground water, desert plants and animals, and its greener past. No drought suffering, water conflict or unsafe travel details.",
@@ -3284,6 +3289,7 @@
       "related_ids": [
         "zombie-ant-fungi",
         "sahara-desert",
+        "galapagos-islands",
         "coral-reefs",
         "planet-earth"
       ],
@@ -3340,6 +3346,7 @@
       "related_ids": [
         "crystals",
         "inside-the-earth",
+        "neptune-diamond-rain",
         "volcanoes",
         "planet-earth"
       ],
@@ -3451,8 +3458,9 @@
       "has_existing_photo": false,
       "related_ids": [
         "glaciers",
-        "inside-the-earth",
+        "kids-life-nepal",
         "olympus-mons",
+        "inside-the-earth",
         "planet-earth"
       ],
       "sound_lab_candidate": false,
@@ -3844,7 +3852,7 @@
       "media_query": "suspension bridge",
       "has_existing_photo": false,
       "related_ids": [
-        "how-planes-fly",
+        "undersea-tunnels",
         "roman-aqueducts",
         "great-wall"
       ],
@@ -3873,7 +3881,7 @@
       "related_ids": [
         "how-planes-fly",
         "submarines",
-        "great-wall"
+        "kids-life-japan"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on how magnets levitate and propel the train, the Shanghai and Japan speed records, and the first Birmingham line. No accidents, injuries, war or political disputes.",
@@ -3927,7 +3935,7 @@
       "related_ids": [
         "international-space-station",
         "mars-rovers",
-        "beating-heart"
+        "3d-printers"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on how robots sense, move and do jobs in factories, homes, hospitals and space, plus the Unimate story. No weapons, military robots, job-loss worries or scary robot rebellion.",
@@ -3954,7 +3962,7 @@
       "related_ids": [
         "tornadoes",
         "how-planes-fly",
-        "great-wall"
+        "batteries"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on how wind turns blades and a generator to make electricity, wind farms and the long history of windmills. No protests, politics or bird-death details.",
@@ -4062,7 +4070,7 @@
       "related_ids": [
         "how-planes-fly",
         "wright-flyer",
-        "maglev-trains"
+        "how-kids-get-to-school"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on how pedals, chains, gears and brakes work, the step from wooden running machines to safety bicycles, and bikes today. No crashes, helmets debate or riding-safety scare stories.",
@@ -4220,8 +4228,8 @@
       "media_query": "metal spring toy stairs",
       "has_existing_photo": false,
       "related_ids": [
-        "sticky-notes",
         "silly-putty",
+        "trampoline",
         "astronaut-life"
       ],
       "sound_lab_candidate": false,
@@ -4247,7 +4255,7 @@
       "has_existing_photo": false,
       "related_ids": [
         "slinky",
-        "sticky-notes",
+        "zippers",
         "astronaut-life"
       ],
       "sound_lab_candidate": false,
@@ -4272,8 +4280,8 @@
       "media_query": "ice pops",
       "has_existing_photo": false,
       "related_ids": [
+        "fridges",
         "microwave-oven",
-        "silly-putty",
         "taste-and-tongue"
       ],
       "sound_lab_candidate": false,
@@ -4299,7 +4307,7 @@
       "has_existing_photo": false,
       "related_ids": [
         "velcro",
-        "sticky-notes",
+        "saying-hello",
         "your-brain"
       ],
       "sound_lab_candidate": false,
@@ -4376,7 +4384,7 @@
       "media_query": "light bulb filament",
       "has_existing_photo": false,
       "related_ids": [
-        "x-rays",
+        "festivals-of-light",
         "firefly-glow",
         "lightning"
       ],
@@ -4404,7 +4412,7 @@
       "related_ids": [
         "light-bulbs",
         "lightning",
-        "submarines"
+        "clocks"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on how a battery turns chemical energy into electricity, Alessandro Volta's voltaic pile in 1800, single-use and rechargeable batteries, and simple battery safety such as never opening, burning or swallowing a battery.",
@@ -4429,7 +4437,7 @@
       "has_existing_photo": false,
       "related_ids": [
         "batteries",
-        "microwave-oven",
+        "popsicle",
         "antarctica"
       ],
       "sound_lab_candidate": false,
@@ -4456,7 +4464,7 @@
       "has_existing_photo": false,
       "related_ids": [
         "velcro",
-        "braille",
+        "earmuffs",
         "astronaut-life"
       ],
       "sound_lab_candidate": false,
@@ -4483,7 +4491,7 @@
       "related_ids": [
         "braille",
         "3d-printers",
-        "james-webb-telescope"
+        "kids-life-china"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Focus on how a press pushes inked raised letters onto paper, Gutenberg's movable type and oil-based ink around 1440, the 1455 Bible, earlier printing in China and Korea, and later steam, rotary and computer presses.",
@@ -4672,8 +4680,9 @@
       "has_existing_photo": false,
       "related_ids": [
         "volcanoes",
-        "glaciers",
-        "geysers"
+        "geysers",
+        "kids-life-ireland",
+        "glaciers"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Describe today's daily life in Iceland from the cached sources: island and geothermal heat, rift and volcanoes, compulsory school and sports, home foods, baking and festivals.",
@@ -4700,7 +4709,7 @@
       "related_ids": [
         "platypus",
         "coral-reefs",
-        "sahara-desert"
+        "kids-life-new-zealand"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Describe today's daily life in Australia from the cached sources: island continent and desert, coastal cities, compulsory school and uniforms, the School of the Air, food, sport, ANZAC Day and Aboriginal and Torres Strait Islander cultures.",
@@ -4754,6 +4763,7 @@
       "related_ids": [
         "lions",
         "elephants",
+        "kids-life-ethiopia",
         "cheetah"
       ],
       "sound_lab_candidate": false,
@@ -4780,7 +4790,7 @@
       "has_existing_photo": false,
       "related_ids": [
         "volcanoes",
-        "amazon-rainforest",
+        "breakfasts-around-the-world",
         "pyramids-of-giza"
       ],
       "sound_lab_candidate": false,
@@ -4888,9 +4898,9 @@
       "media_query": "Mongolian food festival Mongolia",
       "has_existing_photo": false,
       "related_ids": [
-        "kids-life-norway",
+        "homes-around-the-world",
+        "kids-life-china",
         "great-wall",
-        "giant-pandas",
         "sahara-desert"
       ],
       "sound_lab_candidate": false,
@@ -4971,9 +4981,9 @@
       "media_query": "Italian food festival Italy",
       "has_existing_photo": false,
       "related_ids": [
-        "kids-life-morocco",
         "roman-aqueducts",
         "pompeii",
+        "kids-life-turkey",
         "ancient-olympics"
       ],
       "sound_lab_candidate": false,
@@ -4998,8 +5008,8 @@
       "media_query": "Nigerian food festival Nigeria",
       "has_existing_photo": false,
       "related_ids": [
+        "kids-life-ghana",
         "kids-life-kenya",
-        "kids-life-morocco",
         "kids-life-egypt",
         "sahara-desert"
       ],
@@ -5081,8 +5091,8 @@
       "related_ids": [
         "kids-life-china",
         "kids-life-indonesia",
-        "rainbows",
-        "amazon-rainforest"
+        "kids-life-philippines",
+        "rainbows"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Describe today's daily life in Vietnam from the cached sources: a long narrow country, Hanoi and Ho Chi Minh City, school from age 6, ao dai uniforms, pho, banh mi, shared family meals, Tet feasts and ancestor offerings.",
@@ -5272,8 +5282,8 @@
       "related_ids": [
         "kids-life-kenya",
         "kids-life-egypt",
-        "kids-life-morocco",
-        "sahara-desert"
+        "games-kids-play",
+        "elephants"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Describe today's daily life in Ethiopia from the cached sources: a landlocked country in Africa with more than 80 ethnic groups, Amharic and local languages, grades 1 to 12, injera and wat, coffee ceremonies, popcorn, football, Meskel and gomen kitfo.",
@@ -5327,7 +5337,7 @@
       "related_ids": [
         "kids-life-italy",
         "kids-life-egypt",
-        "kids-life-morocco",
+        "money-around-the-world",
         "roman-aqueducts"
       ],
       "sound_lab_candidate": false,
@@ -5438,7 +5448,7 @@
       "related_ids": [
         "kids-life-india",
         "kids-life-japan",
-        "kids-life-ghana",
+        "kids-day-celebrations",
         "ancient-olympics"
       ],
       "sound_lab_candidate": false,
@@ -5464,10 +5474,10 @@
       "has_existing_photo": false,
       "related_ids": [
         "kids-life-japan",
-        "kids-life-argentina",
+        "bicycles",
         "kids-life-new-zealand",
-        "kids-life-finland",
-        "bicycles"
+        "kids-life-argentina",
+        "kids-life-finland"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Describe how kids get to school around the world from the cached sources: yellow school buses and their safety features, walking buses and bike buses, kids walking or biking in the Netherlands, and school vans and buses in Finland, Hong Kong, Argentina, and New Zealand.",
@@ -5571,7 +5581,8 @@
       "related_ids": [
         "kids-life-japan",
         "kids-life-mexico",
-        "honeybee-dance"
+        "school-lunches",
+        "digestion"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Describe breakfast foods around the world from the cached sources: cereal and pancakes in the United States, bread and croissants in France, miso soup and rice porridge in Japan, ful in Egypt, Mexican eggs and chilaquiles, sweet bread toppings in the Netherlands, and full breakfasts in Britain.",
@@ -5623,7 +5634,8 @@
       "related_ids": [
         "kids-life-japan",
         "kids-life-turkey",
-        "samurai-armor"
+        "games-kids-play",
+        "trampoline"
       ],
       "sound_lab_candidate": false,
       "safe_angle": "Describe kids' day celebrations around the world from the cached sources: Japan's Children's Day on May 5 with koinobori carp streamers, samurai dolls and kashiwa mochi, World Children's Day on November 20, India's November 14 day honoring Jawaharlal Nehru, Mexico's April 30 games and pinatas, and Turkey's April 23 festival that invites kids from other countries.",

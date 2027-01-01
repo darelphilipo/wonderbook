@@ -144,6 +144,10 @@
     border-radius: var(--radius-pill);
   }
 
+  .notebook__rail .notebook__swatch--more:last-child {
+    grid-column: 1 / -1;
+  }
+
   /* Three tools and Stamps share a row, so the word Stamps needs every pixel. */
   .notebook__rail .notebook__label {
     font-size: min(var(--text-sm), 16px); /* token-ok: fits Stamps */

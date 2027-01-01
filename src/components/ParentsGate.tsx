@@ -123,6 +123,7 @@ export function ParentsGate({
         clearGateState();
         setLockedUntil(null);
         setLockSeconds(0);
+        setWrongAttempt(false);
         return;
       }
       setLockSeconds(Math.ceil(msLeft / 1000));

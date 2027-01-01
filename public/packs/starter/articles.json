@@ -1906,7 +1906,7 @@
       },
       "related_ids": [
         "jupiter-red-spot",
-        "emperor-penguin",
+        "telescopes",
         "voyager-1"
       ],
       "tags": [
@@ -2265,7 +2265,7 @@
       "related_ids": [
         "olympus-mons",
         "moon-footprints",
-        "viking-longships"
+        "robots"
       ],
       "tags": [
         "robots",
@@ -2510,7 +2510,7 @@
       "related_ids": [
         "saturn-rings",
         "europa-ocean",
-        "giant-squid",
+        "hurricanes",
         "sun"
       ],
       "tags": [
@@ -2630,7 +2630,7 @@
       },
       "related_ids": [
         "saturn-rings",
-        "woolly-mammoth",
+        "diamonds",
         "jupiter-red-spot"
       ],
       "tags": [
@@ -3116,7 +3116,7 @@
       "related_ids": [
         "halleys-comet",
         "james-webb-telescope",
-        "giant-squid"
+        "telescopes"
       ],
       "tags": [
         "stars",
@@ -3234,7 +3234,7 @@
       },
       "related_ids": [
         "saturn-rings",
-        "great-wall",
+        "telescopes",
         "james-webb-telescope"
       ],
       "tags": [
@@ -3722,7 +3722,7 @@
       "related_ids": [
         "terracotta-army",
         "knights-and-castles",
-        "voyager-1",
+        "kids-life-china",
         "giant-pandas"
       ],
       "tags": [
@@ -3842,7 +3842,7 @@
         "answer": "146.5 meters"
       },
       "related_ids": [
-        "black-holes",
+        "kids-life-egypt",
         "petra",
         "stonehenge"
       ],
@@ -4090,11 +4090,10 @@
       "related_ids": [
         "pompeii",
         "great-wall",
-        "axolotl"
+        "kids-life-italy"
       ],
       "tags": [
         "builders",
-        "water-life",
         "ancient-wonders",
         "rivers",
         "gravity",
@@ -4330,7 +4329,7 @@
       },
       "related_ids": [
         "great-wall",
-        "honeybee-dance",
+        "kids-life-china",
         "samurai-armor"
       ],
       "tags": [
@@ -4578,9 +4577,9 @@
       },
       "related_ids": [
         "knights-and-castles",
-        "wright-flyer",
+        "pirates",
         "narwhal",
-        "pirates"
+        "kids-life-norway"
       ],
       "tags": [
         "explorers",
@@ -5077,7 +5076,7 @@
       "related_ids": [
         "stonehenge",
         "machu-picchu",
-        "giant-squid"
+        "kids-life-chile"
       ],
       "tags": [
         "ancient-wonders",
@@ -5197,7 +5196,7 @@
       "related_ids": [
         "roman-aqueducts",
         "petra",
-        "cheetah"
+        "games-kids-play"
       ],
       "tags": [
         "ancient-wonders",
@@ -6148,8 +6147,9 @@
       },
       "related_ids": [
         "tyrannosaurus-rex",
-        "megalodon",
-        "great-white-shark"
+        "therizinosaurus",
+        "great-white-shark",
+        "megalodon"
       ],
       "tags": [
         "hunters",
@@ -7116,6 +7116,7 @@
       "related_ids": [
         "tyrannosaurus-rex",
         "halleys-comet",
+        "meteorites",
         "amber-fossils"
       ],
       "tags": [
@@ -7355,9 +7356,9 @@
       },
       "related_ids": [
         "cats",
-        "elephants",
-        "northern-lights",
-        "giant-pandas"
+        "pets-around-the-world",
+        "smell",
+        "elephants"
       ],
       "tags": [
         "animal-talk",
@@ -8444,7 +8445,7 @@
       "size_it_up": "Your brain uses about 20% of your body's energy, even though it is only about 2% of your weight.",
       "weird_but_true": "If you flattened the wrinkles on the brain's outer layer, it would cover about a square meter.",
       "related_ids": [
-        "dogs",
+        "left-or-right-handed",
         "mimic-octopus",
         "dolphins",
         "honeybee-dance"
@@ -8901,8 +8902,9 @@
       "weird_but_true": "People tend to remember only the last two dreams from a night.",
       "related_ids": [
         "your-brain",
-        "how-memory-works",
+        "yawning",
         "cats",
+        "how-memory-works",
         "dolphins"
       ],
       "tags": [
@@ -9144,8 +9146,8 @@
       "weird_but_true": "Your longest bone is your thigh bone, and your smallest bone sits deep inside your ear.",
       "related_ids": [
         "blood",
-        "beating-heart",
-        "your-brain",
+        "muscles",
+        "growing-taller",
         "blue-whale"
       ],
       "tags": [
@@ -9381,7 +9383,7 @@
       "size_it_up": "Skin covers your whole body, from your scalp to the soles of your feet.",
       "weird_but_true": "Your skin is about 0.5 millimeters thick under your eyes and about 4 millimeters thick on your palms.",
       "related_ids": [
-        "your-brain",
+        "body-water",
         "bones-and-skeleton",
         "beating-heart",
         "blue-whale"
@@ -9743,7 +9745,7 @@
       "weird_but_true": "Cats cannot taste anything sweet, even though they can taste other flavors.",
       "related_ids": [
         "teeth",
-        "your-brain",
+        "smell",
         "cats",
         "sneezes"
       ],
@@ -9986,7 +9988,7 @@
       "related_ids": [
         "blood",
         "teeth",
-        "sneezes",
+        "digestion",
         "dogs"
       ],
       "tags": [
@@ -11305,12 +11307,11 @@
         "blood",
         "skin",
         "beating-heart",
-        "roman-aqueducts"
+        "planet-earth"
       ],
       "tags": [
         "strange-bodies",
         "skin",
-        "water-life",
         "super-powers"
       ],
       "search_words": [
@@ -11425,7 +11426,7 @@
       "related_ids": [
         "ears-and-balance",
         "lungs-and-breathing",
-        "taste-and-tongue",
+        "laughing",
         "blue-whale"
       ],
       "tags": [
@@ -11547,6 +11548,7 @@
       "related_ids": [
         "olympus-mons",
         "pompeii",
+        "floating-rock-pumice",
         "planet-earth"
       ],
       "tags": [
@@ -11789,6 +11791,7 @@
       "related_ids": [
         "earthquakes",
         "volcanoes",
+        "rogue-waves",
         "planet-earth"
       ],
       "tags": [
@@ -11911,6 +11914,7 @@
       "related_ids": [
         "hurricanes",
         "lightning",
+        "wind-turbines",
         "hailstones",
         "planet-earth"
       ],
@@ -12030,8 +12034,9 @@
       "weird_but_true": "The spot with the most lightning on Earth is a lake, with storms on about 297 days a year.",
       "mystery": "Scientists still do not know exactly how a lightning leader first forms inside a storm cloud. They are also still studying how the cloud's electric charge builds up.",
       "related_ids": [
-        "planet-earth",
         "tornadoes",
+        "hailstones",
+        "planet-earth",
         "earthquakes"
       ],
       "tags": [
@@ -13355,10 +13360,10 @@
       "size_it_up": "The Sahara is about 9,200,000 square kilometers, nearly as big as the whole United States.",
       "weird_but_true": "A silver ant in the Sahara leaves its nest for only about ten minutes a day because of the heat.",
       "related_ids": [
-        "caves-and-stalactites",
         "pyramids-of-giza",
-        "planet-earth",
-        "hailstones"
+        "kids-life-morocco",
+        "caves-and-stalactites",
+        "planet-earth"
       ],
       "tags": [
         "deserts",
@@ -13476,6 +13481,7 @@
       "related_ids": [
         "zombie-ant-fungi",
         "sahara-desert",
+        "galapagos-islands",
         "coral-reefs",
         "planet-earth"
       ],
@@ -13716,6 +13722,7 @@
       "related_ids": [
         "crystals",
         "inside-the-earth",
+        "neptune-diamond-rain",
         "volcanoes",
         "planet-earth"
       ],
@@ -14204,8 +14211,9 @@
       "weird_but_true": "The rock at the top of Mount Everest holds tiny bits of sea animals, because it formed under the sea.",
       "related_ids": [
         "glaciers",
-        "inside-the-earth",
+        "kids-life-nepal",
         "olympus-mons",
+        "inside-the-earth",
         "planet-earth"
       ],
       "tags": [
@@ -15858,7 +15866,7 @@
       "size_it_up": "The water under the Golden Gate Bridge is 102 meters deep, enough to cover a tall building.",
       "weird_but_true": "One rope bridge built by the Inca, Queshuachaca, is still rebuilt once a year.",
       "related_ids": [
-        "how-planes-fly",
+        "undersea-tunnels",
         "roman-aqueducts",
         "great-wall"
       ],
@@ -15979,7 +15987,7 @@
       "related_ids": [
         "how-planes-fly",
         "submarines",
-        "great-wall"
+        "kids-life-japan"
       ],
       "tags": [
         "speed",
@@ -16217,7 +16225,7 @@
       "related_ids": [
         "international-space-station",
         "mars-rovers",
-        "beating-heart"
+        "3d-printers"
       ],
       "tags": [
         "robots",
@@ -16337,7 +16345,7 @@
       "related_ids": [
         "tornadoes",
         "how-planes-fly",
-        "great-wall"
+        "batteries"
       ],
       "tags": [
         "weather",
@@ -16817,7 +16825,7 @@
       "related_ids": [
         "how-planes-fly",
         "wright-flyer",
-        "maglev-trains"
+        "how-kids-get-to-school"
       ],
       "tags": [
         "inventions",
@@ -17515,8 +17523,8 @@
       "size_it_up": "Pulled out straight, the wire in one Slinky would be about as long as two buses parked in a row.",
       "weird_but_true": "Drop a stretched Slinky and the bottom hangs in the air for a moment while the top falls.",
       "related_ids": [
-        "sticky-notes",
         "silly-putty",
+        "trampoline",
         "astronaut-life"
       ],
       "tags": [
@@ -17632,7 +17640,7 @@
       "weird_but_true": "A full-body hook-and-loop suit can hold a person to a covered wall for a jumping game.",
       "related_ids": [
         "slinky",
-        "sticky-notes",
+        "zippers",
         "astronaut-life"
       ],
       "tags": [
@@ -17743,8 +17751,8 @@
       "size_it_up": "By 1928, more than 60 million ice pops had sold, about one for every two people in the United States.",
       "weird_but_true": "A 2022 check found San Francisco did not freeze in 1905, when the famous story says the treat was invented.",
       "related_ids": [
+        "fridges",
         "microwave-oven",
-        "silly-putty",
         "taste-and-tongue"
       ],
       "tags": [
@@ -17856,7 +17864,7 @@
       "weird_but_true": "Braille has a special code for music, so blind musicians can read notes with their fingers.",
       "related_ids": [
         "velcro",
-        "sticky-notes",
+        "saying-hello",
         "your-brain"
       ],
       "tags": [
@@ -18184,7 +18192,7 @@
       "size_it_up": "In 1945, about 795 million light bulbs were sold in the United States, over five for each person.",
       "weird_but_true": "A machine built in 1939 could blow 1,000 glass light bulbs every minute.",
       "related_ids": [
-        "x-rays",
+        "festivals-of-light",
         "firefly-glow",
         "lightning"
       ],
@@ -18302,7 +18310,7 @@
       "related_ids": [
         "light-bulbs",
         "lightning",
-        "submarines"
+        "clocks"
       ],
       "tags": [
         "inventions",
@@ -18421,7 +18429,7 @@
       "weird_but_true": "The first recorded ice house was built in 1775 BC in the city of Terqa.",
       "related_ids": [
         "batteries",
-        "microwave-oven",
+        "popsicle",
         "antarctica"
       ],
       "tags": [
@@ -18542,7 +18550,7 @@
       "weird_but_true": "In the 1930s, ads said zippers helped young children dress themselves.",
       "related_ids": [
         "velcro",
-        "braille",
+        "earmuffs",
         "astronaut-life"
       ],
       "tags": [
@@ -18663,7 +18671,7 @@
       "related_ids": [
         "braille",
         "3d-printers",
-        "james-webb-telescope"
+        "kids-life-china"
       ],
       "tags": [
         "inventions",
@@ -19510,8 +19518,9 @@
       "weird_but_true": "In Iceland, a child's last name comes from a parent's first name instead of a family name.",
       "related_ids": [
         "volcanoes",
-        "glaciers",
-        "geysers"
+        "geysers",
+        "kids-life-ireland",
+        "glaciers"
       ],
       "tags": [
         "islands",
@@ -19632,7 +19641,7 @@
       "related_ids": [
         "platypus",
         "coral-reefs",
-        "sahara-desert"
+        "kids-life-new-zealand"
       ],
       "tags": [
         "islands",
@@ -19874,6 +19883,7 @@
       "related_ids": [
         "lions",
         "elephants",
+        "kids-life-ethiopia",
         "cheetah"
       ],
       "tags": [
@@ -19994,7 +20004,7 @@
       "weird_but_true": "Chocolate was first made in Mexico, where the Aztecs prized it.",
       "related_ids": [
         "volcanoes",
-        "amazon-rainforest",
+        "breakfasts-around-the-world",
         "pyramids-of-giza"
       ],
       "tags": [
@@ -20478,9 +20488,9 @@
       "size_it_up": "About 30% of people in Mongolia move with their animals, like three kids in every group of ten.",
       "weird_but_true": "Mongolian children once played an ice game on frozen rivers that is like curling.",
       "related_ids": [
-        "kids-life-norway",
+        "homes-around-the-world",
+        "kids-life-china",
         "great-wall",
-        "giant-pandas",
         "sahara-desert"
       ],
       "tags": [
@@ -20843,9 +20853,9 @@
       "size_it_up": "Italy's railway tracks stretch 16,627 kilometers, more than a third of the way around the Earth.",
       "weird_but_true": "In one valley in Italy, people drew pictures on the rocks about ten thousand years ago.",
       "related_ids": [
-        "kids-life-morocco",
         "roman-aqueducts",
         "pompeii",
+        "kids-life-turkey",
         "ancient-olympics"
       ],
       "tags": [
@@ -20964,8 +20974,8 @@
       "size_it_up": "Nigeria covers 923,768 square kilometers, about four times the size of the United Kingdom.",
       "weird_but_true": "People in Nigeria speak 527 languages, more than there are days in a year.",
       "related_ids": [
+        "kids-life-ghana",
         "kids-life-kenya",
-        "kids-life-morocco",
         "kids-life-egypt",
         "sahara-desert"
       ],
@@ -21328,8 +21338,8 @@
       "related_ids": [
         "kids-life-china",
         "kids-life-indonesia",
-        "rainbows",
-        "amazon-rainforest"
+        "kids-life-philippines",
+        "rainbows"
       ],
       "tags": [
         "rivers",
@@ -22176,8 +22186,8 @@
       "related_ids": [
         "kids-life-kenya",
         "kids-life-egypt",
-        "kids-life-morocco",
-        "sahara-desert"
+        "games-kids-play",
+        "elephants"
       ],
       "tags": [
         "food",
@@ -22417,7 +22427,7 @@
       "related_ids": [
         "kids-life-italy",
         "kids-life-egypt",
-        "kids-life-morocco",
+        "money-around-the-world",
         "roman-aqueducts"
       ],
       "tags": [
@@ -22891,7 +22901,7 @@
       "related_ids": [
         "kids-life-india",
         "kids-life-japan",
-        "kids-life-ghana",
+        "kids-day-celebrations",
         "ancient-olympics"
       ],
       "tags": [
@@ -23011,10 +23021,10 @@
       "weird_but_true": "Near Bogotá, some kids ride a zip line across the Rio Negro to get to school.",
       "related_ids": [
         "kids-life-japan",
-        "kids-life-argentina",
+        "bicycles",
         "kids-life-new-zealand",
-        "kids-life-finland",
-        "bicycles"
+        "kids-life-argentina",
+        "kids-life-finland"
       ],
       "tags": [
         "cities",
@@ -23489,7 +23499,8 @@
       "related_ids": [
         "kids-life-japan",
         "kids-life-mexico",
-        "honeybee-dance"
+        "school-lunches",
+        "digestion"
       ],
       "tags": [
         "food",
@@ -23729,7 +23740,8 @@
       "related_ids": [
         "kids-life-japan",
         "kids-life-turkey",
-        "samurai-armor"
+        "games-kids-play",
+        "trampoline"
       ],
       "tags": [
         "homes",

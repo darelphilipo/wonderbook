@@ -462,7 +462,7 @@
       "photoAlt": "Saturn and its bright rings glowing against black space",
       "related_ids": [
         "jupiter-red-spot",
-        "emperor-penguin",
+        "telescopes",
         "voyager-1"
       ],
       "tags": [
@@ -548,7 +548,7 @@
       "related_ids": [
         "olympus-mons",
         "moon-footprints",
-        "viking-longships"
+        "robots"
       ],
       "tags": [
         "robots",
@@ -605,7 +605,7 @@
       "related_ids": [
         "saturn-rings",
         "europa-ocean",
-        "giant-squid",
+        "hurricanes",
         "sun"
       ],
       "tags": [
@@ -634,7 +634,7 @@
       "photoAlt": "The blue planet Neptune photographed by Voyager 2",
       "related_ids": [
         "saturn-rings",
-        "woolly-mammoth",
+        "diamonds",
         "jupiter-red-spot"
       ],
       "tags": [
@@ -756,7 +756,7 @@
       "related_ids": [
         "halleys-comet",
         "james-webb-telescope",
-        "giant-squid"
+        "telescopes"
       ],
       "tags": [
         "stars",
@@ -783,7 +783,7 @@
       "photoAlt": "A Voyager spacecraft with a big dish antenna and long booms in space",
       "related_ids": [
         "saturn-rings",
-        "great-wall",
+        "telescopes",
         "james-webb-telescope"
       ],
       "tags": [
@@ -901,7 +901,7 @@
       "related_ids": [
         "terracotta-army",
         "knights-and-castles",
-        "voyager-1",
+        "kids-life-china",
         "giant-pandas"
       ],
       "tags": [
@@ -930,7 +930,7 @@
       "hook": "How big is the oldest wonder of the ancient world?",
       "photoAlt": "The Great Pyramid of Giza rising from the desert",
       "related_ids": [
-        "black-holes",
+        "kids-life-egypt",
         "petra",
         "stonehenge"
       ],
@@ -990,11 +990,10 @@
       "related_ids": [
         "pompeii",
         "great-wall",
-        "axolotl"
+        "kids-life-italy"
       ],
       "tags": [
         "builders",
-        "water-life",
         "ancient-wonders",
         "rivers",
         "gravity",
@@ -1048,7 +1047,7 @@
       "photoFocus": "50% 0%",
       "related_ids": [
         "great-wall",
-        "honeybee-dance",
+        "kids-life-china",
         "samurai-armor"
       ],
       "tags": [
@@ -1108,9 +1107,9 @@
       "photoAlt": "A colorful wooden Viking longship rests by a grassy green bank",
       "related_ids": [
         "knights-and-castles",
-        "wright-flyer",
+        "pirates",
         "narwhal",
-        "pirates"
+        "kids-life-norway"
       ],
       "tags": [
         "explorers",
@@ -1227,7 +1226,7 @@
       "related_ids": [
         "stonehenge",
         "machu-picchu",
-        "giant-squid"
+        "kids-life-chile"
       ],
       "tags": [
         "ancient-wonders",
@@ -1256,7 +1255,7 @@
       "related_ids": [
         "roman-aqueducts",
         "petra",
-        "cheetah"
+        "games-kids-play"
       ],
       "tags": [
         "ancient-wonders",
@@ -1490,8 +1489,9 @@
       "photoAlt": "A life-size Spinosaurus model with a tall sail on its back in front of a museum",
       "related_ids": [
         "tyrannosaurus-rex",
-        "megalodon",
-        "great-white-shark"
+        "therizinosaurus",
+        "great-white-shark",
+        "megalodon"
       ],
       "tags": [
         "hunters",
@@ -1732,6 +1732,7 @@
       "related_ids": [
         "tyrannosaurus-rex",
         "halleys-comet",
+        "meteorites",
         "amber-fossils"
       ],
       "tags": [
@@ -1790,9 +1791,9 @@
       "photoFocus": "50% 30%",
       "related_ids": [
         "cats",
-        "elephants",
-        "northern-lights",
-        "giant-pandas"
+        "pets-around-the-world",
+        "smell",
+        "elephants"
       ],
       "tags": [
         "animal-talk",
@@ -2073,7 +2074,7 @@
       "photoAlt": "A tan model of a human brain on a dark background",
       "photoFocus": "50% 0%",
       "related_ids": [
-        "dogs",
+        "left-or-right-handed",
         "mimic-octopus",
         "dolphins",
         "honeybee-dance"
@@ -2189,8 +2190,9 @@
       "photoFocus": "65% 35%",
       "related_ids": [
         "your-brain",
-        "how-memory-works",
+        "yawning",
         "cats",
+        "how-memory-works",
         "dolphins"
       ],
       "tags": [
@@ -2250,8 +2252,8 @@
       "photoFocus": "50% 50%",
       "related_ids": [
         "blood",
-        "beating-heart",
-        "your-brain",
+        "muscles",
+        "growing-taller",
         "blue-whale"
       ],
       "tags": [
@@ -2310,7 +2312,7 @@
       "photoAlt": "A hand with its fingers spread shows the skin on its back",
       "photoFocus": "50% 50%",
       "related_ids": [
-        "your-brain",
+        "body-water",
         "bones-and-skeleton",
         "beating-heart",
         "blue-whale"
@@ -2404,7 +2406,7 @@
       "photoFocus": "50% 40%",
       "related_ids": [
         "teeth",
-        "your-brain",
+        "smell",
         "cats",
         "sneezes"
       ],
@@ -2465,7 +2467,7 @@
       "related_ids": [
         "blood",
         "teeth",
-        "sneezes",
+        "digestion",
         "dogs"
       ],
       "tags": [
@@ -2799,12 +2801,11 @@
         "blood",
         "skin",
         "beating-heart",
-        "roman-aqueducts"
+        "planet-earth"
       ],
       "tags": [
         "strange-bodies",
         "skin",
-        "water-life",
         "super-powers"
       ],
       "search_words": [
@@ -2828,7 +2829,7 @@
       "related_ids": [
         "ears-and-balance",
         "lungs-and-breathing",
-        "taste-and-tongue",
+        "laughing",
         "blue-whale"
       ],
       "tags": [
@@ -2859,6 +2860,7 @@
       "related_ids": [
         "olympus-mons",
         "pompeii",
+        "floating-rock-pumice",
         "planet-earth"
       ],
       "tags": [
@@ -2919,6 +2921,7 @@
       "related_ids": [
         "earthquakes",
         "volcanoes",
+        "rogue-waves",
         "planet-earth"
       ],
       "tags": [
@@ -2949,6 +2952,7 @@
       "related_ids": [
         "hurricanes",
         "lightning",
+        "wind-turbines",
         "hailstones",
         "planet-earth"
       ],
@@ -2976,8 +2980,9 @@
       "title": "Lightning",
       "hook": "Why does thunder come after a lightning flash?",
       "related_ids": [
-        "planet-earth",
         "tornadoes",
+        "hailstones",
+        "planet-earth",
         "earthquakes"
       ],
       "tags": [
@@ -3298,10 +3303,10 @@
       "title": "Sahara Desert",
       "hook": "How can the Sahara be both a hot desert and a green land?",
       "related_ids": [
-        "caves-and-stalactites",
         "pyramids-of-giza",
-        "planet-earth",
-        "hailstones"
+        "kids-life-morocco",
+        "caves-and-stalactites",
+        "planet-earth"
       ],
       "tags": [
         "deserts",
@@ -3331,6 +3336,7 @@
       "related_ids": [
         "zombie-ant-fungi",
         "sahara-desert",
+        "galapagos-islands",
         "coral-reefs",
         "planet-earth"
       ],
@@ -3392,6 +3398,7 @@
       "related_ids": [
         "crystals",
         "inside-the-earth",
+        "neptune-diamond-rain",
         "volcanoes",
         "planet-earth"
       ],
@@ -3514,8 +3521,9 @@
       "hook": "How high is the highest mountain on Earth?",
       "related_ids": [
         "glaciers",
-        "inside-the-earth",
+        "kids-life-nepal",
         "olympus-mons",
+        "inside-the-earth",
         "planet-earth"
       ],
       "tags": [
@@ -3935,7 +3943,7 @@
       "photoAlt": "A red suspension bridge with tall towers stretches over blue water above a brick fort",
       "photoFocus": "50% 50%",
       "related_ids": [
-        "how-planes-fly",
+        "undersea-tunnels",
         "roman-aqueducts",
         "great-wall"
       ],
@@ -3965,7 +3973,7 @@
       "related_ids": [
         "how-planes-fly",
         "submarines",
-        "great-wall"
+        "kids-life-japan"
       ],
       "tags": [
         "speed",
@@ -4025,7 +4033,7 @@
       "related_ids": [
         "international-space-station",
         "mars-rovers",
-        "beating-heart"
+        "3d-printers"
       ],
       "tags": [
         "robots",
@@ -4054,7 +4062,7 @@
       "related_ids": [
         "tornadoes",
         "how-planes-fly",
-        "great-wall"
+        "batteries"
       ],
       "tags": [
         "weather",
@@ -4170,7 +4178,7 @@
       "related_ids": [
         "how-planes-fly",
         "wright-flyer",
-        "maglev-trains"
+        "how-kids-get-to-school"
       ],
       "tags": [
         "inventions",
@@ -4343,8 +4351,8 @@
       "photoAlt": "A shining silver metal spring curves up into an arch on white",
       "photoFocus": "50% 50%",
       "related_ids": [
-        "sticky-notes",
         "silly-putty",
+        "trampoline",
         "astronaut-life"
       ],
       "tags": [
@@ -4373,7 +4381,7 @@
       "photoFocus": "50% 50%",
       "related_ids": [
         "slinky",
-        "sticky-notes",
+        "zippers",
         "astronaut-life"
       ],
       "tags": [
@@ -4401,8 +4409,8 @@
       "photoAlt": "A red berry ice pop on a yellow stick beside a pink mold and berries",
       "photoFocus": "50% 50%",
       "related_ids": [
+        "fridges",
         "microwave-oven",
-        "silly-putty",
         "taste-and-tongue"
       ],
       "tags": [
@@ -4431,7 +4439,7 @@
       "photoFocus": "50% 50%",
       "related_ids": [
         "velcro",
-        "sticky-notes",
+        "saying-hello",
         "your-brain"
       ],
       "tags": [
@@ -4517,7 +4525,7 @@
       "photoAlt": "Two clear glass light bulbs on white, one glowing with an orange filament",
       "photoFocus": "50% 50%",
       "related_ids": [
-        "x-rays",
+        "festivals-of-light",
         "firefly-glow",
         "lightning"
       ],
@@ -4548,7 +4556,7 @@
       "related_ids": [
         "light-bulbs",
         "lightning",
-        "submarines"
+        "clocks"
       ],
       "tags": [
         "inventions",
@@ -4576,7 +4584,7 @@
       "photoFocus": "50% 50%",
       "related_ids": [
         "batteries",
-        "microwave-oven",
+        "popsicle",
         "antarctica"
       ],
       "tags": [
@@ -4606,7 +4614,7 @@
       "photoFocus": "50% 50%",
       "related_ids": [
         "velcro",
-        "braille",
+        "earmuffs",
         "astronaut-life"
       ],
       "tags": [
@@ -4636,7 +4644,7 @@
       "related_ids": [
         "braille",
         "3d-printers",
-        "james-webb-telescope"
+        "kids-life-china"
       ],
       "tags": [
         "inventions",
@@ -4846,8 +4854,9 @@
       "photoFocus": "50% 50%",
       "related_ids": [
         "volcanoes",
-        "glaciers",
-        "geysers"
+        "geysers",
+        "kids-life-ireland",
+        "glaciers"
       ],
       "tags": [
         "islands",
@@ -4877,7 +4886,7 @@
       "related_ids": [
         "platypus",
         "coral-reefs",
-        "sahara-desert"
+        "kids-life-new-zealand"
       ],
       "tags": [
         "islands",
@@ -4937,6 +4946,7 @@
       "related_ids": [
         "lions",
         "elephants",
+        "kids-life-ethiopia",
         "cheetah"
       ],
       "tags": [
@@ -4966,7 +4976,7 @@
       "photoFocus": "50% 50%",
       "related_ids": [
         "volcanoes",
-        "amazon-rainforest",
+        "breakfasts-around-the-world",
         "pyramids-of-giza"
       ],
       "tags": [
@@ -5086,9 +5096,9 @@
       "photoAlt": "A colorful wooden temple with a red roof stands on a grassy hill under a bright sky",
       "photoFocus": "50% 50%",
       "related_ids": [
-        "kids-life-norway",
+        "homes-around-the-world",
+        "kids-life-china",
         "great-wall",
-        "giant-pandas",
         "sahara-desert"
       ],
       "tags": [
@@ -5178,9 +5188,9 @@
       "photoAlt": "Boats travel along a wide canal lined with old buildings",
       "photoFocus": "50% 50%",
       "related_ids": [
-        "kids-life-morocco",
         "roman-aqueducts",
         "pompeii",
+        "kids-life-turkey",
         "ancient-olympics"
       ],
       "tags": [
@@ -5208,8 +5218,8 @@
       "photoAlt": "A tall palace gate is covered in orange and blue patterns",
       "photoFocus": "50% 50%",
       "related_ids": [
+        "kids-life-ghana",
         "kids-life-kenya",
-        "kids-life-morocco",
         "kids-life-egypt",
         "sahara-desert"
       ],
@@ -5299,8 +5309,8 @@
       "related_ids": [
         "kids-life-china",
         "kids-life-indonesia",
-        "rainbows",
-        "amazon-rainforest"
+        "kids-life-philippines",
+        "rainbows"
       ],
       "tags": [
         "rivers",
@@ -5510,8 +5520,8 @@
       "related_ids": [
         "kids-life-kenya",
         "kids-life-egypt",
-        "kids-life-morocco",
-        "sahara-desert"
+        "games-kids-play",
+        "elephants"
       ],
       "tags": [
         "food",
@@ -5569,7 +5579,7 @@
       "related_ids": [
         "kids-life-italy",
         "kids-life-egypt",
-        "kids-life-morocco",
+        "money-around-the-world",
         "roman-aqueducts"
       ],
       "tags": [
@@ -5687,7 +5697,7 @@
       "related_ids": [
         "kids-life-india",
         "kids-life-japan",
-        "kids-life-ghana",
+        "kids-day-celebrations",
         "ancient-olympics"
       ],
       "tags": [
@@ -5716,10 +5726,10 @@
       "hook": "How do kids get to school around the world?",
       "related_ids": [
         "kids-life-japan",
-        "kids-life-argentina",
+        "bicycles",
         "kids-life-new-zealand",
-        "kids-life-finland",
-        "bicycles"
+        "kids-life-argentina",
+        "kids-life-finland"
       ],
       "tags": [
         "cities",
@@ -5835,7 +5845,8 @@
       "related_ids": [
         "kids-life-japan",
         "kids-life-mexico",
-        "honeybee-dance"
+        "school-lunches",
+        "digestion"
       ],
       "tags": [
         "food",
@@ -5893,7 +5904,8 @@
       "related_ids": [
         "kids-life-japan",
         "kids-life-turkey",
-        "samurai-armor"
+        "games-kids-play",
+        "trampoline"
       ],
       "tags": [
         "homes",

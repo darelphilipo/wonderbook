@@ -716,11 +716,13 @@ export default function App() {
         {currentCelebration &&
           (currentCelebration.kind === 'level' ? (
             <LevelPage
+              key={shownCelebrationKey}
               level={currentCelebration.level}
               onDismiss={() => dismissCelebration(currentCelebration)}
             />
           ) : (
             <BadgeCelebration
+              key={shownCelebrationKey}
               celebration={currentCelebration}
               onDismiss={() => dismissCelebration(currentCelebration)}
             />

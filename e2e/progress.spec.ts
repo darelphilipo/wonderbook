@@ -1790,7 +1790,40 @@ test.describe('WonderBook progress model', () => {
     await expect(card).toHaveCount(0);
   });
 
-  test('badge card over a story is tappable, queues the next badge and keeps Back for the story', async ({
+  for (const firstClose of ['Back', 'Got it'])
+  test(`each of two badge cards has its own Back step (first closed with ${firstClose})`, async ({
+    page,
+  }) => {
+    // First Story and Five Stories both wait, so one card follows the other.
+    const read = FULL_STORIES.slice(0, 5).map((article) => article.id);
+    await page.addInitScript((ids) => {
+      if (window.localStorage.getItem('wonderbook.read.v1')) return;
+      window.localStorage.setItem('wonderbook.read.v1', JSON.stringify(ids));
+    }, read);
+    await seedKidMode(page);
+    await page.goto('/');
+
+    const first = page.locator('[data-badge-celebration="first-story"]');
+    const second = page.locator('[data-badge-celebration="stories-5"]');
+    const topEntry = () =>
+      page.evaluate(() => Object.keys(window.history.state ?? {})[0] ?? 'none');
+    await expect(first).toBeVisible();
+    await expect.poll(topEntry).toBe('wonderbookOverlay');
+
+    if (firstClose === 'Back') await page.evaluate(() => window.history.back());
+    else await first.locator('[data-badge-dismiss]').click();
+    await expect(second).toBeVisible();
+    await expect(first).toHaveCount(0);
+    await expect.poll(topEntry).toBe('wonderbookOverlay');
+
+    // Without its own step, closing this card used up the step that keeps a
+    // kid in the app, and the next Back left without the hint.
+    await page.evaluate(() => window.history.back());
+    await expect(second).toHaveCount(0);
+    await expect.poll(topEntry).toBe('wonderbookExitGuard');
+  });
+
+  test('badge card over a story is tappable, queues the next badge, and Back closes the card, then the story', async ({
     page,
   }) => {
     const seededRead = FULL_STORIES.slice(0, 4).map(
@@ -1867,15 +1900,14 @@ test.describe('WonderBook progress model', () => {
     );
     await expect(dialog).toBeVisible();
 
-    // The card stays below the story's history step, so Back still closes
-    // the story first and the next badge waits calmly on Explore.
+    // This card came up over the story, so Back closes the card first, like
+    // every other card, and the next Back closes the story.
+    await page.goBack();
+    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
+    await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toBeHidden();
-    await expect(next).toBeVisible();
     await expect(shelf).toBeVisible();
-
-    await next.locator('[data-badge-dismiss]').click();
-    await expect(page.locator('[data-badge-celebration]')).toHaveCount(0);
   });
 
   test('a day counts when a story is open, and the third one shows its badge', async ({

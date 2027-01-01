@@ -460,26 +460,23 @@ test.describe('Wonder Trail recommendation engine', () => {
           favoriteIds: ['blue-whale'],
           starIds: ['cheetah'],
         },
-        varies: true,
       },
       {
         signals: { readIds: readOnly, favoriteIds: [], starIds: [] },
-        varies: true,
       },
       {
         signals: { readIds: [], favoriteIds: ['blue-whale'], starIds: [] },
-        varies: true,
       },
       {
         signals: { readIds: [], favoriteIds: [], starIds: ['cheetah'] },
-        varies: true,
       },
     ];
     const byTitle = new Map(
       FULL_STORIES.map((article) => [article.title, article]),
     );
 
-    for (const { signals, varies } of scenarios) {
+    let ties = 0;
+    for (const { signals } of scenarios) {
       const readIds = new Set(signals.readIds);
       const likedIds = new Set([...signals.favoriteIds, ...signals.starIds]);
       const topThree = new Set<string>();
@@ -519,8 +516,16 @@ test.describe('Wonder Trail recommendation engine', () => {
         }
       }
 
-      if (varies) expect(topThree.size).toBeGreaterThan(1);
+      // Only a tie for third place can vary, and that depends on the links.
+      const scores = scoreCandidates(signals)
+        .map((pick) => pick.score)
+        .sort((a, b) => b - a);
+      if (scores[2] === scores[3]) {
+        ties += 1;
+        expect(topThree.size).toBeGreaterThan(1);
+      }
     }
+    expect(ties).toBeGreaterThan(1);
 
     const signals = scenarios[0].signals;
     const seeded = recommendStories(signals, 3, createSeededRandom(7));

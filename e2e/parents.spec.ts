@@ -2201,6 +2201,24 @@ test.describe('WonderBook grown-up setup and Parents Corner', () => {
     });
   });
 
+  test('the wrong answer message is gone once the 30 second rest ends', async ({
+    page,
+  }) => {
+    await page.clock.install({ time: new Date('2026-12-17T09:00:00') });
+    await page.goto('/');
+    await openParentsGate(page);
+    const dialog = page.getByRole('dialog', { name: copy.parents.title });
+    const form = dialog.locator('form.gate');
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      await dialog.getByRole('textbox').fill('1');
+      await dialog.getByRole('button', { name: copy.parents.submit }).click();
+    }
+    await expect(form).toHaveAttribute('data-gate-locked', 'true');
+    await page.clock.fastForward(31_000);
+    await expect(form).toHaveAttribute('data-gate-locked', 'false');
+    await expect(dialog.locator('#parents-error')).toHaveCount(0);
+  });
+
   test('a rest saved before the clock moved back never lasts past 30 seconds', async ({
     page,
   }) => {
