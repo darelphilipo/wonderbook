@@ -24,6 +24,8 @@ import { compactPage, readPage, writePage, type WriteResult } from '../storage/n
 import { FactCardForm } from './FactCardForm';
 import { MyEntries } from './MyEntries';
 import { NotebookBoard, type NotebookSaveState } from './NotebookBoard';
+import { NotebookClearDialog } from './NotebookClearDialog';
+import { NotebookColorPicker } from './NotebookColorPicker';
 import { NotebookStampPicker } from './NotebookStampPicker';
 import { BRUSHES, COLORS, type Tool } from './NotebookTools';
 import { useNotebookCanvas } from '../hooks/useNotebookCanvas';
@@ -87,6 +89,11 @@ export function FieldNotebook({
   const [page, setPage] = useState<Page>(readPage);
   const [tool, setTool] = useState<Tool>('medium');
   const [color, setColor] = useState<string>(COLORS[0].value);
+  const [extraColor, setExtraColor] = useState<string | null>(null);
+  const [colorsOpen, setColorsOpen] = useState(false);
+  const [clearOpen, setClearOpen] = useState(false);
+  /** The page Clear wiped. Undo brings it back; memory only, like Redo. */
+  const [cleared, setCleared] = useState<Page | null>(null);
   const [redoStack, setRedoStack] = useState<NotebookItem[]>([]);
   const [pagesMigrated, setPagesMigrated] = useState(hasMigratedCurrentPage);
   const [entriesOpen, setEntriesOpen] = useState(false);
@@ -140,6 +147,8 @@ export function FieldNotebook({
 
   const closeEntries = useCallback(() => setEntriesOpen(false), []);
   const closeStamps = useCallback(() => setStampsOpen(false), []);
+  const closeColors = useCallback(() => setColorsOpen(false), []);
+  const closeClear = useCallback(() => setClearOpen(false), []);
 
   /** Drop a queued autosave so the next write starts from a clean slate. */
   const clearPendingSave = useCallback(() => {
@@ -409,6 +418,18 @@ export function FieldNotebook({
     }
   };
 
+  const openColors = () => {
+    playSound('tap');
+    void hapticTap();
+    setColorsOpen(true);
+  };
+
+  const pickMoreColor = (value: string) => {
+    setExtraColor(value);
+    pickColor(value);
+    setColorsOpen(false);
+  };
+
   const pickTool = (next: Tool) => {
     playSound('tap');
     void hapticTap();
@@ -445,10 +466,32 @@ export function FieldNotebook({
     setTool('stamp');
   };
 
-  const undo = () => {
+  const askClear = () => {
     if (page.strokes.length === 0) return;
     playSound('tap');
     void hapticTap();
+    setClearOpen(true);
+  };
+
+  const clearDrawing = () => {
+    playSound('tap');
+    void hapticTap();
+    setClearOpen(false);
+    setCleared(page);
+    setRedoStack([]);
+    setPage({ paper: page.paper, strokes: [] });
+  };
+
+  const undo = () => {
+    if (page.strokes.length === 0 && !cleared) return;
+    playSound('tap');
+    void hapticTap();
+    if (page.strokes.length === 0 && cleared) {
+      setRedoStack([]);
+      setPage({ ...cleared, paper: page.paper });
+      setCleared(null);
+      return;
+    }
     const removed = page.strokes[page.strokes.length - 1];
     setRedoStack((prev) => [...prev, removed]);
     setPage((prev) => ({ ...prev, strokes: prev.strokes.slice(0, -1) }));
@@ -501,6 +544,7 @@ export function FieldNotebook({
       }
       clearPendingSave();
       setRedoStack([]);
+      setCleared(null);
       setPage((prev) => ({ paper: prev.paper, strokes: [] }));
       setSaveState('saved');
       showSavedNotice();
@@ -557,6 +601,7 @@ export function FieldNotebook({
         if (!usedByCard) await removeNotebookPage(saved.id);
 
         setRedoStack([]);
+        setCleared(null);
         setPage({
           paper: saved.paper,
           strokes: saved.strokes,
@@ -593,6 +638,8 @@ export function FieldNotebook({
         page={page}
         tool={tool}
         color={color}
+        extraColor={extraColor}
+        canUndo={strokeCount > 0 || cleared !== null}
         pickedStamp={pickedStamp}
         saveState={saveState}
         savedNotice={savedNotice}
@@ -602,6 +649,8 @@ export function FieldNotebook({
         onPickBrush={() => pickTool(lastBrushRef.current)}
         onPickPaper={pickPaper}
         onOpenStamps={openStamps}
+        onOpenColors={openColors}
+        onClear={askClear}
         onUndo={undo}
         onRedo={redo}
         redoCount={redoStack.length}
@@ -634,6 +683,18 @@ export function FieldNotebook({
 
       {entriesOpen && (
         <MyEntries onClose={closeEntries} onKeepDrawing={keepDrawing} />
+      )}
+
+      {colorsOpen && (
+        <NotebookColorPicker
+          color={color}
+          onPickColor={pickMoreColor}
+          onClose={closeColors}
+        />
+      )}
+
+      {clearOpen && (
+        <NotebookClearDialog onClear={clearDrawing} onClose={closeClear} />
       )}
 
       {stampsOpen && (

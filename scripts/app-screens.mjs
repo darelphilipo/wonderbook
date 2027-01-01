@@ -307,6 +307,21 @@ export const MORE_SCREENS = {
     await tab("notebook")(app);
     await openStamps(app);
   },
+  "more-colors": async (app) => {
+    await tab("notebook")(app);
+    await tap(
+      app,
+      "[data-notebook-more-colors]",
+      "[data-notebook-more-colors-panel]",
+    );
+  },
+  "clear-drawing": async (app) => {
+    await MORE_SCREENS.drawing(app);
+    if (await app.run(seen('[data-notebook-tool="brush"]'))) {
+      await tap(app, '[data-notebook-brush="eraser"]', "[data-notebook-clear]");
+    }
+    await tap(app, "[data-notebook-clear]", "[data-notebook-clear-dialog]");
+  },
   "saved-drawing": async (app) => {
     await MORE_SCREENS.drawing(app);
     await tap(app, "[data-notebook-new]");
@@ -419,6 +434,14 @@ export const TURNING = {
   "stamp-picker": {
     open: MORE_SCREENS["stamp-picker"],
     keeps: seen("[data-notebook-stamps-panel]"),
+  },
+  "more-colors": {
+    open: MORE_SCREENS["more-colors"],
+    keeps: seen("[data-notebook-more-colors-panel]"),
+  },
+  "clear-drawing": {
+    open: MORE_SCREENS["clear-drawing"],
+    keeps: seen("[data-notebook-clear-dialog]"),
   },
   "saved-drawing": {
     open: MORE_SCREENS["saved-drawing"],

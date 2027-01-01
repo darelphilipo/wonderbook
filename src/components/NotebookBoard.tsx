@@ -17,6 +17,8 @@ type NotebookBoardProps = {
   page: Page;
   tool: Tool;
   color: string;
+  extraColor: string | null;
+  canUndo: boolean;
   pickedStamp: string | null;
   saveState: NotebookSaveState;
   savedNotice: boolean;
@@ -26,6 +28,8 @@ type NotebookBoardProps = {
   onPickBrush: () => void;
   onPickPaper: (value: string) => void;
   onOpenStamps: () => void;
+  onOpenColors: () => void;
+  onClear: () => void;
   onUndo: () => void;
   onRedo: () => void;
   redoCount: number;
@@ -42,6 +46,8 @@ export function NotebookBoard({
   page,
   tool,
   color,
+  extraColor,
+  canUndo,
   pickedStamp,
   saveState,
   savedNotice,
@@ -51,6 +57,8 @@ export function NotebookBoard({
   onPickBrush,
   onPickPaper,
   onOpenStamps,
+  onOpenColors,
+  onClear,
   onUndo,
   onRedo,
   redoCount,
@@ -88,6 +96,8 @@ export function NotebookBoard({
         <NotebookTools
           tool={tool}
           color={color}
+          extraColor={extraColor}
+          canClear={strokeCount > 0}
           paper={page.paper}
           pickedStamp={pickedStamp}
           onPickColor={onPickColor}
@@ -95,9 +105,12 @@ export function NotebookBoard({
           onPickBrush={onPickBrush}
           onPickPaper={onPickPaper}
           onOpenStamps={onOpenStamps}
+          onOpenColors={onOpenColors}
+          onClear={onClear}
         />
         <NotebookActions
           strokeCount={strokeCount}
+          canUndo={canUndo}
           redoCount={redoCount}
           onUndo={onUndo}
           onRedo={onRedo}

@@ -48,7 +48,7 @@
 - **Sound Lab:** lazy; orange player (ring, waves, Play/Stop, fact, Read story); 4 habitats + shelf groups; Guess the Sound dark card, 3 fair choices, no repeats.
 - **Sounds:** 24 clips; Back plays `back`; Solar System plays `space-open`/`planet` (stops on close/mute); wins play over voice/Sound Lab at 0.35.
 - **Top 10:** lazy, 9 lists; phone rank 1 hero + sheet rows 2 to 10; tablet tall rank 1 photo left, lists + rows 2 to 10 scroll right.
-- **Notebook:** strokes replay; `notebookCanvas`, `floodFill`; page shape keeps pixels; stamps, cards, My saves.
+- **Notebook:** strokes replay; `notebookCanvas`, `floodFill`; page shape keeps pixels; stamps, cards, My saves, `paintColors`, Clear with Undo.
 - **My Trophies:** `MyTrophies` loads progress; `LevelCard` (`{name}'s trophies` with nickname), `TrophyLooks`, `TrophyBadges`, stamps, Days Old; levels in `levels.ts` never go down.
 - **Parents' Corner:** `ParentSetup` first (age tile, optional nickname, closed `More choices`; `Hand to Kid` hand-over card saves on `Start exploring`), then PIN or sum gate; lazy readers/voice/credits preload; log, timer, reset, privacy; `SupportCard` after 10 stories shows nickname/`Your child`, stories, drawings.
 - **Timer:** `useReadingTime` counts only with a story open; `TimeUp` Back closes.

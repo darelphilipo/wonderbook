@@ -549,6 +549,12 @@ async function checkMainScreenContrast(
   await brushes.scrollIntoViewIfNeeded();
   await expect(brushes).toBeVisible();
   await expectThemeContrast(page, theme, 'Notebook tools');
+  // On phones the first tap outside only closes the size panel.
+  const sizes = page.locator('[data-notebook-size-toggle]');
+  if (await sizes.isVisible()) {
+    await sizes.click();
+    await expect(brushes).toBeHidden();
+  }
 
   // Sound Lab cards and their Play labels.
   await nav.getByRole('button', { name: copy.tabs.sounds.label }).click();

@@ -1,0 +1,152 @@
+/* More colors page and Clear drawing in the Field Notebook. */
+
+.notebook__swatch--more .notebook__swatch-dot {
+  background: conic-gradient(
+    #c81d3a, /* token-ok: paint */
+    #e8b500, /* token-ok: paint */
+    #15803d, /* token-ok: paint */
+    #1d4ed8, /* token-ok: paint */
+    #6d28d9, /* token-ok: paint */
+    #c81d3a /* token-ok: paint */
+  );
+}
+
+.paints {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.paints .overlay__title {
+  margin: 0;
+}
+
+.paints__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  justify-items: center;
+}
+
+.paints__pick {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.paints__dot {
+  width: 56px;
+  height: 56px;
+  border: 2px solid rgba(16, 32, 63, 0.28);
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+/* Dark paints sit on light paper in the Space look too. */
+:root[data-theme='space'] .paints__grid {
+  padding: 12px 0;
+  border-radius: var(--radius-lg);
+  background: var(--paper-well);
+}
+
+:root[data-theme='space'] .paints__pick[aria-pressed='true'] .paints__dot {
+  box-shadow:
+    0 0 0 4px var(--paper-well),
+    0 0 0 8px var(--accent-gold);
+}
+
+.paints__pick:active {
+  transform: var(--press-small);
+}
+
+.paints__pick[aria-pressed='true'] .paints__dot {
+  box-shadow:
+    0 0 0 4px var(--surface-card),
+    0 0 0 8px var(--accent-gold);
+}
+
+.paints__pick:focus-visible {
+  outline: 3px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .paints__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+
+  .paints__pick {
+    width: 88px;
+    height: 88px;
+  }
+
+  .paints__dot {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Keep it is the one way out, so there is no X beside it. */
+.notebook-clear-panel > .overlay__close {
+  display: none;
+}
+
+.notebook-clear {
+  text-align: center;
+}
+
+.notebook-clear-panel.overlay__panel.overlay__panel .overlay__title {
+  padding-right: 0;
+}
+
+.notebook-clear__yes {
+  width: 100%;
+  min-height: var(--tap);
+  margin-top: 12px;
+}
+
+.notebook__clear-row {
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+  min-height: var(--tap);
+}
+
+.notebook__clear-row svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  flex: none;
+}
+
+/* A small tablet keeps the panel four dots wide, so the paper stays over 500px.
+   More colors is a wide button under the paints, with room for its last one. */
+@media (min-width: 900px) and (max-width: 1099px) and (min-height: 740px) and (max-height: 1099px) {
+  .notebook__board {
+    grid-template-columns: 268px minmax(0, 1fr);
+  }
+
+  .notebook__rail [data-notebook-colors] {
+    grid-template-columns: repeat(4, var(--tap));
+  }
+
+  .notebook__rail .notebook__swatch--more {
+    grid-column: span 3;
+    width: 100%;
+    border-radius: var(--radius-pill);
+  }
+
+  /* Three tools and Stamps share a row, so the word Stamps needs every pixel. */
+  .notebook__rail .notebook__label {
+    font-size: min(var(--text-sm), 16px); /* token-ok: fits Stamps */
+    letter-spacing: 0.04em;
+  }
+}

@@ -20,11 +20,13 @@ import {
   PaintBucket,
   PencilSimple,
   Stamp,
+  Trash,
 } from '@phosphor-icons/react';
 import {
   articleThumbSrc,
   STARTER_ARTICLES,
 } from '../content/explore';
+import { MORE_COLORS } from '../content/paintColors';
 import { usePhoneLayout } from '../hooks/usePhoneLayout';
 import {
   scrollRowItemIntoView,
@@ -55,8 +57,6 @@ export const COLORS = [
   { id: 'brown', value: '#7a4b24' },
 ] as const;
 
-export type ColorId = (typeof COLORS)[number]['id'];
-
 export const BRUSHES: ReadonlyArray<{
   id: Exclude<Tool, 'eraser' | 'fill' | 'stamp'>;
   width: number;
@@ -85,44 +85,65 @@ function panelForTool(tool: Tool): Panel {
   return 'brush';
 }
 
+type Paint = (typeof COLORS)[number] | (typeof MORE_COLORS)[number];
+
+const ALL_COLORS: readonly Paint[] = [...COLORS, ...MORE_COLORS];
+
 function ColorSwatches({
   tool,
   color,
+  extraColor,
   choice,
   onPickColor,
+  onOpenColors,
 }: {
   tool: Tool;
   color: string;
+  /** The last paint picked from More colors. It keeps a dot of its own. */
+  extraColor: string | null;
   choice: boolean;
   onPickColor: (value: string) => void;
+  onOpenColors: () => void;
 }) {
+  const extra = MORE_COLORS.find((entry) => entry.value === extraColor);
+  const swatchClass = choice
+    ? 'notebook__swatch notebook__swatch--choice'
+    : 'notebook__swatch wb-btn wb-btn--ghost';
+  const dot = (entry: Paint) => {
+    const isActive =
+      tool !== 'eraser' &&
+      tool !== 'sketch' &&
+      tool !== 'stamp' &&
+      color === entry.value;
+    return (
+      <button
+        key={entry.id}
+        type="button"
+        className={swatchClass}
+        style={{ '--swatch': entry.value } as CSSProperties}
+        data-notebook-color={entry.id}
+        aria-pressed={isActive}
+        aria-label={copy.notebook.colors[entry.id]}
+        onClick={() => onPickColor(entry.value)}
+      >
+        <span className="notebook__swatch-dot" aria-hidden="true" />
+      </button>
+    );
+  };
   return (
     <>
-      {COLORS.map((entry) => {
-        const isActive =
-          tool !== 'eraser' &&
-          tool !== 'sketch' &&
-          tool !== 'stamp' &&
-          color === entry.value;
-        return (
-          <button
-            key={entry.id}
-            type="button"
-            className={
-              choice
-                ? 'notebook__swatch notebook__swatch--choice'
-                : 'notebook__swatch wb-btn wb-btn--ghost'
-            }
-            style={{ '--swatch': entry.value } as CSSProperties}
-            data-notebook-color={entry.id}
-            aria-pressed={isActive}
-            aria-label={copy.notebook.colors[entry.id as ColorId]}
-            onClick={() => onPickColor(entry.value)}
-          >
-            <span className="notebook__swatch-dot" aria-hidden="true" />
-          </button>
-        );
-      })}
+      {COLORS.map(dot)}
+      <button
+        type="button"
+        className={`${swatchClass} notebook__swatch--more`}
+        data-notebook-more-colors
+        aria-haspopup="dialog"
+        aria-label={copy.notebook.moreColors}
+        onClick={onOpenColors}
+      >
+        <span className="notebook__swatch-dot" aria-hidden="true" />
+      </button>
+      {extra && dot(extra)}
     </>
   );
 }
@@ -163,6 +184,8 @@ function PaperSwatches({
 type NotebookToolsProps = {
   tool: Tool;
   color: string;
+  extraColor: string | null;
+  canClear: boolean;
   paper: string;
   pickedStamp: string | null;
   onPickColor: (value: string) => void;
@@ -170,11 +193,15 @@ type NotebookToolsProps = {
   onPickBrush: () => void;
   onPickPaper: (value: string) => void;
   onOpenStamps: () => void;
+  onOpenColors: () => void;
+  onClear: () => void;
 };
 
 export function NotebookTools({
   tool,
   color,
+  extraColor,
+  canClear,
   paper,
   pickedStamp,
   onPickColor,
@@ -182,6 +209,8 @@ export function NotebookTools({
   onPickBrush,
   onPickPaper,
   onOpenStamps,
+  onOpenColors,
+  onClear,
 }: NotebookToolsProps) {
   const activeStamp =
     tool === 'stamp' && pickedStamp
@@ -206,13 +235,14 @@ export function NotebookTools({
   useLayoutEffect(() => {
     const row = colorsRowRef.current;
     if (!isPhone || !row) return;
-    const activeId = COLORS.find((entry) => entry.value === color)?.id;
+    const activeId = ALL_COLORS.find((entry) => entry.value === color)?.id;
     if (!activeId) return;
     const active = row.querySelector<HTMLElement>(
       `[data-notebook-color="${activeId}"]`,
     );
     if (!active) return;
-    scrollRowItemIntoView(row, active);
+    // Clear of the 28px fade too, also for the last dot in the row.
+    scrollRowItemIntoView(row, active, 28);
   }, [isPhone, color, colorsRowRef, panel]);
 
   if (isPhone) {
@@ -238,7 +268,9 @@ export function NotebookTools({
               tool={tool}
               color={color}
               choice
+              extraColor={extraColor}
               onPickColor={onPickColor}
+              onOpenColors={onOpenColors}
             />
           </div>
         </div>
@@ -305,6 +337,7 @@ export function NotebookTools({
     const showChoices =
       panel === 'brush' ||
       panel === 'fill' ||
+      panel === 'eraser' ||
       panel === 'paper' ||
       panel === 'stamp';
 
@@ -411,6 +444,19 @@ export function NotebookTools({
         {showChoices && (
           <div className="notebook__choices" data-notebook-choice-panel={panel}>
             {(panel === 'brush' || panel === 'fill') && renderColors()}
+            {panel === 'eraser' && (
+              <button
+                type="button"
+                className="wb-btn wb-btn--ghost notebook__clear-row"
+                data-notebook-clear
+                aria-haspopup="dialog"
+                disabled={!canClear}
+                onClick={onClear}
+              >
+                <Trash weight="bold" aria-hidden="true" focusable="false" />
+                <span>{copy.notebook.clear}</span>
+              </button>
+            )}
             {panel === 'paper' && (
               <div
                 className="notebook__choice-row notebook__choice-row--paper"
@@ -502,7 +548,9 @@ export function NotebookTools({
               tool={tool}
               color={color}
               choice={false}
+              extraColor={extraColor}
               onPickColor={onPickColor}
+              onOpenColors={onOpenColors}
             />
           </div>
         </div>
@@ -568,6 +616,17 @@ export function NotebookTools({
             onClick={() => onPickTool('fill')}
           >
             <PaintBucket weight="duotone" aria-hidden="true" focusable="false" />
+          </button>
+          <button
+            type="button"
+            className="notebook__tool wb-btn wb-btn--ghost"
+            data-notebook-clear
+            aria-label={copy.notebook.clear}
+            aria-haspopup="dialog"
+            disabled={!canClear}
+            onClick={onClear}
+          >
+            <Trash weight="duotone" aria-hidden="true" focusable="false" />
           </button>
         </div>
       </div>

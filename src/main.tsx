@@ -17,6 +17,7 @@ import './styles/quiz.css';
 import './styles/lightbox.css';
 import './styles/notebook.css';
 import './styles/notebook-entries.css';
+import './styles/notebook-extras.css';
 import './styles/trophies.css';
 import './styles/level-page.css';
 import './styles/days-old.css';

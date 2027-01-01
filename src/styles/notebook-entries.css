@@ -742,8 +742,8 @@
       )
     );
 
-    /* Room for four paper tiles in one row without a lone wrap. */
-    grid-template-columns: 268px minmax(0, 1fr);
+    /* Five round buttons wide: all ten paint dots fit in two rows. */
+    grid-template-columns: 330px minmax(0, 1fr);
     /* Spare height goes under the Saved line, never above it. */
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas:
@@ -815,7 +815,7 @@
   }
 
   /* T-POLISH18: center the Saved line under the drawing page, not the
-     full board width with the 268px tool rail attached. */
+     full board width with the tool rail attached. */
   .notebook__status {
     grid-area: status;
     align-self: auto;
@@ -952,7 +952,7 @@
 @media (min-width: 900px) and (min-height: 1100px) and (orientation: portrait) {
   .notebook__board {
     --page-height: calc(
-      100dvh - 376px - var(--wb-safe-top) - var(--wb-safe-bottom)
+      100dvh - 438px - var(--wb-safe-top) - var(--wb-safe-bottom)
     );
 
     grid-template-columns: minmax(0, 1fr);

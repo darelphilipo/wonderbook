@@ -156,7 +156,7 @@ for (const size of [
           };
         }),
       );
-    expect(tools).toHaveLength(19);
+    expect(tools).toHaveLength(21);
     for (const tool of tools) {
       expect(tool.width, tool.name).toBeGreaterThanOrEqual(56);
       expect(tool.height, tool.name).toBeGreaterThanOrEqual(56);

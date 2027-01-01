@@ -2779,7 +2779,7 @@ test.describe('WonderBook Field Notebook drawing page', () => {
         }),
       );
     const colorRows = () =>
-      page.locator('[data-notebook-colors] button').evaluateAll((nodes) => {
+      page.locator('[data-notebook-color]').evaluateAll((nodes) => {
         const rows: number[] = [];
         let lastY: number | null = null;
         for (const node of nodes) {

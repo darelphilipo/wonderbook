@@ -152,11 +152,11 @@
   gap: 4px;
 }
 
-/* T-INK4: eight colors. Tablets show two even rows of four in the rail;
+/* T-INK4: eight colors, More colors and its last paint. Tablets show two rows of five;
    phones swipe one row sideways with the shared edge fade. */
 [data-notebook-colors] {
   display: grid;
-  grid-template-columns: repeat(4, var(--tap));
+  grid-template-columns: repeat(5, var(--tap));
   gap: 6px;
 }
 

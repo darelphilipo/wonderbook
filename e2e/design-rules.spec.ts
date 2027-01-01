@@ -47,6 +47,8 @@ const EXIT_SELECTOR = [
   '[data-notebook-entries-back]',
   '[data-story-stamps-back]',
   '[data-notebook-stamps-back]',
+  '[data-notebook-more-colors-back]',
+  '[data-notebook-clear-keep]',
   '[data-notebook-drawing-back]',
   '[data-guess-back]',
   '[data-parents-back]',
@@ -892,6 +894,14 @@ async function visitMainScreens(
   await visit(`Notebook stamps ${tag}`);
   await page.goBack();
   await expect(page.locator('[data-notebook-stamps-panel]')).toBeHidden();
+
+  const brush = page.locator('[data-notebook-tool="brush"]');
+  if (await brush.isVisible()) await brush.click();
+  await page.locator('[data-notebook-more-colors]').click();
+  await expect(page.locator('[data-notebook-more-colors-panel]')).toBeVisible();
+  await visit(`Notebook more colors ${tag}`);
+  await page.goBack();
+  await expect(page.locator('[data-notebook-more-colors-panel]')).toBeHidden();
 
   await goToTrophies(page);
   await expect(page.locator('[data-trophies-panel]')).toBeVisible();
@@ -1951,6 +1961,41 @@ test.describe('WonderBook design rules (DESIGN_SYSTEM.md 5 to 8)', () => {
 
   test('Field Notebook follows the rules', async ({ page }) => {
     await checkNotebookRules(page);
+  });
+
+  test('More colors and Clear drawing follow the rules with one exit', async ({
+    page,
+  }) => {
+    await markBadgesSeen(page, ['first-drawing']);
+    await reloadSettled(page);
+    await page.locator('[data-tab="notebook"]').first().click();
+    const paper = page.locator('[data-notebook-canvas]');
+    await expect(paper).toBeVisible();
+
+    await page.locator('[data-notebook-more-colors]').click();
+    await expect(page.locator('[data-notebook-more-colors-panel]')).toBeVisible();
+    const colors = await scan(page, '[role="dialog"][aria-modal="true"]');
+    expectCleanScreen(colors);
+    expect.soft(colors.exits, 'Exactly one exit in More colors').toHaveLength(1);
+    await expectTapsClear(page, 'More colors');
+    await page.goBack();
+    await expect(page.locator('[data-notebook-more-colors-panel]')).toBeHidden();
+
+    await paper.click();
+    const clear = page.locator('[data-notebook-clear]');
+    if (!(await clear.isVisible())) {
+      await page.locator('[data-notebook-brush="eraser"]').click();
+    }
+    await clear.click();
+    const dialog = page.locator('[data-notebook-clear-dialog]');
+    await expect(dialog).toBeVisible();
+    const ask = await scan(page, '[role="dialog"][aria-modal="true"]');
+    expectCleanScreen(ask);
+    expect.soft(ask.exits, 'Exactly one exit in Clear drawing').toHaveLength(1);
+    await expectTapsClear(page, 'Clear drawing');
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    await expect(paper).toBeVisible();
   });
 
   test('Notebook stamp picker follows the rules with one exit', async ({

@@ -15,6 +15,7 @@ import { copy } from '../i18n';
 
 type NotebookActionsProps = {
   strokeCount: number;
+  canUndo: boolean;
   redoCount: number;
   onUndo: () => void;
   onRedo: () => void;
@@ -25,6 +26,7 @@ type NotebookActionsProps = {
 
 export function NotebookActions({
   strokeCount,
+  canUndo,
   redoCount,
   onUndo,
   onRedo,
@@ -43,7 +45,7 @@ export function NotebookActions({
           className="wb-btn wb-btn--ghost notebook__action notebook__action--round"
           data-notebook-undo
           aria-label={copy.notebook.undo}
-          disabled={strokeCount === 0}
+          disabled={!canUndo}
           onClick={onUndo}
         >
           <ArrowCounterClockwise
