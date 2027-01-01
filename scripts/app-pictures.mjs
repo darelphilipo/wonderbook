@@ -3,11 +3,12 @@
  * screens, once with the three Android buttons and once with swipe navigation,
  * on a phone (upright) or a tablet (sideways and upright).
  *
- *   node scripts/app-pictures.mjs <device> <folder> [thorough]
+ *   node scripts/app-pictures.mjs <device> <folder> [thorough] [part]
  *
  * The devices are in `DEVICES`. With `thorough` it takes every screen of
  * `scripts/app-screens.mjs`, not only the main ones, and a tablet is also turned
- * while a screen is in use (`TURNING`): it must stay open in the same place.
+ * while a screen is in use (`TURNING`): it must stay open in the same place. A part
+ * (`notebook`, see `AREAS`) takes only the screens of that part.
  *
  * Runs in `.github/workflows/app-pictures.yml`. The app must be installed and
  * `adb` must reach one device. A screen that cannot be opened is listed in
@@ -17,16 +18,16 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { CHECK, MORE_SCREENS, SCREENS, START, TURNING, home, until, wait } from './app-screens.mjs';
+import { AREAS, CHECK, MORE_SCREENS, SCREENS, START, TURNING, home, until, wait } from './app-screens.mjs';
 
 const APP = 'com.darelphilipo.wonderbook';
 const PORT = 9333;
 // The number is the pixel density that gives one emulator another size: 360 wide
 // like a small phone, and about 1500x940 like a large tablet.
 const DEVICES = { phone: 0, smallphone: 480, tablet: 0, largetablet: 272 };
-const [kind, folder, mode] = process.argv.slice(2);
-if (!(kind in DEVICES) || !folder) {
-  console.error(`Use: node scripts/app-pictures.mjs <${Object.keys(DEVICES).join('|')}> <folder> [thorough]`);
+const [kind, folder, mode, only] = process.argv.slice(2);
+if (!(kind in DEVICES) || !folder || (only && !(only in AREAS))) {
+  console.error(`Use: node scripts/app-pictures.mjs <${Object.keys(DEVICES).join('|')}> <folder> [thorough] [${Object.keys(AREAS).join('|')}]`);
   process.exit(1);
 }
 fs.mkdirSync(folder, { recursive: true });
@@ -41,7 +42,7 @@ const TURNED = 'turned-';
 const NAMES = [
   ...Object.keys(ALL),
   ...(mode === 'thorough' && !isPhone ? Object.keys(TURNING).map((name) => TURNED + name) : []),
-];
+].filter((name) => !only || AREAS[only].test(name.replace(TURNED, '')));
 const adb = (...args) =>
   execFileSync('adb', args, { maxBuffer: 1e8, timeout: 90_000 });
 const shell = (...args) => String(adb('shell', ...args));

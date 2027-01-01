@@ -13,7 +13,9 @@ ORDER = ['setup', 'setup-handoff', 'explore', 'explore-end', 'search', 'search-r
          'story-photo', 'story-fact-card', 'quiz', 'quiz-answer', 'quiz-end', 'time-up',
          'new-badge', 'level-up', 'trophies', 'trophies-end', 'stamps', 'days-old',
          'days-old-answer', 'readers', 'sounds', 'sounds-end', 'sound-playing', 'guess',
-         'top10', 'notebook', 'drawing', 'stamp-picker', 'saved-drawing', 'my-saves',
+         'top10', 'notebook', 'drawing', 'more-colors', 'more-colors-space',
+         'color-picked', 'color-picked-big-text', 'clear-button', 'clear-drawing',
+         'clear-drawing-big-text', 'cleared', 'stamp-picker', 'saved-drawing', 'my-saves',
          'fact-card', 'parents']
 source, target = sys.argv[1:3]
 

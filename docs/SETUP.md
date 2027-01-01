@@ -48,7 +48,7 @@ Ideas from the form open as issues with the label `story-idea`. They never start
 | `build-aab.yml` | Makes the signed file for Google Play |
 | `deploy-pages.yml` | Updates the web version |
 | `regression.yml` | Runs every test |
-| `app-pictures.yml` | Takes pictures of the app on Android phones and tablets |
+| `app-pictures.yml` | Takes pictures of the app on Android phones and tablets. By hand, `thorough=true` checks every screen, and `only=notebook` with it checks just the Notebook |
 
 For example: `gh workflow run build-apk.yml --repo darelphilipo/wonderbook`
 

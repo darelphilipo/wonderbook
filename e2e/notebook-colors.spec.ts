@@ -268,3 +268,57 @@ test('Clear never touches My saves, and a new page forgets the cleared one', asy
   await expect(page.locator('[data-notebook-entries-panel]')).toBeVisible();
   await expect(page.locator('[data-entry-drawing]')).toHaveCount(1);
 });
+
+/** Large and small tablets, both ways up. The small one upright is the phone layout. */
+for (const [label, sideways, upright] of [
+  ['large tablet', { width: 1500, height: 940 }, { width: 950, height: 1500 }],
+  ['small tablet', { width: 1024, height: 768 }, { width: 750, height: 1130 }],
+] as const) {
+  for (const way of ['sideways', 'upright'] as const) {
+    test(`a picked color and a cleared drawing survive turning a ${label} that starts ${way}`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'phone', 'Sets its own sizes.');
+      const [first, second] =
+        way === 'sideways' ? [sideways, upright] : [upright, sideways];
+      const shape = async () => {
+        const box = (await page.locator('[data-notebook-canvas]').boundingBox())!;
+        return box.width / box.height;
+      };
+      await page.setViewportSize(first);
+      await openNotebook(page);
+      const teal = MORE_COLORS.find(({ id }) => id === 'teal')!;
+      await page.locator('[data-notebook-more-colors]').click();
+      // The open sheet stays open when the tablet turns, and its dots still work.
+      await page.setViewportSize(second);
+      await expect(page.locator('[data-notebook-more-colors-panel]')).toBeVisible();
+      await page.setViewportSize(first);
+      await page.locator('[data-notebook-more-color="teal"]').click();
+      await drawLine(page, 0.4);
+      await expectLines(page, 1);
+      const before = await shape();
+
+      await page.setViewportSize(second);
+      const dot = page.locator('[data-notebook-color="teal"]');
+      await expect(dot).toHaveAttribute('aria-pressed', 'true');
+      await expect(dot).toBeInViewport({ ratio: 1 });
+      await expect.poll(shape).toBeCloseTo(before, 1);
+      await drawLine(page, 0.7);
+      await expectLines(page, 2);
+      expect(await inkAt(page, 0.7)).toBe(teal.value);
+
+      // Asked one way up, answered the other way up.
+      await askToClear(page);
+      await page.setViewportSize(first);
+      await page.locator('[data-notebook-clear-yes]').click();
+      await expectLines(page, 0);
+      await page.setViewportSize(second);
+      await page.locator('[data-notebook-undo]').click();
+      await expectLines(page, 2);
+      // It comes back in its own shape, never stretched.
+      await expect.poll(shape).toBeCloseTo(before, 1);
+      await expect.poll(() => inkAt(page, 0.4)).toBe(teal.value);
+      await expect.poll(() => inkAt(page, 0.7)).toBe(teal.value);
+    });
+  }
+}

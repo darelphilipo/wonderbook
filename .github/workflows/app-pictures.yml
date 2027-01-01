@@ -6,6 +6,7 @@ name: App Pictures (Phone + Tablet)
 # A thorough check, started by hand with `-f thorough=true`, takes every screen on
 # four devices, lets the model look at all of them and, when something is wrong,
 # puts one task on the list. After that fix it checks again by itself, twice at most.
+# With `-f only=notebook` too, it takes only the Notebook screens, which is much shorter.
 on:
   workflow_run:
     workflows: ["OpenCode Autopilot v2", "Build Rolling Dev APK"]
@@ -19,6 +20,11 @@ on:
         description: "Every screen on four devices, with DeepSeek looking at all"
         type: boolean
         default: false
+      only:
+        description: "With thorough: only this part of the app"
+        type: choice
+        options: [everything, notebook]
+        default: everything
 
 permissions:
   contents: read
@@ -35,6 +41,7 @@ jobs:
     outputs:
       go: ${{ steps.apk.outputs.go }}
       mode: ${{ steps.apk.outputs.mode }}
+      only: ${{ steps.apk.outputs.only }}
       devices: ${{ steps.apk.outputs.devices }}
     steps:
       - name: Look for an APK Newer Than the Last Pictures
@@ -43,12 +50,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BY_HAND: ${{ github.event_name == 'workflow_dispatch' }}
           THOROUGH: ${{ inputs.thorough }}
+          ONLY: ${{ inputs.only }}
         run: |
           phone='{"kind":"phone","profile":"pixel_7"}'
           tablet='{"kind":"tablet","profile":"pixel_tablet"}'
           left=$(gh api "repos/$GITHUB_REPOSITORY/contents/.autopilot/layout-checks-left.txt" -H "Accept: application/vnd.github.raw" 2>/dev/null | grep -xE '[1-9]' || true)
           if [ "$THOROUGH" = "true" ] || { [ "$BY_HAND" != "true" ] && [ -n "$left" ]; }; then
             echo "mode=thorough" >> "$GITHUB_OUTPUT"
+            if [ "$ONLY" = "notebook" ]; then echo "only=notebook" >> "$GITHUB_OUTPUT"; fi
             echo "devices=[$phone,$tablet,{\"kind\":\"smallphone\",\"profile\":\"pixel_7\"},{\"kind\":\"largetablet\",\"profile\":\"pixel_tablet\"}]" >> "$GITHUB_OUTPUT"
           else
             echo "mode=" >> "$GITHUB_OUTPUT"
@@ -115,7 +124,7 @@ jobs:
           ram-size: 4096M
           script: |
             adb install -r /tmp/apk/app-debug.apk
-            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }}
+            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }} ${{ needs.look.outputs.only }}
             test ! -f /tmp/pictures/again-${{ matrix.kind }}.txt
 
       # An emulator can die halfway, on December 31 twice in one thorough check, at
@@ -137,7 +146,7 @@ jobs:
           ram-size: 4096M
           script: |
             adb install -r /tmp/apk/app-debug.apk
-            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }}
+            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }} ${{ needs.look.outputs.only }}
             test ! -f /tmp/pictures/again-${{ matrix.kind }}.txt
 
       - name: Take What Is Missing (Try 3)
@@ -156,7 +165,7 @@ jobs:
           ram-size: 4096M
           script: |
             adb install -r /tmp/apk/app-debug.apk
-            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }}
+            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }} ${{ needs.look.outputs.only }}
             test ! -f /tmp/pictures/again-${{ matrix.kind }}.txt
 
       - name: Take What Is Missing (Try 4)
@@ -175,7 +184,7 @@ jobs:
           ram-size: 4096M
           script: |
             adb install -r /tmp/apk/app-debug.apk
-            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }}
+            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }} ${{ needs.look.outputs.only }}
             test ! -f /tmp/pictures/again-${{ matrix.kind }}.txt
 
       - name: Take What Is Missing (Try 5)
@@ -194,7 +203,7 @@ jobs:
           ram-size: 4096M
           script: |
             adb install -r /tmp/apk/app-debug.apk
-            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }}
+            node scripts/app-pictures.mjs ${{ matrix.kind }} /tmp/pictures ${{ needs.look.outputs.mode }} ${{ needs.look.outputs.only }}
             test ! -f /tmp/pictures/again-${{ matrix.kind }}.txt
 
       - uses: actions/upload-artifact@v4

@@ -315,13 +315,37 @@ export const MORE_SCREENS = {
       "[data-notebook-more-colors-panel]",
     );
   },
-  "clear-drawing": async (app) => {
+  // A paint from More colors: its own dot in the row, and a line in that color.
+  "color-picked": async (app) => {
+    await MORE_SCREENS["more-colors"](app);
+    await tap(
+      app,
+      '[data-notebook-more-color="turquoise"]',
+      '[data-notebook-color="turquoise"]',
+    );
+    await draw(app);
+  },
+  "clear-button": async (app) => {
     await MORE_SCREENS.drawing(app);
     if (await app.run(seen('[data-notebook-tool="brush"]'))) {
       await tap(app, '[data-notebook-brush="eraser"]', "[data-notebook-clear]");
     }
+  },
+  "clear-drawing": async (app) => {
+    await MORE_SCREENS["clear-button"](app);
     await tap(app, "[data-notebook-clear]", "[data-notebook-clear-dialog]");
   },
+  // The empty page after Clear, with Undo ready to bring the drawing back.
+  cleared: async (app) => {
+    await MORE_SCREENS["clear-drawing"](app);
+    await tap(app, "[data-notebook-clear-yes]", "[data-notebook-undo]:enabled");
+    await until("the empty page", () =>
+      app.run(`document.querySelector('[data-notebook-board]').dataset.notebookStrokes === '0'`),
+    );
+  },
+  "more-colors-space": (app) => MORE_SCREENS["more-colors"](app),
+  "color-picked-big-text": (app) => MORE_SCREENS["color-picked"](app),
+  "clear-drawing-big-text": (app) => MORE_SCREENS["clear-drawing"](app),
   "saved-drawing": async (app) => {
     await MORE_SCREENS.drawing(app);
     await tap(app, "[data-notebook-new]");
@@ -415,6 +439,9 @@ export const START = {
   "explore-big-text": { textSize: "xlarge" },
   "story-big-text": { textSize: "xlarge" },
   "quiz-big-text": { textSize: "xlarge" },
+  "more-colors-space": { theme: "space" },
+  "color-picked-big-text": { textSize: "xlarge" },
+  "clear-drawing-big-text": { textSize: "xlarge" },
 };
 
 /**
@@ -438,6 +465,16 @@ export const TURNING = {
   "more-colors": {
     open: MORE_SCREENS["more-colors"],
     keeps: seen("[data-notebook-more-colors-panel]"),
+  },
+  "color-picked": {
+    open: MORE_SCREENS["color-picked"],
+    keeps: `document.querySelector('[data-notebook-board]').dataset.notebookStrokes + ' lines in ' +
+      document.querySelector('[data-notebook-color][aria-pressed="true"]')?.dataset.notebookColor`,
+  },
+  cleared: {
+    open: MORE_SCREENS.cleared,
+    keeps: `document.querySelector('[data-notebook-board]').dataset.notebookStrokes + ' lines, Undo ' +
+      (document.querySelector('[data-notebook-undo]').disabled ? 'off' : 'on')`,
   },
   "clear-drawing": {
     open: MORE_SCREENS["clear-drawing"],
@@ -503,6 +540,15 @@ export const TURNING = {
     open: MORE_SCREENS["parents-text"],
     keeps: seen("[data-parents-row-back]"),
   },
+};
+
+/**
+ * One part of the app, for a thorough check of only that part. The words are
+ * the names `only` takes in `.github/workflows/app-pictures.yml`.
+ */
+export const AREAS = {
+  notebook:
+    /^(notebook|drawing|more-colors|color-picked|clear|stamp-picker|saved-drawing|my-saves|fact-card)/,
 };
 
 /** Things that must never happen on any screen, measured inside the page. */
