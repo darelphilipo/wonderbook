@@ -2,7 +2,7 @@
  * T-PREP4b: the story bar (Back, Read Aloud, the heart and text size), moved
  * out of ArticleReader without changing copy, markup or behavior.
  */
-import { ArrowLeft, Heart } from '@phosphor-icons/react';
+import { ArrowLeft, Heart, House } from '@phosphor-icons/react';
 import { copy, format } from '../i18n';
 
 type StoryToolsProps = {
@@ -10,6 +10,8 @@ type StoryToolsProps = {
   isFavorite: boolean;
   onToggleFavorite: () => void;
   onBack: () => void;
+  /** Phones, from the second story on: leaves the whole chain at once. */
+  onGoHome?: () => void;
 };
 
 export function StoryTools({
@@ -17,6 +19,7 @@ export function StoryTools({
   isFavorite,
   onToggleFavorite,
   onBack,
+  onGoHome,
 }: StoryToolsProps) {
   const favoriteLabel = isFavorite
     ? format(copy.explore.removeFavorite, { title })
@@ -33,6 +36,18 @@ export function StoryTools({
         <ArrowLeft weight="bold" aria-hidden="true" focusable="false" />
         <span>{copy.explore.readerBack}</span>
       </button>
+
+      {onGoHome && (
+        <button
+          type="button"
+          className="wb-btn wb-btn--ghost reader__back reader__home"
+          data-reader-home
+          onClick={onGoHome}
+        >
+          <House weight="bold" aria-hidden="true" focusable="false" />
+          <span>{copy.explore.readerHome}</span>
+        </button>
+      )}
 
       <div className="reader__bar-tools">
         <button

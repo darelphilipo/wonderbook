@@ -42,6 +42,8 @@ type Top10Props = {
   onStarEarned?: () => void;
   onProgressChange?: () => void;
   storyCloseRequest?: number;
+  /** Home in a chain of stories goes to the top of Explore. */
+  onGoHome?: () => void;
   onReady?: () => void;
 };
 
@@ -59,6 +61,7 @@ export function Top10({
   onStarEarned,
   onProgressChange,
   storyCloseRequest = 0,
+  onGoHome,
   onReady,
 }: Top10Props) {
   const [lists, setLists] = useState<Top10List[] | null>(null);
@@ -464,6 +467,7 @@ export function Top10({
         onStarEarned={onStarEarned}
         onProgressChange={onProgressChange}
         onBack={stepBackArticle}
+        onGoHome={onGoHome}
       />
     </div>
   );

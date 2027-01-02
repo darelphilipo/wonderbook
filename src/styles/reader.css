@@ -159,6 +159,11 @@
   font-size: var(--text-base);
 }
 
+/* Home stays beside Back, and the heart keeps its place on the right. */
+.reader__home {
+  margin-right: auto;
+}
+
 .reader__back svg {
   width: 20px;
   height: 20px;

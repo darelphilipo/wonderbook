@@ -306,6 +306,15 @@ export default function App() {
     refreshCelebrations();
   }, [activeTab, refreshCelebrations]);
 
+  // Home in a chain of stories: every story, and a shelf or Search page under
+  // them, closes at once, and Explore starts at its top.
+  const goHome = useCallback(() => {
+    forgetExplorePlace();
+    setExploreResetKey((key) => key + 1);
+    window.scrollTo(0, 0);
+    changeTab('explore');
+  }, [changeTab]);
+
   // T-LEVEL1d: a not-yet badge closes My Trophies and opens its shelf, All, or
   // the Field Notebook. Explore starts fresh on the target shelf so old search
   // words or scroll never hide where the badge was pointing.
@@ -768,6 +777,7 @@ export default function App() {
               onOpenDiscovery={openDiscovery}
               homeRequest={exploreHomeRequest}
               storyCloseRequest={storyCloseRequest}
+              onGoHome={goHome}
               levelNumber={levelNumber}
               readerPicture={readerPicture}
               onOpenTrophies={openTrophies}
@@ -795,6 +805,7 @@ export default function App() {
                   onStarEarned={syncLevelNumber}
                   onProgressChange={refreshCelebrations}
                   storyCloseRequest={storyCloseRequest}
+                  onGoHome={goHome}
                   onReady={requestRepaint}
                 />
               </Suspense>
@@ -810,6 +821,7 @@ export default function App() {
                   onStarEarned={syncLevelNumber}
                   onProgressChange={refreshCelebrations}
                   storyCloseRequest={storyCloseRequest}
+                  onGoHome={goHome}
                   onReady={requestRepaint}
                 />
               </Suspense>

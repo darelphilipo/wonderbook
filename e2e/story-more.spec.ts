@@ -1,5 +1,5 @@
 /* The end of a story: photos, the photo viewer and Keep exploring. */
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import {
   READER_RELATED_COUNT,
   articlePhotoAlt,
@@ -1474,4 +1474,106 @@ test('a saved heart is red in a story and the bar has no hole without a voice', 
   const first = (await bar.locator('button').first().boundingBox())!;
   expect(first.x - barBox.x).toBeLessThan(24);
   expect(barBox.x + barBox.width - (last.x + last.width)).toBeLessThan(24);
+});
+
+/** Open a story from a card, then follow Keep exploring for some hops. */
+async function followStories(page: Page, hops: number): Promise<void> {
+  const reader = page.getByRole('dialog');
+  for (let hop = 0; hop < hops; hop += 1) {
+    const title = reader.locator('#article-reader-title');
+    const before = await title.textContent();
+    await reader.locator('[data-reader-next-story]').first().click();
+    await expect(title).not.toHaveText(before!);
+  }
+}
+
+test.describe('leaving a chain of stories', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedKidMode(page);
+  });
+
+  test('Home leaves a long chain of stories at once on a phone', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'Tablets keep their tabs.');
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'wonderbook.preferences.v1',
+        JSON.stringify({
+          readingLevel: 'explorer',
+          setupComplete: true,
+          textSize: 'xlarge',
+        }),
+      );
+    });
+    await page.goto('/');
+    await openAllStories(page);
+    await page.locator('[data-article-open]').first().click();
+    const reader = page.getByRole('dialog');
+    const home = reader.locator('[data-reader-home]');
+    await expect(reader.locator('[data-reader-next-story]').first()).toBeVisible();
+    // One story deep, Back already leaves, so there is one way out.
+    await expect(home).toHaveCount(0);
+
+    await followStories(page, 4);
+    await expect(home).toBeVisible();
+    const boxes = [];
+    for (const name of ['back', 'home', 'favorite']) {
+      boxes.push((await reader.locator(`[data-reader-${name}]`).boundingBox())!);
+    }
+    for (const box of boxes) {
+      expect(box.height).toBeGreaterThanOrEqual(56);
+      expect(box.width).toBeGreaterThanOrEqual(56);
+    }
+    expect(boxes[1].x).toBeGreaterThanOrEqual(boxes[0].x + boxes[0].width + 8);
+    expect(boxes[2].x).toBeGreaterThanOrEqual(boxes[1].x + boxes[1].width + 8);
+    expect(boxes[2].x + boxes[2].width).toBeLessThanOrEqual(360);
+
+    // Back still goes one story back and keeps Home while stories wait below.
+    await page.goBack();
+    await expect(home).toBeVisible();
+
+    await home.click();
+    await expect(reader).toHaveCount(0);
+    await expect(page.locator('[data-shelf-page]')).toHaveCount(0);
+    await expect(page.locator('[data-explore-rows]')).toBeVisible();
+    await expect(page.locator('.tabbar')).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+    // No closed story comes back: the next Back only asks before leaving.
+    await page.goBack();
+    await expect(page.getByText(copy.app.backHint)).toBeVisible();
+    await expect(reader).toHaveCount(0);
+  });
+
+  test('Home from a Top 10 story opens Explore on a phone', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'Tablets keep their tabs.');
+    await page.goto('/');
+    await page.locator('.tabbar [data-tab="top10"]').click();
+    await page.locator('[data-top10-open]').first().click();
+    await followStories(page, 2);
+    await page.locator('[data-reader-home]').click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('[data-explore-rows]')).toBeVisible();
+    await expect(page.locator('.tabbar [data-tab="explore"]')).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  test('the tablet tabs leave a long chain of stories at once', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name === 'phone', 'Phones have Home.');
+    await page.goto('/');
+    await openAllStories(page);
+    await page.locator('[data-article-open]').first().click();
+    await followStories(page, 3);
+    await expect(page.locator('[data-reader-home]')).toHaveCount(0);
+    await page.locator('.tabbar [data-tab="explore"]').click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
 });

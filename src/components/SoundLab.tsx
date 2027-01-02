@@ -55,6 +55,8 @@ type SoundLabProps = {
   onStarEarned?: () => void;
   onProgressChange?: () => void;
   storyCloseRequest?: number;
+  /** Home in a chain of stories goes to the top of Explore. */
+  onGoHome?: () => void;
   /** T-FIX64: tells App the lazy Sound Lab has really appeared. */
   onReady?: () => void;
 };
@@ -85,6 +87,7 @@ export function SoundLab({
   onStarEarned,
   onProgressChange,
   storyCloseRequest,
+  onGoHome,
   onReady,
 }: SoundLabProps) {
   useEffect(() => {
@@ -626,6 +629,7 @@ export function SoundLab({
         onStarEarned={onStarEarned}
         onProgressChange={onProgressChange}
         onBack={stepBackArticle}
+        onGoHome={onGoHome}
       />
     </div>
   );

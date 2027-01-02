@@ -18,6 +18,7 @@ type StoryReaderOverlayProps = {
   onStarEarned?: () => void;
   onProgressChange?: () => void;
   onBack: () => void;
+  onGoHome?: () => void;
 };
 
 /**
@@ -39,6 +40,7 @@ export function StoryReaderOverlay({
   onStarEarned,
   onProgressChange,
   onBack,
+  onGoHome,
 }: StoryReaderOverlayProps) {
   if (!activeArticle) return null;
   return (
@@ -58,6 +60,7 @@ export function StoryReaderOverlay({
           onStarEarned={onStarEarned}
           onProgressChange={onProgressChange}
           onClose={onBack}
+          onGoHome={onGoHome}
         />
       </ErrorBoundary>
       {storyPath.slice(1).map((id, index) => (

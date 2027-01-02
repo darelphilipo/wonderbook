@@ -341,6 +341,7 @@
     "keepExploring": "Keep exploring",
     "readerClose": "Back to stories",
     "readerBack": "Back",
+    "readerHome": "Home",
     "openPhoto": "Zoom photo: {title}",
     "photoZoomToggle": "Zoom photo",
     "photoZoomHint": "Tap twice or pinch to zoom.",

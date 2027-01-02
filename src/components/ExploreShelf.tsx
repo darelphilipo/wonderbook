@@ -90,6 +90,8 @@ type ExploreShelfProps = {
   onOpenDiscovery: () => void;
   /** Bumped when the kid taps a tab while a story is open (T-FIX20). */
   storyCloseRequest?: number;
+  /** Home in a chain of stories goes to the top of Explore. */
+  onGoHome?: () => void;
   /** Counts taps on the Explore tab while Explore is already open. */
   homeRequest?: number;
   /** T-NEW21a: the reader's picture button on Today's Discovery on phones. */
@@ -111,6 +113,7 @@ export function ExploreShelf({
   discovery,
   onOpenDiscovery,
   storyCloseRequest = 0,
+  onGoHome,
   homeRequest = 0,
   levelNumber,
   readerPicture,
@@ -674,6 +677,7 @@ export function ExploreShelf({
         onStarEarned={onStarEarned}
         onProgressChange={onProgressChange}
         onBack={stepBackArticle}
+        onGoHome={onGoHome}
       />
 
       {orreryOpen && (

@@ -85,6 +85,7 @@ type ArticleReaderProps = {
   /** T-FIX54a: check for earned badges right after a quiz or fact card. */
   onProgressChange?: () => void;
   onClose: () => void;
+  onGoHome?: () => void;
 };
 
 export function ArticleReader({
@@ -101,6 +102,7 @@ export function ArticleReader({
   onStarEarned,
   onProgressChange,
   onClose,
+  onGoHome,
 }: ArticleReaderProps) {
   crashIfRequested('story');
   // T-SCALE2b-3b: the story text comes from its own local story file.
@@ -401,6 +403,7 @@ export function ArticleReader({
                 playSound('back');
                 onClose();
               }}
+              onGoHome={previousArticleId ? onGoHome : undefined}
             />
           ) : (
             <span />

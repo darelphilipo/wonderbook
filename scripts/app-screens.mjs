@@ -224,6 +224,12 @@ export const MORE_SCREENS = {
     await story(app);
     await scrollTo(app, 1);
   },
+  // The second story of a chain, where a phone has Home beside Back.
+  "story-second": async (app) => {
+    await story(app);
+    await tap(app, "[data-reader-next-story]", "[data-reader-photo]");
+    await scrollTo(app, 0);
+  },
   "story-photo": async (app) => {
     await story(app);
     await tap(app, "[data-reader-photo-open]", "[data-photo-lightbox]");
@@ -438,6 +444,7 @@ export const START = {
   "story-space": { theme: "space" },
   "explore-big-text": { textSize: "xlarge" },
   "story-big-text": { textSize: "xlarge" },
+  "story-second": { textSize: "xlarge" },
   "quiz-big-text": { textSize: "xlarge" },
   "more-colors-space": { theme: "space" },
   "color-picked-big-text": { textSize: "xlarge" },
